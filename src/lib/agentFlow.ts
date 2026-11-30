@@ -14,6 +14,8 @@ import type {
   TokenGetter,
 } from '@sudobility/raidr_agent_client';
 import type {
+  AgentRouteRequest,
+  AgentRouteResult,
   IntentRequest,
   IntentResponse,
   PrepareRequest,
@@ -47,6 +49,23 @@ export async function understandRequest(
   return unwrap(
     await client.understandIntent(body, await requiredToken(getToken)),
     'Understanding the request'
+  );
+}
+
+/**
+ * Ask step (routing): one call that picks the MCP servers/tools for the typed
+ * request (`POST /route`), each server flagged with whether the user can already
+ * use it and where to sign in. Replaces the understand+rank front half; its
+ * servers feed the Sites screen and its tools feed Prepare.
+ */
+export async function routeRequest(
+  client: RaidrAgentClient,
+  getToken: TokenGetter,
+  body: AgentRouteRequest
+): Promise<AgentRouteResult> {
+  return unwrap(
+    await client.route(body, await requiredToken(getToken)),
+    'Routing the request'
   );
 }
 
