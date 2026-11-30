@@ -19,7 +19,10 @@ import { View } from 'react-native';
 import { Text, Button, Input, Spinner } from '@sudobility/components-rn';
 import { useTranslation } from 'react-i18next';
 import { useSelectionStore } from '@sudobility/raidr_agent_lib';
-import type { IntentResponse } from '@sudobility/raidr_agent_types';
+import type {
+  AgentIntent,
+  AgentRouteResult,
+} from '@sudobility/raidr_agent_types';
 import { useMutation } from '@tanstack/react-query';
 import Screen from '@/components/layout/Screen';
 import { usePermissionGate } from '@/hooks/usePermissionGate';
@@ -27,7 +30,11 @@ import { useAuth } from '@/context/AuthContext';
 import SignInModal from '@/components/SignInModal';
 import { useRunFlowStore } from '@/stores/runFlowStore';
 import { useAgentClient } from '@/hooks/useAgentClient';
-import { understandRequest } from '@/lib/agentFlow';
+import {
+  understandRequest,
+  routeRequest,
+  routedServersToCandidates,
+} from '@/lib/agentFlow';
 import { getDeviceContext } from '@/lib/deviceContext';
 import { initialSelection } from '@/lib/sites';
 import {
@@ -49,13 +56,23 @@ export default function AskScreen({ navigation }: AskScreenProps) {
 
   const { user, getToken } = useAuth();
   const client = useAgentClient();
-  // Local mode is decided per press: with no saved key it runs in the cloud.
-  const classifyIntent = useMutation<IntentResponse, Error, string>({
-    mutationFn: text =>
-      understandRequest(client, getToken, {
+  // The Ask step: understand the request (for the intent — location need,
+  // selection mode, Prepare), then `/route` to pick the servers/tools. `/route`
+  // replaces the old candidate-and-rank step; the intent still comes from
+  // understand. Both run in the cloud (the retrieval pipeline is cloud-only).
+  const classifyIntent = useMutation<
+    { intent: AgentIntent; routed: AgentRouteResult },
+    Error,
+    string
+  >({
+    mutationFn: async text => {
+      const { intent } = await understandRequest(client, getToken, {
         request: text,
         ...getDeviceContext(),
-      }),
+      });
+      const routed = await routeRequest(client, getToken, { request: text });
+      return { intent, routed };
+    },
   });
   const setFlow = useRunFlowStore(s => s.setFlow);
   const resetSelection = useSelectionStore(s => s.reset);
@@ -77,7 +94,8 @@ export default function AskScreen({ navigation }: AskScreenProps) {
       return;
     }
     try {
-      const { intent, candidates } = await classifyIntent.mutateAsync(trimmed);
+      const { intent, routed } = await classifyIntent.mutateAsync(trimmed);
+      const candidates = routedServersToCandidates(routed);
       trackEvent('intent_understood', {
         selection: intent.selection,
         result_kind: intent.resultKind,
@@ -88,7 +106,7 @@ export default function AskScreen({ navigation }: AskScreenProps) {
       for (const apiHost of initialSelection(candidates)) {
         selectSite(apiHost, true);
       }
-      setFlow(trimmed, intent, candidates, null);
+      setFlow(trimmed, intent, candidates, routed, null);
       if (intent.location_needed) {
         await gate.goWith('location', { name: 'Sites' });
       } else {

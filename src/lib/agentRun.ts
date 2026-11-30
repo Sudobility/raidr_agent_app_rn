@@ -43,7 +43,7 @@ export async function prepareSavedAgent(
 /** Seed the run-flow store so the shared Results screen runs this agent. */
 export function seedRunFlow(agent: SavedAgent, plan: PrepareResponse): void {
   const store = useRunFlowStore.getState();
-  store.setFlow(agent.request, agent.intent, [], agent.location ?? null);
+  store.setFlow(agent.request, agent.intent, [], null, agent.location ?? null);
   store.setPlan(plan);
   store.setInputs(agent.inputs);
 }

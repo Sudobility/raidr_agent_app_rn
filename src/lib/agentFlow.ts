@@ -16,6 +16,7 @@ import type {
 import type {
   AgentRouteRequest,
   AgentRouteResult,
+  CandidateSite,
   IntentRequest,
   IntentResponse,
   PrepareRequest,
@@ -67,6 +68,32 @@ export async function routeRequest(
     await client.route(body, await requiredToken(getToken)),
     'Routing the request'
   );
+}
+
+/**
+ * Map a `/route` bundle onto the `CandidateSite[]` the Sites/Prepare screens
+ * consume. The full {@link AgentRouteResult} is kept in the run-flow store for
+ * the auth blocks (sign-in domains); this is just the chosen set. Mirrors
+ * `routeSites` in `@sudobility/raidr_agent_lib`.
+ */
+export function routedServersToCandidates(
+  result: AgentRouteResult
+): CandidateSite[] {
+  return result.servers.map(server => {
+    const top =
+      server.tools.find(t => t.reason === 'ranked') ?? server.tools[0];
+    const candidate: CandidateSite = {
+      apiHost: server.apiHost,
+      title: server.title,
+      description: server.description,
+      labels: server.labels,
+      siteOrigins: [],
+      toolCount: server.tools.length,
+      authStyle: server.authStyle,
+    };
+    if (top) candidate.reason = (top.description || top.name).slice(0, 160);
+    return candidate;
+  });
 }
 
 /** Prepare step: per-site plans and the merged form (`POST /prepare`). */

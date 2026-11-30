@@ -11,6 +11,7 @@
 import { create } from 'zustand';
 import type {
   AgentIntent,
+  AgentRouteResult,
   CandidateSite,
   FormValue,
   PrepareResponse,
@@ -28,18 +29,25 @@ interface RunFlowState {
   request: string;
   /** The understood intent, or `null` before the Ask step. */
   intent: AgentIntent | null;
-  /** Candidate sites for the intent, best first. */
+  /** Candidate sites for the intent, best first (mapped from `routed`). */
   candidates: CandidateSite[];
+  /**
+   * The `POST /route` bundle that chose the candidates: ranked servers with
+   * their tools and auth blocks. Drives sign-in (a server whose auth is not
+   * `satisfied` surfaces its `loginDomain`). Null before the Ask step.
+   */
+  routed: AgentRouteResult | null;
   location: Coordinates | null;
   /** The Prepare step's per-site plans and merged form, or `null` before it. */
   plan: PrepareResponse | null;
   /** The form answers the run sends (`RunRequest.inputs`). */
   inputs: Record<string, FormValue>;
-  /** Record a freshly understood request and its candidates (clears the plan). */
+  /** Record a freshly understood request, its routed bundle and the candidates it chose (clears the plan). */
   setFlow: (
     request: string,
     intent: AgentIntent,
     candidates: CandidateSite[],
+    routed: AgentRouteResult | null,
     location: Coordinates | null
   ) => void;
   /** Record the device position (the location permission screen). */
@@ -56,6 +64,7 @@ const initialState = {
   request: '',
   intent: null as AgentIntent | null,
   candidates: [] as CandidateSite[],
+  routed: null as AgentRouteResult | null,
   location: null as Coordinates | null,
   plan: null as PrepareResponse | null,
   inputs: {} as Record<string, FormValue>,
@@ -64,8 +73,16 @@ const initialState = {
 /** Zustand store hook for the current run flow. */
 export const useRunFlowStore = create<RunFlowState>(set => ({
   ...initialState,
-  setFlow: (request, intent, candidates, location) =>
-    set({ request, intent, candidates, location, plan: null, inputs: {} }),
+  setFlow: (request, intent, candidates, routed, location) =>
+    set({
+      request,
+      intent,
+      candidates,
+      routed,
+      location,
+      plan: null,
+      inputs: {},
+    }),
   setLocation: location => set({ location }),
   setPlan: plan => set({ plan, inputs: {} }),
   setInputs: inputs => set({ inputs }),
