@@ -35,6 +35,7 @@ import {
   routeRequest,
   routedServersToCandidates,
 } from '@/lib/agentFlow';
+import { askErrorKey } from '@/lib/askErrors';
 import { getDeviceContext } from '@/lib/deviceContext';
 import { initialSelection } from '@/lib/sites';
 import {
@@ -187,7 +188,7 @@ export default function AskScreen({ navigation }: AskScreenProps) {
       ) : null}
       {classifyIntent.isError ? (
         <Text size='sm' color='danger' className='mt-4'>
-          {t('ask.error')}
+          {t(askErrorKey(classifyIntent.error))}
           {classifyIntent.error?.message
             ? `\n${classifyIntent.error.message}`
             : ''}

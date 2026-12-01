@@ -59,7 +59,7 @@
                      accessibilityDescription:@"raidr agent"];
   }
   if (icon) {
-    icon.template = YES;
+    [icon setTemplate:YES];
     self.statusItem.button.image = icon;
   } else {
     self.statusItem.button.title = @"✦";

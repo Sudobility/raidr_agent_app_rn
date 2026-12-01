@@ -21,7 +21,7 @@ import {
 } from '@react-navigation/bottom-tabs';
 import { TabSidebar, type TabSidebarItem } from '@sudobility/components-rn';
 
-import { useAppColors } from '@/hooks/useAppColors';
+import { lightAppColors, darkAppColors } from '@/config/theme';
 import type { AdaptiveTabbarProps } from './types';
 
 const Tab = createBottomTabNavigator();
@@ -32,7 +32,10 @@ export function AdaptiveTabbar<ParamList extends object>({
   direction,
   linking,
 }: AdaptiveTabbarProps<ParamList>) {
-  const appColors = useAppColors();
+  // Derive colours from the `theme` prop, not React Navigation's `useTheme`:
+  // this component *renders* the NavigationContainer, so a `useTheme` call in
+  // its body runs with no container ancestor and throws "Couldn't find a theme".
+  const appColors = theme.dark ? darkAppColors : lightAppColors;
   const sidebarTabs: TabSidebarItem[] = tabs.map(tab => ({
     name: tab.name,
     label: tab.label,

@@ -19,6 +19,8 @@
     "locating": "Getting your location...",
     "locationRequired": "Location access is needed for this request. Enable location services and try again.",
     "error": "Could not understand that request. Try rephrasing it.",
+    "errorRouting": "Site matching is temporarily unavailable. Please try again in a moment.",
+    "errorGeneric": "Something went wrong. Please try again.",
     "comingSoon": "Coming soon: raidr agent will pick the right sites, sign you in and stream the results here."
   },
   "permission": {

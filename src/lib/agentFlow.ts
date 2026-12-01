@@ -26,9 +26,35 @@ import type {
 import type { BaseResponse } from '@sudobility/types';
 import { startRun, type RunCallbacks, type RunHandle } from './runTransport';
 
-function unwrap<T>(response: BaseResponse<T>, what: string): T {
+/** Which pipeline step a {@link AgentFlowError} came from. */
+export type AgentFlowStep = 'understand' | 'route' | 'prepare';
+
+/**
+ * A failure returned by one of the agent-flow steps, tagged with the step it
+ * came from. The step — not the (server-authored, unstable) message — is what
+ * the UI branches on: only `understand` means the request itself couldn't be
+ * parsed (so "rephrase" is the right advice); `route`/`prepare` failures are
+ * service/availability problems where the user should just retry. The raw
+ * server message is preserved verbatim (so `.rejects.toThrow(serverError)` and
+ * the error-detail line keep working).
+ */
+export class AgentFlowError extends Error {
+  constructor(
+    message: string,
+    readonly step: AgentFlowStep
+  ) {
+    super(message);
+    this.name = 'AgentFlowError';
+  }
+}
+
+function unwrap<T>(
+  response: BaseResponse<T>,
+  what: string,
+  step: AgentFlowStep
+): T {
   if (!response.success || response.data == null) {
-    throw new Error(response.error || `${what} failed`);
+    throw new AgentFlowError(response.error || `${what} failed`, step);
   }
   return response.data as T;
 }
@@ -49,7 +75,8 @@ export async function understandRequest(
 ): Promise<IntentResponse> {
   return unwrap(
     await client.understandIntent(body, await requiredToken(getToken)),
-    'Understanding the request'
+    'Understanding the request',
+    'understand'
   );
 }
 
@@ -66,7 +93,8 @@ export async function routeRequest(
 ): Promise<AgentRouteResult> {
   return unwrap(
     await client.route(body, await requiredToken(getToken)),
-    'Routing the request'
+    'Routing the request',
+    'route'
   );
 }
 
@@ -104,7 +132,8 @@ export async function prepareRequest(
 ): Promise<PrepareResponse> {
   return unwrap(
     await client.prepare(body, await requiredToken(getToken)),
-    'Preparing the sites'
+    'Preparing the sites',
+    'prepare'
   );
 }
 

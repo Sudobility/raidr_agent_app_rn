@@ -11,7 +11,7 @@ jest.mock('react-native-fetch-api', () => ({ fetch: jest.fn() }));
 import type { RaidrAgentClient } from '@sudobility/raidr_agent_client';
 import type { AgentRouteResult } from '@sudobility/raidr_agent_types';
 import type { BaseResponse } from '@sudobility/types';
-import { routeRequest } from './agentFlow';
+import { routeRequest, AgentFlowError } from './agentFlow';
 
 const bundle: AgentRouteResult = {
   request: 'search for songs',
@@ -72,6 +72,34 @@ describe('routeRequest', () => {
     await expect(
       routeRequest(client, getToken, { request: 'x' })
     ).rejects.toThrow('boom');
+  });
+
+  it('tags a routing failure as an AgentFlowError on the route step, verbatim', async () => {
+    // The real embedding-outage message the backend surfaces for /route.
+    const serverError =
+      'raidr /route: Routing is temporarily unavailable (embedding service)';
+    const { client } = clientReturning({
+      success: false,
+      error: serverError,
+    } as BaseResponse<AgentRouteResult>);
+
+    const err = await routeRequest(client, getToken, {
+      request: 'find me a song',
+    }).catch((e: unknown) => e);
+
+    expect(err).toBeInstanceOf(AgentFlowError);
+    expect((err as AgentFlowError).step).toBe('route');
+    // The server message is preserved (powers the error-detail line in the UI).
+    expect((err as AgentFlowError).message).toBe(serverError);
+  });
+
+  it('falls back to a step-named message when the backend gives none', async () => {
+    const { client } = clientReturning({ success: false } as BaseResponse<AgentRouteResult>);
+    const err = await routeRequest(client, getToken, { request: 'x' }).catch(
+      (e: unknown) => e
+    );
+    expect(err).toBeInstanceOf(AgentFlowError);
+    expect((err as AgentFlowError).message).toBe('Routing the request failed');
   });
 
   it('requires a signed-in user', async () => {
