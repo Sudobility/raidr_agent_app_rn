@@ -36,6 +36,11 @@ import {
   normalizeApiHost,
   saveToolApiKey,
 } from '@/lib/toolApiKeys';
+import {
+  API_PROVIDERS,
+  providerForHost,
+  type ApiProvider,
+} from '@/lib/apiProviders';
 import { trackScreenView, trackButtonClick } from '@/analytics';
 import type { ApiKeysScreenProps } from '@/navigation/types';
 
@@ -81,6 +86,13 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
     [plan, toolHosts]
   );
 
+  // Saved keys for hosts that are not one of the curated providers: shown in
+  // their own list so the user can still see and remove them.
+  const customHosts = useMemo(
+    () => toolHosts.filter(host => !providerForHost(host)),
+    [toolHosts]
+  );
+
   useEffect(() => {
     trackScreenView('ApiKeys');
   }, []);
@@ -118,6 +130,16 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
       Alert.alert(t('apiKeys.engine.raidr'), t('apiKeys.topUpUnavailable'));
     });
   }, [t]);
+
+  const openKeyUrl = useCallback(
+    (provider: ApiProvider) => {
+      trackButtonClick('get_api_key', { host: provider.apiHost });
+      Linking.openURL(provider.keyUrl).catch(() => {
+        Alert.alert(provider.name, t('apiKeys.linkUnavailable'));
+      });
+    },
+    [t]
+  );
 
   // ---- tool keys ----------------------------------------------------------
 
@@ -235,44 +257,113 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
         </View>
       </View>
 
-      {/* Tool API keys (per-site credentials) */}
+      {/* API providers (bring your own key) */}
       <View className='mb-7'>
-        <SectionTitle>{t('apiKeys.toolSection')}</SectionTitle>
+        <SectionTitle>{t('apiKeys.providerSection')}</SectionTitle>
+        <Text size='sm' color='muted' className='mb-3 px-1'>
+          {t('apiKeys.providerDescription')}
+        </Text>
+        {API_PROVIDERS.map(provider => {
+          const saved = toolHosts.includes(provider.apiHost);
+          const needed = neededToolHosts.includes(provider.apiHost);
+          return (
+            <View
+              key={provider.apiHost}
+              className='rounded-lg bg-card p-3 mb-2'
+              testID={`provider-${provider.apiHost}`}
+            >
+              <View className='flex-row items-start justify-between'>
+                <View className='flex-1 pr-2'>
+                  <Text size='base' weight='semibold'>
+                    {provider.name}
+                  </Text>
+                  <Text size='sm' color='muted'>
+                    {provider.blurb}
+                  </Text>
+                  <Text size='sm' color='muted' className='mt-0.5'>
+                    {provider.apiHost}
+                  </Text>
+                  {needed && !saved ? (
+                    <Text size='sm' color='warning' className='mt-1'>
+                      {t('apiKeys.needed')}
+                    </Text>
+                  ) : null}
+                  {saved ? (
+                    <Text size='sm' color='muted' className='mt-1'>
+                      {t('apiKeys.keySaved')}
+                    </Text>
+                  ) : null}
+                </View>
+                {saved ? (
+                  <Button
+                    variant='outline'
+                    size='sm'
+                    onPress={() => removeToolKey(provider.apiHost)}
+                  >
+                    {t('apiKeys.remove')}
+                  </Button>
+                ) : (
+                  <Button
+                    variant={needed ? 'primary' : 'outline'}
+                    size='sm'
+                    onPress={() => setToolHost(provider.apiHost)}
+                  >
+                    {t('apiKeys.addKey')}
+                  </Button>
+                )}
+              </View>
+              {!saved ? (
+                <View className='mt-2'>
+                  <Button
+                    variant='ghost'
+                    size='sm'
+                    onPress={() => openKeyUrl(provider)}
+                    testID={`get-key-${provider.apiHost}`}
+                  >
+                    {t('apiKeys.getKey', { provider: provider.name })}
+                  </Button>
+                </View>
+              ) : null}
+            </View>
+          );
+        })}
+      </View>
+
+      {/* Other saved keys (hosts that are not a curated provider) */}
+      {customHosts.length > 0 ? (
+        <View className='mb-7'>
+          <SectionTitle>{t('apiKeys.customSection')}</SectionTitle>
+          {customHosts.map(host => (
+            <View
+              key={host}
+              className='flex-row items-center justify-between rounded-lg bg-card p-3 mb-2'
+            >
+              <View className='flex-1'>
+                <Text size='base' weight='semibold'>
+                  {host}
+                </Text>
+                <Text size='sm' color='muted'>
+                  {t('apiKeys.keySaved')}
+                </Text>
+              </View>
+              <Button
+                variant='outline'
+                size='sm'
+                onPress={() => removeToolKey(host)}
+              >
+                {t('apiKeys.remove')}
+              </Button>
+            </View>
+          ))}
+        </View>
+      ) : null}
+
+      {/* Add a key (a provider picked above, or any other API host) */}
+      <View className='mb-7'>
+        <SectionTitle>{t('apiKeys.addSection')}</SectionTitle>
         <Text size='sm' color='muted' className='mb-3 px-1'>
           {t('apiKeys.toolDescription')}
         </Text>
-        {neededToolHosts.map(host => (
-          <Button
-            key={host}
-            variant='outline'
-            size='sm'
-            onPress={() => setToolHost(host)}
-          >
-            {host}
-          </Button>
-        ))}
-        {toolHosts.map(host => (
-          <View
-            key={host}
-            className='flex-row items-center justify-between rounded-lg bg-card p-3 mb-2'
-          >
-            <View className='flex-1'>
-              <Text size='base' weight='semibold'>
-                {host}
-              </Text>
-              <Text size='sm' color='muted'>
-                {t('apiKeys.keySaved')}
-              </Text>
-            </View>
-            <Button
-              variant='outline'
-              size='sm'
-              onPress={() => removeToolKey(host)}
-            >
-              {t('apiKeys.remove')}
-            </Button>
-          </View>
-        ))}
         <Input
           value={toolHost}
           onChangeText={setToolHost}
