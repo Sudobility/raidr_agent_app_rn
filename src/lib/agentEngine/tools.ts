@@ -1,14 +1,14 @@
 /**
- * Build the agent's toolset: the site's MCP tools (classified read vs write by
+ * Build the agent's toolset: the site's API tools (classified read vs write by
  * HTTP method) plus the engine pseudo-tools (memory + finish). The model sees
  * every tool's name, description and input schema and chooses one per step.
  */
 
-import type { McpManifest } from '@sudobility/raidr_types';
+import type { ApiManifest } from '@sudobility/raidr_types';
 import { ENGINE_TOOLS, type AgentTool } from './types';
 
 /** Map a site manifest's tools to agent tools; non-GET methods are writes. */
-export function siteToolsToAgentTools(manifest: McpManifest): AgentTool[] {
+export function siteToolsToAgentTools(manifest: ApiManifest): AgentTool[] {
   return manifest.tools.map(tool => ({
     name: tool.name,
     description: tool.description,
@@ -56,6 +56,6 @@ export function engineTools(): AgentTool[] {
 }
 
 /** The full toolset for a single-site agent: engine tools first, then site tools. */
-export function buildToolset(manifest: McpManifest): AgentTool[] {
+export function buildToolset(manifest: ApiManifest): AgentTool[] {
   return [...engineTools(), ...siteToolsToAgentTools(manifest)];
 }

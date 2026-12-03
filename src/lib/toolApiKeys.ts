@@ -1,4 +1,4 @@
-/** User-supplied API keys for MCP tools. Secret values live in Keychain only. */
+/** User-supplied API keys for API tools. Secret values live in Keychain only. */
 import * as Keychain from 'react-native-keychain';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 

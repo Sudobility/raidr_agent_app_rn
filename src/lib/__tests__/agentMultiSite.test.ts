@@ -3,7 +3,7 @@
  * toolset, and the routing executor that sends each call to the right site.
  */
 
-import type { McpManifest } from '@sudobility/raidr_types';
+import type { ApiManifest } from '@sudobility/raidr_types';
 import type { SiteConnector } from '@sudobility/raidr_agent_lib/runner';
 import {
   buildMultiSiteToolset,
@@ -14,7 +14,7 @@ import {
 } from '../agentEngine/multiSite';
 import { engineTools } from '../agentEngine/tools';
 
-function manifest(tools: { name: string; method: 'GET' | 'POST' }[]): McpManifest {
+function manifest(tools: { name: string; method: 'GET' | 'POST' }[]): ApiManifest {
   return {
     tools: tools.map(t => ({
       name: t.name,
@@ -22,7 +22,7 @@ function manifest(tools: { name: string; method: 'GET' | 'POST' }[]): McpManifes
       inputSchema: { type: 'object', properties: {} },
       request: { method: t.method, pathTemplate: `/${t.name}` },
     })),
-  } as unknown as McpManifest;
+  } as unknown as ApiManifest;
 }
 
 describe('slug + namespacing', () => {

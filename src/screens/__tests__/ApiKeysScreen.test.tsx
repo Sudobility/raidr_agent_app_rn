@@ -26,6 +26,14 @@ jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock')
 );
 jest.mock('@/hooks/useTabBarHeight', () => ({ useTabBarHeight: () => 0 }));
+jest.mock('@/hooks/useKeyProviders', () => ({
+  useKeyProviders: () => ({
+    providers: [],
+    byHost: {},
+    isLoading: false,
+    isError: false,
+  }),
+}));
 jest.mock('@/analytics', () => ({
   trackScreenView: jest.fn(),
   trackButtonClick: jest.fn(),

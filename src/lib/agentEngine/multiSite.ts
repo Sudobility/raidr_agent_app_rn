@@ -5,7 +5,7 @@
  * opening one lazily per site with that site's Keychain token.
  */
 
-import type { McpManifest } from '@sudobility/raidr_types';
+import type { ApiManifest } from '@sudobility/raidr_types';
 import type {
   SiteConnector,
   ToolSession,
@@ -37,7 +37,7 @@ export function splitName(name: string): { slug: string; tool: string } | null {
 export interface SiteToolset {
   slug: string;
   apiHost: string;
-  manifest: McpManifest;
+  manifest: ApiManifest;
 }
 
 /** Combined toolset: engine pseudo-tools + every site's tools, site-namespaced. */

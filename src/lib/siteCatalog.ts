@@ -13,7 +13,7 @@ import type {
 } from '@sudobility/raidr_agent_client';
 import type { SiteContext } from '@sudobility/raidr_agent_types';
 import type { BaseResponse } from '@sudobility/types';
-import type { McpManifest } from '@sudobility/raidr_types';
+import type { ApiManifest } from '@sudobility/raidr_types';
 import type {
   SiteCatalog,
   SiteContextSource,
@@ -52,7 +52,7 @@ export function createSiteSource(
   };
   return {
     context,
-    manifest: async (apiHost: string): Promise<McpManifest> =>
+    manifest: async (apiHost: string): Promise<ApiManifest> =>
       (await context(apiHost)).manifest,
   };
 }

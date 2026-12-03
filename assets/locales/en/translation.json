@@ -370,6 +370,8 @@
     "toolSection": "Tool API keys",
     "providerSection": "API providers",
     "providerDescription": "These providers' tools run with your own API key. Get a key from the provider, then add it here. Keys stay in this device's secure storage and are sent only to that provider, never to raidr.",
+    "providerLoading": "Loading providers…",
+    "providerEmpty": "No key-based API providers are available yet.",
     "addKey": "Add key",
     "needed": "Needed for this request",
     "customSection": "Other saved keys",

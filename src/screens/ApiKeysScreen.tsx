@@ -36,11 +36,8 @@ import {
   normalizeApiHost,
   saveToolApiKey,
 } from '@/lib/toolApiKeys';
-import {
-  API_PROVIDERS,
-  providerForHost,
-  type ApiProvider,
-} from '@/lib/apiProviders';
+import { useKeyProviders } from '@/hooks/useKeyProviders';
+import type { KeyProvider } from '@sudobility/raidr_agent_types';
 import { trackScreenView, trackButtonClick } from '@/analytics';
 import type { ApiKeysScreenProps } from '@/navigation/types';
 
@@ -67,6 +64,7 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
   const aiEngine = useSettingsStore(s => s.aiEngine);
   const setAiEngine = useSettingsStore(s => s.setAiEngine);
   const plan = useRunFlowStore(s => s.plan);
+  const { providers, byHost, isLoading: providersLoading } = useKeyProviders();
 
   const [toolHosts, setToolHosts] = useState<string[]>([]);
   const [toolHost, setToolHost] = useState('');
@@ -86,11 +84,11 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
     [plan, toolHosts]
   );
 
-  // Saved keys for hosts that are not one of the curated providers: shown in
+  // Saved keys for hosts the catalog does not list as key providers: shown in
   // their own list so the user can still see and remove them.
   const customHosts = useMemo(
-    () => toolHosts.filter(host => !providerForHost(host)),
-    [toolHosts]
+    () => toolHosts.filter(host => !byHost(host)),
+    [toolHosts, byHost]
   );
 
   useEffect(() => {
@@ -132,10 +130,11 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
   }, [t]);
 
   const openKeyUrl = useCallback(
-    (provider: ApiProvider) => {
+    (provider: KeyProvider) => {
+      if (!provider.keyUrl) return;
       trackButtonClick('get_api_key', { host: provider.apiHost });
       Linking.openURL(provider.keyUrl).catch(() => {
-        Alert.alert(provider.name, t('apiKeys.linkUnavailable'));
+        Alert.alert(provider.title, t('apiKeys.linkUnavailable'));
       });
     },
     [t]
@@ -263,7 +262,14 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
         <Text size='sm' color='muted' className='mb-3 px-1'>
           {t('apiKeys.providerDescription')}
         </Text>
-        {API_PROVIDERS.map(provider => {
+        {providers.length === 0 ? (
+          <Text size='sm' color='muted' className='px-1'>
+            {providersLoading
+              ? t('apiKeys.providerLoading')
+              : t('apiKeys.providerEmpty')}
+          </Text>
+        ) : null}
+        {providers.map(provider => {
           const saved = toolHosts.includes(provider.apiHost);
           const needed = neededToolHosts.includes(provider.apiHost);
           return (
@@ -275,11 +281,13 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
               <View className='flex-row items-start justify-between'>
                 <View className='flex-1 pr-2'>
                   <Text size='base' weight='semibold'>
-                    {provider.name}
+                    {provider.title}
                   </Text>
-                  <Text size='sm' color='muted'>
-                    {provider.blurb}
-                  </Text>
+                  {provider.description ? (
+                    <Text size='sm' color='muted'>
+                      {provider.description}
+                    </Text>
+                  ) : null}
                   <Text size='sm' color='muted' className='mt-0.5'>
                     {provider.apiHost}
                   </Text>
@@ -312,7 +320,7 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
                   </Button>
                 )}
               </View>
-              {!saved ? (
+              {!saved && provider.keyUrl ? (
                 <View className='mt-2'>
                   <Button
                     variant='ghost'
@@ -320,7 +328,7 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
                     onPress={() => openKeyUrl(provider)}
                     testID={`get-key-${provider.apiHost}`}
                   >
-                    {t('apiKeys.getKey', { provider: provider.name })}
+                    {t('apiKeys.getKey', { provider: provider.title })}
                   </Button>
                 </View>
               ) : null}

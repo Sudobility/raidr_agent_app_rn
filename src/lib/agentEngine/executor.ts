@@ -1,6 +1,6 @@
 /**
  * An {@link AgentToolExecutor} that runs the agent's tool calls against one
- * site's MCP tools through a {@link ToolSession} (the `DirectSiteConnector`
+ * site's API tools through a {@link ToolSession} (the `DirectSiteConnector`
  * session opened with the device's Keychain token). Returns a compact,
  * truncated outcome and never throws, so one bad call doesn't abort the loop.
  */

@@ -81,7 +81,7 @@ export async function understandRequest(
 }
 
 /**
- * Ask step (routing): one call that picks the MCP servers/tools for the typed
+ * Ask step (routing): one call that picks the API manifests/tools for the typed
  * request (`POST /route`), each server flagged with whether the user can already
  * use it and where to sign in. Replaces the understand+rank front half; its
  * servers feed the Sites screen and its tools feed Prepare.
