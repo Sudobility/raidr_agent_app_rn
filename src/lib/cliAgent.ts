@@ -46,12 +46,18 @@ function looksLikeAuthError(text: string): boolean {
   );
 }
 
-/** The CLI invocation (args + whether the prompt goes on stdin) per agent. */
+/** The CLI invocation (args) per agent. Both read the prompt from stdin. */
 function invocation(kind: CliAgentKind): { args: string[] } {
-  // Both run non-interactively and read the prompt from stdin.
-  return kind === 'claude'
-    ? { args: ['-p', '--output-format', 'json'] }
-    : { args: ['exec', '--json', '-'] };
+  if (kind === 'claude') {
+    // `-p` prints one headless answer; the JSON envelope carries it in `result`.
+    return { args: ['-p', '--output-format', 'json'] };
+  }
+  // Codex reads the prompt from stdin when no PROMPT arg is given (a `-` would
+  // be taken as the literal prompt, not a stdin marker). `--json` streams JSONL
+  // events. `--skip-git-repo-check` is required because the app's working
+  // directory is not a trusted git repo, and codex otherwise refuses to run
+  // ("Not inside a trusted directory…") before the model is ever called.
+  return { args: ['exec', '--json', '--skip-git-repo-check'] };
 }
 
 /** The first balanced top-level `{...}` object in `text`, or null. */
@@ -90,10 +96,80 @@ export function extractJsonObject(text: string): string | null {
 }
 
 /**
- * Pull the model's decision text out of the CLI's stdout. Claude Code's
+ * Codex `exec --json` streams one JSON object per line (JSONL): thread/turn
+ * lifecycle events, then — on success — an `item.completed` event whose
+ * `item.type` is `agent_message`, carrying the model's answer in `item.text`.
+ * (Older builds named these `item_type` / `assistant_message`.) Returns the
+ * text of the LAST such event, or null when the run produced none.
+ */
+export function codexAgentMessage(stdout: string): string | null {
+  let text: string | null = null;
+  for (const line of stdout.split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('{')) {
+      continue;
+    }
+    let evt: {
+      type?: string;
+      item?: { type?: string; item_type?: string; text?: unknown };
+    };
+    try {
+      evt = JSON.parse(trimmed);
+    } catch {
+      continue;
+    }
+    if (evt.type === 'item.completed' && evt.item) {
+      const itemType = evt.item.type ?? evt.item.item_type;
+      if (
+        (itemType === 'agent_message' || itemType === 'assistant_message') &&
+        typeof evt.item.text === 'string'
+      ) {
+        text = evt.item.text;
+      }
+    }
+  }
+  return text;
+}
+
+/**
+ * A codex `error` / `turn.failed` event's message, when the run failed before
+ * answering (e.g. a usage limit — codex still exits 0 under `--json`). Lets the
+ * caller surface why instead of a bare "no decision". Last such message, or null.
+ */
+export function codexErrorMessage(stdout: string): string | null {
+  let message: string | null = null;
+  for (const line of stdout.split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith('{')) {
+      continue;
+    }
+    let evt: {
+      type?: string;
+      message?: unknown;
+      error?: { message?: unknown };
+    };
+    try {
+      evt = JSON.parse(trimmed);
+    } catch {
+      continue;
+    }
+    if (evt.type === 'error' && typeof evt.message === 'string') {
+      message = evt.message;
+    } else if (
+      evt.type === 'turn.failed' &&
+      typeof evt.error?.message === 'string'
+    ) {
+      message = evt.error.message;
+    }
+  }
+  return message;
+}
+
+/**
+ * Pull the model's decision JSON out of the CLI's stdout. Claude Code's
  * `--output-format json` wraps the answer in `{ result: "<text>" }`; Codex
- * prints the answer directly. Either way the decision is the first JSON object
- * found in that text.
+ * streams JSONL events and carries the answer in the final `agent_message`.
+ * Either way the decision is the first JSON object inside that answer text.
  */
 export function decisionTextFromStdout(
   kind: CliAgentKind,
@@ -111,8 +187,12 @@ export function decisionTextFromStdout(
         // Not the envelope we expected; fall through to a direct scan.
       }
     }
+    return extractJsonObject(stdout);
   }
-  return extractJsonObject(stdout);
+  // Codex: the decision lives in the agent_message text. Scanning the whole
+  // stream would wrongly match the first lifecycle event (`thread.started`).
+  const message = codexAgentMessage(stdout);
+  return message ? extractJsonObject(message) : null;
 }
 
 export interface CliAgentCallerOptions {
@@ -174,7 +254,18 @@ export function createCliAgentStepCaller(
         if (looksLikeAuthError(result.stdout + result.stderr)) {
           throw new CliNotLoggedInError(kind);
         }
-        throw new Error(`${kind} did not return a decision`);
+        // Codex exits 0 even when it fails before answering (e.g. a usage
+        // limit); surface that event's message rather than a bare "no decision".
+        const codexErr =
+          kind === 'codex' ? codexErrorMessage(result.stdout) : null;
+        if (codexErr && looksLikeAuthError(codexErr)) {
+          throw new CliNotLoggedInError(kind);
+        }
+        throw new Error(
+          codexErr
+            ? `${kind}: ${codexErr}`
+            : `${kind} did not return a decision`
+        );
       }
       try {
         return coerce(JSON.parse(decisionText));

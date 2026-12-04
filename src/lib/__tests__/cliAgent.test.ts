@@ -1,7 +1,9 @@
 /**
  * Tests the CLI agent-step caller: it parses a decision from Claude Code's JSON
- * envelope and from Codex's plain output, maps an auth failure to "log in in
- * Terminal", and reports when no CLI/bridge is available.
+ * envelope and from Codex's JSONL `agent_message` event, invokes codex with
+ * `--skip-git-repo-check`, surfaces a codex failure event (e.g. a usage limit),
+ * maps an auth failure to "log in in Terminal", and reports when no CLI/bridge
+ * is available.
  */
 
 import {
@@ -35,6 +37,18 @@ const DECISION = JSON.stringify({
   done: false,
 });
 
+/** A codex `exec --json` stream (JSONL) whose agent_message carries `answer`. */
+const codexStream = (answer: string) =>
+  [
+    JSON.stringify({ type: 'thread.started', thread_id: 't1' }),
+    JSON.stringify({ type: 'turn.started' }),
+    JSON.stringify({
+      type: 'item.completed',
+      item: { type: 'agent_message', text: answer },
+    }),
+    JSON.stringify({ type: 'turn.completed' }),
+  ].join('\n');
+
 describe('extractJsonObject', () => {
   it('returns the first balanced object, ignoring braces in strings', () => {
     expect(extractJsonObject('noise {"a": "}{"} tail')).toBe('{"a": "}{"}');
@@ -47,10 +61,19 @@ describe('decisionTextFromStdout', () => {
     const stdout = JSON.stringify({ result: `here: ${DECISION}` });
     expect(decisionTextFromStdout('claude', stdout)).toBe(DECISION);
   });
-  it('reads codex plain output', () => {
-    expect(decisionTextFromStdout('codex', `log line\n${DECISION}`)).toBe(
+  it('reads the codex JSONL agent_message, not the first lifecycle event', () => {
+    // The first JSON object in the stream is `thread.started`; the decision is
+    // in the agent_message text.
+    expect(decisionTextFromStdout('codex', codexStream(`here: ${DECISION}`))).toBe(
       DECISION
     );
+  });
+  it('returns null for a codex stream with no agent_message', () => {
+    const stdout = [
+      JSON.stringify({ type: 'thread.started', thread_id: 't1' }),
+      JSON.stringify({ type: 'turn.failed', error: { message: 'boom' } }),
+    ].join('\n');
+    expect(decisionTextFromStdout('codex', stdout)).toBeNull();
   });
 });
 
@@ -77,11 +100,32 @@ describe('createCliAgentStepCaller', () => {
     );
   });
 
-  it('parses a codex decision', async () => {
-    const b = bridge({ stdout: DECISION, stderr: '', exitCode: 0 });
+  it('parses a codex decision and invokes it with --skip-git-repo-check', async () => {
+    const b = bridge({ stdout: codexStream(DECISION), stderr: '', exitCode: 0 });
     const caller = createCliAgentStepCaller({ kind: 'codex', getBridge: () => b });
     const out = await caller.decide(INPUT);
     expect(out.action).toEqual({ tool: 't', args: { x: 1 } });
+    // codex reads the prompt from stdin (no `-`) and needs the trust-check skip.
+    expect(b.run).toHaveBeenCalledWith(
+      'codex',
+      ['exec', '--json', '--skip-git-repo-check'],
+      expect.stringContaining('GOAL: g'),
+      expect.any(Number)
+    );
+  });
+
+  it('surfaces a codex failure event (e.g. a usage limit) over "no decision"', async () => {
+    const stdout = [
+      JSON.stringify({ type: 'thread.started', thread_id: 't1' }),
+      JSON.stringify({ type: 'error', message: "You've hit your usage limit." }),
+      JSON.stringify({
+        type: 'turn.failed',
+        error: { message: "You've hit your usage limit." },
+      }),
+    ].join('\n');
+    const b = bridge({ stdout, stderr: '', exitCode: 0 });
+    const caller = createCliAgentStepCaller({ kind: 'codex', getBridge: () => b });
+    await expect(caller.decide(INPUT)).rejects.toThrow(/usage limit/);
   });
 
   it('maps an auth failure to CliNotLoggedInError', async () => {
