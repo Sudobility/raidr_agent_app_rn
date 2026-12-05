@@ -29,9 +29,9 @@
         "@sudobility/design": "^1.1.72",
         "@sudobility/di": "^1.5.91",
         "@sudobility/di_rn": "^0.1.200",
-        "@sudobility/raidr_agent_client": "^0.0.36",
-        "@sudobility/raidr_agent_lib": "^0.0.39",
-        "@sudobility/raidr_agent_types": "^0.0.34",
+        "@sudobility/raidr_agent_client": "^0.0.37",
+        "@sudobility/raidr_agent_lib": "^0.0.40",
+        "@sudobility/raidr_agent_types": "^0.0.35",
         "@sudobility/raidr_types": "^0.1.34",
         "@sudobility/shapeshyft_engine": "^1.0.21",
         "@sudobility/signic_sdk": "^0.1.15",
@@ -752,11 +752,11 @@
 
     "@sudobility/navigation": ["@sudobility/navigation@0.0.1", "https://npm.pkg.github.com/download/@sudobility/navigation/0.0.1/96499b5c4b08d7aefa04c5e5c7a9c5575ce677a7", { "peerDependencies": { "zustand": ">=5.0.0" } }, "sha512-/t05Ej1ih/d8gDh7CeZov+gM+JjvrdF5Vsme9F7bJPvMbs2agoE/A/JCI5x6w7/nVQ1igbbAdkP23ccH6Q2goA=="],
 
-    "@sudobility/raidr_agent_client": ["@sudobility/raidr_agent_client@0.0.36", "https://npm.pkg.github.com/download/@sudobility/raidr_agent_client/0.0.36/cd56c8aa719f8cede79291f44ad4e3b2363ae937", { "peerDependencies": { "@sudobility/types": "^1.11.2", "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0" } }, "sha512-V1GN2Npb8z3PPPbf2MHcoQLve1Bcx14pInesUnSIiHZKk/QLEVJ6ZWiLqyos44B5ZMIm7vpEgiVNrHaixsT6rQ=="],
+    "@sudobility/raidr_agent_client": ["@sudobility/raidr_agent_client@0.0.37", "https://npm.pkg.github.com/download/@sudobility/raidr_agent_client/0.0.37/e5daaf080fa6524e26740a3c02a170befa1d5bc0", { "peerDependencies": { "@sudobility/types": "^1.11.2", "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0" } }, "sha512-au6yci2TGH3Y4/dISLebZhMzIx+n974rU/YTF2ZbP4fc/qPRgdZXRtGAJ29HDQ5xMpppLdvP4wflOJhS7L8Lhw=="],
 
-    "@sudobility/raidr_agent_lib": ["@sudobility/raidr_agent_lib@0.0.39", "https://npm.pkg.github.com/download/@sudobility/raidr_agent_lib/0.0.39/e45b62245d0069a6fb6a120f09b697026ff489df", { "dependencies": { "@sudobility/raidr_types": "^0.1.34" }, "peerDependencies": { "@sudobility/raidr_agent_client": "^0.0.36", "@sudobility/raidr_agent_types": "^0.0.34", "@sudobility/types": "^1.11.2", "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0", "zod": "^4.0.0", "zustand": ">=5.0.0" } }, "sha512-sbccuWkqGD6Gk6YlZ0bbY/aUv/P1ApIBSPXioKfeTSTTd/qpF86pX5F4Dyt/ezy/b4/XDu+QupLsmWnFrVLQjQ=="],
+    "@sudobility/raidr_agent_lib": ["@sudobility/raidr_agent_lib@0.0.40", "https://npm.pkg.github.com/download/@sudobility/raidr_agent_lib/0.0.40/03973ad9a0536d505cdc98c8ec32cd74c2b3873e", { "dependencies": { "@sudobility/raidr_types": "^0.1.34" }, "peerDependencies": { "@sudobility/raidr_agent_client": "^0.0.37", "@sudobility/raidr_agent_types": "^0.0.35", "@sudobility/types": "^1.11.2", "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0", "zod": "^4.0.0", "zustand": ">=5.0.0" } }, "sha512-LufTdp9KfeOpLBAzuAAXeZRLYCP36TyFImFj4+ScxHMZ+PvYFR0t3yr0H/A/MV6rdu6bcOr+J+UZLNd4/TTUvw=="],
 
-    "@sudobility/raidr_agent_types": ["@sudobility/raidr_agent_types@0.0.34", "https://npm.pkg.github.com/download/@sudobility/raidr_agent_types/0.0.34/8a28b01722660f3c932dd6ca732314e354a877b5", { "peerDependencies": { "@sudobility/raidr_types": "^0.1.33", "@sudobility/types": "^1.11.2" } }, "sha512-BLYYze+RnrG9LjltPWAo28Lncy6/31uAwlxhOOdhr2STIKfvi9pmwvIxLVWZBlYKZXfgWuLWPju/yL93I5fosg=="],
+    "@sudobility/raidr_agent_types": ["@sudobility/raidr_agent_types@0.0.35", "https://npm.pkg.github.com/download/@sudobility/raidr_agent_types/0.0.35/ac82f3818c76e20afdfb1362bd97ad19d18ce828", { "peerDependencies": { "@sudobility/raidr_types": "^0.1.34", "@sudobility/types": "^1.11.2" } }, "sha512-OHsLR3btaz2qCJmJjA/OeHcMDXywly7nAelX47j2dyOLq7mnvnJaShXZc+UANwRoWdUeJChb3ZutdOQ6zGq60w=="],
 
     "@sudobility/raidr_types": ["@sudobility/raidr_types@0.1.34", "https://npm.pkg.github.com/download/@sudobility/raidr_types/0.1.34/14a8ba70b4a15a16c22ea52fe1b035ba989e6310", { "peerDependencies": { "@sudobility/types": "^1.11.2", "zod": "^4.0.0" } }, "sha512-mej6QGWj5dApH4PuceMx+pOJbCqc4kYFek30D8DmtDSqcvSsPip8BdIKMz4zDLl3TII7HaTO9UTWJS7F8S4gSA=="],
 
