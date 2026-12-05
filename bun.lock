@@ -30,7 +30,7 @@
         "@sudobility/di": "^1.5.91",
         "@sudobility/di_rn": "^0.1.200",
         "@sudobility/raidr_agent_client": "^0.0.35",
-        "@sudobility/raidr_agent_lib": "^0.0.36",
+        "@sudobility/raidr_agent_lib": "^0.0.37",
         "@sudobility/raidr_agent_types": "^0.0.34",
         "@sudobility/raidr_types": "^0.1.33",
         "@sudobility/shapeshyft_engine": "^1.0.21",
@@ -754,7 +754,7 @@
 
     "@sudobility/raidr_agent_client": ["@sudobility/raidr_agent_client@0.0.35", "https://npm.pkg.github.com/download/@sudobility/raidr_agent_client/0.0.35/cc9b3358979350a13adaed5448350f29ad498a3a", { "peerDependencies": { "@sudobility/types": "^1.11.2", "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0" } }, "sha512-h5uyBVuw/3QcSwZlL35PdhzdWPEuB3nvG8gY1TrR7M42Mven5Wb1wZN+dwTxeFml1Ng5Ca9qwnHZUplmW09Msg=="],
 
-    "@sudobility/raidr_agent_lib": ["@sudobility/raidr_agent_lib@0.0.36", "https://npm.pkg.github.com/download/@sudobility/raidr_agent_lib/0.0.36/339274ccfeef95152db4a4aaa38f05bd1833a8d8", { "dependencies": { "@sudobility/raidr_types": "^0.1.33" }, "peerDependencies": { "@sudobility/raidr_agent_client": "^0.0.35", "@sudobility/raidr_agent_types": "^0.0.34", "@sudobility/types": "^1.11.2", "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0", "zod": "^4.0.0", "zustand": ">=5.0.0" } }, "sha512-u7e3T0ycSb4e/9doY5RP9eAUdvz2HlaM5Wy5Kuas7jnpknoWL7mLmERkT/dXwDnezn0l+bECVqF7BbDBwCUW1g=="],
+    "@sudobility/raidr_agent_lib": ["@sudobility/raidr_agent_lib@0.0.37", "https://npm.pkg.github.com/download/@sudobility/raidr_agent_lib/0.0.37/0a99adece4533ca7d32dc9523365901d1021cca5", { "dependencies": { "@sudobility/raidr_types": "^0.1.33" }, "peerDependencies": { "@sudobility/raidr_agent_client": "^0.0.35", "@sudobility/raidr_agent_types": "^0.0.34", "@sudobility/types": "^1.11.2", "@tanstack/react-query": ">=5.0.0", "react": ">=18.0.0", "zod": "^4.0.0", "zustand": ">=5.0.0" } }, "sha512-wjcgrEHHsvcyCb6QY58z0Y3bfdu7Ua6Tz80zkqd1Ya+FCi/G4Ynpx5DmLcPV11ANuE8BnvwZKbNRdWLNa1rwOQ=="],
 
     "@sudobility/raidr_agent_types": ["@sudobility/raidr_agent_types@0.0.34", "https://npm.pkg.github.com/download/@sudobility/raidr_agent_types/0.0.34/8a28b01722660f3c932dd6ca732314e354a877b5", { "peerDependencies": { "@sudobility/raidr_types": "^0.1.33", "@sudobility/types": "^1.11.2" } }, "sha512-BLYYze+RnrG9LjltPWAo28Lncy6/31uAwlxhOOdhr2STIKfvi9pmwvIxLVWZBlYKZXfgWuLWPju/yL93I5fosg=="],
 
