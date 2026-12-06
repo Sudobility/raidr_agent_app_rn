@@ -739,6 +739,16 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     return;
   const { intent } = intentRes.data!;
   rec.labels = intent.labels;
+  // `/intent`'s own candidate hosts — the model's best-known providers for the
+  // request (plan-search + knownSites), e.g. lu.ma / eventbrite for tech events.
+  // The Sites screen feeds off `/route`, so the app (and this harness) pass
+  // these to `/route` as `knownHosts`: raidr_api then force-recalls them into
+  // the routed bundle with their real tools and auth, so a model-named
+  // canonical provider actually reaches Prepare/Run instead of being dropped.
+  const intentHosts = (
+    (intentRes.data as unknown as { candidates?: Array<{ apiHost: string }> })
+      .candidates ?? []
+  ).map(c => c.apiHost);
   console.log(
     `    intent: what=${JSON.stringify(intent.what)} selection=${intent.selection} labels=${intent.labels.join(",")} location_needed=${intent.location_needed}`
   );
@@ -782,6 +792,9 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     // without removing useful global sites.
     language: LANG.tag,
     ...(maxServers ? { maxServers } : {}),
+    // The model's best-known providers from `/intent`, force-recalled by
+    // raidr_api so canonical sites (lu.ma, eventbrite, vividseats…) survive.
+    ...(intentHosts.length > 0 ? { knownHosts: intentHosts } : {}),
   });
   if (
     !check(!!routeRes.data, `POST /route (${routeRes.ms} ms)`, routeRes.error)
