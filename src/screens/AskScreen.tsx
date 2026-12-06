@@ -46,6 +46,16 @@ import {
 } from '@/analytics';
 import type { AskScreenProps } from '@/navigation/types';
 
+/**
+ * How many of `/intent`'s own best-known providers to hand `/route` as
+ * `knownHosts`. The run set is small (the `POST /runs` cap), so only the model's
+ * most-confident picks are sent — they are force-recalled and floated up, while
+ * the remaining slots stay with `/route`'s proven recall. Measured against the
+ * e2e suite: enough to surface canonical providers (lu.ma/eventbrite/vividseats)
+ * without a few weak picks crowding out a site that already works.
+ */
+const KNOWN_HOSTS_SENT = 3;
+
 export default function AskScreen({ navigation }: AskScreenProps) {
   const { t } = useTranslation();
   const [request, setRequest] = useState('');
@@ -67,11 +77,34 @@ export default function AskScreen({ navigation }: AskScreenProps) {
     string
   >({
     mutationFn: async text => {
-      const { intent } = await understandRequest(client, getToken, {
+      const ctx = getDeviceContext();
+      const understood = await understandRequest(client, getToken, {
         request: text,
-        ...getDeviceContext(),
+        ...ctx,
       });
-      const routed = await routeRequest(client, getToken, { request: text });
+      const { intent } = understood;
+      // The Sites screen feeds off `/route`, but hand `/route` everything
+      // `/intent` already resolved: the catalog labels (recall + ranking), the
+      // user's region/language (locale filtering), and — crucially —
+      // `/intent`'s own best-known providers as `knownHosts`. `/intent` resolves
+      // those via the model's plan-search + knownSites (e.g. lu.ma, eventbrite
+      // for tech events); passing them here makes raidr_api force-recall them
+      // into the routed bundle with their real tools and auth, instead of the
+      // Sites screen silently dropping the model's canonical picks. Only the
+      // model's top few are sent: they earn a run slot (raidr_api floats them up
+      // and keeps them through its relevance floor), while the rest of the small
+      // run set stays with `/route`'s proven recall — so a handful of weak picks
+      // cannot crowd out a site that already works.
+      const knownHosts = understood.candidates
+        .slice(0, KNOWN_HOSTS_SENT)
+        .map(c => c.apiHost);
+      const routed = await routeRequest(client, getToken, {
+        request: text,
+        ...(intent.labels.length > 0 ? { labels: intent.labels } : {}),
+        ...(ctx.country ? { country: ctx.country } : {}),
+        ...(intent.language ? { language: intent.language } : {}),
+        ...(knownHosts.length > 0 ? { knownHosts } : {}),
+      });
       return { intent, routed };
     },
   });

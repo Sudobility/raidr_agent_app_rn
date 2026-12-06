@@ -794,7 +794,19 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     ...(maxServers ? { maxServers } : {}),
     // The model's best-known providers from `/intent`, force-recalled by
     // raidr_api so canonical sites (lu.ma, eventbrite, vividseats…) survive.
-    ...(intentHosts.length > 0 ? { knownHosts: intentHosts } : {}),
+    // Only the top few are sent: the model's most-confident picks earn a run
+    // slot, while the rest of the slots stay with `/route`'s proven recall, so a
+    // handful of weak/foreign `/intent` names (flashscore, ticketbox.vn) cannot
+    // crowd out a site that already works. `--no-known` turns it off (A/B);
+    // `--known-cap=N` tunes how many are sent (default 3).
+    ...(intentHosts.length > 0 && !has("no-known")
+      ? {
+          knownHosts: intentHosts.slice(
+            0,
+            flag("known-cap") ? Number(flag("known-cap")) : 3
+          ),
+        }
+      : {}),
   });
   if (
     !check(!!routeRes.data, `POST /route (${routeRes.ms} ms)`, routeRes.error)
