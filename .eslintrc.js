@@ -1,6 +1,9 @@
 module.exports = {
   root: true,
   extends: '@react-native',
+  // Standalone bun tooling (the e2e suite and helpers), not part of the RN
+  // app sources; run directly with bun, linted/typed under their own rules.
+  ignorePatterns: ['scripts/'],
   env: {
     jest: true,
   },

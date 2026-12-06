@@ -1,0 +1,1099 @@
+#!/usr/bin/env bun
+/**
+ * End-to-end check of the agent flow against a running API, the way the app
+ * drives it: `POST /intent` → `POST /prepare` → `POST /runs` (UI message
+ * stream) → `GET /runs/:id`. Real Firebase auth, real ShapeShyft, real
+ * catalog and site calls; nothing is mocked.
+ *
+ *   bun run e2e                          # every scenario
+ *   bun run e2e --only=events            # scenarios whose id contains "events"
+ *   bun run e2e --id=recipe-single --lang=ja   # one scenario, asked in Japanese
+ *   bun run e2e --api=http://localhost:8038
+ *   bun run e2e --dump=/tmp/e2e         # also write each run's stream parts as JSON
+ *   bun run e2e --request="…" --sites=humanitix.com,api.luma.com   # run these sites (default: every candidate, up to 8, as the app does)
+ *   bun run e2e --request="Comedy in Sydney" --country=AU --tz=Australia/Sydney --lat=-33.87 --lng=151.21
+ *
+ * Environment (`.env`):
+ *   E2E_ID_TOKEN            A Firebase ID token to use as is. Otherwise:
+ *   E2E_REFRESH_TOKEN       A refresh token (the suite saves one): no password check.
+ *   E2E_EMAIL, E2E_PASSWORD An email/password account to sign in as (no
+ *                           service account needed). Otherwise a token is
+ *                           minted for the uid E2E_UID (default
+ *                           `raidr-agent-e2e`) from the service account
+ *                           (FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY).
+ *   FIREBASE_WEB_API_KEY    The project's web API key (for either sign-in).
+ *
+ * Exits 1 when any check fails. Every check is printed with ✓ / ✗.
+ */
+import { cert, getApps, initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
+import type {
+  AgentIntent,
+  AgentRouteResult,
+  CandidateSite,
+  FormValue,
+  IntentResponse,
+  PrepareResponse,
+  ResultItem,
+  RunDetail,
+  SiteContext,
+} from "@sudobility/raidr_agent_types";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
+import { getEnv } from "./lib/env-helper";
+
+interface Scenario {
+  id: string;
+  /** Group for `--only=<category>` and the suite's report. */
+  category?: string;
+  request: string;
+  country: string;
+  timeZone: string;
+  location: { latitude: number; longitude: number };
+  /** The selection the intent should get, when the request makes it clear. */
+  selection?: AgentIntent["selection"];
+}
+
+/** The scenarios: everyday consumer requests, by category (`scripts/e2e/scenarios.json`). */
+const SCENARIOS: Scenario[] = JSON.parse(
+  readFileSync(
+    process.env.E2E_SCENARIOS ??
+      new URL("./e2e/scenarios.json", import.meta.url),
+    "utf8"
+  )
+) as Scenario[];
+
+const args = process.argv.slice(2);
+const flag = (name: string) =>
+  args.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3);
+/** A boolean `--name` flag (no value). */
+const has = (name: string) => args.includes(`--${name}`);
+const API =
+  (flag("api") ?? `http://localhost:${getEnv("PORT", "8038")}`) + "/api/v1";
+const only = flag("only");
+/** Exactly this scenario id (the suite runs one per process). */
+const exactId = flag("id");
+/** Write this scenario's outcome as JSON here (one scenario per run). */
+const reportFile = flag("report");
+/** Run the request in this language (`scripts/e2e/translations/<lang>.json`); en when absent. */
+const lang = flag("lang") ?? "en";
+
+/**
+ * The languages the e2e requests come in: the BCP 47 tag the intent should
+ * report, and for non-Latin scripts (and Vietnamese' marks) a pattern the
+ * user-facing text (site reasons, result summaries) must contain.
+ */
+const LANGUAGES: Record<string, { tag: string; script?: RegExp }> = {
+  en: { tag: "en" },
+  de: { tag: "de" },
+  es: { tag: "es" },
+  fr: { tag: "fr" },
+  it: { tag: "it" },
+  pt: { tag: "pt" },
+  sv: { tag: "sv" },
+  ru: { tag: "ru", script: /[\u0400-\u04FF]/ },
+  uk: { tag: "uk", script: /[\u0400-\u04FF]/ },
+  ja: { tag: "ja", script: /[\u3040-\u30FF\u4E00-\u9FFF]/ },
+  ko: { tag: "ko", script: /[\uAC00-\uD7AF]/ },
+  th: { tag: "th", script: /[\u0E00-\u0E7F]/ },
+  vi: {
+    tag: "vi",
+    script: /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i,
+  },
+  zh: { tag: "zh", script: /[\u4E00-\u9FFF]/ },
+  "zh-hant": { tag: "zh-Hant", script: /[\u4E00-\u9FFF]/ },
+};
+const LANG = LANGUAGES[lang]!;
+if (!LANGUAGES[lang]) {
+  console.error(
+    `Unknown --lang=${lang}; one of ${Object.keys(LANGUAGES).join(", ")}`
+  );
+  process.exit(2);
+}
+
+// --- Result-language detection (dependency-free), a quality signal ----------
+// "Answered" (results > 0) is quality-blind: a Croatian or Korean result for an
+// English request counts, though it is useless to the user. This tells whether
+// a result's own text is in the language the request was asked in.
+/** Clearly non-Latin scripts: Greek, Cyrillic, Hebrew, Arabic, Devanagari,
+ * Thai, Hiragana/Katakana, CJK, Hangul. A Latin-language request wants none. */
+const FOREIGN_SCRIPT = /[Ͱ-ϿЀ-ӿ֐-׿؀-ۿऀ-ॿ฀-๿぀-ヿ㐀-鿿가-힯]/gu;
+// Common function words per Latin language. The test languages (the `tag`s in
+// LANGUAGES) plus the foreign Latin languages that show up as junk results
+// (Croatian, Polish, Dutch, Turkish, Czech, Romanian, Indonesian), so those are
+// identified and rejected rather than passing as "undetermined".
+const STOPWORDS: Record<string, string[]> = {
+  en: [
+    "the",
+    "and",
+    "of",
+    "to",
+    "in",
+    "is",
+    "for",
+    "on",
+    "with",
+    "that",
+    "are",
+    "this",
+    "from",
+    "how",
+    "what",
+    "best",
+    "near",
+    "your",
+  ],
+  es: [
+    "el",
+    "la",
+    "de",
+    "que",
+    "en",
+    "los",
+    "las",
+    "por",
+    "con",
+    "para",
+    "una",
+    "un",
+    "del",
+    "es",
+    "su",
+    "más",
+    "cómo",
+    "qué",
+  ],
+  de: [
+    "der",
+    "die",
+    "das",
+    "und",
+    "den",
+    "von",
+    "mit",
+    "ist",
+    "für",
+    "auf",
+    "ein",
+    "eine",
+    "nicht",
+    "wie",
+    "was",
+    "beste",
+  ],
+  fr: [
+    "le",
+    "la",
+    "les",
+    "des",
+    "et",
+    "une",
+    "est",
+    "du",
+    "dans",
+    "pour",
+    "que",
+    "qui",
+    "sur",
+    "avec",
+    "au",
+    "comment",
+    "meilleur",
+  ],
+  it: [
+    "il",
+    "di",
+    "che",
+    "un",
+    "una",
+    "per",
+    "con",
+    "del",
+    "della",
+    "sono",
+    "non",
+    "le",
+    "gli",
+    "come",
+    "più",
+    "migliore",
+  ],
+  pt: [
+    "que",
+    "do",
+    "da",
+    "em",
+    "um",
+    "uma",
+    "para",
+    "com",
+    "não",
+    "os",
+    "as",
+    "por",
+    "no",
+    "na",
+    "dos",
+    "como",
+    "mais",
+    "melhor",
+  ],
+  sv: [
+    "och",
+    "att",
+    "det",
+    "som",
+    "på",
+    "är",
+    "av",
+    "för",
+    "med",
+    "den",
+    "till",
+    "ett",
+    "om",
+    "inte",
+    "hur",
+    "bästa",
+  ],
+  hr: [
+    "je",
+    "su",
+    "se",
+    "za",
+    "od",
+    "da",
+    "ne",
+    "što",
+    "ili",
+    "koji",
+    "kako",
+    "nije",
+    "ovaj",
+    "najnovije",
+    "vijesti",
+  ],
+  pl: [
+    "nie",
+    "się",
+    "jest",
+    "oraz",
+    "dla",
+    "przez",
+    "który",
+    "jak",
+    "czy",
+    "tego",
+    "tym",
+    "które",
+    "najnowsze",
+    "wiadomości",
+  ],
+  nl: [
+    "het",
+    "een",
+    "van",
+    "met",
+    "voor",
+    "niet",
+    "dat",
+    "zijn",
+    "aan",
+    "op",
+    "te",
+    "hoe",
+    "beste",
+  ],
+  tr: [
+    "ve",
+    "bir",
+    "bu",
+    "için",
+    "ile",
+    "çok",
+    "daha",
+    "olan",
+    "gibi",
+    "nasıl",
+    "haberler",
+  ],
+  cs: ["se", "na", "že", "které", "pro", "jak", "není", "nejnovější", "zprávy"],
+  ro: ["și", "la", "în", "cu", "pentru", "care", "este", "nu", "mai", "cele"],
+  id: [
+    "yang",
+    "dan",
+    "di",
+    "untuk",
+    "dengan",
+    "ini",
+    "pada",
+    "adalah",
+    "tidak",
+    "berita",
+  ],
+};
+/** Best-guess Latin language of `text` (argmax of stopword hits), or null when
+ * no language reaches 2 hits — too little evidence to call it. */
+function latinLangOf(text: string): string | null {
+  const words = new Set(text.toLowerCase().match(/[a-zà-öø-ÿğış]{2,}/g) ?? []);
+  if (words.size < 4) return null;
+  let best: string | null = null;
+  let bestN = 1;
+  for (const [l, sw] of Object.entries(STOPWORDS)) {
+    const n = sw.reduce((a, w) => a + (words.has(w) ? 1 : 0), 0);
+    if (n > bestN) {
+      bestN = n;
+      best = l;
+    }
+  }
+  return best;
+}
+/** Whether a result's text reads as the request's language. Non-Latin requests
+ * need their script; Latin requests reject foreign-script text and any text
+ * confidently identified as a different Latin language. Undetermined text (too
+ * short, or function-word-sparse like a product listing) gets the benefit. */
+function resultInRequestLanguage(text: string): boolean {
+  const t = text.trim();
+  if (t.length < 3) return true;
+  if (LANG.script) return LANG.script.test(t);
+  const letters = (t.match(/\p{L}/gu) ?? []).length;
+  const foreign = (t.match(FOREIGN_SCRIPT) ?? []).length;
+  if (letters > 0 && foreign / letters > 0.2) return false;
+  const guess = latinLangOf(t);
+  return guess === null || guess === LANG.tag;
+}
+/** The translated requests for `lang`, by scenario id. */
+const TRANSLATIONS: Record<string, string> =
+  lang === "en"
+    ? {}
+    : (JSON.parse(
+        readFileSync(
+          new URL(`./e2e/translations/${lang}.json`, import.meta.url),
+          "utf8"
+        )
+      ) as Record<string, string>);
+
+/** Whether a reported language tag is the expected one (zh-Hant also as zh-TW / zh-HK). */
+function sameLanguage(reported: string | undefined, expected: string): boolean {
+  if (!reported) return false;
+  const r = reported.toLowerCase();
+  const e = expected.toLowerCase();
+  if (e === "zh-hant") return /^zh-(hant|tw|hk|mo)/.test(r);
+  if (e === "zh") return r === "zh" || /^zh-(hans|cn|sg)/.test(r);
+  return r === e || r.startsWith(`${e}-`);
+}
+const dump = flag("dump");
+/** Most sites one run may call (the API's `POST /runs` cap; the app turns them all on). */
+const MAX_RUN_SITES = 8;
+
+let failures = 0;
+/** What one scenario did, for `--report` and the suite's summary. */
+interface ScenarioRecord {
+  id: string;
+  category?: string;
+  /** The language the request was asked in. */
+  lang: string;
+  request: string;
+  labels: string[];
+  candidates: string[];
+  ran: string[];
+  unsupported: string[];
+  formAsks: string[];
+  siteStatus: Record<string, string>;
+  callStatuses: Record<string, number>;
+  results: number;
+  /** Results whose text is in the request's language (a quality signal: a
+   * non-empty result in Croatian for an English request is not a useful
+   * answer). `usefulResults >= ceil(results/2)` is the bar the suite scores. */
+  usefulResults: number;
+  withPageUrl: number;
+  resultSites: Record<string, number>;
+  sample: Array<{ site: string; title: string; pageUrl: string }>;
+  failedChecks: string[];
+  /** Where the scenario ended, for one-glance triage: intent | route |
+   * prepare | run | done | threw. Set from the record after the run, so it
+   * covers every exit path. {@link brokeAt} explains it. */
+  stage: string;
+  /** Human reason for {@link stage}, e.g. "no candidates routed" or
+   * "sites ran but returned 0 items (calls 200×1, 400×4)". */
+  stageDetail: string;
+  ms: number;
+}
+let record: ScenarioRecord | null = null;
+
+/**
+ * Where a scenario ended and why, derived purely from its record so it covers
+ * every exit path (an early `return` leaves the later fields at their defaults).
+ * This is the "where did it break" signal: a 0-result run is a routing miss
+ * (no candidates), a selection miss (candidates but none runnable), a site
+ * failure (calls errored), or a genuine empty answer (calls OK, no items) —
+ * and the console now says which, instead of only "results: 0".
+ */
+function brokeAt(r: ScenarioRecord): { stage: string; detail: string } {
+  const fc = r.failedChecks;
+  const codes =
+    Object.entries(r.callStatuses)
+      .map(([k, v]) => `${k}×${v}`)
+      .join(", ") || "none";
+  const threw = fc.find(c => c.endsWith(" threw"));
+  if (threw) return { stage: "threw", detail: threw };
+  if (fc.some(c => c.startsWith("POST /intent")))
+    return { stage: "intent", detail: "intent call failed" };
+  if (fc.some(c => c.startsWith("POST /route")))
+    return { stage: "route", detail: "route call failed" };
+  if (r.candidates.length === 0)
+    return { stage: "route", detail: "no candidates routed" };
+  if (fc.some(c => c.startsWith("POST /prepare")))
+    return { stage: "prepare", detail: "prepare call failed" };
+  if (r.ran.length === 0)
+    return {
+      stage: "prepare",
+      detail: `candidates [${r.candidates.join(", ")}] but none runnable without sign-in`,
+    };
+  if (r.results > 0) {
+    const sites = Object.entries(r.resultSites)
+      .map(([h, n]) => `${h}:${n}`)
+      .join(", ");
+    return { stage: "done", detail: `${r.results} results (${sites})` };
+  }
+  const failed = Object.entries(r.siteStatus)
+    .filter(([, st]) => st === "failed")
+    .map(([h]) => h);
+  if (failed.length > 0 && failed.length === r.ran.length)
+    return {
+      stage: "run",
+      detail: `every site failed: ${failed.join(", ")} (calls ${codes})`,
+    };
+  if (!(r.callStatuses["200"] > 0) && Object.keys(r.callStatuses).length > 0)
+    return { stage: "run", detail: `no successful call (calls ${codes})` };
+  return {
+    stage: "run",
+    detail: `sites ran but returned 0 items (calls ${codes})`,
+  };
+}
+function check(ok: boolean, label: string, detail?: unknown): boolean {
+  if (!ok) {
+    failures++;
+    record?.failedChecks.push(label);
+  }
+  const extra =
+    detail === undefined
+      ? ""
+      : ` — ${typeof detail === "string" ? detail : JSON.stringify(detail)}`;
+  console.log(`  ${ok ? "✓" : "✗"} ${label}${extra.slice(0, 400)}`);
+  return ok;
+}
+
+async function idToken(): Promise<string> {
+  const given = getEnv("E2E_ID_TOKEN");
+  if (given) return given;
+  const webKey = getEnv("FIREBASE_WEB_API_KEY");
+  if (!webKey) throw new Error("Set E2E_ID_TOKEN or FIREBASE_WEB_API_KEY");
+  // A refresh token (saved by the suite) needs no password check.
+  const refreshToken = getEnv("E2E_REFRESH_TOKEN");
+  if (refreshToken) {
+    const res = await fetch(
+      `https://securetoken.googleapis.com/v1/token?key=${webKey}`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(refreshToken)}`,
+      }
+    );
+    const body = (await res.json()) as { id_token?: string };
+    if (body.id_token) return body.id_token;
+  }
+  const email = getEnv("E2E_EMAIL");
+  const password = getEnv("E2E_PASSWORD");
+  if (email && password) {
+    const res = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${webKey}`,
+      {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, password, returnSecureToken: true }),
+      }
+    );
+    const body = (await res.json()) as { idToken?: string; error?: unknown };
+    if (!body.idToken)
+      throw new Error(`Sign-in failed: ${JSON.stringify(body.error)}`);
+    return body.idToken;
+  }
+  if (!getApps().length) {
+    initializeApp({
+      credential: cert({
+        projectId: getEnv("FIREBASE_PROJECT_ID")!,
+        clientEmail: getEnv("FIREBASE_CLIENT_EMAIL")!,
+        privateKey: getEnv("FIREBASE_PRIVATE_KEY")!.replace(/\\n/g, "\n"),
+      }),
+    });
+  }
+  const custom = await getAuth().createCustomToken(
+    getEnv("E2E_UID", "raidr-agent-e2e")!
+  );
+  const res = await fetch(
+    `https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=${webKey}`,
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token: custom, returnSecureToken: true }),
+    }
+  );
+  const body = (await res.json()) as { idToken?: string; error?: unknown };
+  if (!body.idToken)
+    throw new Error(`Token exchange failed: ${JSON.stringify(body.error)}`);
+  return body.idToken;
+}
+
+const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+
+/** A provider-balance/quota error is not transient: retrying wastes calls. */
+const isFatalLlmError = (text: string) =>
+  /insufficient balance|insufficient_quota|\b402\b/i.test(text);
+
+async function call<T>(
+  token: string,
+  method: string,
+  path: string,
+  body?: unknown,
+  attempt = 1
+): Promise<{ status: number; data?: T; error?: string; ms: number }> {
+  const started = Date.now();
+  let res: Response;
+  try {
+    res = await fetch(`${API}${path}`, {
+      method,
+      headers: {
+        authorization: `Bearer ${token}`,
+        ...(body ? { "content-type": "application/json" } : {}),
+      },
+      ...(body ? { body: JSON.stringify(body) } : {}),
+    });
+  } catch (networkErr) {
+    // A dropped connection is transient: back off and retry.
+    if (attempt < 3) {
+      await sleep(500 * attempt);
+      return call<T>(token, method, path, body, attempt + 1);
+    }
+    return { status: 0, ms: Date.now() - started, error: String(networkErr) };
+  }
+  const json = (await res.json().catch(() => ({}))) as {
+    success?: boolean;
+    data?: T;
+    error?: string;
+  };
+  if (json.success)
+    return {
+      status: res.status,
+      ms: Date.now() - started,
+      data: json.data as T,
+    };
+  const error = json.error ?? `HTTP ${res.status}`;
+  // Retry a throttle or a server blip, but never a balance/quota error.
+  const transient =
+    (res.status === 429 || res.status >= 500) && !isFatalLlmError(error);
+  if (transient && attempt < 3) {
+    await sleep(500 * attempt);
+    return call<T>(token, method, path, body, attempt + 1);
+  }
+  return { status: res.status, ms: Date.now() - started, error };
+}
+
+interface StreamPart {
+  type: string;
+  id?: string;
+  data?: unknown;
+  errorText?: string;
+}
+
+/** POST /runs and read the UI message stream (SSE `data:` lines) to the end. */
+async function streamRun(
+  token: string,
+  body: unknown
+): Promise<{ status: number; parts: StreamPart[]; ms: number }> {
+  const started = Date.now();
+  const res = await fetch(`${API}/runs`, {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${token}`,
+      "content-type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+  const parts: StreamPart[] = [];
+  if (!res.ok || !res.body) {
+    console.log(`    ${await res.text()}`);
+    return { status: res.status, parts, ms: Date.now() - started };
+  }
+  const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += value;
+    let nl: number;
+    while ((nl = buffer.indexOf("\n")) >= 0) {
+      const line = buffer.slice(0, nl).trim();
+      buffer = buffer.slice(nl + 1);
+      if (!line.startsWith("data:")) continue;
+      const payload = line.slice(5).trim();
+      if (payload === "[DONE]") continue;
+      try {
+        parts.push(JSON.parse(payload) as StreamPart);
+      } catch {
+        // Not JSON; ignore.
+      }
+    }
+  }
+  return { status: res.status, parts, ms: Date.now() - started };
+}
+
+function hostOf(url: string): string | null {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return null;
+  }
+}
+
+/** Fill the form: defaults first, then a plausible value for a required field. */
+function answers(
+  prepared: PrepareResponse,
+  s: Scenario
+): Record<string, FormValue> {
+  const out: Record<string, FormValue> = {};
+  for (const f of prepared.form) {
+    if (f.default !== undefined && f.default !== null) {
+      out[f.name] = f.default as FormValue;
+    } else if (f.required) {
+      if (f.type === "select" && f.options?.length)
+        out[f.name] = f.options[0]!.value;
+      else if (f.type === "multiselect" && f.options?.length)
+        out[f.name] = [f.options[0]!.value];
+      else if (f.type === "number") out[f.name] = 1;
+      else if (f.type === "boolean") out[f.name] = true;
+      else if (f.type === "date")
+        out[f.name] = new Date(Date.now() + 7 * 864e5)
+          .toISOString()
+          .slice(0, 10);
+      else if (f.type === "datetime")
+        out[f.name] = new Date(Date.now() + 7 * 864e5).toISOString();
+      else out[f.name] = s.request;
+    }
+  }
+  return out;
+}
+
+async function runScenario(token: string, base: Scenario): Promise<void> {
+  const translated = TRANSLATIONS[base.id];
+  if (lang !== "en" && !translated)
+    throw new Error(`no ${lang} translation for ${base.id}`);
+  const s: Scenario = translated ? { ...base, request: translated } : base;
+  console.log(
+    `\n━━ ${s.id}${lang === "en" ? "" : ` [${lang}]`}: "${s.request}"`
+  );
+  record = {
+    id: s.id,
+    ...(s.category ? { category: s.category } : {}),
+    lang,
+    request: s.request,
+    labels: [],
+    candidates: [],
+    ran: [],
+    unsupported: [],
+    formAsks: [],
+    siteStatus: {},
+    callStatuses: {},
+    results: 0,
+    usefulResults: 0,
+    withPageUrl: 0,
+    resultSites: {},
+    sample: [],
+    failedChecks: [],
+    stage: "intent",
+    stageDetail: "",
+    ms: 0,
+  };
+  const rec = record;
+
+  // 1. Understand (intent only) + route (candidates) — exactly as the app's Ask
+  // screen does: `/intent` yields the intent object (selection, location need),
+  // and `/route` picks the servers/tools. The app discards `/intent`'s own
+  // candidates and feeds the Sites screen from `/route`
+  // (`routedServersToCandidates` in agentFlow.ts), so the harness does the same.
+  const now = new Date().toISOString();
+  const intentRes = await call<IntentResponse>(token, "POST", "/intent", {
+    request: s.request,
+    country: s.country,
+    locale: `${LANG.tag}-${s.country}`,
+    timeZone: s.timeZone,
+    now,
+  });
+  if (
+    !check(
+      !!intentRes.data,
+      `POST /intent (${intentRes.ms} ms)`,
+      intentRes.error
+    )
+  )
+    return;
+  const { intent } = intentRes.data!;
+  rec.labels = intent.labels;
+  console.log(
+    `    intent: what=${JSON.stringify(intent.what)} selection=${intent.selection} labels=${intent.labels.join(",")} location_needed=${intent.location_needed}`
+  );
+  console.log(
+    `    when=${JSON.stringify(intent.when)} where=${JSON.stringify(intent.where)} who=${JSON.stringify(intent.who)}`
+  );
+  check(intent.labels.length > 0, "intent has labels");
+  check(
+    sameLanguage(intent.language, LANG.tag),
+    `intent language is ${LANG.tag}`,
+    intent.language ?? "(none)"
+  );
+  if (s.selection)
+    check(
+      intent.selection === s.selection,
+      `selection is ${s.selection}`,
+      intent.selection
+    );
+
+  // Candidates come from `/route`, mapped like `routedServersToCandidates`.
+  // Experiment toggles (both OFF by default, so a plain run mirrors the app):
+  //  --country-filter  send the request's country, so raidr_api-side filtering
+  //                    (and the agent's service-area filter) drops foreign
+  //                    sites. NOTE: measured net-negative on the answered
+  //                    metric — it removes useful English sites (BBC for news)
+  //                    and the metric is quality-blind — so it is opt-in.
+  //  --max-servers=N   tune raidr_api's Stage-1 `topServers` cut.
+  const maxServersFlag = flag("max-servers");
+  const maxServers = maxServersFlag ? Number(maxServersFlag) : undefined;
+  const routeRes = await call<AgentRouteResult>(token, "POST", "/route", {
+    request: s.request,
+    // The intent's resolved catalog labels: raidr_api uses them as a label
+    // recall arm + ranking signal, so category-right hosts surface however the
+    // request is phrased (as the app does from its /intent call).
+    ...(intent.labels.length > 0 ? { labels: intent.labels } : {}),
+    ...(has("country-filter") ? { country: s.country } : {}),
+    // The request's language, always sent: raidr_api treats it as a SOFT,
+    // language-flexible-aware signal (a global English site, or one with a lang
+    // param, is never penalised), so unlike the hard country filter it targets
+    // foreign-language junk (a Spanish-only recipe site for an English query)
+    // without removing useful global sites.
+    language: LANG.tag,
+    ...(maxServers ? { maxServers } : {}),
+  });
+  if (
+    !check(!!routeRes.data, `POST /route (${routeRes.ms} ms)`, routeRes.error)
+  )
+    return;
+  const candidates: CandidateSite[] = routeRes.data!.servers.map(server => {
+    const top =
+      server.tools.find(t => t.reason === "ranked") ?? server.tools[0];
+    const c = {
+      apiHost: server.apiHost,
+      title: server.title,
+      description: server.description,
+      labels: server.labels,
+      siteOrigins: [] as string[],
+      toolCount: server.tools.length,
+      authStyle: server.authStyle,
+    } as CandidateSite & { reason?: string };
+    if (top) c.reason = (top.description || top.name).slice(0, 160);
+    return c;
+  });
+  rec.candidates = candidates.map(c => c.apiHost);
+  if (
+    !check(
+      candidates.length > 0,
+      `candidates routed`,
+      candidates.map(c => c.apiHost)
+    )
+  )
+    return;
+  for (const c of candidates.slice(0, 6))
+    console.log(
+      `    • ${c.apiHost} — ${(c as CandidateSite & { reason?: string }).reason ?? ""}`
+    );
+
+  // 2. Pick sites like the Sites screen: one for `single`, else up to three.
+  // As the app does: every candidate on, up to the run's cap; or --sites.
+  const chosen = flag("sites")
+    ?.split(",")
+    .map(h => h.trim())
+    .filter(Boolean);
+  const picked = chosen?.length
+    ? chosen
+    : candidates.slice(0, MAX_RUN_SITES).map(c => c.apiHost);
+  const location = intent.location_needed ? s.location : undefined;
+
+  // 3. Prepare.
+  const prepRes = await call<PrepareResponse>(token, "POST", "/prepare", {
+    request: s.request,
+    intent,
+    sites: picked,
+    ...(location ? { location } : {}),
+  });
+  if (
+    !check(
+      !!prepRes.data,
+      `POST /prepare ${picked.join(", ")} (${prepRes.ms} ms)`,
+      prepRes.error
+    )
+  )
+    return;
+  const prepared = prepRes.data!;
+  for (const p of prepared.sites)
+    console.log(
+      `    • ${p.apiHost}: login=${p.login} tools=[${p.tools.join(", ")}]${p.unsupported ? ` unsupported: ${p.unsupported}` : ""}`
+    );
+  console.log(
+    `    form: ${prepared.form.map(f => `${f.name}:${f.type}${f.required ? "*" : ""}${f.default !== undefined ? `=${JSON.stringify(f.default)}` : ""}`).join(" ") || "(none)"}`
+  );
+  check(
+    prepared.sites.every(p => p.unsupported || p.tools.length > 0),
+    "every supported site has tools"
+  );
+  check(
+    new Set(prepared.form.map(f => f.name)).size === prepared.form.length,
+    "form field names are unique"
+  );
+  // The user must type nothing the agent could work out: a required field
+  // with no default blocks Run until they do (a Craigslist area slug did).
+  rec.unsupported = prepared.sites
+    .filter(p => p.unsupported)
+    .map(p => p.apiHost);
+  rec.formAsks = prepared.form
+    .filter(
+      f =>
+        f.required &&
+        (f.default === undefined || f.default === null || f.default === "")
+    )
+    .map(f => f.name);
+  check(
+    rec.formAsks.length === 0,
+    "the form needs nothing typed before Run",
+    rec.formAsks
+  );
+
+  // No site tokens in e2e: `required` sites are skipped, like an unsigned user.
+  const runnable = prepared.sites.filter(
+    p => !p.unsupported && p.login !== "required"
+  );
+  rec.ran = runnable.map(p => p.apiHost);
+  if (!check(runnable.length > 0, "a site can run without signing in")) return;
+
+  // 4. Run.
+  const inputs = answers(prepared, s);
+  const run = await streamRun(token, {
+    request: s.request,
+    intent,
+    ...(location ? { location } : {}),
+    sites: runnable.map(p => ({ apiHost: p.apiHost, tools: p.tools })),
+    inputs,
+  });
+  check(run.status === 200, `POST /runs stream (${run.ms} ms)`, run.status);
+  if (dump) {
+    const { mkdirSync, writeFileSync } = await import("node:fs");
+    mkdirSync(dump, { recursive: true });
+    writeFileSync(
+      `${dump}/${s.id}.json`,
+      JSON.stringify({ intent, prepared, inputs, parts: run.parts }, null, 2)
+    );
+  }
+  const byType = (t: string) => run.parts.filter(p => p.type === t);
+  const runParts = byType("data-run").map(
+    p => p.data as { runId: string; status: string; resultCount?: number }
+  );
+  const last = runParts.at(-1);
+  check(last?.status === "done", "run finished", last);
+  for (const e of byType("error"))
+    check(false, "stream error part", e.errorText);
+  const statuses = new Map<string, { status: string; error?: string }>();
+  for (const p of byType("data-site-status")) {
+    const d = p.data as { apiHost: string; status: string; error?: string };
+    statuses.set(d.apiHost, d);
+  }
+  for (const [host, st] of statuses) {
+    console.log(
+      `    site ${host}: ${st.status}${st.error ? ` (${st.error})` : ""}`
+    );
+    rec.siteStatus[host] = st.status;
+  }
+  const calls = byType("data-call").map(
+    p =>
+      p.data as {
+        tool: string;
+        status?: string;
+        httpStatus?: number;
+        apiHost: string;
+      }
+  );
+  const finalCalls = new Map<string, (typeof calls)[number]>();
+  byType("data-call").forEach(p =>
+    finalCalls.set(
+      p.id ?? JSON.stringify(p.data),
+      p.data as (typeof calls)[number]
+    )
+  );
+  console.log(
+    `    calls: ${[...finalCalls.values()].map(c => `${c.apiHost}/${c.tool}→${c.httpStatus ?? c.status ?? "?"}`).join(", ") || "(none)"}`
+  );
+  for (const c of finalCalls.values()) {
+    const key = String(c.httpStatus ?? c.status ?? "?");
+    rec.callStatuses[key] = (rec.callStatuses[key] ?? 0) + 1;
+  }
+  const results = byType("data-result").map(p => p.data as ResultItem);
+  console.log(`    results: ${results.length}`);
+  rec.results = results.length;
+  rec.withPageUrl = results.filter(r => r.pageUrl).length;
+  for (const r of results)
+    rec.resultSites[r.apiHost] = (rec.resultSites[r.apiHost] ?? 0) + 1;
+  rec.sample = results
+    .slice(0, 5)
+    .map(r => ({ site: r.apiHost, title: r.title, pageUrl: r.pageUrl ?? "" }));
+  if (results.length > 0) {
+    const written = results.map(
+      r =>
+        `${r.title ?? ""} ${r.summary ?? ""} ${r.fields.map(f => `${f.label} ${f.value}`).join(" ")}`
+    );
+    const inLang = written.filter(resultInRequestLanguage);
+    rec.usefulResults = inLang.length;
+    // A useful answer has its results in the request's language, not just any
+    // non-empty result (a foreign-language site is not a useful answer).
+    check(
+      inLang.length >= Math.ceil(written.length / 2),
+      `results are in ${lang}`,
+      written.find(t => !resultInRequestLanguage(t))?.slice(0, 120)
+    );
+  }
+  for (const r of results.slice(0, 5))
+    console.log(
+      `      - [${r.apiHost}] ${r.title} | pageUrl=${r.pageUrl || "''"}`
+    );
+
+  // Page URLs: '' or on the result site's own domain.
+  const contexts = new Map<string, SiteContext | undefined>();
+  for (const host of new Set(results.map(r => r.apiHost))) {
+    const ctx = await call<SiteContext>(
+      token,
+      "GET",
+      `/sites/${encodeURIComponent(host)}/context`
+    );
+    contexts.set(host, ctx.data);
+  }
+  const offSite = results.filter(r => {
+    if (!r.pageUrl) return false;
+    const h = hostOf(r.pageUrl);
+    const origins =
+      (
+        contexts.get(r.apiHost)?.manifest as
+          { siteOrigins?: string[] } | undefined
+      )?.siteOrigins ?? [];
+    const hosts = origins.map(o => hostOf(o)).filter(Boolean) as string[];
+    return (
+      !h ||
+      (hosts.length > 0 && !hosts.some(x => h === x || h.endsWith(`.${x}`)))
+    );
+  });
+  check(
+    offSite.length === 0,
+    "page URLs are on the site's own domain",
+    offSite.map(r => r.pageUrl)
+  );
+  check(
+    results.every(r => !r.pageUrl || r.pageUrl.startsWith("https://")),
+    "page URLs are https"
+  );
+  const withUrl = results.filter(r => r.pageUrl).length;
+  console.log(`    page URLs: ${withUrl}/${results.length}`);
+
+  const best = byType("data-best")
+    .map(p => p.data as { resultId: string; reason: string })
+    .at(-1);
+  if (intent.selection !== "all" && results.length > 0) {
+    check(!!best, "a best result is picked", best);
+    if (best)
+      check(
+        results.some(r => r.id === best.resultId),
+        "best id is one of the results"
+      );
+  }
+
+  // 5. History.
+  if (last?.runId) {
+    const detail = await call<RunDetail>(token, "GET", `/runs/${last.runId}`);
+    check(!!detail.data, "GET /runs/:id", detail.error);
+    if (detail.data) {
+      check(
+        detail.data.results.length === results.length,
+        "history has every result",
+        `${detail.data.results.length}/${results.length}`
+      );
+      if (best)
+        check(
+          detail.data.best?.resultId === best.resultId,
+          "history keeps the best pick"
+        );
+    }
+  }
+}
+
+const token = await idToken();
+const health = await fetch(`${API.replace(/\/api\/v1$/, "")}/health`)
+  .then(r => r.ok)
+  .catch(() => false);
+if (!health) {
+  console.error(`API not reachable at ${API}`);
+  process.exit(1);
+}
+console.log(`API ${API}`);
+const adHoc = flag("request");
+const scenarios: Scenario[] = adHoc
+  ? [
+      {
+        id: "ad-hoc",
+        request: adHoc,
+        country: flag("country") ?? "US",
+        timeZone: flag("tz") ?? "America/Los_Angeles",
+        location: {
+          latitude: Number(flag("lat") ?? 37.7749),
+          longitude: Number(flag("lng") ?? -122.4194),
+        },
+      },
+    ]
+  : SCENARIOS.filter(
+      x =>
+        (!exactId || x.id === exactId) &&
+        (!only || x.category === only || x.id.includes(only))
+    );
+for (const s of scenarios) {
+  const started = Date.now();
+  try {
+    await runScenario(token, s);
+  } catch (error) {
+    check(
+      false,
+      `${s.id} threw`,
+      error instanceof Error ? error.message : String(error)
+    );
+  }
+  if (record) {
+    record.ms = Date.now() - started;
+    const b = brokeAt(record);
+    record.stage = b.stage;
+    record.stageDetail = b.detail;
+    // One-glance triage: the line that says *why* a run produced nothing.
+    console.log(
+      `  ${b.stage === "done" ? "→" : "⚠"} outcome: ${b.stage} — ${b.detail}`
+    );
+    if (reportFile) {
+      mkdirSync(dirname(reportFile), { recursive: true });
+      writeFileSync(reportFile, JSON.stringify(record, null, 2));
+    }
+  }
+}
+console.log(
+  `\n${failures === 0 ? "All checks passed" : `${failures} check(s) failed`}`
+);
+process.exit(failures === 0 ? 0 : 1);

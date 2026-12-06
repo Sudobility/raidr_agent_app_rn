@@ -1,0 +1,871 @@
+{
+  "events-tonight": {
+    "results": 33,
+    "sites": [
+      "api.luma.com",
+      "mobile.gametime.co"
+    ]
+  },
+  "tech-events-weekend": {
+    "results": 15,
+    "sites": [
+      "api.luma.com"
+    ]
+  },
+  "free-events-weekend": {
+    "results": 2,
+    "sites": [
+      "api.luma.com"
+    ]
+  },
+  "comedy-friday": {
+    "results": 1,
+    "sites": [
+      "mobile.gametime.co"
+    ]
+  },
+  "food-festivals": {
+    "results": 2,
+    "sites": [
+      "api.luma.com"
+    ]
+  },
+  "art-exhibits": {
+    "results": 0,
+    "sites": []
+  },
+  "kids-events": {
+    "results": 2,
+    "sites": [
+      "api.luma.com",
+      "www.universe.com"
+    ]
+  },
+  "networking-events": {
+    "results": 41,
+    "sites": [
+      "api.luma.com"
+    ]
+  },
+  "comedy-melbourne": {
+    "results": 0,
+    "sites": []
+  },
+  "london-theatre": {
+    "results": 16,
+    "sites": [
+      "api.luma.com"
+    ]
+  },
+  "concert-tickets": {
+    "results": 10,
+    "sites": [
+      "mobile.gametime.co"
+    ]
+  },
+  "concerts-weekend": {
+    "results": 6,
+    "sites": [
+      "humanitix.com",
+      "mobile.gametime.co"
+    ]
+  },
+  "jazz-tonight": {
+    "results": 0,
+    "sites": []
+  },
+  "coldplay-tickets": {
+    "results": 6,
+    "sites": [
+      "mobile.gametime.co"
+    ]
+  },
+  "edm-shows": {
+    "results": 10,
+    "sites": [
+      "mobile.gametime.co"
+    ]
+  },
+  "symphony": {
+    "results": 18,
+    "sites": [
+      "mobile.gametime.co"
+    ]
+  },
+  "indie-shows": {
+    "results": 43,
+    "sites": [
+      "mobile.gametime.co"
+    ]
+  },
+  "broadway-tickets": {
+    "results": 4,
+    "sites": [
+      "mobile.gametime.co"
+    ]
+  },
+  "festival-lineup": {
+    "results": 3,
+    "sites": [
+      "humanitix.com",
+      "mobile.gametime.co"
+    ]
+  },
+  "opera-sydney": {
+    "results": 0,
+    "sites": []
+  },
+  "warriors-game": {
+    "results": 13,
+    "sites": [
+      "mobile.gametime.co",
+      "site.api.espn.com"
+    ]
+  },
+  "nfl-scores": {
+    "results": 0,
+    "sites": []
+  },
+  "premier-league": {
+    "results": 1,
+    "sites": [
+      "www.goal.com"
+    ]
+  },
+  "yankees-schedule": {
+    "results": 20,
+    "sites": [
+      "site.api.espn.com",
+      "statsapi.mlb.com"
+    ]
+  },
+  "nba-standings": {
+    "results": 35,
+    "sites": [
+      "site.api.espn.com",
+      "webws.365scores.com",
+      "www.goal.com"
+    ]
+  },
+  "f1-next-race": {
+    "results": 10,
+    "sites": [
+      "live.planetf1.com",
+      "site.api.espn.com"
+    ]
+  },
+  "soccer-tickets": {
+    "results": 10,
+    "sites": [
+      "mobile.gametime.co"
+    ]
+  },
+  "marathon-signup": {
+    "results": 7,
+    "sites": [
+      "runkeeper.com"
+    ]
+  },
+  "college-football": {
+    "results": 3,
+    "sites": [
+      "site.web.api.espn.com"
+    ]
+  },
+  "tennis-scores": {
+    "results": 8,
+    "sites": [
+      "webws.365scores.com"
+    ]
+  },
+  "restaurants-italian": {
+    "results": 0,
+    "sites": []
+  },
+  "sushi-delivery": {
+    "results": 0,
+    "sites": []
+  },
+  "brunch-sunday": {
+    "results": 18,
+    "sites": [
+      "www.happycow.net"
+    ]
+  },
+  "vegan-restaurants": {
+    "results": 1,
+    "sites": [
+      "www.happycow.net"
+    ]
+  },
+  "table-for-two": {
+    "results": 0,
+    "sites": []
+  },
+  "cheap-eats": {
+    "results": 1,
+    "sites": [
+      "www.happycow.net"
+    ]
+  },
+  "pizza-open-now": {
+    "results": 1,
+    "sites": [
+      "www.happycow.net"
+    ]
+  },
+  "steakhouse-reviews": {
+    "results": 0,
+    "sites": []
+  },
+  "ramen-seattle": {
+    "results": 0,
+    "sites": []
+  },
+  "pub-london": {
+    "results": 1,
+    "sites": [
+      "www.happycow.net"
+    ]
+  },
+  "recipe-single": {
+    "results": 0,
+    "sites": []
+  },
+  "chicken-dinner": {
+    "results": 0,
+    "sites": []
+  },
+  "vegan-dessert": {
+    "results": 0,
+    "sites": []
+  },
+  "banana-bread": {
+    "results": 0,
+    "sites": []
+  },
+  "meal-prep": {
+    "results": 0,
+    "sites": []
+  },
+  "gluten-free-pasta": {
+    "results": 0,
+    "sites": []
+  },
+  "slow-cooker": {
+    "results": 0,
+    "sites": []
+  },
+  "kid-lunches": {
+    "results": 0,
+    "sites": []
+  },
+  "cocktail-margarita": {
+    "results": 0,
+    "sites": []
+  },
+  "sourdough": {
+    "results": 0,
+    "sites": []
+  },
+  "weather-weekend": {
+    "results": 0,
+    "sites": []
+  },
+  "rain-tomorrow": {
+    "results": 0,
+    "sites": []
+  },
+  "weather-nyc-week": {
+    "results": 0,
+    "sites": []
+  },
+  "snow-denver": {
+    "results": 0,
+    "sites": []
+  },
+  "beach-weather": {
+    "results": 0,
+    "sites": []
+  },
+  "uv-index": {
+    "results": 0,
+    "sites": []
+  },
+  "weather-london": {
+    "results": 0,
+    "sites": []
+  },
+  "weather-trip-chicago": {
+    "results": 0,
+    "sites": []
+  },
+  "hourly-forecast": {
+    "results": 0,
+    "sites": []
+  },
+  "wind-forecast": {
+    "results": 0,
+    "sites": []
+  },
+  "news-today": {
+    "results": 0,
+    "sites": []
+  },
+  "tech-news": {
+    "results": 0,
+    "sites": []
+  },
+  "business-news": {
+    "results": 0,
+    "sites": []
+  },
+  "world-news": {
+    "results": 0,
+    "sites": []
+  },
+  "science-news": {
+    "results": 0,
+    "sites": []
+  },
+  "health-news": {
+    "results": 0,
+    "sites": []
+  },
+  "election-news": {
+    "results": 0,
+    "sites": []
+  },
+  "ai-news": {
+    "results": 0,
+    "sites": []
+  },
+  "local-news": {
+    "results": 0,
+    "sites": []
+  },
+  "sports-news": {
+    "results": 0,
+    "sites": []
+  },
+  "airpods-price": {
+    "results": 0,
+    "sites": []
+  },
+  "tv-deals": {
+    "results": 0,
+    "sites": []
+  },
+  "running-shoes": {
+    "results": 0,
+    "sites": []
+  },
+  "laptop-students": {
+    "results": 0,
+    "sites": []
+  },
+  "coffee-maker": {
+    "results": 0,
+    "sites": []
+  },
+  "standing-desk": {
+    "results": 0,
+    "sites": []
+  },
+  "iphone-case": {
+    "results": 0,
+    "sites": []
+  },
+  "grocery-milk": {
+    "results": 0,
+    "sites": []
+  },
+  "used-furniture": {
+    "results": 0,
+    "sites": []
+  },
+  "gift-ideas": {
+    "results": 0,
+    "sites": []
+  },
+  "flight-best": {
+    "results": 0,
+    "sites": []
+  },
+  "flight-london": {
+    "results": 0,
+    "sites": []
+  },
+  "flight-weekend-vegas": {
+    "results": 0,
+    "sites": []
+  },
+  "flight-status": {
+    "results": 0,
+    "sites": []
+  },
+  "flight-chicago-denver": {
+    "results": 0,
+    "sites": []
+  },
+  "flight-tokyo": {
+    "results": 0,
+    "sites": []
+  },
+  "flight-cheap-anywhere": {
+    "results": 0,
+    "sites": []
+  },
+  "flight-miami-nyc": {
+    "results": 0,
+    "sites": []
+  },
+  "flight-sydney-melbourne": {
+    "results": 0,
+    "sites": []
+  },
+  "flight-toronto-vancouver": {
+    "results": 0,
+    "sites": []
+  },
+  "hotel-chicago": {
+    "results": 0,
+    "sites": []
+  },
+  "hotel-nyc-cheap": {
+    "results": 0,
+    "sites": []
+  },
+  "hotel-pet-friendly": {
+    "results": 0,
+    "sites": []
+  },
+  "hotel-near-airport": {
+    "results": 0,
+    "sites": []
+  },
+  "vacation-rental": {
+    "results": 0,
+    "sites": []
+  },
+  "hotel-london": {
+    "results": 0,
+    "sites": []
+  },
+  "hostel": {
+    "results": 0,
+    "sites": []
+  },
+  "resort-miami": {
+    "results": 0,
+    "sites": []
+  },
+  "hotel-sydney": {
+    "results": 0,
+    "sites": []
+  },
+  "cabin-rental": {
+    "results": 0,
+    "sites": []
+  },
+  "remote-jobs": {
+    "results": 0,
+    "sites": []
+  },
+  "nurse-jobs": {
+    "results": 0,
+    "sites": []
+  },
+  "part-time-jobs": {
+    "results": 0,
+    "sites": []
+  },
+  "data-scientist-jobs": {
+    "results": 0,
+    "sites": []
+  },
+  "designer-jobs": {
+    "results": 0,
+    "sites": []
+  },
+  "internships": {
+    "results": 0,
+    "sites": []
+  },
+  "teacher-jobs": {
+    "results": 0,
+    "sites": []
+  },
+  "marketing-jobs": {
+    "results": 0,
+    "sites": []
+  },
+  "jobs-london": {
+    "results": 0,
+    "sites": []
+  },
+  "driver-jobs": {
+    "results": 0,
+    "sites": []
+  },
+  "apartments-all": {
+    "results": 0,
+    "sites": []
+  },
+  "studio-sf": {
+    "results": 0,
+    "sites": []
+  },
+  "homes-for-sale": {
+    "results": 0,
+    "sites": []
+  },
+  "roommates": {
+    "results": 0,
+    "sites": []
+  },
+  "condos-miami": {
+    "results": 0,
+    "sites": []
+  },
+  "house-value": {
+    "results": 0,
+    "sites": []
+  },
+  "mortgage-rates": {
+    "results": 0,
+    "sites": []
+  },
+  "rent-chicago": {
+    "results": 0,
+    "sites": []
+  },
+  "flat-london": {
+    "results": 0,
+    "sites": []
+  },
+  "rentals-toronto": {
+    "results": 0,
+    "sites": []
+  },
+  "used-camry": {
+    "results": 0,
+    "sites": []
+  },
+  "ev-used": {
+    "results": 0,
+    "sites": []
+  },
+  "car-rental": {
+    "results": 0,
+    "sites": []
+  },
+  "truck-sale": {
+    "results": 0,
+    "sites": []
+  },
+  "car-price-check": {
+    "results": 0,
+    "sites": []
+  },
+  "motorcycle": {
+    "results": 0,
+    "sites": []
+  },
+  "ev-charging": {
+    "results": 0,
+    "sites": []
+  },
+  "car-lease": {
+    "results": 0,
+    "sites": []
+  },
+  "parking": {
+    "results": 0,
+    "sites": []
+  },
+  "car-wash": {
+    "results": 0,
+    "sites": []
+  },
+  "apple-stock": {
+    "results": 0,
+    "sites": []
+  },
+  "bitcoin-price": {
+    "results": 0,
+    "sites": []
+  },
+  "sp500": {
+    "results": 0,
+    "sites": []
+  },
+  "exchange-rate": {
+    "results": 0,
+    "sites": []
+  },
+  "tesla-news-stock": {
+    "results": 0,
+    "sites": []
+  },
+  "savings-rates": {
+    "results": 0,
+    "sites": []
+  },
+  "eth-price": {
+    "results": 0,
+    "sites": []
+  },
+  "gold-price": {
+    "results": 0,
+    "sites": []
+  },
+  "dividend-stocks": {
+    "results": 0,
+    "sites": []
+  },
+  "credit-cards": {
+    "results": 0,
+    "sites": []
+  },
+  "gas-prices": {
+    "results": 0,
+    "sites": []
+  },
+  "coffee-open-now": {
+    "results": 0,
+    "sites": []
+  },
+  "hiking-trails": {
+    "results": 0,
+    "sites": []
+  },
+  "dog-parks": {
+    "results": 0,
+    "sites": []
+  },
+  "pharmacy-open": {
+    "results": 0,
+    "sites": []
+  },
+  "gyms": {
+    "results": 0,
+    "sites": []
+  },
+  "libraries": {
+    "results": 0,
+    "sites": []
+  },
+  "farmers-market": {
+    "results": 0,
+    "sites": []
+  },
+  "playgrounds": {
+    "results": 0,
+    "sites": []
+  },
+  "haircut": {
+    "results": 0,
+    "sites": []
+  },
+  "movies-tonight": {
+    "results": 0,
+    "sites": []
+  },
+  "new-movies": {
+    "results": 0,
+    "sites": []
+  },
+  "streaming-new": {
+    "results": 0,
+    "sites": []
+  },
+  "top-podcasts": {
+    "results": 0,
+    "sites": []
+  },
+  "book-bestsellers": {
+    "results": 0,
+    "sites": []
+  },
+  "video-games": {
+    "results": 0,
+    "sites": []
+  },
+  "movie-reviews": {
+    "results": 0,
+    "sites": []
+  },
+  "tv-tonight": {
+    "results": 0,
+    "sites": []
+  },
+  "escape-rooms": {
+    "results": 0,
+    "sites": []
+  },
+  "bowling": {
+    "results": 0,
+    "sites": []
+  },
+  "doctors-nearby": {
+    "results": 0,
+    "sites": []
+  },
+  "urgent-care": {
+    "results": 0,
+    "sites": []
+  },
+  "dentist": {
+    "results": 0,
+    "sites": []
+  },
+  "yoga-classes": {
+    "results": 0,
+    "sites": []
+  },
+  "covid-vaccine": {
+    "results": 0,
+    "sites": []
+  },
+  "calories": {
+    "results": 0,
+    "sites": []
+  },
+  "therapist": {
+    "results": 0,
+    "sites": []
+  },
+  "running-plan": {
+    "results": 0,
+    "sites": []
+  },
+  "vet-clinic": {
+    "results": 0,
+    "sites": []
+  },
+  "sleep-tips": {
+    "results": 0,
+    "sites": []
+  },
+  "online-courses": {
+    "results": 0,
+    "sites": []
+  },
+  "language-classes": {
+    "results": 0,
+    "sites": []
+  },
+  "coding-bootcamp": {
+    "results": 0,
+    "sites": []
+  },
+  "books-kids": {
+    "results": 0,
+    "sites": []
+  },
+  "book-search": {
+    "results": 0,
+    "sites": []
+  },
+  "library-ebooks": {
+    "results": 0,
+    "sites": []
+  },
+  "cooking-classes": {
+    "results": 0,
+    "sites": []
+  },
+  "music-lessons": {
+    "results": 0,
+    "sites": []
+  },
+  "college-tuition": {
+    "results": 0,
+    "sites": []
+  },
+  "wikipedia-fact": {
+    "results": 0,
+    "sites": []
+  },
+  "github-trending": {
+    "results": 0,
+    "sites": []
+  },
+  "hn-top": {
+    "results": 0,
+    "sites": []
+  },
+  "npm-package": {
+    "results": 0,
+    "sites": []
+  },
+  "stackoverflow": {
+    "results": 0,
+    "sites": []
+  },
+  "app-downloads": {
+    "results": 0,
+    "sites": []
+  },
+  "tech-conferences": {
+    "results": 0,
+    "sites": []
+  },
+  "product-hunt": {
+    "results": 0,
+    "sites": []
+  },
+  "phone-compare": {
+    "results": 0,
+    "sites": []
+  },
+  "wifi-router": {
+    "results": 0,
+    "sites": []
+  },
+  "outage-check": {
+    "results": 0,
+    "sites": []
+  },
+  "things-to-do-paris": {
+    "results": 0,
+    "sites": []
+  },
+  "tours-rome": {
+    "results": 0,
+    "sites": []
+  },
+  "museums-nyc": {
+    "results": 0,
+    "sites": []
+  },
+  "national-parks": {
+    "results": 0,
+    "sites": []
+  },
+  "train-tickets": {
+    "results": 0,
+    "sites": []
+  },
+  "bus-tickets": {
+    "results": 0,
+    "sites": []
+  },
+  "travel-advisory": {
+    "results": 0,
+    "sites": []
+  },
+  "passport": {
+    "results": 0,
+    "sites": []
+  },
+  "cruise-deals": {
+    "results": 0,
+    "sites": []
+  },
+  "ski-resorts": {
+    "results": 0,
+    "sites": []
+  }
+}

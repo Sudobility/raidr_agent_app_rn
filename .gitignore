@@ -85,3 +85,6 @@ app_store/.keys/
 
 # Generated store screenshots
 app_store/screenshots/
+
+# e2e run outputs
+scripts/e2e/results/

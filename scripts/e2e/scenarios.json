@@ -1,0 +1,2250 @@
+[
+  {
+    "id": "events-tonight",
+    "category": "events",
+    "request": "Find the events tonight",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "all"
+  },
+  {
+    "id": "tech-events-weekend",
+    "category": "events",
+    "request": "What are the good tech events around here this weekend?",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "all"
+  },
+  {
+    "id": "free-events-weekend",
+    "category": "events",
+    "request": "Free things to do this weekend",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "comedy-friday",
+    "category": "events",
+    "request": "Comedy shows this Friday night",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    }
+  },
+  {
+    "id": "food-festivals",
+    "category": "events",
+    "request": "Food festivals near me this month",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "art-exhibits",
+    "category": "events",
+    "request": "Art exhibitions opening this week",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "kids-events",
+    "category": "events",
+    "request": "Kid-friendly events on Saturday",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "networking-events",
+    "category": "events",
+    "request": "Startup networking events next week",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "comedy-melbourne",
+    "category": "events",
+    "request": "Comedy shows in Melbourne this weekend",
+    "country": "AU",
+    "timeZone": "Australia/Melbourne",
+    "location": {
+      "latitude": -37.8136,
+      "longitude": 144.9631
+    }
+  },
+  {
+    "id": "london-theatre",
+    "category": "events",
+    "request": "West End shows tonight",
+    "country": "GB",
+    "timeZone": "Europe/London",
+    "location": {
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    }
+  },
+  {
+    "id": "concert-tickets",
+    "category": "concerts",
+    "request": "Taylor Swift concert tickets",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "concerts-weekend",
+    "category": "concerts",
+    "request": "Concerts in San Francisco this weekend",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "all"
+  },
+  {
+    "id": "jazz-tonight",
+    "category": "concerts",
+    "request": "Live jazz near me tonight",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "coldplay-tickets",
+    "category": "concerts",
+    "request": "Cheapest Coldplay tickets",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    },
+    "selection": "best"
+  },
+  {
+    "id": "edm-shows",
+    "category": "concerts",
+    "request": "EDM shows in Miami next month",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 25.7617,
+      "longitude": -80.1918
+    }
+  },
+  {
+    "id": "symphony",
+    "category": "concerts",
+    "request": "Symphony concerts this season in Boston",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    }
+  },
+  {
+    "id": "indie-shows",
+    "category": "concerts",
+    "request": "Indie rock shows in Austin this week",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "broadway-tickets",
+    "category": "concerts",
+    "request": "Hamilton tickets on Broadway",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "festival-lineup",
+    "category": "concerts",
+    "request": "Music festivals in California this summer",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "opera-sydney",
+    "category": "concerts",
+    "request": "Opera at Sydney Opera House next week",
+    "country": "AU",
+    "timeZone": "Australia/Sydney",
+    "location": {
+      "latitude": -33.8688,
+      "longitude": 151.2093
+    }
+  },
+  {
+    "id": "warriors-game",
+    "category": "sports",
+    "request": "When is the next Warriors game and how much are tickets?",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "nfl-scores",
+    "category": "sports",
+    "request": "NFL scores from last Sunday",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "premier-league",
+    "category": "sports",
+    "request": "Premier League table",
+    "country": "GB",
+    "timeZone": "Europe/London",
+    "location": {
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    },
+    "selection": "single"
+  },
+  {
+    "id": "yankees-schedule",
+    "category": "sports",
+    "request": "Yankees schedule this month",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "nba-standings",
+    "category": "sports",
+    "request": "NBA standings",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    "selection": "single"
+  },
+  {
+    "id": "f1-next-race",
+    "category": "sports",
+    "request": "When is the next Formula 1 race?",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    },
+    "selection": "single"
+  },
+  {
+    "id": "soccer-tickets",
+    "category": "sports",
+    "request": "Seattle Sounders tickets next home game",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "marathon-signup",
+    "category": "sports",
+    "request": "Marathons I can sign up for this fall",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    }
+  },
+  {
+    "id": "college-football",
+    "category": "sports",
+    "request": "College football games this Saturday",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    }
+  },
+  {
+    "id": "tennis-scores",
+    "category": "sports",
+    "request": "Live tennis scores",
+    "country": "GB",
+    "timeZone": "Europe/London",
+    "location": {
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    }
+  },
+  {
+    "id": "restaurants-italian",
+    "category": "restaurants",
+    "request": "Good Italian restaurants near me",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "all"
+  },
+  {
+    "id": "sushi-delivery",
+    "category": "restaurants",
+    "request": "Sushi delivery near me",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "brunch-sunday",
+    "category": "restaurants",
+    "request": "Best brunch spots for Sunday",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    }
+  },
+  {
+    "id": "vegan-restaurants",
+    "category": "restaurants",
+    "request": "Vegan restaurants nearby",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "table-for-two",
+    "category": "restaurants",
+    "request": "Book a table for two tonight at 7pm",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "cheap-eats",
+    "category": "restaurants",
+    "request": "Cheap eats under $15 near me",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "pizza-open-now",
+    "category": "restaurants",
+    "request": "Pizza places open now",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "steakhouse-reviews",
+    "category": "restaurants",
+    "request": "Best rated steakhouses in Chicago",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    "selection": "best"
+  },
+  {
+    "id": "ramen-seattle",
+    "category": "restaurants",
+    "request": "Ramen in Seattle",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "pub-london",
+    "category": "restaurants",
+    "request": "Pubs with food near me",
+    "country": "GB",
+    "timeZone": "Europe/London",
+    "location": {
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    }
+  },
+  {
+    "id": "recipe-single",
+    "category": "recipes",
+    "request": "Pad thai recipe",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    },
+    "selection": "single"
+  },
+  {
+    "id": "chicken-dinner",
+    "category": "recipes",
+    "request": "Quick chicken dinner recipes",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "vegan-dessert",
+    "category": "recipes",
+    "request": "Easy vegan dessert recipe",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "banana-bread",
+    "category": "recipes",
+    "request": "Banana bread recipe",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    "selection": "single"
+  },
+  {
+    "id": "meal-prep",
+    "category": "recipes",
+    "request": "Healthy meal prep ideas for the week",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "gluten-free-pasta",
+    "category": "recipes",
+    "request": "Gluten-free pasta recipes",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    }
+  },
+  {
+    "id": "slow-cooker",
+    "category": "recipes",
+    "request": "Slow cooker beef stew recipe",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    },
+    "selection": "single"
+  },
+  {
+    "id": "kid-lunches",
+    "category": "recipes",
+    "request": "Lunch ideas for kids",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "cocktail-margarita",
+    "category": "recipes",
+    "request": "How to make a margarita",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 25.7617,
+      "longitude": -80.1918
+    },
+    "selection": "single"
+  },
+  {
+    "id": "sourdough",
+    "category": "recipes",
+    "request": "Sourdough bread recipe for beginners",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "single"
+  },
+  {
+    "id": "weather-weekend",
+    "category": "weather",
+    "request": "What's the weather going to be like this weekend?",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "rain-tomorrow",
+    "category": "weather",
+    "request": "Will it rain tomorrow?",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    },
+    "selection": "single"
+  },
+  {
+    "id": "weather-nyc-week",
+    "category": "weather",
+    "request": "Weather in New York this week",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "snow-denver",
+    "category": "weather",
+    "request": "Is it going to snow in Denver this week?",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    },
+    "selection": "single"
+  },
+  {
+    "id": "beach-weather",
+    "category": "weather",
+    "request": "Beach weather in Miami on Saturday",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 25.7617,
+      "longitude": -80.1918
+    },
+    "selection": "single"
+  },
+  {
+    "id": "uv-index",
+    "category": "weather",
+    "request": "UV index today",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    },
+    "selection": "single"
+  },
+  {
+    "id": "weather-london",
+    "category": "weather",
+    "request": "London weather tomorrow",
+    "country": "GB",
+    "timeZone": "Europe/London",
+    "location": {
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    },
+    "selection": "single"
+  },
+  {
+    "id": "weather-trip-chicago",
+    "category": "weather",
+    "request": "Weather in Chicago next Friday",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "single"
+  },
+  {
+    "id": "hourly-forecast",
+    "category": "weather",
+    "request": "Hourly forecast for this afternoon",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    }
+  },
+  {
+    "id": "wind-forecast",
+    "category": "weather",
+    "request": "Wind forecast for sailing this weekend",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "news-today",
+    "category": "news",
+    "request": "Top news headlines today",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "all"
+  },
+  {
+    "id": "tech-news",
+    "category": "news",
+    "request": "Latest technology news",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "business-news",
+    "category": "news",
+    "request": "Business news today",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "world-news",
+    "category": "news",
+    "request": "World news",
+    "country": "GB",
+    "timeZone": "Europe/London",
+    "location": {
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    }
+  },
+  {
+    "id": "science-news",
+    "category": "news",
+    "request": "Latest science news",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    }
+  },
+  {
+    "id": "health-news",
+    "category": "news",
+    "request": "Health news this week",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    }
+  },
+  {
+    "id": "election-news",
+    "category": "news",
+    "request": "Latest election news",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "ai-news",
+    "category": "news",
+    "request": "Latest news about AI",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "local-news",
+    "category": "news",
+    "request": "Local news in Austin",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "sports-news",
+    "category": "news",
+    "request": "Sports news today",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    }
+  },
+  {
+    "id": "airpods-price",
+    "category": "shopping",
+    "request": "Best price on AirPods Pro 2",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "best"
+  },
+  {
+    "id": "tv-deals",
+    "category": "shopping",
+    "request": "Best 65 inch TV deals",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    },
+    "selection": "best"
+  },
+  {
+    "id": "running-shoes",
+    "category": "shopping",
+    "request": "Running shoes under $100",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "laptop-students",
+    "category": "shopping",
+    "request": "Best laptops for students",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    }
+  },
+  {
+    "id": "coffee-maker",
+    "category": "shopping",
+    "request": "Cheapest espresso machine with good reviews",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    "selection": "best"
+  },
+  {
+    "id": "standing-desk",
+    "category": "shopping",
+    "request": "Standing desk under $300",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "iphone-case",
+    "category": "shopping",
+    "request": "iPhone 16 cases",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "grocery-milk",
+    "category": "shopping",
+    "request": "Price of milk at stores near me",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "used-furniture",
+    "category": "shopping",
+    "request": "Used couch for sale near me",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "gift-ideas",
+    "category": "shopping",
+    "request": "Gift ideas for a 10 year old",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    }
+  },
+  {
+    "id": "flight-best",
+    "category": "flights",
+    "request": "Cheapest flight from San Francisco to New York next Friday",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "best"
+  },
+  {
+    "id": "flight-london",
+    "category": "flights",
+    "request": "Flights from New York to London in December",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "flight-weekend-vegas",
+    "category": "flights",
+    "request": "Weekend trip flights to Las Vegas",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "flight-status",
+    "category": "flights",
+    "request": "Is United flight 1 on time?",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "single"
+  },
+  {
+    "id": "flight-chicago-denver",
+    "category": "flights",
+    "request": "One-way flight Chicago to Denver tomorrow",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    }
+  },
+  {
+    "id": "flight-tokyo",
+    "category": "flights",
+    "request": "Flights to Tokyo in spring",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "flight-cheap-anywhere",
+    "category": "flights",
+    "request": "Cheapest places to fly this month",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    }
+  },
+  {
+    "id": "flight-miami-nyc",
+    "category": "flights",
+    "request": "Nonstop flights Miami to New York",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 25.7617,
+      "longitude": -80.1918
+    }
+  },
+  {
+    "id": "flight-sydney-melbourne",
+    "category": "flights",
+    "request": "Flights Sydney to Melbourne Friday",
+    "country": "AU",
+    "timeZone": "Australia/Sydney",
+    "location": {
+      "latitude": -33.8688,
+      "longitude": 151.2093
+    }
+  },
+  {
+    "id": "flight-toronto-vancouver",
+    "category": "flights",
+    "request": "Flights Toronto to Vancouver next week",
+    "country": "CA",
+    "timeZone": "America/Toronto",
+    "location": {
+      "latitude": 43.6532,
+      "longitude": -79.3832
+    }
+  },
+  {
+    "id": "hotel-chicago",
+    "category": "hotels",
+    "request": "Hotels in Chicago next weekend under $200 a night",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "hotel-nyc-cheap",
+    "category": "hotels",
+    "request": "Cheap hotels in Manhattan this Friday",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "hotel-pet-friendly",
+    "category": "hotels",
+    "request": "Pet friendly hotels in Austin",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "hotel-near-airport",
+    "category": "hotels",
+    "request": "Hotels near LAX tonight",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "vacation-rental",
+    "category": "hotels",
+    "request": "Vacation rentals in Lake Tahoe for 4 people",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "hotel-london",
+    "category": "hotels",
+    "request": "Hotels in London for 3 nights next month",
+    "country": "GB",
+    "timeZone": "Europe/London",
+    "location": {
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    }
+  },
+  {
+    "id": "hostel",
+    "category": "hotels",
+    "request": "Hostels in Barcelona",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "resort-miami",
+    "category": "hotels",
+    "request": "Beach resorts in Miami",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 25.7617,
+      "longitude": -80.1918
+    }
+  },
+  {
+    "id": "hotel-sydney",
+    "category": "hotels",
+    "request": "Hotels in Sydney CBD",
+    "country": "AU",
+    "timeZone": "Australia/Sydney",
+    "location": {
+      "latitude": -33.8688,
+      "longitude": 151.2093
+    }
+  },
+  {
+    "id": "cabin-rental",
+    "category": "hotels",
+    "request": "Cabin rentals near Denver this weekend",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    }
+  },
+  {
+    "id": "remote-jobs",
+    "category": "jobs",
+    "request": "Remote software engineer jobs",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "all"
+  },
+  {
+    "id": "nurse-jobs",
+    "category": "jobs",
+    "request": "Nursing jobs in Chicago",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    }
+  },
+  {
+    "id": "part-time-jobs",
+    "category": "jobs",
+    "request": "Part-time jobs near me",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "data-scientist-jobs",
+    "category": "jobs",
+    "request": "Data scientist jobs in New York",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "designer-jobs",
+    "category": "jobs",
+    "request": "Remote UX designer jobs",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "internships",
+    "category": "jobs",
+    "request": "Software engineering internships",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "teacher-jobs",
+    "category": "jobs",
+    "request": "Teaching jobs in Boston",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    }
+  },
+  {
+    "id": "marketing-jobs",
+    "category": "jobs",
+    "request": "Marketing manager jobs",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    }
+  },
+  {
+    "id": "jobs-london",
+    "category": "jobs",
+    "request": "Product manager jobs in London",
+    "country": "GB",
+    "timeZone": "Europe/London",
+    "location": {
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    }
+  },
+  {
+    "id": "driver-jobs",
+    "category": "jobs",
+    "request": "Delivery driver jobs near me",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 25.7617,
+      "longitude": -80.1918
+    }
+  },
+  {
+    "id": "apartments-all",
+    "category": "housing",
+    "request": "2 bedroom apartments for rent in Austin under $2500",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    },
+    "selection": "all"
+  },
+  {
+    "id": "studio-sf",
+    "category": "housing",
+    "request": "Studio apartments for rent in San Francisco",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "homes-for-sale",
+    "category": "housing",
+    "request": "Homes for sale in Denver under $600k",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    }
+  },
+  {
+    "id": "roommates",
+    "category": "housing",
+    "request": "Rooms for rent near me",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "condos-miami",
+    "category": "housing",
+    "request": "Condos for sale in Miami Beach",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 25.7617,
+      "longitude": -80.1918
+    }
+  },
+  {
+    "id": "house-value",
+    "category": "housing",
+    "request": "What's my house worth in Seattle?",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "mortgage-rates",
+    "category": "housing",
+    "request": "Current mortgage rates",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    "selection": "single"
+  },
+  {
+    "id": "rent-chicago",
+    "category": "housing",
+    "request": "1 bedroom apartments in Chicago Loop",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    }
+  },
+  {
+    "id": "flat-london",
+    "category": "housing",
+    "request": "Flats to rent in London",
+    "country": "GB",
+    "timeZone": "Europe/London",
+    "location": {
+      "latitude": 51.5074,
+      "longitude": -0.1278
+    }
+  },
+  {
+    "id": "rentals-toronto",
+    "category": "housing",
+    "request": "Apartments for rent in Toronto",
+    "country": "CA",
+    "timeZone": "America/Toronto",
+    "location": {
+      "latitude": 43.6532,
+      "longitude": -79.3832
+    }
+  },
+  {
+    "id": "used-camry",
+    "category": "cars",
+    "request": "Used Toyota Camry under $15,000 near me",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "all"
+  },
+  {
+    "id": "ev-used",
+    "category": "cars",
+    "request": "Used Tesla Model 3 near me",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "car-rental",
+    "category": "cars",
+    "request": "Car rental at SFO this weekend",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "truck-sale",
+    "category": "cars",
+    "request": "Used pickup trucks for sale",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "car-price-check",
+    "category": "cars",
+    "request": "How much is a 2018 Honda Civic worth?",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    "selection": "single"
+  },
+  {
+    "id": "motorcycle",
+    "category": "cars",
+    "request": "Used motorcycles for sale",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    }
+  },
+  {
+    "id": "ev-charging",
+    "category": "cars",
+    "request": "EV charging stations near me",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "car-lease",
+    "category": "cars",
+    "request": "Best car lease deals",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "parking",
+    "category": "cars",
+    "request": "Parking near Madison Square Garden tonight",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "car-wash",
+    "category": "cars",
+    "request": "Car wash near me",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 25.7617,
+      "longitude": -80.1918
+    }
+  },
+  {
+    "id": "apple-stock",
+    "category": "finance",
+    "request": "What's Apple's stock price right now?",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    },
+    "selection": "single"
+  },
+  {
+    "id": "bitcoin-price",
+    "category": "finance",
+    "request": "Bitcoin price",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "single"
+  },
+  {
+    "id": "sp500",
+    "category": "finance",
+    "request": "How is the S&P 500 doing today?",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    },
+    "selection": "single"
+  },
+  {
+    "id": "exchange-rate",
+    "category": "finance",
+    "request": "USD to EUR exchange rate",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    },
+    "selection": "single"
+  },
+  {
+    "id": "tesla-news-stock",
+    "category": "finance",
+    "request": "Tesla stock news",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "savings-rates",
+    "category": "finance",
+    "request": "Best savings account interest rates",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    "selection": "best"
+  },
+  {
+    "id": "eth-price",
+    "category": "finance",
+    "request": "Ethereum price today",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    },
+    "selection": "single"
+  },
+  {
+    "id": "gold-price",
+    "category": "finance",
+    "request": "Price of gold today",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    },
+    "selection": "single"
+  },
+  {
+    "id": "dividend-stocks",
+    "category": "finance",
+    "request": "High dividend stocks",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "credit-cards",
+    "category": "finance",
+    "request": "Best travel credit cards",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "best"
+  },
+  {
+    "id": "gas-prices",
+    "category": "local",
+    "request": "Cheapest gas near me",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "best"
+  },
+  {
+    "id": "coffee-open-now",
+    "category": "local",
+    "request": "Coffee shops open now near me",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "hiking-trails",
+    "category": "local",
+    "request": "Easy hiking trails near me",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "dog-parks",
+    "category": "local",
+    "request": "Dog parks near me",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "pharmacy-open",
+    "category": "local",
+    "request": "Pharmacy open now near me",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    }
+  },
+  {
+    "id": "gyms",
+    "category": "local",
+    "request": "Gyms near me with day passes",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "libraries",
+    "category": "local",
+    "request": "Public library hours near me",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    }
+  },
+  {
+    "id": "farmers-market",
+    "category": "local",
+    "request": "Farmers markets this weekend",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "playgrounds",
+    "category": "local",
+    "request": "Playgrounds near me",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    }
+  },
+  {
+    "id": "haircut",
+    "category": "local",
+    "request": "Barbershops near me open Sunday",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "movies-tonight",
+    "category": "entertainment",
+    "request": "What movies are playing near me tonight?",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "new-movies",
+    "category": "entertainment",
+    "request": "New movies out this week",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "streaming-new",
+    "category": "entertainment",
+    "request": "New shows on Netflix this week",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "top-podcasts",
+    "category": "entertainment",
+    "request": "Top podcasts right now",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "book-bestsellers",
+    "category": "entertainment",
+    "request": "New York Times bestsellers",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "video-games",
+    "category": "entertainment",
+    "request": "New video game releases this month",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "movie-reviews",
+    "category": "entertainment",
+    "request": "Reviews of the latest Marvel movie",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "tv-tonight",
+    "category": "entertainment",
+    "request": "What's on TV tonight",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    }
+  },
+  {
+    "id": "escape-rooms",
+    "category": "entertainment",
+    "request": "Escape rooms near me",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "bowling",
+    "category": "entertainment",
+    "request": "Bowling alleys near me",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    }
+  },
+  {
+    "id": "doctors-nearby",
+    "category": "health",
+    "request": "Primary care doctors near me accepting new patients",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "urgent-care",
+    "category": "health",
+    "request": "Urgent care open now",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "dentist",
+    "category": "health",
+    "request": "Dentists near me",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    }
+  },
+  {
+    "id": "yoga-classes",
+    "category": "health",
+    "request": "Yoga classes this week",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "covid-vaccine",
+    "category": "health",
+    "request": "Where can I get a flu shot near me?",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "calories",
+    "category": "health",
+    "request": "How many calories are in an avocado?",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    },
+    "selection": "single"
+  },
+  {
+    "id": "therapist",
+    "category": "health",
+    "request": "Therapists near me",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "running-plan",
+    "category": "health",
+    "request": "5K training plan for beginners",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    }
+  },
+  {
+    "id": "vet-clinic",
+    "category": "health",
+    "request": "Vet clinics open on weekends",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 25.7617,
+      "longitude": -80.1918
+    }
+  },
+  {
+    "id": "sleep-tips",
+    "category": "health",
+    "request": "Tips to sleep better",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "online-courses",
+    "category": "learning",
+    "request": "Free online Python courses",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "language-classes",
+    "category": "learning",
+    "request": "Spanish classes near me",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 25.7617,
+      "longitude": -80.1918
+    }
+  },
+  {
+    "id": "coding-bootcamp",
+    "category": "learning",
+    "request": "Coding bootcamps in New York",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "books-kids",
+    "category": "learning",
+    "request": "Best books for a 7 year old",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    }
+  },
+  {
+    "id": "book-search",
+    "category": "learning",
+    "request": "Books by Brandon Sanderson",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "library-ebooks",
+    "category": "learning",
+    "request": "Free ebooks to read",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    }
+  },
+  {
+    "id": "cooking-classes",
+    "category": "learning",
+    "request": "Cooking classes this weekend",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "music-lessons",
+    "category": "learning",
+    "request": "Guitar lessons near me",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 30.2672,
+      "longitude": -97.7431
+    }
+  },
+  {
+    "id": "college-tuition",
+    "category": "learning",
+    "request": "Tuition at UC Berkeley",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    },
+    "selection": "single"
+  },
+  {
+    "id": "wikipedia-fact",
+    "category": "learning",
+    "request": "Who invented the telephone?",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    },
+    "selection": "single"
+  },
+  {
+    "id": "github-trending",
+    "category": "tech",
+    "request": "Trending GitHub repositories today",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "hn-top",
+    "category": "tech",
+    "request": "Top stories on Hacker News",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "npm-package",
+    "category": "tech",
+    "request": "Latest version of the react package",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "selection": "single"
+  },
+  {
+    "id": "stackoverflow",
+    "category": "tech",
+    "request": "How to center a div in CSS",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "app-downloads",
+    "category": "tech",
+    "request": "Best note-taking apps for iPhone",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "tech-conferences",
+    "category": "tech",
+    "request": "Developer conferences this year",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 47.6062,
+      "longitude": -122.3321
+    }
+  },
+  {
+    "id": "product-hunt",
+    "category": "tech",
+    "request": "Top products launched today",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "phone-compare",
+    "category": "tech",
+    "request": "Compare iPhone 16 and Pixel 9",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "wifi-router",
+    "category": "tech",
+    "request": "Best wifi routers",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    "selection": "best"
+  },
+  {
+    "id": "outage-check",
+    "category": "tech",
+    "request": "Is Gmail down right now?",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 42.3601,
+      "longitude": -71.0589
+    },
+    "selection": "single"
+  },
+  {
+    "id": "things-to-do-paris",
+    "category": "travel",
+    "request": "Things to do in Paris",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "tours-rome",
+    "category": "travel",
+    "request": "Guided tours in Rome",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "museums-nyc",
+    "category": "travel",
+    "request": "Museums open today in New York",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "national-parks",
+    "category": "travel",
+    "request": "National parks near San Francisco",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    }
+  },
+  {
+    "id": "train-tickets",
+    "category": "travel",
+    "request": "Train tickets from New York to Boston tomorrow",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  {
+    "id": "bus-tickets",
+    "category": "travel",
+    "request": "Bus tickets Los Angeles to Las Vegas",
+    "country": "US",
+    "timeZone": "America/Los_Angeles",
+    "location": {
+      "latitude": 34.0522,
+      "longitude": -118.2437
+    }
+  },
+  {
+    "id": "travel-advisory",
+    "category": "travel",
+    "request": "Travel advisories for Mexico",
+    "country": "US",
+    "timeZone": "America/Chicago",
+    "location": {
+      "latitude": 41.8781,
+      "longitude": -87.6298
+    },
+    "selection": "single"
+  },
+  {
+    "id": "passport",
+    "category": "travel",
+    "request": "How long does it take to renew a US passport?",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    },
+    "selection": "single"
+  },
+  {
+    "id": "cruise-deals",
+    "category": "travel",
+    "request": "Cruise deals from Miami",
+    "country": "US",
+    "timeZone": "America/New_York",
+    "location": {
+      "latitude": 25.7617,
+      "longitude": -80.1918
+    }
+  },
+  {
+    "id": "ski-resorts",
+    "category": "travel",
+    "request": "Ski resorts near Denver opening dates",
+    "country": "US",
+    "timeZone": "America/Denver",
+    "location": {
+      "latitude": 39.7392,
+      "longitude": -104.9903
+    }
+  }
+]
