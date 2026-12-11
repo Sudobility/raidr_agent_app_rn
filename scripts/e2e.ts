@@ -784,7 +784,14 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     // recall arm + ranking signal, so category-right hosts surface however the
     // request is phrased (as the app does from its /intent call).
     ...(intent.labels.length > 0 ? { labels: intent.labels } : {}),
-    ...(has("country-filter") ? { country: s.country } : {}),
+    // Sent by default, exactly as the app does (AskScreen passes the device
+    // country to every `/route` call): raidr_api maps it to `region` and the
+    // agent's `/route` also runs the `/intent` service-area filter, so sites
+    // that cannot serve the user's country are dropped instead of being run and
+    // returning 0 (a US recipe routed to a Swedish grocer, "warriors game" to a
+    // Vietnamese ticket site). `--no-country` turns it off (A/B); gating it
+    // behind a flag made the suite route far more foreign junk than the app.
+    ...(has("no-country") || !s.country ? {} : { country: s.country }),
     // The request's language, always sent: raidr_api treats it as a SOFT,
     // language-flexible-aware signal (a global English site, or one with a lang
     // param, is never penalised), so unlike the hard country filter it targets
@@ -799,14 +806,20 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     // handful of weak/foreign `/intent` names (flashscore, ticketbox.vn) cannot
     // crowd out a site that already works. `--no-known` turns it off (A/B);
     // `--known-cap=N` tunes how many are sent (default 3).
-    ...(intentHosts.length > 0 && !has("no-known")
-      ? {
-          knownHosts: intentHosts.slice(
-            0,
-            flag("known-cap") ? Number(flag("known-cap")) : 3
-          ),
-        }
-      : {}),
+    // `--known-hosts=a.com,b.com` overrides the /intent-derived set (diagnostic:
+    // test whether raidr_api can force-recall specific canonical providers).
+    ...(() => {
+      if (has("no-known")) return {};
+      const override = flag("known-hosts")
+        ?.split(",")
+        .map(h => h.trim())
+        .filter(Boolean);
+      if (override?.length) return { knownHosts: override };
+      const cap = flag("known-cap") ? Number(flag("known-cap")) : 3;
+      return intentHosts.length > 0
+        ? { knownHosts: intentHosts.slice(0, cap) }
+        : {};
+    })(),
   });
   if (
     !check(!!routeRes.data, `POST /route (${routeRes.ms} ms)`, routeRes.error)
