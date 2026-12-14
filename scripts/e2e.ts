@@ -755,6 +755,9 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   console.log(
     `    when=${JSON.stringify(intent.when)} where=${JSON.stringify(intent.where)} who=${JSON.stringify(intent.who)}`
   );
+  // Which providers the model named: without this a canonical site missing
+  // from the routed list cannot be told apart from one the model never named.
+  console.log(`    intent hosts: ${intentHosts.join(", ") || "(none)"}`);
   check(intent.labels.length > 0, "intent has labels");
   check(
     sameLanguage(intent.language, LANG.tag),
@@ -870,6 +873,15 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     request: s.request,
     intent,
     sites: picked,
+    // The rest of the routed candidates, for when most of `picked` cannot
+    // serve the request (the app sends the same).
+    ...(chosen?.length
+      ? {}
+      : {
+          alternates: candidates
+            .slice(MAX_RUN_SITES, MAX_RUN_SITES + 24)
+            .map(c => c.apiHost),
+        }),
     ...(location ? { location } : {}),
   });
   if (
@@ -1078,9 +1090,15 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
 }
 
 const token = await idToken();
-const health = await fetch(`${API.replace(/\/api\/v1$/, "")}/health`)
-  .then(r => r.ok)
-  .catch(() => false);
+// The API may be restarting (a deploy between scenarios): give it a minute
+// before calling the whole scenario unreachable.
+let health = false;
+for (let attempt = 0; attempt < 30 && !health; attempt++) {
+  if (attempt > 0) await new Promise(resolve => setTimeout(resolve, 2_000));
+  health = await fetch(`${API.replace(/\/api\/v1$/, "")}/health`)
+    .then(r => r.ok)
+    .catch(() => false);
+}
 if (!health) {
   console.error(`API not reachable at ${API}`);
   process.exit(1);

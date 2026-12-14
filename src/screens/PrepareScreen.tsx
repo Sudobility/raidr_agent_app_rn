@@ -113,6 +113,16 @@ export default function PrepareScreen({ navigation }: PrepareScreenProps) {
       candidates,
       useSelectionStore.getState().selected
     ).map(s => s.apiHost);
+    // Candidates ranked after the last chosen one: the server falls back to
+    // them when most of the chosen sites cannot serve the request. A site the
+    // user passed over (ranked before the last chosen one) is never offered.
+    const lastChosen = Math.max(
+      -1,
+      ...sites.map(host => candidates.findIndex(c => c.apiHost === host))
+    );
+    const alternates = candidates
+      .slice(lastChosen + 1, lastChosen + 25)
+      .map(c => c.apiHost);
     setLoading(true);
     setError(null);
     setPlan(null);
@@ -120,6 +130,7 @@ export default function PrepareScreen({ navigation }: PrepareScreenProps) {
       request,
       intent,
       sites,
+      ...(alternates.length > 0 ? { alternates } : {}),
       ...(location ? { location } : {}),
     })
       .then((response: PrepareResponse) => {
