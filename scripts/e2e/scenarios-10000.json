@@ -1310,7 +1310,7 @@
  {
   "id": "tech-02.sv-se-stockh",
   "category": "tech",
-  "request": "Bästa laptop för programmering under 1000",
+  "request": "Bästa laptop för programmering under 10 000 kr",
   "country": "SE",
   "timeZone": "Europe/Stockholm",
   "location": {
@@ -1322,7 +1322,7 @@
  {
   "id": "tech-02.ja-jp-tokyo",
   "category": "tech",
-  "request": "1000以下のプログラミング向けおすすめノートPC",
+  "request": "15万円以下のプログラミング向けおすすめノートPC",
   "country": "JP",
   "timeZone": "Asia/Tokyo",
   "location": {
@@ -2366,7 +2366,7 @@
  {
   "id": "sports-11.vi-vn-hochim",
   "category": "sports",
-  "request": "Giày chạy bộ tốt nhất cho người mới bắt đầu dưới 100",
+  "request": "Giày chạy bộ tốt nhất cho người mới bắt đầu dưới 2,5 triệu đồng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -2378,7 +2378,7 @@
  {
   "id": "sports-11.uk-ua-kyiv",
   "category": "sports",
-  "request": "Найкращі кросівки для бігу для початківців до 100",
+  "request": "Найкращі кросівки для бігу для початківців до 4 000 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -2390,7 +2390,7 @@
  {
   "id": "sports-11.ru-kz-almaty",
   "category": "sports",
-  "request": "Лучшие кроссовки для бега для начинающих до 100",
+  "request": "Лучшие кроссовки для бега для начинающих до 50 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -20558,7 +20558,7 @@
  {
   "id": "pet_care-13.zh-hant-tw-taipei",
   "category": "pet_care",
-  "request": "30 元以內適合大型犬的最佳胸背帶",
+  "request": "新台幣 1,200 元以內適合大型犬的最佳胸背帶",
   "country": "TW",
   "timeZone": "Asia/Taipei",
   "location": {
@@ -20570,7 +20570,7 @@
  {
   "id": "pet_care-13.zh-sg-singap",
   "category": "pet_care",
-  "request": "30 以下适合大型犬的最佳狗胸背带",
+  "request": "适合大型犬的胸背带，预算不超过50新元",
   "country": "SG",
   "timeZone": "Asia/Singapore",
   "location": {
@@ -20582,7 +20582,7 @@
  {
   "id": "pet_care-13.th-th-bangko",
   "category": "pet_care",
-  "request": "สายรัดอกสุนัขใหญ่ที่ดีที่สุดไม่เกิน 30",
+  "request": "สายรัดอกสุนัขใหญ่ที่ดีที่สุดไม่เกิน 1,200 บาท",
   "country": "TH",
   "timeZone": "Asia/Bangkok",
   "location": {

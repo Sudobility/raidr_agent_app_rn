@@ -33,7 +33,7 @@
         "@sudobility/raidr_agent_lib": "^0.0.45",
         "@sudobility/raidr_agent_types": "^0.0.37",
         "@sudobility/raidr_types": "^0.1.34",
-        "@sudobility/shapeshyft_engine": "^1.0.22",
+        "@sudobility/shapeshyft_engine": "^1.0.23",
         "@sudobility/signic_sdk": "^0.1.15",
         "@sudobility/types": "^1.11.2",
         "@tanstack/react-query": "~5.104.5",
@@ -777,7 +777,7 @@
 
     "@sudobility/raidr_types": ["@sudobility/raidr_types@0.1.34", "https://npm.pkg.github.com/download/@sudobility/raidr_types/0.1.34/14a8ba70b4a15a16c22ea52fe1b035ba989e6310", { "peerDependencies": { "@sudobility/types": "^1.11.2", "zod": "^4.0.0" } }, "sha512-mej6QGWj5dApH4PuceMx+pOJbCqc4kYFek30D8DmtDSqcvSsPip8BdIKMz4zDLl3TII7HaTO9UTWJS7F8S4gSA=="],
 
-    "@sudobility/shapeshyft_engine": ["@sudobility/shapeshyft_engine@1.0.22", "https://npm.pkg.github.com/download/@sudobility/shapeshyft_engine/1.0.22/b6092422bcc817db51a8c36758c97f4b6d01fca9", { "dependencies": { "@sudobility/types": "^1.11.2" }, "peerDependencies": { "@anthropic-ai/sdk": "^0.39.0", "@google/generative-ai": "^0.21.0", "groq-sdk": "^0.37.0", "openai": "^4.77.0", "sharp": "^0.35.4" } }, "sha512-2m1ERV7v1jtiu2wj6Lm0fVCtyF2frplfsyFIRK2yU3iRd2eu7NK4vFB6hRPN/ECIyexGjdVLbE5Om+XOEndkgg=="],
+    "@sudobility/shapeshyft_engine": ["@sudobility/shapeshyft_engine@1.0.23", "https://npm.pkg.github.com/download/@sudobility/shapeshyft_engine/1.0.23/3517370872e22dbf17bfe9b567d5aaaf72223469", { "dependencies": { "@sudobility/types": "^1.11.2" }, "peerDependencies": { "@anthropic-ai/sdk": "^0.39.0", "@google/generative-ai": "^0.21.0", "groq-sdk": "^0.37.0", "openai": "^4.77.0", "sharp": "^0.35.4" } }, "sha512-poqPWHZmaTGhry9qVQQ2TaBUPY/iFQtxdoTUgA6qAdP97Rqo+AYYSQQBa29N/9mpHIiidlIs6QZKMgo+ECrbkQ=="],
 
     "@sudobility/signic_sdk": ["@sudobility/signic_sdk@0.1.15", "https://npm.pkg.github.com/download/@sudobility/signic_sdk/0.1.15/24855ff6c2c5e11929e0c559f3bc07a1834714ca", {}, "sha512-to4/6JyEBokgvHL+MfhEnf+at0zUSJMZ+3W/BZbF0swGos/oi+Wjjnjy6Ew/FD2ibocMT+Z8rds5OHVc5Tp9yA=="],
 
