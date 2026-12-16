@@ -41,6 +41,7 @@ import type {
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { getEnv } from './lib/env-helper';
+import { openPlanFixture } from './lib/e2e-plan-fixture';
 
 interface Scenario {
   id: string;
@@ -78,6 +79,27 @@ const API =
 const only = flag('only');
 /** Exactly this scenario id (the suite runs one per process). */
 const exactId = flag('id');
+const through = flag('through');
+if (
+  through !== undefined &&
+  (!exactId ||
+    flag('request') !== undefined ||
+    !['intent', 'route', 'prepare'].includes(through))
+) {
+  console.error('--through=intent|route|prepare requires an exact --id.');
+  process.exit(2);
+}
+const fixtureFile = flag('reuse-plan');
+if (
+  fixtureFile !== undefined &&
+  (!fixtureFile || (through !== 'route' && through !== 'prepare'))
+) {
+  console.error(
+    '--reuse-plan needs a file and --through=route or --through=prepare.'
+  );
+  process.exit(2);
+}
+let planFixture: ReturnType<typeof openPlanFixture> | undefined;
 /** Write this scenario's outcome as JSON here (one scenario per run). */
 const reportFile = flag('report');
 /** Run the request in this language (`scripts/e2e/translations/<lang>.json`); en when absent. */
@@ -424,6 +446,8 @@ interface ScenarioRecord {
   /** Human reason for {@link stage}, e.g. "no candidates routed" or
    * "sites ran but returned 0 items (calls 200×1, 400×4)". */
   stageDetail: string;
+  /** A diagnostic that exercises only the requested prefix of the E2E flow. */
+  through?: string;
   infrastructure?: string;
   ms: number;
 }
@@ -563,7 +587,7 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 /** A provider-balance/quota error is not transient: retrying wastes calls. */
 const isFatalLlmError = (text: string) =>
-  /insufficient balance|insufficient_quota|payment required|\bHTTP\s+402\b/i.test(
+  /insufficient balance|insufficient_quota|payment required|^claude [\w-]+ exited \d+: you(?:['’]ve| have) hit your (?:usage )?limit\b|\bHTTP\s+402\b/i.test(
     text
   );
 
@@ -576,6 +600,13 @@ async function call<T>(
 ): Promise<{ status: number; data?: T; error?: string; ms: number }> {
   const started = Date.now();
   const planning = path === '/intent' || path === '/route';
+  const upstreamFixture =
+    planning && path !== '/' + through ? planFixture : undefined;
+  const captured = upstreamFixture?.read(path, body);
+  if (captured !== undefined) {
+    console.log(`    replaying captured ${path}`);
+    return { status: 200, ms: 0, data: captured as T };
+  }
   let res: Response;
   try {
     res = await fetch(`${API}${path}`, {
@@ -601,12 +632,15 @@ async function call<T>(
     data?: T;
     error?: string;
   };
-  if (json.success)
+  if (json.success) {
+    if (json.data !== undefined)
+      upstreamFixture?.capture(path, body, json.data);
     return {
       status: res.status,
       ms: Date.now() - started,
       data: json.data as T,
     };
+  }
   const error = json.error ?? `HTTP ${res.status}`;
   // Only explicit upstream signals identify an outage. A generic 500 could
   // be a product bug, even if it took as long as a typical upstream timeout.
@@ -624,7 +658,8 @@ async function call<T>(
   }
   const transient =
     !fatal && (Boolean(outage) || res.status === 429 || res.status >= 500);
-  if (transient && attempt < (outage ? 2 : 3)) {
+  const attempts = outage ? (has('batch-retry') ? 1 : 2) : 3;
+  if (transient && attempt < attempts) {
     console.log(
       `    retrying ${method} ${path} after ${outage ?? `HTTP ${res.status}`}`
     );
@@ -737,6 +772,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   );
   record = {
     id: s.id,
+    ...(through ? { through } : {}),
     ...(s.category ? { category: s.category } : {}),
     lang,
     request: s.request,
@@ -764,7 +800,12 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   // and `/route` picks the servers/tools. The app discards `/intent`'s own
   // candidates and feeds the Sites screen from `/route`
   // (`routedServersToCandidates` in agentFlow.ts), so the harness does the same.
-  const now = new Date().toISOString();
+  if (fixtureFile)
+    planFixture = openPlanFixture(
+      fixtureFile,
+      JSON.stringify([API, s, lang, through])
+    );
+  const now = planFixture?.now ?? new Date().toISOString();
   const intentRes = await call<IntentResponse>(token, 'POST', '/intent', {
     request: s.request,
     country: s.country,
@@ -813,6 +854,10 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
       `selection is ${s.selection}`,
       intent.selection
     );
+
+  if (through && rec.failedChecks.length) return;
+  planFixture?.commit();
+  if (through === 'intent') return;
 
   // Candidates come from `/route`, mapped like `routedServersToCandidates`.
   // Experiment toggles (both OFF by default, so a plain run mirrors the app):
@@ -900,6 +945,9 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
       `    • ${c.apiHost} — ${(c as CandidateSite & { reason?: string }).reason ?? ''}`
     );
 
+  planFixture?.commit();
+  if (through === 'route') return;
+
   // 2. Pick sites like the Sites screen: one for `single`, else up to three.
   // As the app does: every candidate on, up to the run's cap; or --sites.
   const chosen = flag('sites')
@@ -975,6 +1023,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   );
   rec.ran = runnable.map(p => p.apiHost);
   if (!check(runnable.length > 0, 'a site can run without signing in')) return;
+  if (through === 'prepare') return;
 
   // 4. Run.
   const inputs = answers(prepared, s);
@@ -1186,7 +1235,13 @@ for (const s of scenarios) {
   }
   if (record) {
     record.ms = Date.now() - started;
-    const b = brokeAt(record);
+    const b =
+      through && !record.infrastructure
+        ? {
+            stage: 'partial',
+            detail: `through ${through}: ${record.failedChecks.length ? record.failedChecks.join(', ') : 'checks passed'}`,
+          }
+        : brokeAt(record);
     if (record.infrastructure) infrastructureFailure = true;
     record.stage = b.stage;
     record.stageDetail = b.detail;

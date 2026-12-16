@@ -13,7 +13,12 @@ beforeEach(() => {
   data = path.join(root, 'scripts/e2e');
   fs.mkdirSync(path.join(data, 'translations'), { recursive: true });
   fs.mkdirSync(path.join(root, 'scripts/lib'), { recursive: true });
-  for (const file of ['e2e.ts', 'e2e-suite.ts', 'lib/env-helper.ts']) {
+  for (const file of [
+    'e2e.ts',
+    'e2e-suite.ts',
+    'lib/env-helper.ts',
+    'lib/e2e-plan-fixture.ts',
+  ]) {
     fs.copyFileSync(path.join(scripts, file), path.join(root, 'scripts', file));
   }
   fs.symlinkSync(
@@ -74,10 +79,80 @@ function suite(...args) {
   return { status: processResult.status, summary, out };
 }
 
+it('runs only the selected stage and reuses matching upstream inputs on a repeated fix check', () => {
+  const trace = path.join(root, 'trace');
+  const report = path.join(root, 'report.json');
+  const capture = path.join(root, 'plan.json');
+  const handler = `
+    const fs = require('node:fs');
+    fs.appendFileSync(${JSON.stringify(trace)}, path + '\\n');
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['events'], language: 'en'}});
+    if (path.endsWith('/route')) return ok({servers: [{apiHost: 'example.test', tools: []}]});
+    if (path.endsWith('/prepare')) return ok({sites: [{apiHost: 'example.test', tools: ['events']}],
+      form: fs.existsSync('broken') ? [{name: 'place', type: 'string', required: true}] : []});
+  `;
+  fixtures([{ id: 'events', request: 'Events near me' }], handler);
+  const probe = [
+    '--id=events',
+    '--through=prepare',
+    '--reuse-plan=' + capture,
+    '--report=' + report,
+  ];
+  const paths = () =>
+    fs
+      .readFileSync(trace, 'utf8')
+      .trim()
+      .split('\n')
+      .map(p => p.split('/').pop());
+  expect(run('e2e.ts', ...probe).status).toBe(0);
+  expect(paths()).toEqual(['intent', 'route', 'prepare']);
+  expect(JSON.parse(fs.readFileSync(report))).toMatchObject({
+    stage: 'partial',
+    through: 'prepare',
+  });
+  fs.writeFileSync(path.join(root, 'broken'), '');
+  fs.writeFileSync(trace, '');
+  expect(run('e2e.ts', ...probe).status).toBe(1);
+  expect(paths()).toEqual(['prepare']);
+  fixtures([{ id: 'events', request: 'Events tomorrow' }], handler);
+  fs.writeFileSync(trace, '');
+  expect(run('e2e.ts', ...probe).status).toBe(1);
+  expect(paths()).toEqual(['intent', 'route', 'prepare']);
+  const aged = JSON.parse(fs.readFileSync(capture, 'utf8'));
+  aged.now = new Date(Date.now() - 11 * 60_000).toISOString();
+  fs.writeFileSync(capture, JSON.stringify(aged));
+  fs.writeFileSync(trace, '');
+  expect(run('e2e.ts', ...probe).status).toBe(1);
+  expect(paths()).toEqual(['intent', 'route', 'prepare']);
+  for (const [stage, expected] of [
+    ['intent', ['intent']],
+    ['route', ['intent', 'route']],
+  ]) {
+    fs.writeFileSync(trace, '');
+    expect(run('e2e.ts', '--id=events', '--through=' + stage).status).toBe(0);
+    expect(paths()).toEqual(expected);
+  }
+  expect(run('e2e.ts', '--id=events', '--reuse-plan=' + capture).status).toBe(
+    2
+  );
+});
+
+it('makes one failed engine call when the batch owns the retry', () => {
+  fixtures(
+    [{ id: 'blocked', request: 'test' }],
+    "return fail(502, 'claude understand exited 1');"
+  );
+  const result = run('e2e.ts', '--id=blocked', '--batch-retry');
+  expect(result.status).toBe(3);
+  expect(result.stdout).toContain('attempts: 1');
+  expect(result.stdout).not.toContain('retrying POST /intent');
+});
+
 it('preserves answered baselines through upstream outages and still reports product regressions', () => {
   const ids = [
     'engine',
     'quota',
+    'subscription',
     'timeout',
     'recovered',
     'product',
@@ -90,6 +165,7 @@ it('preserves answered baselines through upstream outages and still reports prod
       if (body.request === 'engine' || (body.request === 'recovered' && calls === 1))
         return fail(502, 'claude understand exited 1: zero tokens');
       if (body.request === 'quota') return fail(502, 'Insufficient balance');
+      if (body.request === 'subscription') return fail(502, "claude understand exited 1: You've hit your limit · resets at 10am");
       if (body.request === 'product') return fail(500, 'Internal server error');
       if (body.request === 'validation') return fail(400, 'Timeout field must be 1 to 402');
       return ok({intent: {labels: ['events'], language: 'en'}});
@@ -109,6 +185,7 @@ it('preserves answered baselines through upstream outages and still reports prod
   expect(summary.infrastructureFailures).toEqual([
     'engine',
     'quota',
+    'subscription',
     'timeout',
   ]);
   expect(summary.regressions).toEqual(['recovered', 'product', 'validation']);
@@ -117,6 +194,7 @@ it('preserves answered baselines through upstream outages and still reports prod
   const retries = {
     engine: 1,
     quota: 0,
+    subscription: 0,
     timeout: 1,
     recovered: 1,
     product: 2,
