@@ -1,0 +1,1484 @@
+[
+ {
+  "id": "jewelry-01",
+  "category": "jewelry",
+  "request": "Jewelers near me that repair broken necklace chains",
+  "place": "near"
+ },
+ {
+  "id": "jewelry-02",
+  "category": "jewelry",
+  "request": "How to tell if a diamond is real",
+  "place": "none"
+ },
+ {
+  "id": "jewelry-03",
+  "category": "jewelry",
+  "request": "Compare lab-grown and natural diamond engagement ring prices",
+  "place": "none"
+ },
+ {
+  "id": "jewelry-04",
+  "category": "jewelry",
+  "request": "Gold price per gram today",
+  "place": "none"
+ },
+ {
+  "id": "jewelry-05",
+  "category": "jewelry",
+  "request": "Find an engagement ring under 2000",
+  "place": "none"
+ },
+ {
+  "id": "jewelry-06",
+  "category": "jewelry",
+  "request": "Where to sell old gold jewelry in {city}",
+  "place": "city"
+ },
+ {
+  "id": "jewelry-07",
+  "category": "jewelry",
+  "request": "What ring size chart converts between countries",
+  "place": "none"
+ },
+ {
+  "id": "jewelry-08",
+  "category": "jewelry",
+  "request": "Cheapest place to resize a ring this week",
+  "place": "none"
+ },
+ {
+  "id": "jewelry-09",
+  "category": "jewelry",
+  "request": "Silver bracelet gift ideas for her under 100",
+  "place": "none"
+ },
+ {
+  "id": "jewelry-10",
+  "category": "jewelry",
+  "request": "Jewelry stores open late nearby",
+  "place": "near"
+ },
+ {
+  "id": "jewelry-11",
+  "category": "jewelry",
+  "request": "How to clean tarnished silver jewelry at home",
+  "place": "none"
+ },
+ {
+  "id": "jewelry-12",
+  "category": "jewelry",
+  "request": "Best pearl necklace brands for a wedding",
+  "place": "none"
+ },
+ {
+  "id": "jewelry-13",
+  "category": "jewelry",
+  "request": "Custom jewelry makers in {city}",
+  "place": "city"
+ },
+ {
+  "id": "watches-01",
+  "category": "watches",
+  "request": "Best automatic watches under 500",
+  "place": "none"
+ },
+ {
+  "id": "watches-02",
+  "category": "watches",
+  "request": "Compare Apple Watch and Garmin for fitness tracking",
+  "place": "none"
+ },
+ {
+  "id": "watches-03",
+  "category": "watches",
+  "request": "Watch repair shops near me for battery replacement",
+  "place": "near"
+ },
+ {
+  "id": "watches-04",
+  "category": "watches",
+  "request": "How much is a pre-owned Rolex worth",
+  "place": "none"
+ },
+ {
+  "id": "watches-05",
+  "category": "watches",
+  "request": "Where to buy a certified used luxury watch",
+  "place": "none"
+ },
+ {
+  "id": "watches-06",
+  "category": "watches",
+  "request": "How to spot a fake Omega watch",
+  "place": "none"
+ },
+ {
+  "id": "watches-07",
+  "category": "watches",
+  "request": "Cheapest smartwatch with sleep tracking",
+  "place": "none"
+ },
+ {
+  "id": "watches-08",
+  "category": "watches",
+  "request": "Authorized watch dealers in {city}",
+  "place": "city"
+ },
+ {
+  "id": "watches-09",
+  "category": "watches",
+  "request": "Find a dive watch with 200m water resistance",
+  "place": "none"
+ },
+ {
+  "id": "watches-10",
+  "category": "watches",
+  "request": "Watch strap replacement service nearby",
+  "place": "near"
+ },
+ {
+  "id": "watches-11",
+  "category": "watches",
+  "request": "Best minimalist watches for men this year",
+  "place": "none"
+ },
+ {
+  "id": "watches-12",
+  "category": "watches",
+  "request": "Release date of the newest Apple Watch",
+  "place": "none"
+ },
+ {
+  "id": "watches-13",
+  "category": "watches",
+  "request": "Vintage watch auctions happening in {city} this month",
+  "place": "city"
+ },
+ {
+  "id": "cosmetics-01",
+  "category": "cosmetics",
+  "request": "Best foundation for oily skin",
+  "place": "none"
+ },
+ {
+  "id": "cosmetics-02",
+  "category": "cosmetics",
+  "request": "Compare drugstore and luxury mascara reviews",
+  "place": "none"
+ },
+ {
+  "id": "cosmetics-03",
+  "category": "cosmetics",
+  "request": "Cosmetics stores open now near me",
+  "place": "near"
+ },
+ {
+  "id": "cosmetics-04",
+  "category": "cosmetics",
+  "request": "Is this sunscreen safe for sensitive skin",
+  "place": "none"
+ },
+ {
+  "id": "cosmetics-05",
+  "category": "cosmetics",
+  "request": "Cheapest place to buy skincare serums online",
+  "place": "none"
+ },
+ {
+  "id": "cosmetics-06",
+  "category": "cosmetics",
+  "request": "Cruelty-free makeup brands list",
+  "place": "none"
+ },
+ {
+  "id": "cosmetics-07",
+  "category": "cosmetics",
+  "request": "How to find my skin undertone",
+  "place": "none"
+ },
+ {
+  "id": "cosmetics-08",
+  "category": "cosmetics",
+  "request": "Where to buy Korean skincare in {city}",
+  "place": "city"
+ },
+ {
+  "id": "cosmetics-09",
+  "category": "cosmetics",
+  "request": "Best lipstick shades for dark skin tones",
+  "place": "none"
+ },
+ {
+  "id": "cosmetics-10",
+  "category": "cosmetics",
+  "request": "Makeup artists for hire in {city} this weekend",
+  "place": "city"
+ },
+ {
+  "id": "cosmetics-11",
+  "category": "cosmetics",
+  "request": "Beauty shops that give free samples nearby",
+  "place": "near"
+ },
+ {
+  "id": "cosmetics-12",
+  "category": "cosmetics",
+  "request": "Retinol versus vitamin C which should I use first",
+  "place": "none"
+ },
+ {
+  "id": "cosmetics-13",
+  "category": "cosmetics",
+  "request": "Natural perfume under 60",
+  "place": "none"
+ },
+ {
+  "id": "hair_salons-01",
+  "category": "hair_salons",
+  "request": "Hair salons near me open today",
+  "place": "near"
+ },
+ {
+  "id": "hair_salons-02",
+  "category": "hair_salons",
+  "request": "Average price of a women's haircut and color",
+  "place": "none"
+ },
+ {
+  "id": "hair_salons-03",
+  "category": "hair_salons",
+  "request": "Barber shops with walk-ins nearby",
+  "place": "near"
+ },
+ {
+  "id": "hair_salons-04",
+  "category": "hair_salons",
+  "request": "Best salon for curly hair in {city}",
+  "place": "city"
+ },
+ {
+  "id": "hair_salons-05",
+  "category": "hair_salons",
+  "request": "How often should I get a haircut",
+  "place": "none"
+ },
+ {
+  "id": "hair_salons-06",
+  "category": "hair_salons",
+  "request": "Cheapest hair salon with good reviews in {city}",
+  "place": "city"
+ },
+ {
+  "id": "hair_salons-07",
+  "category": "hair_salons",
+  "request": "Book a balayage appointment this Saturday",
+  "place": "none"
+ },
+ {
+  "id": "hair_salons-08",
+  "category": "hair_salons",
+  "request": "How long does a keratin treatment last",
+  "place": "none"
+ },
+ {
+  "id": "hair_salons-09",
+  "category": "hair_salons",
+  "request": "Kids haircut places in my area",
+  "place": "near"
+ },
+ {
+  "id": "hair_salons-10",
+  "category": "hair_salons",
+  "request": "Best shampoo for thinning hair",
+  "place": "none"
+ },
+ {
+  "id": "hair_salons-11",
+  "category": "hair_salons",
+  "request": "Hair extensions cost compared to wigs",
+  "place": "none"
+ },
+ {
+  "id": "hair_salons-12",
+  "category": "hair_salons",
+  "request": "Bridal hair stylists available next month",
+  "place": "none"
+ },
+ {
+  "id": "hair_salons-13",
+  "category": "hair_salons",
+  "request": "What to ask a stylist for a bob cut",
+  "place": "none"
+ },
+ {
+  "id": "spas-01",
+  "category": "spas",
+  "request": "Day spa packages under 150",
+  "place": "none"
+ },
+ {
+  "id": "spas-02",
+  "category": "spas",
+  "request": "Spas near me with couples massage",
+  "place": "near"
+ },
+ {
+  "id": "spas-03",
+  "category": "spas",
+  "request": "Best hotel spas for a weekend away",
+  "place": "none"
+ },
+ {
+  "id": "spas-04",
+  "category": "spas",
+  "request": "Massage places open late nearby",
+  "place": "near"
+ },
+ {
+  "id": "spas-05",
+  "category": "spas",
+  "request": "How much does a deep tissue massage cost",
+  "place": "none"
+ },
+ {
+  "id": "spas-06",
+  "category": "spas",
+  "request": "Thermal baths and hot springs in {city}",
+  "place": "city"
+ },
+ {
+  "id": "spas-07",
+  "category": "spas",
+  "request": "What to expect at a first facial",
+  "place": "none"
+ },
+ {
+  "id": "spas-08",
+  "category": "spas",
+  "request": "Cheap massage chairs versus spa visits",
+  "place": "none"
+ },
+ {
+  "id": "spas-09",
+  "category": "spas",
+  "request": "Spa deals this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "spas-10",
+  "category": "spas",
+  "request": "Benefits of a sauna after a workout",
+  "place": "none"
+ },
+ {
+  "id": "spas-11",
+  "category": "spas",
+  "request": "Best spa retreats to visit in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "spas-12",
+  "category": "spas",
+  "request": "Pregnancy-safe massage studios in my area",
+  "place": "near"
+ },
+ {
+  "id": "spas-13",
+  "category": "spas",
+  "request": "How often should you get a facial",
+  "place": "none"
+ },
+ {
+  "id": "tattoos-01",
+  "category": "tattoos",
+  "request": "Tattoo studios near me taking walk-ins",
+  "place": "near"
+ },
+ {
+  "id": "tattoos-02",
+  "category": "tattoos",
+  "request": "How much does a small tattoo cost",
+  "place": "none"
+ },
+ {
+  "id": "tattoos-03",
+  "category": "tattoos",
+  "request": "Best tattoo artists for fine line work in {city}",
+  "place": "city"
+ },
+ {
+  "id": "tattoos-04",
+  "category": "tattoos",
+  "request": "Tattoo aftercare dos and don'ts",
+  "place": "none"
+ },
+ {
+  "id": "tattoos-05",
+  "category": "tattoos",
+  "request": "How long does laser tattoo removal take",
+  "place": "none"
+ },
+ {
+  "id": "tattoos-06",
+  "category": "tattoos",
+  "request": "Cover-up tattoo artists in {city}",
+  "place": "city"
+ },
+ {
+  "id": "tattoos-07",
+  "category": "tattoos",
+  "request": "Minimalist tattoo ideas for wrist",
+  "place": "none"
+ },
+ {
+  "id": "tattoos-08",
+  "category": "tattoos",
+  "request": "Does a tattoo hurt more on ribs or arm",
+  "place": "none"
+ },
+ {
+  "id": "tattoos-09",
+  "category": "tattoos",
+  "request": "Tattoo age requirements and parental consent rules",
+  "place": "none"
+ },
+ {
+  "id": "tattoos-10",
+  "category": "tattoos",
+  "request": "Cheapest tattoo shops with good hygiene",
+  "place": "none"
+ },
+ {
+  "id": "tattoos-11",
+  "category": "tattoos",
+  "request": "Piercing and tattoo studios open tonight nearby",
+  "place": "near"
+ },
+ {
+  "id": "tattoos-12",
+  "category": "tattoos",
+  "request": "Compare tattoo numbing creams that work",
+  "place": "none"
+ },
+ {
+  "id": "tattoos-13",
+  "category": "tattoos",
+  "request": "Conventions for tattoo artists happening next month",
+  "place": "none"
+ },
+ {
+  "id": "tailoring_alterations-01",
+  "category": "tailoring_alterations",
+  "request": "Tailors near me who hem trousers same day",
+  "place": "near"
+ },
+ {
+  "id": "tailoring_alterations-02",
+  "category": "tailoring_alterations",
+  "request": "How much does suit alteration cost",
+  "place": "none"
+ },
+ {
+  "id": "tailoring_alterations-03",
+  "category": "tailoring_alterations",
+  "request": "Wedding dress alterations in {city}",
+  "place": "city"
+ },
+ {
+  "id": "tailoring_alterations-04",
+  "category": "tailoring_alterations",
+  "request": "Where to get a zipper replaced on a jacket",
+  "place": "none"
+ },
+ {
+  "id": "tailoring_alterations-05",
+  "category": "tailoring_alterations",
+  "request": "Cheapest clothing alterations shop in {city}",
+  "place": "city"
+ },
+ {
+  "id": "tailoring_alterations-06",
+  "category": "tailoring_alterations",
+  "request": "How to hem jeans while keeping original hem",
+  "place": "none"
+ },
+ {
+  "id": "tailoring_alterations-07",
+  "category": "tailoring_alterations",
+  "request": "Custom made suits compared to off the rack",
+  "place": "none"
+ },
+ {
+  "id": "tailoring_alterations-08",
+  "category": "tailoring_alterations",
+  "request": "Leather jacket repair services nearby",
+  "place": "near"
+ },
+ {
+  "id": "tailoring_alterations-09",
+  "category": "tailoring_alterations",
+  "request": "Tailor turnaround time for taking in a dress",
+  "place": "none"
+ },
+ {
+  "id": "tailoring_alterations-10",
+  "category": "tailoring_alterations",
+  "request": "Online tailoring services that send a measuring kit",
+  "place": "none"
+ },
+ {
+  "id": "tailoring_alterations-11",
+  "category": "tailoring_alterations",
+  "request": "How to measure myself for a shirt",
+  "place": "none"
+ },
+ {
+  "id": "tailoring_alterations-12",
+  "category": "tailoring_alterations",
+  "request": "Alterations for school uniforms before term starts",
+  "place": "none"
+ },
+ {
+  "id": "tailoring_alterations-13",
+  "category": "tailoring_alterations",
+  "request": "Bespoke tailors under 600 for a suit",
+  "place": "none"
+ },
+ {
+  "id": "eyewear-01",
+  "category": "eyewear",
+  "request": "Eye exam appointments near me this week",
+  "place": "near"
+ },
+ {
+  "id": "eyewear-02",
+  "category": "eyewear",
+  "request": "Opticians near me that fit progressive lenses",
+  "place": "near"
+ },
+ {
+  "id": "eyewear-03",
+  "category": "eyewear",
+  "request": "Compare blue light glasses and regular lenses",
+  "place": "none"
+ },
+ {
+  "id": "eyewear-04",
+  "category": "eyewear",
+  "request": "Optician open on Sunday nearby",
+  "place": "near"
+ },
+ {
+  "id": "eyewear-05",
+  "category": "eyewear",
+  "request": "How much do progressive lenses cost",
+  "place": "none"
+ },
+ {
+  "id": "eyewear-06",
+  "category": "eyewear",
+  "request": "Best sunglasses with polarized lenses under 100",
+  "place": "none"
+ },
+ {
+  "id": "eyewear-07",
+  "category": "eyewear",
+  "request": "Contact lenses subscription comparison",
+  "place": "none"
+ },
+ {
+  "id": "eyewear-08",
+  "category": "eyewear",
+  "request": "Designer frames sale in {city}",
+  "place": "city"
+ },
+ {
+  "id": "eyewear-09",
+  "category": "eyewear",
+  "request": "How to read my glasses prescription",
+  "place": "none"
+ },
+ {
+  "id": "eyewear-10",
+  "category": "eyewear",
+  "request": "Glasses repair for broken nose pad",
+  "place": "none"
+ },
+ {
+  "id": "eyewear-11",
+  "category": "eyewear",
+  "request": "Same-day glasses in {city}",
+  "place": "city"
+ },
+ {
+  "id": "eyewear-12",
+  "category": "eyewear",
+  "request": "Best glasses for round faces",
+  "place": "none"
+ },
+ {
+  "id": "eyewear-13",
+  "category": "eyewear",
+  "request": "Kids glasses that are hard to break",
+  "place": "none"
+ },
+ {
+  "id": "running-01",
+  "category": "running",
+  "request": "Find a beginner running group near me",
+  "place": "near"
+ },
+ {
+  "id": "running-02",
+  "category": "running",
+  "request": "Marathons in {city2} next spring",
+  "place": "route"
+ },
+ {
+  "id": "running-03",
+  "category": "running",
+  "request": "Running clubs near me for beginners",
+  "place": "near"
+ },
+ {
+  "id": "running-04",
+  "category": "running",
+  "request": "Couch to 5K plan for 8 weeks",
+  "place": "none"
+ },
+ {
+  "id": "running-05",
+  "category": "running",
+  "request": "Compare Garmin and Coros running watches",
+  "place": "none"
+ },
+ {
+  "id": "running-06",
+  "category": "running",
+  "request": "Good running routes in {city}",
+  "place": "city"
+ },
+ {
+  "id": "running-07",
+  "category": "running",
+  "request": "Half marathon training plan for 12 weeks",
+  "place": "none"
+ },
+ {
+  "id": "running-08",
+  "category": "running",
+  "request": "Cheapest trail running shoes on sale",
+  "place": "none"
+ },
+ {
+  "id": "running-09",
+  "category": "running",
+  "request": "How to prevent shin splints when running",
+  "place": "none"
+ },
+ {
+  "id": "running-10",
+  "category": "running",
+  "request": "Races this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "running-11",
+  "category": "running",
+  "request": "Running stores nearby with gait analysis",
+  "place": "near"
+ },
+ {
+  "id": "running-12",
+  "category": "running",
+  "request": "How fast is an average 10K time",
+  "place": "none"
+ },
+ {
+  "id": "running-13",
+  "category": "running",
+  "request": "Best running headphones that stay in ears",
+  "place": "none"
+ },
+ {
+  "id": "yoga-01",
+  "category": "yoga",
+  "request": "Yoga classes near me tonight",
+  "place": "near"
+ },
+ {
+  "id": "yoga-02",
+  "category": "yoga",
+  "request": "Beginner yoga routine for back pain",
+  "place": "none"
+ },
+ {
+  "id": "yoga-03",
+  "category": "yoga",
+  "request": "Hot yoga studios in {city}",
+  "place": "city"
+ },
+ {
+  "id": "yoga-04",
+  "category": "yoga",
+  "request": "Compare yoga mats by thickness and grip",
+  "place": "none"
+ },
+ {
+  "id": "yoga-05",
+  "category": "yoga",
+  "request": "Cheapest yoga membership with unlimited classes",
+  "place": "none"
+ },
+ {
+  "id": "yoga-06",
+  "category": "yoga",
+  "request": "Prenatal yoga classes in my area",
+  "place": "near"
+ },
+ {
+  "id": "yoga-07",
+  "category": "yoga",
+  "request": "Difference between hatha and vinyasa yoga",
+  "place": "none"
+ },
+ {
+  "id": "yoga-08",
+  "category": "yoga",
+  "request": "Yoga teacher training courses 200 hours",
+  "place": "none"
+ },
+ {
+  "id": "yoga-09",
+  "category": "yoga",
+  "request": "Free online yoga videos for seniors",
+  "place": "none"
+ },
+ {
+  "id": "yoga-10",
+  "category": "yoga",
+  "request": "Yoga retreats in {city2} this year",
+  "place": "route"
+ },
+ {
+  "id": "yoga-11",
+  "category": "yoga",
+  "request": "Best yoga blocks and straps to buy",
+  "place": "none"
+ },
+ {
+  "id": "yoga-12",
+  "category": "yoga",
+  "request": "How many times a week should I do yoga",
+  "place": "none"
+ },
+ {
+  "id": "yoga-13",
+  "category": "yoga",
+  "request": "Sunrise outdoor yoga in {city} this weekend",
+  "place": "city"
+ },
+ {
+  "id": "swimming-01",
+  "category": "swimming",
+  "request": "Public swimming pools near me open now",
+  "place": "near"
+ },
+ {
+  "id": "swimming-02",
+  "category": "swimming",
+  "request": "Swimming lessons for adults in {city}",
+  "place": "city"
+ },
+ {
+  "id": "swimming-03",
+  "category": "swimming",
+  "request": "Best goggles for swimming laps",
+  "place": "none"
+ },
+ {
+  "id": "swimming-04",
+  "category": "swimming",
+  "request": "Lap swim times at the pool nearby",
+  "place": "near"
+ },
+ {
+  "id": "swimming-05",
+  "category": "swimming",
+  "request": "How to improve freestyle breathing technique",
+  "place": "none"
+ },
+ {
+  "id": "swimming-06",
+  "category": "swimming",
+  "request": "Cheapest swim membership with pool access",
+  "place": "none"
+ },
+ {
+  "id": "swimming-07",
+  "category": "swimming",
+  "request": "Baby swimming classes starting next month",
+  "place": "none"
+ },
+ {
+  "id": "swimming-08",
+  "category": "swimming",
+  "request": "Compare swimsuits for competitive swimmers",
+  "place": "none"
+ },
+ {
+  "id": "swimming-09",
+  "category": "swimming",
+  "request": "Is it safe to swim in the sea today",
+  "place": "none"
+ },
+ {
+  "id": "swimming-10",
+  "category": "swimming",
+  "request": "Open water swimming clubs in {city}",
+  "place": "city"
+ },
+ {
+  "id": "swimming-11",
+  "category": "swimming",
+  "request": "How many calories does swimming burn",
+  "place": "none"
+ },
+ {
+  "id": "swimming-12",
+  "category": "swimming",
+  "request": "Indoor heated pools nearby for kids",
+  "place": "near"
+ },
+ {
+  "id": "swimming-13",
+  "category": "swimming",
+  "request": "Swim caps for long hair under 20",
+  "place": "none"
+ },
+ {
+  "id": "team_sports-01",
+  "category": "team_sports",
+  "request": "Join a recreational soccer league near me",
+  "place": "near"
+ },
+ {
+  "id": "team_sports-02",
+  "category": "team_sports",
+  "request": "Adult basketball leagues in {city}",
+  "place": "city"
+ },
+ {
+  "id": "team_sports-03",
+  "category": "team_sports",
+  "request": "Rules of volleyball explained simply",
+  "place": "none"
+ },
+ {
+  "id": "team_sports-04",
+  "category": "team_sports",
+  "request": "Where to buy a youth football kit cheap",
+  "place": "none"
+ },
+ {
+  "id": "team_sports-05",
+  "category": "team_sports",
+  "request": "Pickup games nearby this weekend",
+  "place": "near"
+ },
+ {
+  "id": "team_sports-06",
+  "category": "team_sports",
+  "request": "How many players are on a rugby team",
+  "place": "none"
+ },
+ {
+  "id": "team_sports-07",
+  "category": "team_sports",
+  "request": "Compare team sports good for kids with ADHD",
+  "place": "none"
+ },
+ {
+  "id": "team_sports-08",
+  "category": "team_sports",
+  "request": "Local hockey rinks open to the public in {city}",
+  "place": "city"
+ },
+ {
+  "id": "team_sports-09",
+  "category": "team_sports",
+  "request": "Best cricket bats for beginners under 80",
+  "place": "none"
+ },
+ {
+  "id": "team_sports-10",
+  "category": "team_sports",
+  "request": "How to start a community sports club",
+  "place": "none"
+ },
+ {
+  "id": "team_sports-11",
+  "category": "team_sports",
+  "request": "Fixtures for the Champions League this week",
+  "place": "none"
+ },
+ {
+  "id": "team_sports-12",
+  "category": "team_sports",
+  "request": "Equipment list for playing baseball",
+  "place": "none"
+ },
+ {
+  "id": "team_sports-13",
+  "category": "team_sports",
+  "request": "Indoor futsal courts to rent tonight nearby",
+  "place": "near"
+ },
+ {
+  "id": "martial_arts-01",
+  "category": "martial_arts",
+  "request": "Martial arts schools near me for kids",
+  "place": "near"
+ },
+ {
+  "id": "martial_arts-02",
+  "category": "martial_arts",
+  "request": "Compare karate and taekwondo for beginners",
+  "place": "none"
+ },
+ {
+  "id": "martial_arts-03",
+  "category": "martial_arts",
+  "request": "Brazilian jiu-jitsu gyms in {city}",
+  "place": "city"
+ },
+ {
+  "id": "martial_arts-04",
+  "category": "martial_arts",
+  "request": "Free trial classes for boxing this week",
+  "place": "none"
+ },
+ {
+  "id": "martial_arts-05",
+  "category": "martial_arts",
+  "request": "How long does it take to get a black belt",
+  "place": "none"
+ },
+ {
+  "id": "martial_arts-06",
+  "category": "martial_arts",
+  "request": "Best martial art for self defense",
+  "place": "none"
+ },
+ {
+  "id": "martial_arts-07",
+  "category": "martial_arts",
+  "request": "Judo clubs accepting adults in {city}",
+  "place": "city"
+ },
+ {
+  "id": "martial_arts-08",
+  "category": "martial_arts",
+  "request": "Cost of monthly muay thai membership",
+  "place": "none"
+ },
+ {
+  "id": "martial_arts-09",
+  "category": "martial_arts",
+  "request": "Where to buy a karate gi cheap",
+  "place": "none"
+ },
+ {
+  "id": "martial_arts-10",
+  "category": "martial_arts",
+  "request": "Women's self defense workshops nearby",
+  "place": "near"
+ },
+ {
+  "id": "martial_arts-11",
+  "category": "martial_arts",
+  "request": "Upcoming MMA events this month",
+  "place": "none"
+ },
+ {
+  "id": "martial_arts-12",
+  "category": "martial_arts",
+  "request": "Tai chi classes for seniors in my area",
+  "place": "near"
+ },
+ {
+  "id": "martial_arts-13",
+  "category": "martial_arts",
+  "request": "What age can kids start martial arts",
+  "place": "none"
+ },
+ {
+  "id": "golf-01",
+  "category": "golf",
+  "request": "Golf courses near me with cheap twilight rates",
+  "place": "near"
+ },
+ {
+  "id": "golf-02",
+  "category": "golf",
+  "request": "Best beginner golf club sets under 400",
+  "place": "none"
+ },
+ {
+  "id": "golf-03",
+  "category": "golf",
+  "request": "Compare golf rangefinders and GPS watches",
+  "place": "none"
+ },
+ {
+  "id": "golf-04",
+  "category": "golf",
+  "request": "Driving ranges open late in {city}",
+  "place": "city"
+ },
+ {
+  "id": "golf-05",
+  "category": "golf",
+  "request": "How to fix a slice in golf",
+  "place": "none"
+ },
+ {
+  "id": "golf-06",
+  "category": "golf",
+  "request": "Golf lessons for beginners in {city}",
+  "place": "city"
+ },
+ {
+  "id": "golf-07",
+  "category": "golf",
+  "request": "Rules of golf handicap explained",
+  "place": "none"
+ },
+ {
+  "id": "golf-08",
+  "category": "golf",
+  "request": "Top golf resorts to visit in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "golf-09",
+  "category": "golf",
+  "request": "Used golf balls bulk deals",
+  "place": "none"
+ },
+ {
+  "id": "golf-10",
+  "category": "golf",
+  "request": "When is the next major golf tournament",
+  "place": "none"
+ },
+ {
+  "id": "golf-11",
+  "category": "golf",
+  "request": "Mini golf places for families nearby",
+  "place": "near"
+ },
+ {
+  "id": "golf-12",
+  "category": "golf",
+  "request": "Golf course tee times tomorrow morning",
+  "place": "none"
+ },
+ {
+  "id": "golf-13",
+  "category": "golf",
+  "request": "Best golf shoes for walking",
+  "place": "none"
+ },
+ {
+  "id": "tennis_racket-01",
+  "category": "tennis_racket",
+  "request": "Tennis courts near me to book tonight",
+  "place": "near"
+ },
+ {
+  "id": "tennis_racket-02",
+  "category": "tennis_racket",
+  "request": "Best tennis rackets for beginners",
+  "place": "none"
+ },
+ {
+  "id": "tennis_racket-03",
+  "category": "tennis_racket",
+  "request": "Compare padel and pickleball rackets",
+  "place": "none"
+ },
+ {
+  "id": "tennis_racket-04",
+  "category": "tennis_racket",
+  "request": "Tennis coaching for adults in {city}",
+  "place": "city"
+ },
+ {
+  "id": "tennis_racket-05",
+  "category": "tennis_racket",
+  "request": "Badminton courts to rent this weekend nearby",
+  "place": "near"
+ },
+ {
+  "id": "tennis_racket-06",
+  "category": "tennis_racket",
+  "request": "How to choose a racket grip size",
+  "place": "none"
+ },
+ {
+  "id": "tennis_racket-07",
+  "category": "tennis_racket",
+  "request": "Cheapest tennis string and restringing service",
+  "place": "none"
+ },
+ {
+  "id": "tennis_racket-08",
+  "category": "tennis_racket",
+  "request": "Table tennis clubs in {city}",
+  "place": "city"
+ },
+ {
+  "id": "tennis_racket-09",
+  "category": "tennis_racket",
+  "request": "Squash racket recommendations under 100",
+  "place": "none"
+ },
+ {
+  "id": "tennis_racket-10",
+  "category": "tennis_racket",
+  "request": "Upcoming grand slam tennis schedule",
+  "place": "none"
+ },
+ {
+  "id": "tennis_racket-11",
+  "category": "tennis_racket",
+  "request": "How to learn a one-handed backhand",
+  "place": "none"
+ },
+ {
+  "id": "tennis_racket-12",
+  "category": "tennis_racket",
+  "request": "Tennis shoes for clay versus hard courts",
+  "place": "none"
+ },
+ {
+  "id": "tennis_racket-13",
+  "category": "tennis_racket",
+  "request": "Open pickleball sessions in my area",
+  "place": "near"
+ },
+ {
+  "id": "winter_sports-01",
+  "category": "winter_sports",
+  "request": "Cheapest ski resorts for a family week",
+  "place": "none"
+ },
+ {
+  "id": "winter_sports-02",
+  "category": "winter_sports",
+  "request": "Ski lift ticket prices compared",
+  "place": "none"
+ },
+ {
+  "id": "winter_sports-03",
+  "category": "winter_sports",
+  "request": "Snow conditions at nearby ski areas today",
+  "place": "near"
+ },
+ {
+  "id": "winter_sports-04",
+  "category": "winter_sports",
+  "request": "Ski rental shops in {city}",
+  "place": "city"
+ },
+ {
+  "id": "winter_sports-05",
+  "category": "winter_sports",
+  "request": "Best snowboards for beginners",
+  "place": "none"
+ },
+ {
+  "id": "winter_sports-06",
+  "category": "winter_sports",
+  "request": "Indoor ski slopes and ice rinks near me",
+  "place": "near"
+ },
+ {
+  "id": "winter_sports-07",
+  "category": "winter_sports",
+  "request": "How to learn to ice skate as an adult",
+  "place": "none"
+ },
+ {
+  "id": "winter_sports-08",
+  "category": "winter_sports",
+  "request": "Cheap ski trips from {city} to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "winter_sports-09",
+  "category": "winter_sports",
+  "request": "Cross country skiing trails in {city}",
+  "place": "city"
+ },
+ {
+  "id": "winter_sports-10",
+  "category": "winter_sports",
+  "request": "What to wear skiing in minus 10",
+  "place": "none"
+ },
+ {
+  "id": "winter_sports-11",
+  "category": "winter_sports",
+  "request": "Avalanche safety courses for beginners",
+  "place": "none"
+ },
+ {
+  "id": "winter_sports-12",
+  "category": "winter_sports",
+  "request": "Winter Olympics schedule and medal table",
+  "place": "none"
+ },
+ {
+  "id": "winter_sports-13",
+  "category": "winter_sports",
+  "request": "Ski passes with multiple resorts compared",
+  "place": "none"
+ },
+ {
+  "id": "water_sports-01",
+  "category": "water_sports",
+  "request": "Surf lessons for beginners near me",
+  "place": "near"
+ },
+ {
+  "id": "water_sports-02",
+  "category": "water_sports",
+  "request": "Scuba diving courses in {city}",
+  "place": "city"
+ },
+ {
+  "id": "water_sports-03",
+  "category": "water_sports",
+  "request": "Kayak rentals nearby this weekend",
+  "place": "near"
+ },
+ {
+  "id": "water_sports-04",
+  "category": "water_sports",
+  "request": "Best stand up paddleboards under 500",
+  "place": "none"
+ },
+ {
+  "id": "water_sports-05",
+  "category": "water_sports",
+  "request": "Compare wetsuit thickness by water temperature",
+  "place": "none"
+ },
+ {
+  "id": "water_sports-06",
+  "category": "water_sports",
+  "request": "Wakeboarding and jet ski rentals in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "water_sports-07",
+  "category": "water_sports",
+  "request": "How to get scuba certified cheaply",
+  "place": "none"
+ },
+ {
+  "id": "water_sports-08",
+  "category": "water_sports",
+  "request": "Is it safe to snorkel with kids",
+  "place": "none"
+ },
+ {
+  "id": "water_sports-09",
+  "category": "water_sports",
+  "request": "Sailing clubs welcoming newcomers in {city}",
+  "place": "city"
+ },
+ {
+  "id": "water_sports-10",
+  "category": "water_sports",
+  "request": "Best waterproof action cameras",
+  "place": "none"
+ },
+ {
+  "id": "water_sports-11",
+  "category": "water_sports",
+  "request": "Whitewater rafting trips next month",
+  "place": "none"
+ },
+ {
+  "id": "water_sports-12",
+  "category": "water_sports",
+  "request": "Surf forecast and wave height today",
+  "place": "none"
+ },
+ {
+  "id": "water_sports-13",
+  "category": "water_sports",
+  "request": "Kitesurfing lessons cost per day",
+  "place": "none"
+ },
+ {
+  "id": "hiking-01",
+  "category": "hiking",
+  "request": "Easy hiking trails near me with views",
+  "place": "near"
+ },
+ {
+  "id": "hiking-02",
+  "category": "hiking",
+  "request": "Best hiking boots for wide feet",
+  "place": "none"
+ },
+ {
+  "id": "hiking-03",
+  "category": "hiking",
+  "request": "Day hikes from {city} under 3 hours",
+  "place": "city"
+ },
+ {
+  "id": "hiking-04",
+  "category": "hiking",
+  "request": "Compare trekking poles by weight and price",
+  "place": "none"
+ },
+ {
+  "id": "hiking-05",
+  "category": "hiking",
+  "request": "What to pack for a one-day hike",
+  "place": "none"
+ },
+ {
+  "id": "hiking-06",
+  "category": "hiking",
+  "request": "Weather forecast for mountain trails this weekend",
+  "place": "none"
+ },
+ {
+  "id": "hiking-07",
+  "category": "hiking",
+  "request": "Dog friendly hiking trails nearby",
+  "place": "near"
+ },
+ {
+  "id": "hiking-08",
+  "category": "hiking",
+  "request": "Long distance hikes that need permits",
+  "place": "none"
+ },
+ {
+  "id": "hiking-09",
+  "category": "hiking",
+  "request": "Guided trekking tours in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "hiking-10",
+  "category": "hiking",
+  "request": "How to treat a blister on a hike",
+  "place": "none"
+ },
+ {
+  "id": "hiking-11",
+  "category": "hiking",
+  "request": "Lightweight backpacking tent under 300",
+  "place": "none"
+ },
+ {
+  "id": "hiking-12",
+  "category": "hiking",
+  "request": "Hiking clubs in {city} for beginners",
+  "place": "city"
+ },
+ {
+  "id": "hiking-13",
+  "category": "hiking",
+  "request": "How much water to carry per hour hiking",
+  "place": "none"
+ },
+ {
+  "id": "pets_adoption-01",
+  "category": "pets_adoption",
+  "request": "Dog shelters near me with puppies available",
+  "place": "near"
+ },
+ {
+  "id": "pets_adoption-02",
+  "category": "pets_adoption",
+  "request": "Cat adoption fees and what they include",
+  "place": "none"
+ },
+ {
+  "id": "pets_adoption-03",
+  "category": "pets_adoption",
+  "request": "Rescue organizations in {city} for senior dogs",
+  "place": "city"
+ },
+ {
+  "id": "pets_adoption-04",
+  "category": "pets_adoption",
+  "request": "Best dog breeds for apartments",
+  "place": "none"
+ },
+ {
+  "id": "pets_adoption-05",
+  "category": "pets_adoption",
+  "request": "How to prepare my home for a new kitten",
+  "place": "none"
+ },
+ {
+  "id": "pets_adoption-06",
+  "category": "pets_adoption",
+  "request": "Adopt a rabbit near me this weekend",
+  "place": "near"
+ },
+ {
+  "id": "pets_adoption-07",
+  "category": "pets_adoption",
+  "request": "Compare adopting versus buying a purebred dog",
+  "place": "none"
+ },
+ {
+  "id": "pets_adoption-08",
+  "category": "pets_adoption",
+  "request": "Pet adoption events in {city} this month",
+  "place": "city"
+ },
+ {
+  "id": "pets_adoption-09",
+  "category": "pets_adoption",
+  "request": "Hypoallergenic pets for people with allergies",
+  "place": "none"
+ },
+ {
+  "id": "pets_adoption-10",
+  "category": "pets_adoption",
+  "request": "Questions to ask a shelter before adopting",
+  "place": "none"
+ },
+ {
+  "id": "pets_adoption-11",
+  "category": "pets_adoption",
+  "request": "Cheap spay and neuter clinics nearby",
+  "place": "near"
+ },
+ {
+  "id": "pets_adoption-12",
+  "category": "pets_adoption",
+  "request": "Average cost of owning a dog per year",
+  "place": "none"
+ },
+ {
+  "id": "pets_adoption-13",
+  "category": "pets_adoption",
+  "request": "Can I adopt a pet from {city2} and bring it home",
+  "place": "route"
+ }
+]

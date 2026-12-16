@@ -1,0 +1,1484 @@
+[
+ {
+  "id": "retirement-01",
+  "category": "retirement",
+  "request": "How much money do I need to retire comfortably",
+  "place": "none"
+ },
+ {
+  "id": "retirement-02",
+  "category": "retirement",
+  "request": "Compare retirement savings account types for self-employed people",
+  "place": "none"
+ },
+ {
+  "id": "retirement-03",
+  "category": "retirement",
+  "request": "Best retirement communities near me",
+  "place": "near"
+ },
+ {
+  "id": "retirement-04",
+  "category": "retirement",
+  "request": "What is the average retirement age by country",
+  "place": "none"
+ },
+ {
+  "id": "retirement-05",
+  "category": "retirement",
+  "request": "Retirement calculator to estimate monthly savings needed",
+  "place": "none"
+ },
+ {
+  "id": "retirement-06",
+  "category": "retirement",
+  "request": "How to claim a state pension step by step",
+  "place": "none"
+ },
+ {
+  "id": "retirement-07",
+  "category": "retirement",
+  "request": "Cheapest places to retire abroad",
+  "place": "none"
+ },
+ {
+  "id": "retirement-08",
+  "category": "retirement",
+  "request": "Financial advisors for retirement planning in {city}",
+  "place": "city"
+ },
+ {
+  "id": "retirement-09",
+  "category": "retirement",
+  "request": "Retirement homes with openings nearby under 3000 a month",
+  "place": "near"
+ },
+ {
+  "id": "retirement-10",
+  "category": "retirement",
+  "request": "Pros and cons of early retirement",
+  "place": "none"
+ },
+ {
+  "id": "retirement-11",
+  "category": "retirement",
+  "request": "Part-time jobs for retirees in my area",
+  "place": "near"
+ },
+ {
+  "id": "retirement-12",
+  "category": "retirement",
+  "request": "Is an annuity a good retirement option",
+  "place": "none"
+ },
+ {
+  "id": "retirement-13",
+  "category": "retirement",
+  "request": "Retirement planning checklist for people in their fifties",
+  "place": "none"
+ },
+ {
+  "id": "budgeting-01",
+  "category": "budgeting",
+  "request": "Free budgeting apps compared",
+  "place": "none"
+ },
+ {
+  "id": "budgeting-02",
+  "category": "budgeting",
+  "request": "How to build a monthly household budget",
+  "place": "none"
+ },
+ {
+  "id": "budgeting-03",
+  "category": "budgeting",
+  "request": "50/30/20 budget rule explained",
+  "place": "none"
+ },
+ {
+  "id": "budgeting-04",
+  "category": "budgeting",
+  "request": "Average monthly living costs in {city}",
+  "place": "city"
+ },
+ {
+  "id": "budgeting-05",
+  "category": "budgeting",
+  "request": "Best way to track spending automatically",
+  "place": "none"
+ },
+ {
+  "id": "budgeting-06",
+  "category": "budgeting",
+  "request": "How much should I spend on rent versus income",
+  "place": "none"
+ },
+ {
+  "id": "budgeting-07",
+  "category": "budgeting",
+  "request": "Cheapest supermarkets near me for weekly groceries",
+  "place": "near"
+ },
+ {
+  "id": "budgeting-08",
+  "category": "budgeting",
+  "request": "Budget template for a student",
+  "place": "none"
+ },
+ {
+  "id": "budgeting-09",
+  "category": "budgeting",
+  "request": "Ways to cut monthly bills this month",
+  "place": "none"
+ },
+ {
+  "id": "budgeting-10",
+  "category": "budgeting",
+  "request": "Debt payoff snowball versus avalanche method",
+  "place": "none"
+ },
+ {
+  "id": "budgeting-11",
+  "category": "budgeting",
+  "request": "Free financial counselling services in my area",
+  "place": "near"
+ },
+ {
+  "id": "budgeting-12",
+  "category": "budgeting",
+  "request": "Average cost of groceries per month for a family",
+  "place": "none"
+ },
+ {
+  "id": "budgeting-13",
+  "category": "budgeting",
+  "request": "How to save 500 a month on a tight income",
+  "place": "none"
+ },
+ {
+  "id": "crypto-01",
+  "category": "crypto",
+  "request": "Current Bitcoin price today",
+  "place": "none"
+ },
+ {
+  "id": "crypto-02",
+  "category": "crypto",
+  "request": "Compare crypto exchanges by trading fees",
+  "place": "none"
+ },
+ {
+  "id": "crypto-03",
+  "category": "crypto",
+  "request": "How to buy Ethereum for the first time",
+  "place": "none"
+ },
+ {
+  "id": "crypto-04",
+  "category": "crypto",
+  "request": "Bitcoin ATM near me",
+  "place": "near"
+ },
+ {
+  "id": "crypto-05",
+  "category": "crypto",
+  "request": "Best hardware wallets for storing crypto safely",
+  "place": "none"
+ },
+ {
+  "id": "crypto-06",
+  "category": "crypto",
+  "request": "Is crypto legal for individuals to own",
+  "place": "none"
+ },
+ {
+  "id": "crypto-07",
+  "category": "crypto",
+  "request": "Top gainers in crypto in the last 24 hours",
+  "place": "none"
+ },
+ {
+  "id": "crypto-08",
+  "category": "crypto",
+  "request": "How does Bitcoin halving work",
+  "place": "none"
+ },
+ {
+  "id": "crypto-09",
+  "category": "crypto",
+  "request": "Crypto tax rules for beginners",
+  "place": "none"
+ },
+ {
+  "id": "crypto-10",
+  "category": "crypto",
+  "request": "Cheapest way to send crypto to another wallet",
+  "place": "none"
+ },
+ {
+  "id": "crypto-11",
+  "category": "crypto",
+  "request": "Upcoming crypto token launches this week",
+  "place": "none"
+ },
+ {
+  "id": "crypto-12",
+  "category": "crypto",
+  "request": "Crypto meetups in {city}",
+  "place": "city"
+ },
+ {
+  "id": "crypto-13",
+  "category": "crypto",
+  "request": "Stablecoins compared by backing and fees",
+  "place": "none"
+ },
+ {
+  "id": "currency_exchange-01",
+  "category": "currency_exchange",
+  "request": "Current exchange rate for converting to {city2} currency",
+  "place": "route"
+ },
+ {
+  "id": "currency_exchange-02",
+  "category": "currency_exchange",
+  "request": "Best place to exchange money near me",
+  "place": "near"
+ },
+ {
+  "id": "currency_exchange-03",
+  "category": "currency_exchange",
+  "request": "Compare fees for sending money abroad",
+  "place": "none"
+ },
+ {
+  "id": "currency_exchange-04",
+  "category": "currency_exchange",
+  "request": "Cheapest way to exchange cash before travelling",
+  "place": "none"
+ },
+ {
+  "id": "currency_exchange-05",
+  "category": "currency_exchange",
+  "request": "Currency exchange offices open now nearby",
+  "place": "near"
+ },
+ {
+  "id": "currency_exchange-06",
+  "category": "currency_exchange",
+  "request": "Live exchange rate between two major currencies",
+  "place": "none"
+ },
+ {
+  "id": "currency_exchange-07",
+  "category": "currency_exchange",
+  "request": "Do airports have worse exchange rates than banks",
+  "place": "none"
+ },
+ {
+  "id": "currency_exchange-08",
+  "category": "currency_exchange",
+  "request": "Exchange rate history for the last year",
+  "place": "none"
+ },
+ {
+  "id": "currency_exchange-09",
+  "category": "currency_exchange",
+  "request": "Best travel card with no foreign transaction fees",
+  "place": "none"
+ },
+ {
+  "id": "currency_exchange-10",
+  "category": "currency_exchange",
+  "request": "How much is 100 of my currency in {city2} money today",
+  "place": "route"
+ },
+ {
+  "id": "currency_exchange-11",
+  "category": "currency_exchange",
+  "request": "Money transfer services compared for sending to family",
+  "place": "none"
+ },
+ {
+  "id": "currency_exchange-12",
+  "category": "currency_exchange",
+  "request": "Currency converter with the mid-market rate",
+  "place": "none"
+ },
+ {
+  "id": "currency_exchange-13",
+  "category": "currency_exchange",
+  "request": "Where in {city} can I exchange foreign banknotes",
+  "place": "city"
+ },
+ {
+  "id": "small_business-01",
+  "category": "small_business",
+  "request": "How to register a small business step by step",
+  "place": "none"
+ },
+ {
+  "id": "small_business-02",
+  "category": "small_business",
+  "request": "Free invoicing software for freelancers and small shops",
+  "place": "none"
+ },
+ {
+  "id": "small_business-03",
+  "category": "small_business",
+  "request": "Small business grants available this year",
+  "place": "none"
+ },
+ {
+  "id": "small_business-04",
+  "category": "small_business",
+  "request": "Compare business bank accounts for startups",
+  "place": "none"
+ },
+ {
+  "id": "small_business-05",
+  "category": "small_business",
+  "request": "Coworking spaces and business support in {city}",
+  "place": "city"
+ },
+ {
+  "id": "small_business-06",
+  "category": "small_business",
+  "request": "Best accounting software for a small business",
+  "place": "none"
+ },
+ {
+  "id": "small_business-07",
+  "category": "small_business",
+  "request": "How to get a business licence for a restaurant",
+  "place": "none"
+ },
+ {
+  "id": "small_business-08",
+  "category": "small_business",
+  "request": "Small business insurance types explained",
+  "place": "none"
+ },
+ {
+  "id": "small_business-09",
+  "category": "small_business",
+  "request": "Business loan options for new owners",
+  "place": "none"
+ },
+ {
+  "id": "small_business-10",
+  "category": "small_business",
+  "request": "Accountants for small businesses near me",
+  "place": "near"
+ },
+ {
+  "id": "small_business-11",
+  "category": "small_business",
+  "request": "How to pick a name and check if it is taken",
+  "place": "none"
+ },
+ {
+  "id": "small_business-12",
+  "category": "small_business",
+  "request": "Cheapest website builders for a small shop",
+  "place": "none"
+ },
+ {
+  "id": "small_business-13",
+  "category": "small_business",
+  "request": "Local business networking events this week in my area",
+  "place": "near"
+ },
+ {
+  "id": "charity_donations-01",
+  "category": "charity_donations",
+  "request": "Best rated charities for disaster relief",
+  "place": "none"
+ },
+ {
+  "id": "charity_donations-02",
+  "category": "charity_donations",
+  "request": "How to check if a charity is legitimate",
+  "place": "none"
+ },
+ {
+  "id": "charity_donations-03",
+  "category": "charity_donations",
+  "request": "Where can I donate used clothes near me",
+  "place": "near"
+ },
+ {
+  "id": "charity_donations-04",
+  "category": "charity_donations",
+  "request": "Charities that help homeless people in {city}",
+  "place": "city"
+ },
+ {
+  "id": "charity_donations-05",
+  "category": "charity_donations",
+  "request": "Are donations tax deductible",
+  "place": "none"
+ },
+ {
+  "id": "charity_donations-06",
+  "category": "charity_donations",
+  "request": "Food bank donation drop-off points nearby",
+  "place": "near"
+ },
+ {
+  "id": "charity_donations-07",
+  "category": "charity_donations",
+  "request": "Compare charities by percentage spent on programs",
+  "place": "none"
+ },
+ {
+  "id": "charity_donations-08",
+  "category": "charity_donations",
+  "request": "Donate old furniture for free pickup in my area",
+  "place": "near"
+ },
+ {
+  "id": "charity_donations-09",
+  "category": "charity_donations",
+  "request": "Charities working to protect rainforests",
+  "place": "none"
+ },
+ {
+  "id": "charity_donations-10",
+  "category": "charity_donations",
+  "request": "How to donate Bitcoin to charity",
+  "place": "none"
+ },
+ {
+  "id": "charity_donations-11",
+  "category": "charity_donations",
+  "request": "Charity runs and fundraising events this weekend",
+  "place": "none"
+ },
+ {
+  "id": "charity_donations-12",
+  "category": "charity_donations",
+  "request": "Where to donate a used car",
+  "place": "none"
+ },
+ {
+  "id": "charity_donations-13",
+  "category": "charity_donations",
+  "request": "Best charities for children's education",
+  "place": "none"
+ },
+ {
+  "id": "universities-01",
+  "category": "universities",
+  "request": "Top universities for computer science worldwide",
+  "place": "none"
+ },
+ {
+  "id": "universities-02",
+  "category": "universities",
+  "request": "Compare tuition fees for engineering degrees",
+  "place": "none"
+ },
+ {
+  "id": "universities-03",
+  "category": "universities",
+  "request": "University open days this month near me",
+  "place": "near"
+ },
+ {
+  "id": "universities-04",
+  "category": "universities",
+  "request": "How to apply to a university as an international student",
+  "place": "none"
+ },
+ {
+  "id": "universities-05",
+  "category": "universities",
+  "request": "Best universities for studying medicine",
+  "place": "none"
+ },
+ {
+  "id": "universities-06",
+  "category": "universities",
+  "request": "Universities in {city2} offering English taught masters",
+  "place": "route"
+ },
+ {
+  "id": "universities-07",
+  "category": "universities",
+  "request": "Cheapest universities for international students",
+  "place": "none"
+ },
+ {
+  "id": "universities-08",
+  "category": "universities",
+  "request": "University application deadlines for next autumn",
+  "place": "none"
+ },
+ {
+  "id": "universities-09",
+  "category": "universities",
+  "request": "Ranking of top business schools worldwide",
+  "place": "none"
+ },
+ {
+  "id": "universities-10",
+  "category": "universities",
+  "request": "Universities with the best student housing",
+  "place": "none"
+ },
+ {
+  "id": "universities-11",
+  "category": "universities",
+  "request": "Do universities accept online high school diplomas",
+  "place": "none"
+ },
+ {
+  "id": "universities-12",
+  "category": "universities",
+  "request": "Which universities offer part-time degrees nearby",
+  "place": "near"
+ },
+ {
+  "id": "universities-13",
+  "category": "universities",
+  "request": "Student life reviews for universities in {city}",
+  "place": "city"
+ },
+ {
+  "id": "online_courses-01",
+  "category": "online_courses",
+  "request": "Best free online courses for learning Python",
+  "place": "none"
+ },
+ {
+  "id": "online_courses-02",
+  "category": "online_courses",
+  "request": "Compare online course platforms by price",
+  "place": "none"
+ },
+ {
+  "id": "online_courses-03",
+  "category": "online_courses",
+  "request": "Online courses with certificates under 50",
+  "place": "none"
+ },
+ {
+  "id": "online_courses-04",
+  "category": "online_courses",
+  "request": "Beginner online course for graphic design",
+  "place": "none"
+ },
+ {
+  "id": "online_courses-05",
+  "category": "online_courses",
+  "request": "Free university courses online",
+  "place": "none"
+ },
+ {
+  "id": "online_courses-06",
+  "category": "online_courses",
+  "request": "How to learn data science online in six months",
+  "place": "none"
+ },
+ {
+  "id": "online_courses-07",
+  "category": "online_courses",
+  "request": "Online MBA programs compared",
+  "place": "none"
+ },
+ {
+  "id": "online_courses-08",
+  "category": "online_courses",
+  "request": "Best online courses for learning to draw",
+  "place": "none"
+ },
+ {
+  "id": "online_courses-09",
+  "category": "online_courses",
+  "request": "Are online course certificates worth it",
+  "place": "none"
+ },
+ {
+  "id": "online_courses-10",
+  "category": "online_courses",
+  "request": "Short online courses starting this month",
+  "place": "none"
+ },
+ {
+  "id": "online_courses-11",
+  "category": "online_courses",
+  "request": "Online cooking classes for beginners",
+  "place": "none"
+ },
+ {
+  "id": "online_courses-12",
+  "category": "online_courses",
+  "request": "Digital marketing courses with job placement",
+  "place": "none"
+ },
+ {
+  "id": "online_courses-13",
+  "category": "online_courses",
+  "request": "Evening online classes in accounting",
+  "place": "none"
+ },
+ {
+  "id": "language_learning-01",
+  "category": "language_learning",
+  "request": "Best apps for learning Spanish",
+  "place": "none"
+ },
+ {
+  "id": "language_learning-02",
+  "category": "language_learning",
+  "request": "How long does it take to learn Japanese",
+  "place": "none"
+ },
+ {
+  "id": "language_learning-03",
+  "category": "language_learning",
+  "request": "Language classes near me for adults",
+  "place": "near"
+ },
+ {
+  "id": "language_learning-04",
+  "category": "language_learning",
+  "request": "Free resources to learn French online",
+  "place": "none"
+ },
+ {
+  "id": "language_learning-05",
+  "category": "language_learning",
+  "request": "Compare language exchange apps",
+  "place": "none"
+ },
+ {
+  "id": "language_learning-06",
+  "category": "language_learning",
+  "request": "Language schools in {city}",
+  "place": "city"
+ },
+ {
+  "id": "language_learning-07",
+  "category": "language_learning",
+  "request": "Cheapest online language tutor per hour",
+  "place": "none"
+ },
+ {
+  "id": "language_learning-08",
+  "category": "language_learning",
+  "request": "Best way to learn vocabulary quickly",
+  "place": "none"
+ },
+ {
+  "id": "language_learning-09",
+  "category": "language_learning",
+  "request": "Language courses for travellers starting this month",
+  "place": "none"
+ },
+ {
+  "id": "language_learning-10",
+  "category": "language_learning",
+  "request": "Which languages are easiest for English speakers",
+  "place": "none"
+ },
+ {
+  "id": "language_learning-11",
+  "category": "language_learning",
+  "request": "Intensive German course in {city2} for a month",
+  "place": "route"
+ },
+ {
+  "id": "language_learning-12",
+  "category": "language_learning",
+  "request": "Language proficiency exam dates and fees",
+  "place": "none"
+ },
+ {
+  "id": "language_learning-13",
+  "category": "language_learning",
+  "request": "Conversation clubs in my area this week",
+  "place": "near"
+ },
+ {
+  "id": "tutoring-01",
+  "category": "tutoring",
+  "request": "Find a maths tutor near me",
+  "place": "near"
+ },
+ {
+  "id": "tutoring-02",
+  "category": "tutoring",
+  "request": "Average hourly rate for private tutors",
+  "place": "none"
+ },
+ {
+  "id": "tutoring-03",
+  "category": "tutoring",
+  "request": "Online tutoring platforms compared",
+  "place": "none"
+ },
+ {
+  "id": "tutoring-04",
+  "category": "tutoring",
+  "request": "Tutors for high school chemistry in {city}",
+  "place": "city"
+ },
+ {
+  "id": "tutoring-05",
+  "category": "tutoring",
+  "request": "Free homework help websites for kids",
+  "place": "none"
+ },
+ {
+  "id": "tutoring-06",
+  "category": "tutoring",
+  "request": "Cheapest online tutor for English under 20 an hour",
+  "place": "none"
+ },
+ {
+  "id": "tutoring-07",
+  "category": "tutoring",
+  "request": "How to choose a good private tutor",
+  "place": "none"
+ },
+ {
+  "id": "tutoring-08",
+  "category": "tutoring",
+  "request": "Piano teachers available nearby",
+  "place": "near"
+ },
+ {
+  "id": "tutoring-09",
+  "category": "tutoring",
+  "request": "Reading tutors for children with dyslexia",
+  "place": "none"
+ },
+ {
+  "id": "tutoring-10",
+  "category": "tutoring",
+  "request": "University entrance exam tutors available this weekend",
+  "place": "none"
+ },
+ {
+  "id": "tutoring-11",
+  "category": "tutoring",
+  "request": "Group tutoring classes in my area",
+  "place": "near"
+ },
+ {
+  "id": "tutoring-12",
+  "category": "tutoring",
+  "request": "Tutoring for university statistics online",
+  "place": "none"
+ },
+ {
+  "id": "tutoring-13",
+  "category": "tutoring",
+  "request": "Coding tutors for teenagers",
+  "place": "none"
+ },
+ {
+  "id": "test_prep-01",
+  "category": "test_prep",
+  "request": "Best study guides for the English proficiency test",
+  "place": "none"
+ },
+ {
+  "id": "test_prep-02",
+  "category": "test_prep",
+  "request": "Upcoming exam dates for the graduate admissions test",
+  "place": "none"
+ },
+ {
+  "id": "test_prep-03",
+  "category": "test_prep",
+  "request": "Free practice tests for the driving theory exam",
+  "place": "none"
+ },
+ {
+  "id": "test_prep-04",
+  "category": "test_prep",
+  "request": "Test prep courses near me",
+  "place": "near"
+ },
+ {
+  "id": "test_prep-05",
+  "category": "test_prep",
+  "request": "Compare online test prep programs",
+  "place": "none"
+ },
+ {
+  "id": "test_prep-06",
+  "category": "test_prep",
+  "request": "How many weeks should I study for a medical exam",
+  "place": "none"
+ },
+ {
+  "id": "test_prep-07",
+  "category": "test_prep",
+  "request": "Cheapest prep books for the law school exam",
+  "place": "none"
+ },
+ {
+  "id": "test_prep-08",
+  "category": "test_prep",
+  "request": "Exam centres in {city} with open seats",
+  "place": "city"
+ },
+ {
+  "id": "test_prep-09",
+  "category": "test_prep",
+  "request": "How to register for a language certificate exam",
+  "place": "none"
+ },
+ {
+  "id": "test_prep-10",
+  "category": "test_prep",
+  "request": "Best apps for practicing multiple choice questions",
+  "place": "none"
+ },
+ {
+  "id": "test_prep-11",
+  "category": "test_prep",
+  "request": "Tips for the maths section of university entrance tests",
+  "place": "none"
+ },
+ {
+  "id": "test_prep-12",
+  "category": "test_prep",
+  "request": "Last minute exam prep tomorrow",
+  "place": "none"
+ },
+ {
+  "id": "test_prep-13",
+  "category": "test_prep",
+  "request": "Test prep tutors available in my area",
+  "place": "near"
+ },
+ {
+  "id": "scholarships-01",
+  "category": "scholarships",
+  "request": "Scholarships for international students studying abroad",
+  "place": "none"
+ },
+ {
+  "id": "scholarships-02",
+  "category": "scholarships",
+  "request": "Full ride scholarships for undergraduates",
+  "place": "none"
+ },
+ {
+  "id": "scholarships-03",
+  "category": "scholarships",
+  "request": "Scholarship deadlines this month",
+  "place": "none"
+ },
+ {
+  "id": "scholarships-04",
+  "category": "scholarships",
+  "request": "How to write a scholarship application essay",
+  "place": "none"
+ },
+ {
+  "id": "scholarships-05",
+  "category": "scholarships",
+  "request": "Scholarships for women in engineering",
+  "place": "none"
+ },
+ {
+  "id": "scholarships-06",
+  "category": "scholarships",
+  "request": "Merit scholarships offered by universities in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "scholarships-07",
+  "category": "scholarships",
+  "request": "Local scholarships for students in {city}",
+  "place": "city"
+ },
+ {
+  "id": "scholarships-08",
+  "category": "scholarships",
+  "request": "Scholarships for single parents going back to school",
+  "place": "none"
+ },
+ {
+  "id": "scholarships-09",
+  "category": "scholarships",
+  "request": "Are there scholarships for master's students with no fee",
+  "place": "none"
+ },
+ {
+  "id": "scholarships-10",
+  "category": "scholarships",
+  "request": "Sports scholarships for university athletes",
+  "place": "none"
+ },
+ {
+  "id": "scholarships-11",
+  "category": "scholarships",
+  "request": "Free scholarship search websites",
+  "place": "none"
+ },
+ {
+  "id": "scholarships-12",
+  "category": "scholarships",
+  "request": "Scholarships for students with disabilities",
+  "place": "none"
+ },
+ {
+  "id": "scholarships-13",
+  "category": "scholarships",
+  "request": "Scholarship opportunities in my area for high school seniors",
+  "place": "near"
+ },
+ {
+  "id": "career_advice-01",
+  "category": "career_advice",
+  "request": "How to change careers at forty",
+  "place": "none"
+ },
+ {
+  "id": "career_advice-02",
+  "category": "career_advice",
+  "request": "Highest paying jobs without a degree",
+  "place": "none"
+ },
+ {
+  "id": "career_advice-03",
+  "category": "career_advice",
+  "request": "What career suits an introvert",
+  "place": "none"
+ },
+ {
+  "id": "career_advice-04",
+  "category": "career_advice",
+  "request": "How to ask for a raise",
+  "place": "none"
+ },
+ {
+  "id": "career_advice-05",
+  "category": "career_advice",
+  "request": "Average salary for a nurse",
+  "place": "none"
+ },
+ {
+  "id": "career_advice-06",
+  "category": "career_advice",
+  "request": "Career fairs near me this month",
+  "place": "near"
+ },
+ {
+  "id": "career_advice-07",
+  "category": "career_advice",
+  "request": "How to find a mentor in my industry",
+  "place": "none"
+ },
+ {
+  "id": "career_advice-08",
+  "category": "career_advice",
+  "request": "Best careers for the next ten years",
+  "place": "none"
+ },
+ {
+  "id": "career_advice-09",
+  "category": "career_advice",
+  "request": "Career counsellors in {city}",
+  "place": "city"
+ },
+ {
+  "id": "career_advice-10",
+  "category": "career_advice",
+  "request": "How to switch to a tech career with no experience",
+  "place": "none"
+ },
+ {
+  "id": "career_advice-11",
+  "category": "career_advice",
+  "request": "Jobs with the best work life balance",
+  "place": "none"
+ },
+ {
+  "id": "career_advice-12",
+  "category": "career_advice",
+  "request": "Career coaching sessions available this weekend",
+  "place": "none"
+ },
+ {
+  "id": "career_advice-13",
+  "category": "career_advice",
+  "request": "Free career aptitude tests",
+  "place": "none"
+ },
+ {
+  "id": "resumes_interviews-01",
+  "category": "resumes_interviews",
+  "request": "Free resume templates for fresh graduates",
+  "place": "none"
+ },
+ {
+  "id": "resumes_interviews-02",
+  "category": "resumes_interviews",
+  "request": "Common interview questions and good answers",
+  "place": "none"
+ },
+ {
+  "id": "resumes_interviews-03",
+  "category": "resumes_interviews",
+  "request": "How long should a resume be",
+  "place": "none"
+ },
+ {
+  "id": "resumes_interviews-04",
+  "category": "resumes_interviews",
+  "request": "Resume writing services under 100",
+  "place": "none"
+ },
+ {
+  "id": "resumes_interviews-05",
+  "category": "resumes_interviews",
+  "request": "How to answer what is your greatest weakness",
+  "place": "none"
+ },
+ {
+  "id": "resumes_interviews-06",
+  "category": "resumes_interviews",
+  "request": "Resume workshops near me",
+  "place": "near"
+ },
+ {
+  "id": "resumes_interviews-07",
+  "category": "resumes_interviews",
+  "request": "Interview dress code for a corporate job",
+  "place": "none"
+ },
+ {
+  "id": "resumes_interviews-08",
+  "category": "resumes_interviews",
+  "request": "How to explain a gap in my resume",
+  "place": "none"
+ },
+ {
+  "id": "resumes_interviews-09",
+  "category": "resumes_interviews",
+  "request": "Cover letter examples for marketing jobs",
+  "place": "none"
+ },
+ {
+  "id": "resumes_interviews-10",
+  "category": "resumes_interviews",
+  "request": "Mock interview practice online free",
+  "place": "none"
+ },
+ {
+  "id": "resumes_interviews-11",
+  "category": "resumes_interviews",
+  "request": "Career centres in {city} that review resumes",
+  "place": "city"
+ },
+ {
+  "id": "resumes_interviews-12",
+  "category": "resumes_interviews",
+  "request": "How to prepare for a video interview",
+  "place": "none"
+ },
+ {
+  "id": "resumes_interviews-13",
+  "category": "resumes_interviews",
+  "request": "Best resume builders compared",
+  "place": "none"
+ },
+ {
+  "id": "freelancing-01",
+  "category": "freelancing",
+  "request": "Best websites to find freelance work",
+  "place": "none"
+ },
+ {
+  "id": "freelancing-02",
+  "category": "freelancing",
+  "request": "How to set freelance rates for a designer",
+  "place": "none"
+ },
+ {
+  "id": "freelancing-03",
+  "category": "freelancing",
+  "request": "Freelance contract template free",
+  "place": "none"
+ },
+ {
+  "id": "freelancing-04",
+  "category": "freelancing",
+  "request": "Freelancer taxes explained for beginners",
+  "place": "none"
+ },
+ {
+  "id": "freelancing-05",
+  "category": "freelancing",
+  "request": "Compare invoicing tools for freelancers",
+  "place": "none"
+ },
+ {
+  "id": "freelancing-06",
+  "category": "freelancing",
+  "request": "Coworking day passes for freelancers in {city}",
+  "place": "city"
+ },
+ {
+  "id": "freelancing-07",
+  "category": "freelancing",
+  "request": "Freelance writing jobs remote",
+  "place": "none"
+ },
+ {
+  "id": "freelancing-08",
+  "category": "freelancing",
+  "request": "How to get my first freelance client",
+  "place": "none"
+ },
+ {
+  "id": "freelancing-09",
+  "category": "freelancing",
+  "request": "Insurance options for self-employed freelancers",
+  "place": "none"
+ },
+ {
+  "id": "freelancing-10",
+  "category": "freelancing",
+  "request": "Freelance meetups in my area this week",
+  "place": "near"
+ },
+ {
+  "id": "freelancing-11",
+  "category": "freelancing",
+  "request": "Average freelance developer rate per hour",
+  "place": "none"
+ },
+ {
+  "id": "freelancing-12",
+  "category": "freelancing",
+  "request": "Cheapest accounting software for sole traders",
+  "place": "none"
+ },
+ {
+  "id": "freelancing-13",
+  "category": "freelancing",
+  "request": "Where to find freelance video editing gigs",
+  "place": "none"
+ },
+ {
+  "id": "coworking-01",
+  "category": "coworking",
+  "request": "Coworking spaces near me with day passes",
+  "place": "near"
+ },
+ {
+  "id": "coworking-02",
+  "category": "coworking",
+  "request": "Compare monthly coworking membership prices",
+  "place": "none"
+ },
+ {
+  "id": "coworking-03",
+  "category": "coworking",
+  "request": "Coworking spaces in {city} open 24 hours",
+  "place": "city"
+ },
+ {
+  "id": "coworking-04",
+  "category": "coworking",
+  "request": "Cheapest desk rental under 150 a month",
+  "place": "none"
+ },
+ {
+  "id": "coworking-05",
+  "category": "coworking",
+  "request": "Coworking spaces with private meeting rooms",
+  "place": "none"
+ },
+ {
+  "id": "coworking-06",
+  "category": "coworking",
+  "request": "Quiet coworking spaces for writers nearby",
+  "place": "near"
+ },
+ {
+  "id": "coworking-07",
+  "category": "coworking",
+  "request": "Coworking spaces in {city2} for digital nomads",
+  "place": "route"
+ },
+ {
+  "id": "coworking-08",
+  "category": "coworking",
+  "request": "Do coworking spaces offer free trial days",
+  "place": "none"
+ },
+ {
+  "id": "coworking-09",
+  "category": "coworking",
+  "request": "Pet friendly coworking in my area",
+  "place": "near"
+ },
+ {
+  "id": "coworking-10",
+  "category": "coworking",
+  "request": "Coworking spaces with childcare",
+  "place": "none"
+ },
+ {
+  "id": "coworking-11",
+  "category": "coworking",
+  "request": "Meeting room rental by the hour for tomorrow",
+  "place": "none"
+ },
+ {
+  "id": "coworking-12",
+  "category": "coworking",
+  "request": "How to choose a coworking space",
+  "place": "none"
+ },
+ {
+  "id": "coworking-13",
+  "category": "coworking",
+  "request": "Best coworking networks worldwide",
+  "place": "none"
+ },
+ {
+  "id": "weddings-01",
+  "category": "weddings",
+  "request": "Wedding venues near me with prices",
+  "place": "near"
+ },
+ {
+  "id": "weddings-02",
+  "category": "weddings",
+  "request": "How much does an average wedding cost",
+  "place": "none"
+ },
+ {
+  "id": "weddings-03",
+  "category": "weddings",
+  "request": "Wedding photographers in {city}",
+  "place": "city"
+ },
+ {
+  "id": "weddings-04",
+  "category": "weddings",
+  "request": "Wedding checklist for the year before",
+  "place": "none"
+ },
+ {
+  "id": "weddings-05",
+  "category": "weddings",
+  "request": "Cheapest wedding dress shops nearby",
+  "place": "near"
+ },
+ {
+  "id": "weddings-06",
+  "category": "weddings",
+  "request": "Wedding venues available next Saturday",
+  "place": "none"
+ },
+ {
+  "id": "weddings-07",
+  "category": "weddings",
+  "request": "Compare wedding planning websites and apps",
+  "place": "none"
+ },
+ {
+  "id": "weddings-08",
+  "category": "weddings",
+  "request": "Best honeymoon destinations in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "weddings-09",
+  "category": "weddings",
+  "request": "Wedding catering options for 100 guests",
+  "place": "none"
+ },
+ {
+  "id": "weddings-10",
+  "category": "weddings",
+  "request": "How to plan a small wedding on a budget",
+  "place": "none"
+ },
+ {
+  "id": "weddings-11",
+  "category": "weddings",
+  "request": "Wedding invitation wording examples",
+  "place": "none"
+ },
+ {
+  "id": "weddings-12",
+  "category": "weddings",
+  "request": "Wedding florists in my area",
+  "place": "near"
+ },
+ {
+  "id": "weddings-13",
+  "category": "weddings",
+  "request": "Legal requirements to get married abroad",
+  "place": "none"
+ },
+ {
+  "id": "parties-01",
+  "category": "parties",
+  "request": "Party venues to rent in {city}",
+  "place": "city"
+ },
+ {
+  "id": "parties-02",
+  "category": "parties",
+  "request": "Party supply stores near me",
+  "place": "near"
+ },
+ {
+  "id": "parties-03",
+  "category": "parties",
+  "request": "How to plan a surprise party",
+  "place": "none"
+ },
+ {
+  "id": "parties-04",
+  "category": "parties",
+  "request": "Cheap party ideas for adults at home",
+  "place": "none"
+ },
+ {
+  "id": "parties-05",
+  "category": "parties",
+  "request": "Catering for a party of 30 people",
+  "place": "none"
+ },
+ {
+  "id": "parties-06",
+  "category": "parties",
+  "request": "Party games for large groups",
+  "place": "none"
+ },
+ {
+  "id": "parties-07",
+  "category": "parties",
+  "request": "Bouncy castle hire this weekend nearby",
+  "place": "near"
+ },
+ {
+  "id": "parties-08",
+  "category": "parties",
+  "request": "DJ hire prices for a house party",
+  "place": "none"
+ },
+ {
+  "id": "parties-09",
+  "category": "parties",
+  "request": "Themed party ideas for teenagers",
+  "place": "none"
+ },
+ {
+  "id": "parties-10",
+  "category": "parties",
+  "request": "Party decorations under 30",
+  "place": "none"
+ },
+ {
+  "id": "parties-11",
+  "category": "parties",
+  "request": "Where to host a party for 50 people in my area",
+  "place": "near"
+ },
+ {
+  "id": "parties-12",
+  "category": "parties",
+  "request": "Party bus rentals tonight in {city}",
+  "place": "city"
+ },
+ {
+  "id": "parties-13",
+  "category": "parties",
+  "request": "Party playlist ideas for a barbecue",
+  "place": "none"
+ },
+ {
+  "id": "birthdays-01",
+  "category": "birthdays",
+  "request": "Birthday party ideas for a five year old",
+  "place": "none"
+ },
+ {
+  "id": "birthdays-02",
+  "category": "birthdays",
+  "request": "Birthday cake bakeries near me",
+  "place": "near"
+ },
+ {
+  "id": "birthdays-03",
+  "category": "birthdays",
+  "request": "Birthday gift ideas for dad under 50",
+  "place": "none"
+ },
+ {
+  "id": "birthdays-04",
+  "category": "birthdays",
+  "request": "Restaurants with free birthday meals in {city}",
+  "place": "city"
+ },
+ {
+  "id": "birthdays-05",
+  "category": "birthdays",
+  "request": "Where to celebrate a 30th birthday",
+  "place": "none"
+ },
+ {
+  "id": "birthdays-06",
+  "category": "birthdays",
+  "request": "Birthday party venues for kids nearby",
+  "place": "near"
+ },
+ {
+  "id": "birthdays-07",
+  "category": "birthdays",
+  "request": "Cheap birthday gifts for coworkers",
+  "place": "none"
+ },
+ {
+  "id": "birthdays-08",
+  "category": "birthdays",
+  "request": "Birthday dinner reservations for tonight",
+  "place": "none"
+ },
+ {
+  "id": "birthdays-09",
+  "category": "birthdays",
+  "request": "Birthday message ideas for a friend",
+  "place": "none"
+ },
+ {
+  "id": "birthdays-10",
+  "category": "birthdays",
+  "request": "Surprise birthday ideas for my partner",
+  "place": "none"
+ },
+ {
+  "id": "birthdays-11",
+  "category": "birthdays",
+  "request": "Birthday trips from {city} to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "birthdays-12",
+  "category": "birthdays",
+  "request": "How to throw a birthday party on a budget",
+  "place": "none"
+ },
+ {
+  "id": "birthdays-13",
+  "category": "birthdays",
+  "request": "Entertainers for kids birthday parties in my area",
+  "place": "near"
+ }
+]

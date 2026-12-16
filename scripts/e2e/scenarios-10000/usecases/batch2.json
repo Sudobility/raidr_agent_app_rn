@@ -1,0 +1,1484 @@
+[
+ {
+  "id": "laundry-01",
+  "category": "laundry",
+  "request": "Find a self-service laundromat near me open late",
+  "place": "near"
+ },
+ {
+  "id": "laundry-02",
+  "category": "laundry",
+  "request": "How to remove red wine stains from cotton",
+  "place": "none"
+ },
+ {
+  "id": "laundry-03",
+  "category": "laundry",
+  "request": "Best laundry detergent for sensitive skin",
+  "place": "none"
+ },
+ {
+  "id": "laundry-04",
+  "category": "laundry",
+  "request": "Dry cleaners in {city} with same-day service",
+  "place": "city"
+ },
+ {
+  "id": "laundry-05",
+  "category": "laundry",
+  "request": "What do the symbols on clothing care labels mean?",
+  "place": "none"
+ },
+ {
+  "id": "laundry-06",
+  "category": "laundry",
+  "request": "Compare front-load and top-load washing machines",
+  "place": "none"
+ },
+ {
+  "id": "laundry-07",
+  "category": "laundry",
+  "request": "Wash and fold service nearby, cheapest",
+  "place": "near"
+ },
+ {
+  "id": "laundry-08",
+  "category": "laundry",
+  "request": "How to wash a down jacket at home",
+  "place": "none"
+ },
+ {
+  "id": "laundry-09",
+  "category": "laundry",
+  "request": "Is it safe to put wool in the dryer?",
+  "place": "none"
+ },
+ {
+  "id": "laundry-10",
+  "category": "laundry",
+  "request": "Best compact washer dryer combo for small apartments",
+  "place": "none"
+ },
+ {
+  "id": "laundry-11",
+  "category": "laundry",
+  "request": "Pickup and delivery laundry service in {city}",
+  "place": "city"
+ },
+ {
+  "id": "laundry-12",
+  "category": "laundry",
+  "request": "How to get rid of musty smell in towels",
+  "place": "none"
+ },
+ {
+  "id": "laundry-13",
+  "category": "laundry",
+  "request": "Where can I wash a large duvet nearby tonight?",
+  "place": "near"
+ },
+ {
+  "id": "insurance-01",
+  "category": "insurance",
+  "request": "Compare cheap car insurance quotes for young drivers",
+  "place": "none"
+ },
+ {
+  "id": "insurance-02",
+  "category": "insurance",
+  "request": "What does travel insurance usually cover?",
+  "place": "none"
+ },
+ {
+  "id": "insurance-03",
+  "category": "insurance",
+  "request": "Is home contents insurance worth it for renters?",
+  "place": "none"
+ },
+ {
+  "id": "insurance-04",
+  "category": "insurance",
+  "request": "Insurance brokers in {city} for small businesses",
+  "place": "city"
+ },
+ {
+  "id": "insurance-05",
+  "category": "insurance",
+  "request": "How to make a claim after a car accident",
+  "place": "none"
+ },
+ {
+  "id": "insurance-06",
+  "category": "insurance",
+  "request": "Best pet insurance plans for dogs",
+  "place": "none"
+ },
+ {
+  "id": "insurance-07",
+  "category": "insurance",
+  "request": "Compare health insurance plans for a family of four",
+  "place": "none"
+ },
+ {
+  "id": "insurance-08",
+  "category": "insurance",
+  "request": "Find an independent insurance agent near me",
+  "place": "near"
+ },
+ {
+  "id": "insurance-09",
+  "category": "insurance",
+  "request": "Cheapest travel insurance for a trip to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "insurance-10",
+  "category": "insurance",
+  "request": "Difference between term and whole life insurance",
+  "place": "none"
+ },
+ {
+  "id": "insurance-11",
+  "category": "insurance",
+  "request": "Does home insurance cover flood damage?",
+  "place": "none"
+ },
+ {
+  "id": "insurance-12",
+  "category": "insurance",
+  "request": "Phone insurance versus extended warranty, which is better?",
+  "place": "none"
+ },
+ {
+  "id": "insurance-13",
+  "category": "insurance",
+  "request": "Insurance offices nearby open on Saturday",
+  "place": "near"
+ },
+ {
+  "id": "home_safety-01",
+  "category": "home_safety",
+  "request": "Best smoke detectors with carbon monoxide alarm",
+  "place": "none"
+ },
+ {
+  "id": "home_safety-02",
+  "category": "home_safety",
+  "request": "How to childproof a home with stairs",
+  "place": "none"
+ },
+ {
+  "id": "home_safety-03",
+  "category": "home_safety",
+  "request": "Compare wireless home security camera systems",
+  "place": "none"
+ },
+ {
+  "id": "home_safety-04",
+  "category": "home_safety",
+  "request": "Locksmith near me available tonight",
+  "place": "near"
+ },
+ {
+  "id": "home_safety-05",
+  "category": "home_safety",
+  "request": "Where to buy a fire extinguisher nearby?",
+  "place": "near"
+ },
+ {
+  "id": "home_safety-06",
+  "category": "home_safety",
+  "request": "How often should I replace smoke alarm batteries?",
+  "place": "none"
+ },
+ {
+  "id": "home_safety-07",
+  "category": "home_safety",
+  "request": "Best smart door lock without monthly fees",
+  "place": "none"
+ },
+ {
+  "id": "home_safety-08",
+  "category": "home_safety",
+  "request": "Home security installers in {city} with free quotes",
+  "place": "city"
+ },
+ {
+  "id": "home_safety-09",
+  "category": "home_safety",
+  "request": "How to prepare a home emergency kit",
+  "place": "none"
+ },
+ {
+  "id": "home_safety-10",
+  "category": "home_safety",
+  "request": "Signs of a gas leak and what to do",
+  "place": "none"
+ },
+ {
+  "id": "home_safety-11",
+  "category": "home_safety",
+  "request": "Cheapest video doorbell under 100",
+  "place": "none"
+ },
+ {
+  "id": "home_safety-12",
+  "category": "home_safety",
+  "request": "How to test a home for radon",
+  "place": "none"
+ },
+ {
+  "id": "home_safety-13",
+  "category": "home_safety",
+  "request": "Fire safety equipment shops in {city}",
+  "place": "city"
+ },
+ {
+  "id": "home_repair-01",
+  "category": "home_repair",
+  "request": "Find a plumber near me available today",
+  "place": "near"
+ },
+ {
+  "id": "home_repair-02",
+  "category": "home_repair",
+  "request": "How to fix a leaking tap",
+  "place": "none"
+ },
+ {
+  "id": "home_repair-03",
+  "category": "home_repair",
+  "request": "Average cost to repaint a living room",
+  "place": "none"
+ },
+ {
+  "id": "home_repair-04",
+  "category": "home_repair",
+  "request": "Reliable electricians in {city} with good reviews",
+  "place": "city"
+ },
+ {
+  "id": "home_repair-05",
+  "category": "home_repair",
+  "request": "How to patch a hole in drywall",
+  "place": "none"
+ },
+ {
+  "id": "home_repair-06",
+  "category": "home_repair",
+  "request": "Compare roof repair costs for a small leak",
+  "place": "none"
+ },
+ {
+  "id": "home_repair-07",
+  "category": "home_repair",
+  "request": "Hardware store open now nearby",
+  "place": "near"
+ },
+ {
+  "id": "home_repair-08",
+  "category": "home_repair",
+  "request": "Why is my toilet constantly running?",
+  "place": "none"
+ },
+ {
+  "id": "home_repair-09",
+  "category": "home_repair",
+  "request": "Best cordless drill for home DIY",
+  "place": "none"
+ },
+ {
+  "id": "home_repair-10",
+  "category": "home_repair",
+  "request": "How to unclog a kitchen sink without chemicals",
+  "place": "none"
+ },
+ {
+  "id": "home_repair-11",
+  "category": "home_repair",
+  "request": "Handyman services in {city} cheapest hourly rate",
+  "place": "city"
+ },
+ {
+  "id": "home_repair-12",
+  "category": "home_repair",
+  "request": "How to find a stud in a wall",
+  "place": "none"
+ },
+ {
+  "id": "home_repair-13",
+  "category": "home_repair",
+  "request": "Emergency boiler repair engineers nearby tonight",
+  "place": "near"
+ },
+ {
+  "id": "hobbies-01",
+  "category": "hobbies",
+  "request": "Beginner guitar lessons near me",
+  "place": "near"
+ },
+ {
+  "id": "hobbies-02",
+  "category": "hobbies",
+  "request": "Best hobbies to start on a small budget",
+  "place": "none"
+ },
+ {
+  "id": "hobbies-03",
+  "category": "hobbies",
+  "request": "Where to buy watercolor paint sets online",
+  "place": "none"
+ },
+ {
+  "id": "hobbies-04",
+  "category": "hobbies",
+  "request": "Pottery classes in {city} this weekend",
+  "place": "city"
+ },
+ {
+  "id": "hobbies-05",
+  "category": "hobbies",
+  "request": "How to get started with birdwatching",
+  "place": "none"
+ },
+ {
+  "id": "hobbies-06",
+  "category": "hobbies",
+  "request": "Compare entry-level DSLR and mirrorless cameras",
+  "place": "none"
+ },
+ {
+  "id": "hobbies-07",
+  "category": "hobbies",
+  "request": "Local knitting or crochet groups nearby",
+  "place": "near"
+ },
+ {
+  "id": "hobbies-08",
+  "category": "hobbies",
+  "request": "Best board games for two players",
+  "place": "none"
+ },
+ {
+  "id": "hobbies-09",
+  "category": "hobbies",
+  "request": "Model building kits for beginners",
+  "place": "none"
+ },
+ {
+  "id": "hobbies-10",
+  "category": "hobbies",
+  "request": "Hobby shops in {city} that sell model trains",
+  "place": "city"
+ },
+ {
+  "id": "hobbies-11",
+  "category": "hobbies",
+  "request": "Rock climbing gyms for beginners nearby",
+  "place": "near"
+ },
+ {
+  "id": "hobbies-12",
+  "category": "hobbies",
+  "request": "Cheapest way to start learning photography",
+  "place": "none"
+ },
+ {
+  "id": "hobbies-13",
+  "category": "hobbies",
+  "request": "Painting workshops in {city2} next month",
+  "place": "route"
+ },
+ {
+  "id": "groceries-01",
+  "category": "groceries",
+  "request": "Cheapest supermarket near me for weekly shopping",
+  "place": "near"
+ },
+ {
+  "id": "groceries-02",
+  "category": "groceries",
+  "request": "Compare grocery delivery services",
+  "place": "none"
+ },
+ {
+  "id": "groceries-03",
+  "category": "groceries",
+  "request": "Is there a farmers market nearby this weekend?",
+  "place": "near"
+ },
+ {
+  "id": "groceries-04",
+  "category": "groceries",
+  "request": "Best way to store fresh herbs",
+  "place": "none"
+ },
+ {
+  "id": "groceries-05",
+  "category": "groceries",
+  "request": "Organic grocery stores in {city}",
+  "place": "city"
+ },
+ {
+  "id": "groceries-06",
+  "category": "groceries",
+  "request": "How long does fresh chicken last in the fridge?",
+  "place": "none"
+ },
+ {
+  "id": "groceries-07",
+  "category": "groceries",
+  "request": "Where to buy gluten-free bread online",
+  "place": "none"
+ },
+ {
+  "id": "groceries-08",
+  "category": "groceries",
+  "request": "Supermarkets open 24 hours in {city}",
+  "place": "city"
+ },
+ {
+  "id": "groceries-09",
+  "category": "groceries",
+  "request": "Compare prices of milk across supermarkets",
+  "place": "none"
+ },
+ {
+  "id": "groceries-10",
+  "category": "groceries",
+  "request": "Seasonal fruit and vegetables to buy this month",
+  "place": "none"
+ },
+ {
+  "id": "groceries-11",
+  "category": "groceries",
+  "request": "Online grocery stores with next-day delivery",
+  "place": "none"
+ },
+ {
+  "id": "groceries-12",
+  "category": "groceries",
+  "request": "Bulk food stores near me with low prices",
+  "place": "near"
+ },
+ {
+  "id": "groceries-13",
+  "category": "groceries",
+  "request": "Healthy grocery list for a week under 50",
+  "place": "none"
+ },
+ {
+  "id": "government-01",
+  "category": "government",
+  "request": "How to renew a passport",
+  "place": "none"
+ },
+ {
+  "id": "government-02",
+  "category": "government",
+  "request": "Documents needed to register a birth",
+  "place": "none"
+ },
+ {
+  "id": "government-03",
+  "category": "government",
+  "request": "Government office opening hours near me",
+  "place": "near"
+ },
+ {
+  "id": "government-04",
+  "category": "government",
+  "request": "How to apply for a driving licence",
+  "place": "none"
+ },
+ {
+  "id": "government-05",
+  "category": "government",
+  "request": "Where do I register to vote?",
+  "place": "none"
+ },
+ {
+  "id": "government-06",
+  "category": "government",
+  "request": "Book an appointment at the city council in {city}",
+  "place": "city"
+ },
+ {
+  "id": "government-07",
+  "category": "government",
+  "request": "How to apply for a business licence",
+  "place": "none"
+ },
+ {
+  "id": "government-08",
+  "category": "government",
+  "request": "Citizenship application requirements and fees",
+  "place": "none"
+ },
+ {
+  "id": "government-09",
+  "category": "government",
+  "request": "Local tax office nearby, opening times",
+  "place": "near"
+ },
+ {
+  "id": "government-10",
+  "category": "government",
+  "request": "How to change my address with the authorities",
+  "place": "none"
+ },
+ {
+  "id": "government-11",
+  "category": "government",
+  "request": "Find the nearest post office that handles ID cards",
+  "place": "near"
+ },
+ {
+  "id": "government-12",
+  "category": "government",
+  "request": "How to apply for a marriage certificate in {city}",
+  "place": "city"
+ },
+ {
+  "id": "government-13",
+  "category": "government",
+  "request": "Visa requirements for visiting {city2} from my country",
+  "place": "route"
+ },
+ {
+  "id": "gifts-01",
+  "category": "gifts",
+  "request": "Best birthday gift ideas for a dad who has everything",
+  "place": "none"
+ },
+ {
+  "id": "gifts-02",
+  "category": "gifts",
+  "request": "Unique anniversary gifts under 50",
+  "place": "none"
+ },
+ {
+  "id": "gifts-03",
+  "category": "gifts",
+  "request": "Gift shops in {city} open late tonight",
+  "place": "city"
+ },
+ {
+  "id": "gifts-04",
+  "category": "gifts",
+  "request": "Last-minute gift ideas for a coworker",
+  "place": "none"
+ },
+ {
+  "id": "gifts-05",
+  "category": "gifts",
+  "request": "Where to buy personalised gifts online",
+  "place": "none"
+ },
+ {
+  "id": "gifts-06",
+  "category": "gifts",
+  "request": "Flowers delivered same day in {city}",
+  "place": "city"
+ },
+ {
+  "id": "gifts-07",
+  "category": "gifts",
+  "request": "Best gifts for a new baby",
+  "place": "none"
+ },
+ {
+  "id": "gifts-08",
+  "category": "gifts",
+  "request": "Cheap stocking stuffers for kids",
+  "place": "none"
+ },
+ {
+  "id": "gifts-09",
+  "category": "gifts",
+  "request": "Gift card shops nearby",
+  "place": "near"
+ },
+ {
+  "id": "gifts-10",
+  "category": "gifts",
+  "request": "Compare gift basket delivery services",
+  "place": "none"
+ },
+ {
+  "id": "gifts-11",
+  "category": "gifts",
+  "request": "Gift wrapping service near me",
+  "place": "near"
+ },
+ {
+  "id": "gifts-12",
+  "category": "gifts",
+  "request": "Best tech gifts for teenagers",
+  "place": "none"
+ },
+ {
+  "id": "gifts-13",
+  "category": "gifts",
+  "request": "Send a gift to a friend in {city2} cheapest",
+  "place": "route"
+ },
+ {
+  "id": "gardening-01",
+  "category": "gardening",
+  "request": "Garden centres near me open today",
+  "place": "near"
+ },
+ {
+  "id": "gardening-02",
+  "category": "gardening",
+  "request": "When to plant tomatoes",
+  "place": "none"
+ },
+ {
+  "id": "gardening-03",
+  "category": "gardening",
+  "request": "Best plants for a shady balcony",
+  "place": "none"
+ },
+ {
+  "id": "gardening-04",
+  "category": "gardening",
+  "request": "Landscaping companies in {city} with free quotes",
+  "place": "city"
+ },
+ {
+  "id": "gardening-05",
+  "category": "gardening",
+  "request": "How to get rid of aphids naturally",
+  "place": "none"
+ },
+ {
+  "id": "gardening-06",
+  "category": "gardening",
+  "request": "Compare lawn mowers for a small garden",
+  "place": "none"
+ },
+ {
+  "id": "gardening-07",
+  "category": "gardening",
+  "request": "Where to buy compost nearby?",
+  "place": "near"
+ },
+ {
+  "id": "gardening-08",
+  "category": "gardening",
+  "request": "Easy vegetables to grow for beginners",
+  "place": "none"
+ },
+ {
+  "id": "gardening-09",
+  "category": "gardening",
+  "request": "How often should I water succulents?",
+  "place": "none"
+ },
+ {
+  "id": "gardening-10",
+  "category": "gardening",
+  "request": "Community gardens or allotments in {city}",
+  "place": "city"
+ },
+ {
+  "id": "gardening-11",
+  "category": "gardening",
+  "request": "Best raised garden bed kits under 100",
+  "place": "none"
+ },
+ {
+  "id": "gardening-12",
+  "category": "gardening",
+  "request": "How to prune roses in winter",
+  "place": "none"
+ },
+ {
+  "id": "gardening-13",
+  "category": "gardening",
+  "request": "Cheapest place to buy bulbs for spring",
+  "place": "none"
+ },
+ {
+  "id": "furniture-01",
+  "category": "furniture",
+  "request": "Compare sofas under 600 with fast delivery",
+  "place": "none"
+ },
+ {
+  "id": "furniture-02",
+  "category": "furniture",
+  "request": "Furniture stores near me with sales this weekend",
+  "place": "near"
+ },
+ {
+  "id": "furniture-03",
+  "category": "furniture",
+  "request": "Best mattress for back pain",
+  "place": "none"
+ },
+ {
+  "id": "furniture-04",
+  "category": "furniture",
+  "request": "Second-hand furniture shops in {city}",
+  "place": "city"
+ },
+ {
+  "id": "furniture-05",
+  "category": "furniture",
+  "request": "How to measure a sofa to fit through a door",
+  "place": "none"
+ },
+ {
+  "id": "furniture-06",
+  "category": "furniture",
+  "request": "Cheap standing desks for a home office",
+  "place": "none"
+ },
+ {
+  "id": "furniture-07",
+  "category": "furniture",
+  "request": "Where to buy a solid wood dining table?",
+  "place": "none"
+ },
+ {
+  "id": "furniture-08",
+  "category": "furniture",
+  "request": "Antique furniture dealers nearby",
+  "place": "near"
+ },
+ {
+  "id": "furniture-09",
+  "category": "furniture",
+  "request": "Compare flat-pack furniture stores online",
+  "place": "none"
+ },
+ {
+  "id": "furniture-10",
+  "category": "furniture",
+  "request": "Furniture delivery and assembly service in {city}",
+  "place": "city"
+ },
+ {
+  "id": "furniture-11",
+  "category": "furniture",
+  "request": "How to remove scratches from a wooden table",
+  "place": "none"
+ },
+ {
+  "id": "furniture-12",
+  "category": "furniture",
+  "request": "Best small bookshelf for a studio apartment",
+  "place": "none"
+ },
+ {
+  "id": "furniture-13",
+  "category": "furniture",
+  "request": "Furniture outlets in {city2} worth a trip",
+  "place": "route"
+ },
+ {
+  "id": "fitness-01",
+  "category": "fitness",
+  "request": "Gyms near me with no contract",
+  "place": "near"
+ },
+ {
+  "id": "fitness-02",
+  "category": "fitness",
+  "request": "Best home workout plan for beginners",
+  "place": "none"
+ },
+ {
+  "id": "fitness-03",
+  "category": "fitness",
+  "request": "Compare fitness trackers for running",
+  "place": "none"
+ },
+ {
+  "id": "fitness-04",
+  "category": "fitness",
+  "request": "Yoga classes in {city} this weekend",
+  "place": "city"
+ },
+ {
+  "id": "fitness-05",
+  "category": "fitness",
+  "request": "How many rest days do I need per week?",
+  "place": "none"
+ },
+ {
+  "id": "fitness-06",
+  "category": "fitness",
+  "request": "Personal trainers nearby, cheapest per session",
+  "place": "near"
+ },
+ {
+  "id": "fitness-07",
+  "category": "fitness",
+  "request": "Best adjustable dumbbells for a small space",
+  "place": "none"
+ },
+ {
+  "id": "fitness-08",
+  "category": "fitness",
+  "request": "How to start running with no experience",
+  "place": "none"
+ },
+ {
+  "id": "fitness-09",
+  "category": "fitness",
+  "request": "Swimming pools open to the public in {city}",
+  "place": "city"
+ },
+ {
+  "id": "fitness-10",
+  "category": "fitness",
+  "request": "Free outdoor fitness classes tonight nearby",
+  "place": "near"
+ },
+ {
+  "id": "fitness-11",
+  "category": "fitness",
+  "request": "Protein powder comparison for vegans",
+  "place": "none"
+ },
+ {
+  "id": "fitness-12",
+  "category": "fitness",
+  "request": "How to do a proper push-up",
+  "place": "none"
+ },
+ {
+  "id": "fitness-13",
+  "category": "fitness",
+  "request": "Marathon events in {city2} next year",
+  "place": "route"
+ },
+ {
+  "id": "eldercare-01",
+  "category": "eldercare",
+  "request": "Care homes near me with availability",
+  "place": "near"
+ },
+ {
+  "id": "eldercare-02",
+  "category": "eldercare",
+  "request": "How to choose a home care provider for a parent",
+  "place": "none"
+ },
+ {
+  "id": "eldercare-03",
+  "category": "eldercare",
+  "request": "Compare mobility scooters for seniors",
+  "place": "none"
+ },
+ {
+  "id": "eldercare-04",
+  "category": "eldercare",
+  "request": "Senior day centres in {city}",
+  "place": "city"
+ },
+ {
+  "id": "eldercare-05",
+  "category": "eldercare",
+  "request": "Signs that an elderly parent needs assisted living",
+  "place": "none"
+ },
+ {
+  "id": "eldercare-06",
+  "category": "eldercare",
+  "request": "Cost of in-home nursing care per hour",
+  "place": "none"
+ },
+ {
+  "id": "eldercare-07",
+  "category": "eldercare",
+  "request": "Meal delivery services for elderly people",
+  "place": "none"
+ },
+ {
+  "id": "eldercare-08",
+  "category": "eldercare",
+  "request": "Best medical alert devices for seniors living alone",
+  "place": "none"
+ },
+ {
+  "id": "eldercare-09",
+  "category": "eldercare",
+  "request": "Respite care for carers nearby this weekend",
+  "place": "near"
+ },
+ {
+  "id": "eldercare-10",
+  "category": "eldercare",
+  "request": "Companionship services for older adults in {city}",
+  "place": "city"
+ },
+ {
+  "id": "eldercare-11",
+  "category": "eldercare",
+  "request": "How to make a bathroom safer for the elderly",
+  "place": "none"
+ },
+ {
+  "id": "eldercare-12",
+  "category": "eldercare",
+  "request": "Occupational therapists for seniors near me",
+  "place": "near"
+ },
+ {
+  "id": "eldercare-13",
+  "category": "eldercare",
+  "request": "Accessible holidays for seniors in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "digital_services-01",
+  "category": "digital_services",
+  "request": "Compare cloud storage plans for photos",
+  "place": "none"
+ },
+ {
+  "id": "digital_services-02",
+  "category": "digital_services",
+  "request": "Best password manager for families",
+  "place": "none"
+ },
+ {
+  "id": "digital_services-03",
+  "category": "digital_services",
+  "request": "Cheapest VPN with a free trial",
+  "place": "none"
+ },
+ {
+  "id": "digital_services-04",
+  "category": "digital_services",
+  "request": "Phone repair shops near me open now",
+  "place": "near"
+ },
+ {
+  "id": "digital_services-05",
+  "category": "digital_services",
+  "request": "How to transfer data from an old phone",
+  "place": "none"
+ },
+ {
+  "id": "digital_services-06",
+  "category": "digital_services",
+  "request": "Compare internet providers in {city}",
+  "place": "city"
+ },
+ {
+  "id": "digital_services-07",
+  "category": "digital_services",
+  "request": "Best free website builder for a small business",
+  "place": "none"
+ },
+ {
+  "id": "digital_services-08",
+  "category": "digital_services",
+  "request": "Computer repair shop in {city} same day",
+  "place": "city"
+ },
+ {
+  "id": "digital_services-09",
+  "category": "digital_services",
+  "request": "How to set up two-factor authentication",
+  "place": "none"
+ },
+ {
+  "id": "digital_services-10",
+  "category": "digital_services",
+  "request": "Compare mobile phone plans with unlimited data",
+  "place": "none"
+ },
+ {
+  "id": "digital_services-11",
+  "category": "digital_services",
+  "request": "Where to recycle old electronics nearby?",
+  "place": "near"
+ },
+ {
+  "id": "digital_services-12",
+  "category": "digital_services",
+  "request": "Is Netflix cheaper with ads?",
+  "place": "none"
+ },
+ {
+  "id": "digital_services-13",
+  "category": "digital_services",
+  "request": "Fibre broadband availability near me",
+  "place": "near"
+ },
+ {
+  "id": "dental-01",
+  "category": "dental",
+  "request": "Dentist near me accepting new patients",
+  "place": "near"
+ },
+ {
+  "id": "dental-02",
+  "category": "dental",
+  "request": "Emergency dentist open tonight in {city}",
+  "place": "city"
+ },
+ {
+  "id": "dental-03",
+  "category": "dental",
+  "request": "How much does a dental crown cost?",
+  "place": "none"
+ },
+ {
+  "id": "dental-04",
+  "category": "dental",
+  "request": "How often should I get a dental checkup?",
+  "place": "none"
+ },
+ {
+  "id": "dental-05",
+  "category": "dental",
+  "request": "Compare electric toothbrushes under 80",
+  "place": "none"
+ },
+ {
+  "id": "dental-06",
+  "category": "dental",
+  "request": "Orthodontists in {city} for adult braces",
+  "place": "city"
+ },
+ {
+  "id": "dental-07",
+  "category": "dental",
+  "request": "Teeth whitening: professional versus at-home",
+  "place": "none"
+ },
+ {
+  "id": "dental-08",
+  "category": "dental",
+  "request": "Children's dentist nearby with weekend hours",
+  "place": "near"
+ },
+ {
+  "id": "dental-09",
+  "category": "dental",
+  "request": "What to do about a toothache before seeing a dentist",
+  "place": "none"
+ },
+ {
+  "id": "dental-10",
+  "category": "dental",
+  "request": "Cheapest dental cleaning prices",
+  "place": "none"
+ },
+ {
+  "id": "dental-11",
+  "category": "dental",
+  "request": "Dental implants versus bridges, pros and cons",
+  "place": "none"
+ },
+ {
+  "id": "dental-12",
+  "category": "dental",
+  "request": "Low-cost dental clinic near me",
+  "place": "near"
+ },
+ {
+  "id": "dental-13",
+  "category": "dental",
+  "request": "Dental tourism clinics in {city2} reviews",
+  "place": "route"
+ },
+ {
+  "id": "clothing-01",
+  "category": "clothing",
+  "request": "Best winter coats under 150",
+  "place": "none"
+ },
+ {
+  "id": "clothing-02",
+  "category": "clothing",
+  "request": "Clothing stores near me with a sale on",
+  "place": "near"
+ },
+ {
+  "id": "clothing-03",
+  "category": "clothing",
+  "request": "How to find my shoe size online",
+  "place": "none"
+ },
+ {
+  "id": "clothing-04",
+  "category": "clothing",
+  "request": "Second-hand clothing shops in {city}",
+  "place": "city"
+ },
+ {
+  "id": "clothing-05",
+  "category": "clothing",
+  "request": "Compare running shoes for flat feet",
+  "place": "none"
+ },
+ {
+  "id": "clothing-06",
+  "category": "clothing",
+  "request": "Where to buy sustainable clothing brands?",
+  "place": "none"
+ },
+ {
+  "id": "clothing-07",
+  "category": "clothing",
+  "request": "Tailor for alterations nearby, same day",
+  "place": "near"
+ },
+ {
+  "id": "clothing-08",
+  "category": "clothing",
+  "request": "Best jeans brands for tall men",
+  "place": "none"
+ },
+ {
+  "id": "clothing-09",
+  "category": "clothing",
+  "request": "Formal dress rental in {city} for a wedding",
+  "place": "city"
+ },
+ {
+  "id": "clothing-10",
+  "category": "clothing",
+  "request": "How to choose a suit for a job interview",
+  "place": "none"
+ },
+ {
+  "id": "clothing-11",
+  "category": "clothing",
+  "request": "Cheap school uniforms online",
+  "place": "none"
+ },
+ {
+  "id": "clothing-12",
+  "category": "clothing",
+  "request": "Plus-size clothing shops nearby",
+  "place": "near"
+ },
+ {
+  "id": "clothing-13",
+  "category": "clothing",
+  "request": "Outlet shopping in {city2} for designer clothes",
+  "place": "route"
+ },
+ {
+  "id": "cleaning-01",
+  "category": "cleaning",
+  "request": "House cleaning services in {city} cheapest",
+  "place": "city"
+ },
+ {
+  "id": "cleaning-02",
+  "category": "cleaning",
+  "request": "How to clean a microwave naturally",
+  "place": "none"
+ },
+ {
+  "id": "cleaning-03",
+  "category": "cleaning",
+  "request": "Best robot vacuum for pet hair",
+  "place": "none"
+ },
+ {
+  "id": "cleaning-04",
+  "category": "cleaning",
+  "request": "Carpet cleaning near me this weekend",
+  "place": "near"
+ },
+ {
+  "id": "cleaning-05",
+  "category": "cleaning",
+  "request": "How to remove mold from bathroom tiles",
+  "place": "none"
+ },
+ {
+  "id": "cleaning-06",
+  "category": "cleaning",
+  "request": "Compare steam mops for tile floors",
+  "place": "none"
+ },
+ {
+  "id": "cleaning-07",
+  "category": "cleaning",
+  "request": "End of tenancy cleaning companies in {city}",
+  "place": "city"
+ },
+ {
+  "id": "cleaning-08",
+  "category": "cleaning",
+  "request": "How often should I wash my bedsheets?",
+  "place": "none"
+ },
+ {
+  "id": "cleaning-09",
+  "category": "cleaning",
+  "request": "Window cleaners nearby available tomorrow",
+  "place": "near"
+ },
+ {
+  "id": "cleaning-10",
+  "category": "cleaning",
+  "request": "Eco-friendly cleaning products to buy online",
+  "place": "none"
+ },
+ {
+  "id": "cleaning-11",
+  "category": "cleaning",
+  "request": "How to clean a washing machine drum",
+  "place": "none"
+ },
+ {
+  "id": "cleaning-12",
+  "category": "cleaning",
+  "request": "Best cleaning checklist for spring",
+  "place": "none"
+ },
+ {
+  "id": "cleaning-13",
+  "category": "cleaning",
+  "request": "Commercial cleaners in {city2} for an office",
+  "place": "route"
+ },
+ {
+  "id": "childcare-01",
+  "category": "childcare",
+  "request": "Daycare centres near me with openings",
+  "place": "near"
+ },
+ {
+  "id": "childcare-02",
+  "category": "childcare",
+  "request": "How to find a reliable babysitter",
+  "place": "none"
+ },
+ {
+  "id": "childcare-03",
+  "category": "childcare",
+  "request": "Compare nanny agencies in {city}",
+  "place": "city"
+ },
+ {
+  "id": "childcare-04",
+  "category": "childcare",
+  "request": "Average cost of childcare per month",
+  "place": "none"
+ },
+ {
+  "id": "childcare-05",
+  "category": "childcare",
+  "request": "Best baby car seats for newborns",
+  "place": "none"
+ },
+ {
+  "id": "childcare-06",
+  "category": "childcare",
+  "request": "After-school programs nearby for 8 year olds",
+  "place": "near"
+ },
+ {
+  "id": "childcare-07",
+  "category": "childcare",
+  "request": "Montessori preschools in {city}",
+  "place": "city"
+ },
+ {
+  "id": "childcare-08",
+  "category": "childcare",
+  "request": "Questions to ask when touring a daycare",
+  "place": "none"
+ },
+ {
+  "id": "childcare-09",
+  "category": "childcare",
+  "request": "Holiday camps for kids this summer",
+  "place": "none"
+ },
+ {
+  "id": "childcare-10",
+  "category": "childcare",
+  "request": "Compare strollers for travel",
+  "place": "none"
+ },
+ {
+  "id": "childcare-11",
+  "category": "childcare",
+  "request": "Babysitters available tonight near me",
+  "place": "near"
+ },
+ {
+  "id": "childcare-12",
+  "category": "childcare",
+  "request": "What age can a child start preschool?",
+  "place": "none"
+ },
+ {
+  "id": "childcare-13",
+  "category": "childcare",
+  "request": "Family friendly activities in {city2} for toddlers",
+  "place": "route"
+ },
+ {
+  "id": "books-01",
+  "category": "books",
+  "request": "Independent bookshops near me",
+  "place": "near"
+ },
+ {
+  "id": "books-02",
+  "category": "books",
+  "request": "Best novels of the year so far",
+  "place": "none"
+ },
+ {
+  "id": "books-03",
+  "category": "books",
+  "request": "Compare ebook readers for travel",
+  "place": "none"
+ },
+ {
+  "id": "books-04",
+  "category": "books",
+  "request": "Used book stores in {city}",
+  "place": "city"
+ },
+ {
+  "id": "books-05",
+  "category": "books",
+  "request": "Where to buy cheap textbooks online",
+  "place": "none"
+ },
+ {
+  "id": "books-06",
+  "category": "books",
+  "request": "Audiobook subscription services compared",
+  "place": "none"
+ },
+ {
+  "id": "books-07",
+  "category": "books",
+  "request": "Library opening hours near me today",
+  "place": "near"
+ },
+ {
+  "id": "books-08",
+  "category": "books",
+  "request": "Books like the Harry Potter series for adults",
+  "place": "none"
+ },
+ {
+  "id": "books-09",
+  "category": "books",
+  "request": "Book clubs and reading groups in {city}",
+  "place": "city"
+ },
+ {
+  "id": "books-10",
+  "category": "books",
+  "request": "Best books for learning to code",
+  "place": "none"
+ },
+ {
+  "id": "books-11",
+  "category": "books",
+  "request": "Is this book available as an audiobook?",
+  "place": "none"
+ },
+ {
+  "id": "books-12",
+  "category": "books",
+  "request": "Book signing events in {city2} this month",
+  "place": "route"
+ },
+ {
+  "id": "books-13",
+  "category": "books",
+  "request": "Cheapest place to buy new bestsellers",
+  "place": "none"
+ },
+ {
+  "id": "beauty-01",
+  "category": "beauty",
+  "request": "Hair salons near me with walk-ins today",
+  "place": "near"
+ },
+ {
+  "id": "beauty-02",
+  "category": "beauty",
+  "request": "Best moisturiser for dry skin",
+  "place": "none"
+ },
+ {
+  "id": "beauty-03",
+  "category": "beauty",
+  "request": "Compare nail salons in {city} by price",
+  "place": "city"
+ },
+ {
+  "id": "beauty-04",
+  "category": "beauty",
+  "request": "How to choose a foundation shade online",
+  "place": "none"
+ },
+ {
+  "id": "beauty-05",
+  "category": "beauty",
+  "request": "Barbers nearby open on Sunday",
+  "place": "near"
+ },
+ {
+  "id": "beauty-06",
+  "category": "beauty",
+  "request": "Best sunscreen for sensitive skin",
+  "place": "none"
+ },
+ {
+  "id": "beauty-07",
+  "category": "beauty",
+  "request": "Cheap hair dye brands that last",
+  "place": "none"
+ },
+ {
+  "id": "beauty-08",
+  "category": "beauty",
+  "request": "Where to buy cruelty-free makeup",
+  "place": "none"
+ },
+ {
+  "id": "beauty-09",
+  "category": "beauty",
+  "request": "Spa day packages in {city}",
+  "place": "city"
+ },
+ {
+  "id": "beauty-10",
+  "category": "beauty",
+  "request": "How often should I get a facial?",
+  "place": "none"
+ },
+ {
+  "id": "beauty-11",
+  "category": "beauty",
+  "request": "Compare hair straighteners under 60",
+  "place": "none"
+ },
+ {
+  "id": "beauty-12",
+  "category": "beauty",
+  "request": "Eyebrow threading or waxing nearby tonight",
+  "place": "near"
+ },
+ {
+  "id": "beauty-13",
+  "category": "beauty",
+  "request": "Beauty salons in {city2} for a bridal makeover",
+  "place": "route"
+ }
+]

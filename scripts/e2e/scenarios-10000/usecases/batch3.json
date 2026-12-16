@@ -1,0 +1,1484 @@
+[
+ {
+  "id": "banking-01",
+  "category": "banking",
+  "request": "Which banks have no monthly account fees?",
+  "place": "none"
+ },
+ {
+  "id": "banking-02",
+  "category": "banking",
+  "request": "Compare savings account interest rates for the best returns",
+  "place": "none"
+ },
+ {
+  "id": "banking-03",
+  "category": "banking",
+  "request": "Bank branches open on Saturday near me",
+  "place": "near"
+ },
+ {
+  "id": "banking-04",
+  "category": "banking",
+  "request": "How do I open a bank account as a student?",
+  "place": "none"
+ },
+ {
+  "id": "banking-05",
+  "category": "banking",
+  "request": "Best credit cards with no annual fee",
+  "place": "none"
+ },
+ {
+  "id": "banking-06",
+  "category": "banking",
+  "request": "Find ATMs with no withdrawal fees in {city}",
+  "place": "city"
+ },
+ {
+  "id": "banking-07",
+  "category": "banking",
+  "request": "How long does an international bank transfer take?",
+  "place": "none"
+ },
+ {
+  "id": "banking-08",
+  "category": "banking",
+  "request": "Cheapest way to send money abroad today",
+  "place": "none"
+ },
+ {
+  "id": "banking-09",
+  "category": "banking",
+  "request": "What is the difference between a debit and a credit card?",
+  "place": "none"
+ },
+ {
+  "id": "banking-10",
+  "category": "banking",
+  "request": "Free currency exchange counters nearby",
+  "place": "near"
+ },
+ {
+  "id": "banking-11",
+  "category": "banking",
+  "request": "Current mortgage rates for a fixed five year loan",
+  "place": "none"
+ },
+ {
+  "id": "banking-12",
+  "category": "banking",
+  "request": "How to freeze a lost bank card",
+  "place": "none"
+ },
+ {
+  "id": "banking-13",
+  "category": "banking",
+  "request": "Banks in {city} offering business accounts for freelancers",
+  "place": "city"
+ },
+ {
+  "id": "appliances-01",
+  "category": "appliances",
+  "request": "Best washing machine under 600 for a family",
+  "place": "none"
+ },
+ {
+  "id": "appliances-02",
+  "category": "appliances",
+  "request": "Compare heat pump dryers and condenser dryers",
+  "place": "none"
+ },
+ {
+  "id": "appliances-03",
+  "category": "appliances",
+  "request": "Appliance repair shops near me open today",
+  "place": "near"
+ },
+ {
+  "id": "appliances-04",
+  "category": "appliances",
+  "request": "Most energy efficient fridge freezers this year",
+  "place": "none"
+ },
+ {
+  "id": "appliances-05",
+  "category": "appliances",
+  "request": "Where to buy a dishwasher in {city} with free delivery",
+  "place": "city"
+ },
+ {
+  "id": "appliances-06",
+  "category": "appliances",
+  "request": "How often should I descale a coffee machine?",
+  "place": "none"
+ },
+ {
+  "id": "appliances-07",
+  "category": "appliances",
+  "request": "Quiet dishwashers rated under 45 decibels",
+  "place": "none"
+ },
+ {
+  "id": "appliances-08",
+  "category": "appliances",
+  "request": "Air fryer reviews: which model is best?",
+  "place": "none"
+ },
+ {
+  "id": "appliances-09",
+  "category": "appliances",
+  "request": "Stores nearby selling discounted floor model ovens",
+  "place": "near"
+ },
+ {
+  "id": "appliances-10",
+  "category": "appliances",
+  "request": "How long do refrigerators usually last?",
+  "place": "none"
+ },
+ {
+  "id": "appliances-11",
+  "category": "appliances",
+  "request": "Cheapest robot vacuum with good mapping",
+  "place": "none"
+ },
+ {
+  "id": "appliances-12",
+  "category": "appliances",
+  "request": "Induction hob versus gas hob pros and cons",
+  "place": "none"
+ },
+ {
+  "id": "appliances-13",
+  "category": "appliances",
+  "request": "Second hand appliance shops in {city}",
+  "place": "city"
+ },
+ {
+  "id": "accessibility-01",
+  "category": "accessibility",
+  "request": "Wheelchair accessible hotels with roll in showers",
+  "place": "none"
+ },
+ {
+  "id": "accessibility-02",
+  "category": "accessibility",
+  "request": "Step free restaurants near me",
+  "place": "near"
+ },
+ {
+  "id": "accessibility-03",
+  "category": "accessibility",
+  "request": "Best screen reader apps for smartphones",
+  "place": "none"
+ },
+ {
+  "id": "accessibility-04",
+  "category": "accessibility",
+  "request": "Accessible public transport routes in {city}",
+  "place": "city"
+ },
+ {
+  "id": "accessibility-05",
+  "category": "accessibility",
+  "request": "How to apply for a disabled parking permit",
+  "place": "none"
+ },
+ {
+  "id": "accessibility-06",
+  "category": "accessibility",
+  "request": "Pharmacies nearby with wheelchair ramps",
+  "place": "near"
+ },
+ {
+  "id": "accessibility-07",
+  "category": "accessibility",
+  "request": "Airlines with the best assistance for travellers with reduced mobility",
+  "place": "none"
+ },
+ {
+  "id": "accessibility-08",
+  "category": "accessibility",
+  "request": "Subtitled and audio described films showing this weekend",
+  "place": "none"
+ },
+ {
+  "id": "accessibility-09",
+  "category": "accessibility",
+  "request": "Hearing aid prices and where to compare them",
+  "place": "none"
+ },
+ {
+  "id": "accessibility-10",
+  "category": "accessibility",
+  "request": "Sign language interpreters available in {city}",
+  "place": "city"
+ },
+ {
+  "id": "accessibility-11",
+  "category": "accessibility",
+  "request": "Accessible beaches with mobility mats",
+  "place": "none"
+ },
+ {
+  "id": "accessibility-12",
+  "category": "accessibility",
+  "request": "Step free train journey from {city} to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "accessibility-13",
+  "category": "accessibility",
+  "request": "Sensory friendly cinema screenings tomorrow",
+  "place": "none"
+ },
+ {
+  "id": "movies-01",
+  "category": "movies",
+  "request": "What movies are playing near me tonight?",
+  "place": "near"
+ },
+ {
+  "id": "movies-02",
+  "category": "movies",
+  "request": "Best rated films of this year so far",
+  "place": "none"
+ },
+ {
+  "id": "movies-03",
+  "category": "movies",
+  "request": "When is the next big superhero movie coming out?",
+  "place": "none"
+ },
+ {
+  "id": "movies-04",
+  "category": "movies",
+  "request": "Cinemas in {city} with cheap tickets on Tuesdays",
+  "place": "city"
+ },
+ {
+  "id": "movies-05",
+  "category": "movies",
+  "request": "Which streaming service has the new animated film?",
+  "place": "none"
+ },
+ {
+  "id": "movies-06",
+  "category": "movies",
+  "request": "Movies similar to Inception",
+  "place": "none"
+ },
+ {
+  "id": "movies-07",
+  "category": "movies",
+  "request": "IMAX showtimes nearby this weekend",
+  "place": "near"
+ },
+ {
+  "id": "movies-08",
+  "category": "movies",
+  "request": "Highest grossing films of all time",
+  "place": "none"
+ },
+ {
+  "id": "movies-09",
+  "category": "movies",
+  "request": "Family friendly movies to watch with young kids",
+  "place": "none"
+ },
+ {
+  "id": "movies-10",
+  "category": "movies",
+  "request": "Who won best picture at the Oscars this year?",
+  "place": "none"
+ },
+ {
+  "id": "movies-11",
+  "category": "movies",
+  "request": "Outdoor cinema screenings in {city} this summer",
+  "place": "city"
+ },
+ {
+  "id": "movies-12",
+  "category": "movies",
+  "request": "Movie runtime and age rating for the latest sequel",
+  "place": "none"
+ },
+ {
+  "id": "movies-13",
+  "category": "movies",
+  "request": "Classic horror films worth watching on Halloween",
+  "place": "none"
+ },
+ {
+  "id": "tv_streaming-01",
+  "category": "tv_streaming",
+  "request": "Compare Netflix and Disney+ prices and plans",
+  "place": "none"
+ },
+ {
+  "id": "tv_streaming-02",
+  "category": "tv_streaming",
+  "request": "Best TV series to binge this weekend",
+  "place": "none"
+ },
+ {
+  "id": "tv_streaming-03",
+  "category": "tv_streaming",
+  "request": "Where can I stream the latest season of a popular fantasy show?",
+  "place": "none"
+ },
+ {
+  "id": "tv_streaming-04",
+  "category": "tv_streaming",
+  "request": "When does the new season of a hit drama premiere?",
+  "place": "none"
+ },
+ {
+  "id": "tv_streaming-05",
+  "category": "tv_streaming",
+  "request": "Cheapest way to get all streaming services",
+  "place": "none"
+ },
+ {
+  "id": "tv_streaming-06",
+  "category": "tv_streaming",
+  "request": "Cable and streaming providers available in my area",
+  "place": "near"
+ },
+ {
+  "id": "tv_streaming-07",
+  "category": "tv_streaming",
+  "request": "Which streaming service has the most live sports?",
+  "place": "none"
+ },
+ {
+  "id": "tv_streaming-08",
+  "category": "tv_streaming",
+  "request": "Best documentaries on streaming right now",
+  "place": "none"
+ },
+ {
+  "id": "tv_streaming-09",
+  "category": "tv_streaming",
+  "request": "Is there a free ad supported streaming service?",
+  "place": "none"
+ },
+ {
+  "id": "tv_streaming-10",
+  "category": "tv_streaming",
+  "request": "Shows leaving Netflix this month",
+  "place": "none"
+ },
+ {
+  "id": "tv_streaming-11",
+  "category": "tv_streaming",
+  "request": "Best streaming TV bundles available in {city}",
+  "place": "city"
+ },
+ {
+  "id": "tv_streaming-12",
+  "category": "tv_streaming",
+  "request": "How to watch the Olympics live online",
+  "place": "none"
+ },
+ {
+  "id": "tv_streaming-13",
+  "category": "tv_streaming",
+  "request": "Top rated miniseries from the last five years",
+  "place": "none"
+ },
+ {
+  "id": "music-01",
+  "category": "music",
+  "request": "Live music gigs near me this weekend",
+  "place": "near"
+ },
+ {
+  "id": "music-02",
+  "category": "music",
+  "request": "Cheapest concert tickets for tonight",
+  "place": "none"
+ },
+ {
+  "id": "music-03",
+  "category": "music",
+  "request": "Compare Spotify and Apple Music subscription prices",
+  "place": "none"
+ },
+ {
+  "id": "music-04",
+  "category": "music",
+  "request": "Record shops in {city} with second hand vinyl",
+  "place": "city"
+ },
+ {
+  "id": "music-05",
+  "category": "music",
+  "request": "Top charting songs this week",
+  "place": "none"
+ },
+ {
+  "id": "music-06",
+  "category": "music",
+  "request": "Upcoming world tour dates for a famous pop singer",
+  "place": "none"
+ },
+ {
+  "id": "music-07",
+  "category": "music",
+  "request": "Best free sites to learn guitar chords",
+  "place": "none"
+ },
+ {
+  "id": "music-08",
+  "category": "music",
+  "request": "Music lessons for kids nearby",
+  "place": "near"
+ },
+ {
+  "id": "music-09",
+  "category": "music",
+  "request": "Albums releasing this Friday",
+  "place": "none"
+ },
+ {
+  "id": "music-10",
+  "category": "music",
+  "request": "Where to buy a beginner electric guitar under 300",
+  "place": "none"
+ },
+ {
+  "id": "music-11",
+  "category": "music",
+  "request": "Classical concerts in {city} next month",
+  "place": "city"
+ },
+ {
+  "id": "music-12",
+  "category": "music",
+  "request": "How do I find the name of a song by humming?",
+  "place": "none"
+ },
+ {
+  "id": "music-13",
+  "category": "music",
+  "request": "Best noise cancelling headphones for music",
+  "place": "none"
+ },
+ {
+  "id": "podcasts-01",
+  "category": "podcasts",
+  "request": "Best true crime podcasts right now",
+  "place": "none"
+ },
+ {
+  "id": "podcasts-02",
+  "category": "podcasts",
+  "request": "Top business podcasts for beginners",
+  "place": "none"
+ },
+ {
+  "id": "podcasts-03",
+  "category": "podcasts",
+  "request": "Which podcasts are good for learning a new language?",
+  "place": "none"
+ },
+ {
+  "id": "podcasts-04",
+  "category": "podcasts",
+  "request": "How do I start my own podcast?",
+  "place": "none"
+ },
+ {
+  "id": "podcasts-05",
+  "category": "podcasts",
+  "request": "Most popular podcasts this week",
+  "place": "none"
+ },
+ {
+  "id": "podcasts-06",
+  "category": "podcasts",
+  "request": "Short podcasts under 20 minutes for a commute",
+  "place": "none"
+ },
+ {
+  "id": "podcasts-07",
+  "category": "podcasts",
+  "request": "Live podcast recordings nearby this month",
+  "place": "near"
+ },
+ {
+  "id": "podcasts-08",
+  "category": "podcasts",
+  "request": "Podcast recording studios for rent in {city}",
+  "place": "city"
+ },
+ {
+  "id": "podcasts-09",
+  "category": "podcasts",
+  "request": "Podcasts about personal finance and saving",
+  "place": "none"
+ },
+ {
+  "id": "podcasts-10",
+  "category": "podcasts",
+  "request": "Best history podcasts with long episodes",
+  "place": "none"
+ },
+ {
+  "id": "podcasts-11",
+  "category": "podcasts",
+  "request": "Free podcast hosting platforms compared",
+  "place": "none"
+ },
+ {
+  "id": "podcasts-12",
+  "category": "podcasts",
+  "request": "Libraries nearby that lend podcast microphones",
+  "place": "near"
+ },
+ {
+  "id": "podcasts-13",
+  "category": "podcasts",
+  "request": "Podcasts to help me fall asleep tonight",
+  "place": "none"
+ },
+ {
+  "id": "video_games-01",
+  "category": "video_games",
+  "request": "Best selling video games of this year",
+  "place": "none"
+ },
+ {
+  "id": "video_games-02",
+  "category": "video_games",
+  "request": "Compare PlayStation 5 and Xbox Series X",
+  "place": "none"
+ },
+ {
+  "id": "video_games-03",
+  "category": "video_games",
+  "request": "When is the next big game release date?",
+  "place": "none"
+ },
+ {
+  "id": "video_games-04",
+  "category": "video_games",
+  "request": "Cheapest place to buy the new console game",
+  "place": "none"
+ },
+ {
+  "id": "video_games-05",
+  "category": "video_games",
+  "request": "Game stores near me that buy used games",
+  "place": "near"
+ },
+ {
+  "id": "video_games-06",
+  "category": "video_games",
+  "request": "Best co op games to play with friends",
+  "place": "none"
+ },
+ {
+  "id": "video_games-07",
+  "category": "video_games",
+  "request": "Which games are free on subscription services this month?",
+  "place": "none"
+ },
+ {
+  "id": "video_games-08",
+  "category": "video_games",
+  "request": "Gaming cafes and esports venues in {city}",
+  "place": "city"
+ },
+ {
+  "id": "video_games-09",
+  "category": "video_games",
+  "request": "Minimum PC requirements to run a new open world game",
+  "place": "none"
+ },
+ {
+  "id": "video_games-10",
+  "category": "video_games",
+  "request": "Best gaming laptops under 1000",
+  "place": "none"
+ },
+ {
+  "id": "video_games-11",
+  "category": "video_games",
+  "request": "Video game tournaments near me this weekend",
+  "place": "near"
+ },
+ {
+  "id": "video_games-12",
+  "category": "video_games",
+  "request": "Top rated indie games on Steam",
+  "place": "none"
+ },
+ {
+  "id": "video_games-13",
+  "category": "video_games",
+  "request": "Game deals and sales happening today",
+  "place": "none"
+ },
+ {
+  "id": "board_games-01",
+  "category": "board_games",
+  "request": "Board game cafes in {city} open this weekend",
+  "place": "city"
+ },
+ {
+  "id": "board_games-02",
+  "category": "board_games",
+  "request": "Top family board games for kids aged eight",
+  "place": "none"
+ },
+ {
+  "id": "board_games-03",
+  "category": "board_games",
+  "request": "Board game cafes near me open tonight",
+  "place": "near"
+ },
+ {
+  "id": "board_games-04",
+  "category": "board_games",
+  "request": "How to play Catan for beginners",
+  "place": "none"
+ },
+ {
+  "id": "board_games-05",
+  "category": "board_games",
+  "request": "Best cooperative board games to play together",
+  "place": "none"
+ },
+ {
+  "id": "board_games-06",
+  "category": "board_games",
+  "request": "Board game shops in {city} with a rental library",
+  "place": "city"
+ },
+ {
+  "id": "board_games-07",
+  "category": "board_games",
+  "request": "Cheapest places to buy popular board games online",
+  "place": "none"
+ },
+ {
+  "id": "board_games-08",
+  "category": "board_games",
+  "request": "Highest rated strategy board games of all time",
+  "place": "none"
+ },
+ {
+  "id": "board_games-09",
+  "category": "board_games",
+  "request": "Board game meetups nearby this weekend",
+  "place": "near"
+ },
+ {
+  "id": "board_games-10",
+  "category": "board_games",
+  "request": "Best party games for a large group of adults",
+  "place": "none"
+ },
+ {
+  "id": "board_games-11",
+  "category": "board_games",
+  "request": "How long does a game of Monopoly last?",
+  "place": "none"
+ },
+ {
+  "id": "board_games-12",
+  "category": "board_games",
+  "request": "Tabletop game conventions in {city} this year",
+  "place": "city"
+ },
+ {
+  "id": "board_games-13",
+  "category": "board_games",
+  "request": "Good board games under 25 as a gift",
+  "place": "none"
+ },
+ {
+  "id": "museums-01",
+  "category": "museums",
+  "request": "Museums open near me today",
+  "place": "near"
+ },
+ {
+  "id": "museums-02",
+  "category": "museums",
+  "request": "Best museums to visit with kids",
+  "place": "none"
+ },
+ {
+  "id": "museums-03",
+  "category": "museums",
+  "request": "Free admission days at museums in {city}",
+  "place": "city"
+ },
+ {
+  "id": "museums-04",
+  "category": "museums",
+  "request": "What are the most visited museums in the world?",
+  "place": "none"
+ },
+ {
+  "id": "museums-05",
+  "category": "museums",
+  "request": "Museum exhibitions opening this month",
+  "place": "none"
+ },
+ {
+  "id": "museums-06",
+  "category": "museums",
+  "request": "Art galleries nearby open late this week",
+  "place": "near"
+ },
+ {
+  "id": "museums-07",
+  "category": "museums",
+  "request": "How to book timed entry tickets for a famous museum",
+  "place": "none"
+ },
+ {
+  "id": "museums-08",
+  "category": "museums",
+  "request": "Science museums in {city} with hands on exhibits",
+  "place": "city"
+ },
+ {
+  "id": "museums-09",
+  "category": "museums",
+  "request": "Virtual tours of the world's best museums",
+  "place": "none"
+ },
+ {
+  "id": "museums-10",
+  "category": "museums",
+  "request": "Do museums offer discounts for students and seniors?",
+  "place": "none"
+ },
+ {
+  "id": "museums-11",
+  "category": "museums",
+  "request": "Must see museums in {city2} for a weekend trip from {city}",
+  "place": "route"
+ },
+ {
+  "id": "museums-12",
+  "category": "museums",
+  "request": "Cheapest museum passes for a city break",
+  "place": "none"
+ },
+ {
+  "id": "museums-13",
+  "category": "museums",
+  "request": "Best history museums to see ancient artifacts",
+  "place": "none"
+ },
+ {
+  "id": "theater-01",
+  "category": "theater",
+  "request": "Theatre shows near me this weekend",
+  "place": "near"
+ },
+ {
+  "id": "theater-02",
+  "category": "theater",
+  "request": "Cheapest tickets for a big musical tonight",
+  "place": "none"
+ },
+ {
+  "id": "theater-03",
+  "category": "theater",
+  "request": "Plays and musicals in {city} this month",
+  "place": "city"
+ },
+ {
+  "id": "theater-04",
+  "category": "theater",
+  "request": "Best musicals of all time ranked",
+  "place": "none"
+ },
+ {
+  "id": "theater-05",
+  "category": "theater",
+  "request": "How to get last minute discounted theatre tickets",
+  "place": "none"
+ },
+ {
+  "id": "theater-06",
+  "category": "theater",
+  "request": "Local theatre groups nearby auditioning for new shows",
+  "place": "near"
+ },
+ {
+  "id": "theater-07",
+  "category": "theater",
+  "request": "Is it worth seeing a play in a foreign language with subtitles?",
+  "place": "none"
+ },
+ {
+  "id": "theater-08",
+  "category": "theater",
+  "request": "What to wear to the theatre?",
+  "place": "none"
+ },
+ {
+  "id": "theater-09",
+  "category": "theater",
+  "request": "Upcoming touring productions of a famous musical",
+  "place": "none"
+ },
+ {
+  "id": "theater-10",
+  "category": "theater",
+  "request": "Stand up comedy and improv nights in {city}",
+  "place": "city"
+ },
+ {
+  "id": "theater-11",
+  "category": "theater",
+  "request": "Theatres with accessible seating and good views",
+  "place": "none"
+ },
+ {
+  "id": "theater-12",
+  "category": "theater",
+  "request": "Family friendly pantomime or children's shows this winter",
+  "place": "none"
+ },
+ {
+  "id": "theater-13",
+  "category": "theater",
+  "request": "Theatre shows in {city2} I can catch on a trip from {city}",
+  "place": "route"
+ },
+ {
+  "id": "nightlife-01",
+  "category": "nightlife",
+  "request": "Bars open late near me tonight",
+  "place": "near"
+ },
+ {
+  "id": "nightlife-02",
+  "category": "nightlife",
+  "request": "Best nightclubs in {city} this weekend",
+  "place": "city"
+ },
+ {
+  "id": "nightlife-03",
+  "category": "nightlife",
+  "request": "Find a rooftop bar with a view",
+  "place": "none"
+ },
+ {
+  "id": "nightlife-04",
+  "category": "nightlife",
+  "request": "What time do clubs usually open and close?",
+  "place": "none"
+ },
+ {
+  "id": "nightlife-05",
+  "category": "nightlife",
+  "request": "Live DJ events nearby tonight",
+  "place": "near"
+ },
+ {
+  "id": "nightlife-06",
+  "category": "nightlife",
+  "request": "Cheap happy hour deals this evening",
+  "place": "none"
+ },
+ {
+  "id": "nightlife-07",
+  "category": "nightlife",
+  "request": "Karaoke bars in {city} with private rooms",
+  "place": "city"
+ },
+ {
+  "id": "nightlife-08",
+  "category": "nightlife",
+  "request": "How to get on a guest list for a club",
+  "place": "none"
+ },
+ {
+  "id": "nightlife-09",
+  "category": "nightlife",
+  "request": "Safe nightlife tips for solo travellers",
+  "place": "none"
+ },
+ {
+  "id": "nightlife-10",
+  "category": "nightlife",
+  "request": "Pubs nearby with a quiz night this week",
+  "place": "near"
+ },
+ {
+  "id": "nightlife-11",
+  "category": "nightlife",
+  "request": "Best cities in the world for nightlife",
+  "place": "none"
+ },
+ {
+  "id": "nightlife-12",
+  "category": "nightlife",
+  "request": "Dress codes for upscale cocktail bars",
+  "place": "none"
+ },
+ {
+  "id": "nightlife-13",
+  "category": "nightlife",
+  "request": "Where to go out at night in {city2} for visitors from {city}",
+  "place": "route"
+ },
+ {
+  "id": "festivals-01",
+  "category": "festivals",
+  "request": "Biggest music festivals happening this summer",
+  "place": "none"
+ },
+ {
+  "id": "festivals-02",
+  "category": "festivals",
+  "request": "Local festivals near me this weekend",
+  "place": "near"
+ },
+ {
+  "id": "festivals-03",
+  "category": "festivals",
+  "request": "Cheapest festival tickets still available",
+  "place": "none"
+ },
+ {
+  "id": "festivals-04",
+  "category": "festivals",
+  "request": "Food festivals in {city} next month",
+  "place": "city"
+ },
+ {
+  "id": "festivals-05",
+  "category": "festivals",
+  "request": "Best festivals for families with young children",
+  "place": "none"
+ },
+ {
+  "id": "festivals-06",
+  "category": "festivals",
+  "request": "What to pack for a camping music festival",
+  "place": "none"
+ },
+ {
+  "id": "festivals-07",
+  "category": "festivals",
+  "request": "Famous cultural festivals worth travelling for",
+  "place": "none"
+ },
+ {
+  "id": "festivals-08",
+  "category": "festivals",
+  "request": "Free street festivals nearby this month",
+  "place": "near"
+ },
+ {
+  "id": "festivals-09",
+  "category": "festivals",
+  "request": "Lineup announced for the next big electronic festival",
+  "place": "none"
+ },
+ {
+  "id": "festivals-10",
+  "category": "festivals",
+  "request": "Christmas markets and winter festivals in {city}",
+  "place": "city"
+ },
+ {
+  "id": "festivals-11",
+  "category": "festivals",
+  "request": "How to get festival tickets without paying resale prices",
+  "place": "none"
+ },
+ {
+  "id": "festivals-12",
+  "category": "festivals",
+  "request": "Film festivals with public screenings this autumn",
+  "place": "none"
+ },
+ {
+  "id": "festivals-13",
+  "category": "festivals",
+  "request": "Festivals in {city2} within a day trip of {city}",
+  "place": "route"
+ },
+ {
+  "id": "coffee_cafes-01",
+  "category": "coffee_cafes",
+  "request": "Best coffee shops near me open now",
+  "place": "near"
+ },
+ {
+  "id": "coffee_cafes-02",
+  "category": "coffee_cafes",
+  "request": "Cafes in {city} with free wifi and plenty of plugs",
+  "place": "city"
+ },
+ {
+  "id": "coffee_cafes-03",
+  "category": "coffee_cafes",
+  "request": "How to make a good flat white at home",
+  "place": "none"
+ },
+ {
+  "id": "coffee_cafes-04",
+  "category": "coffee_cafes",
+  "request": "Quiet cafes nearby for studying",
+  "place": "near"
+ },
+ {
+  "id": "coffee_cafes-05",
+  "category": "coffee_cafes",
+  "request": "Best espresso machines under 500",
+  "place": "none"
+ },
+ {
+  "id": "coffee_cafes-06",
+  "category": "coffee_cafes",
+  "request": "Compare coffee beans for cold brew",
+  "place": "none"
+ },
+ {
+  "id": "coffee_cafes-07",
+  "category": "coffee_cafes",
+  "request": "Specialty roasters in {city} with a tasting room",
+  "place": "city"
+ },
+ {
+  "id": "coffee_cafes-08",
+  "category": "coffee_cafes",
+  "request": "Cafes with vegan pastries and oat milk",
+  "place": "none"
+ },
+ {
+  "id": "coffee_cafes-09",
+  "category": "coffee_cafes",
+  "request": "Dog friendly cafes in my area",
+  "place": "near"
+ },
+ {
+  "id": "coffee_cafes-10",
+  "category": "coffee_cafes",
+  "request": "Difference between a latte and a cappuccino",
+  "place": "none"
+ },
+ {
+  "id": "coffee_cafes-11",
+  "category": "coffee_cafes",
+  "request": "Cheapest coffee subscription delivered monthly",
+  "place": "none"
+ },
+ {
+  "id": "coffee_cafes-12",
+  "category": "coffee_cafes",
+  "request": "Best cafes for working remotely all day",
+  "place": "none"
+ },
+ {
+  "id": "coffee_cafes-13",
+  "category": "coffee_cafes",
+  "request": "Decaf coffee options that still taste good",
+  "place": "none"
+ },
+ {
+  "id": "bakeries-01",
+  "category": "bakeries",
+  "request": "Bakeries near me open early in the morning",
+  "place": "near"
+ },
+ {
+  "id": "bakeries-02",
+  "category": "bakeries",
+  "request": "Best sourdough bread in {city}",
+  "place": "city"
+ },
+ {
+  "id": "bakeries-03",
+  "category": "bakeries",
+  "request": "Gluten free bakeries with fresh bread",
+  "place": "none"
+ },
+ {
+  "id": "bakeries-04",
+  "category": "bakeries",
+  "request": "How to bake sourdough bread at home",
+  "place": "none"
+ },
+ {
+  "id": "bakeries-05",
+  "category": "bakeries",
+  "request": "Where to order a custom birthday cake nearby",
+  "place": "near"
+ },
+ {
+  "id": "bakeries-06",
+  "category": "bakeries",
+  "request": "Easy croissant recipe for beginners",
+  "place": "none"
+ },
+ {
+  "id": "bakeries-07",
+  "category": "bakeries",
+  "request": "Bakeries in {city} that deliver on weekends",
+  "place": "city"
+ },
+ {
+  "id": "bakeries-08",
+  "category": "bakeries",
+  "request": "Vegan cake shops with same day pickup",
+  "place": "none"
+ },
+ {
+  "id": "bakeries-09",
+  "category": "bakeries",
+  "request": "How long does fresh bread stay good?",
+  "place": "none"
+ },
+ {
+  "id": "bakeries-10",
+  "category": "bakeries",
+  "request": "Best bread machines under 150",
+  "place": "none"
+ },
+ {
+  "id": "bakeries-11",
+  "category": "bakeries",
+  "request": "Bakeries nearby selling discounted bread in the evening",
+  "place": "near"
+ },
+ {
+  "id": "bakeries-12",
+  "category": "bakeries",
+  "request": "Cost of a three tier wedding cake",
+  "place": "none"
+ },
+ {
+  "id": "bakeries-13",
+  "category": "bakeries",
+  "request": "Best bakery chains for pastries around the world",
+  "place": "none"
+ },
+ {
+  "id": "food_delivery-01",
+  "category": "food_delivery",
+  "request": "Restaurants that deliver to me late at night",
+  "place": "near"
+ },
+ {
+  "id": "food_delivery-02",
+  "category": "food_delivery",
+  "request": "Compare food delivery apps and their fees",
+  "place": "none"
+ },
+ {
+  "id": "food_delivery-03",
+  "category": "food_delivery",
+  "request": "Cheapest takeaway pizza delivery in {city}",
+  "place": "city"
+ },
+ {
+  "id": "food_delivery-04",
+  "category": "food_delivery",
+  "request": "Best healthy meal delivery options",
+  "place": "none"
+ },
+ {
+  "id": "food_delivery-05",
+  "category": "food_delivery",
+  "request": "Groceries delivered within an hour near me",
+  "place": "near"
+ },
+ {
+  "id": "food_delivery-06",
+  "category": "food_delivery",
+  "request": "Free delivery promo codes for food apps",
+  "place": "none"
+ },
+ {
+  "id": "food_delivery-07",
+  "category": "food_delivery",
+  "request": "Vegan restaurants that deliver in {city}",
+  "place": "city"
+ },
+ {
+  "id": "food_delivery-08",
+  "category": "food_delivery",
+  "request": "How much should I tip a delivery driver?",
+  "place": "none"
+ },
+ {
+  "id": "food_delivery-09",
+  "category": "food_delivery",
+  "request": "Food delivery with no minimum order",
+  "place": "none"
+ },
+ {
+  "id": "food_delivery-10",
+  "category": "food_delivery",
+  "request": "Which delivery service has the fastest arrival times?",
+  "place": "none"
+ },
+ {
+  "id": "food_delivery-11",
+  "category": "food_delivery",
+  "request": "Breakfast delivery open before 8am nearby",
+  "place": "near"
+ },
+ {
+  "id": "food_delivery-12",
+  "category": "food_delivery",
+  "request": "Best sushi delivery for a group of six",
+  "place": "none"
+ },
+ {
+  "id": "food_delivery-13",
+  "category": "food_delivery",
+  "request": "Alcohol and snack delivery open tonight",
+  "place": "none"
+ },
+ {
+  "id": "meal_kits-01",
+  "category": "meal_kits",
+  "request": "Compare the best meal kit subscriptions",
+  "place": "none"
+ },
+ {
+  "id": "meal_kits-02",
+  "category": "meal_kits",
+  "request": "Cheapest meal kit delivery per serving",
+  "place": "none"
+ },
+ {
+  "id": "meal_kits-03",
+  "category": "meal_kits",
+  "request": "Meal kits for vegetarians and vegans",
+  "place": "none"
+ },
+ {
+  "id": "meal_kits-04",
+  "category": "meal_kits",
+  "request": "Do meal kits really save money compared to groceries?",
+  "place": "none"
+ },
+ {
+  "id": "meal_kits-05",
+  "category": "meal_kits",
+  "request": "Meal kit services that deliver to my area",
+  "place": "near"
+ },
+ {
+  "id": "meal_kits-06",
+  "category": "meal_kits",
+  "request": "Best meal kits for beginners learning to cook",
+  "place": "none"
+ },
+ {
+  "id": "meal_kits-07",
+  "category": "meal_kits",
+  "request": "How to cancel or pause a meal kit subscription",
+  "place": "none"
+ },
+ {
+  "id": "meal_kits-08",
+  "category": "meal_kits",
+  "request": "Healthy low calorie meal kits for weight loss",
+  "place": "none"
+ },
+ {
+  "id": "meal_kits-09",
+  "category": "meal_kits",
+  "request": "Meal kits with big discounts for new customers",
+  "place": "none"
+ },
+ {
+  "id": "meal_kits-10",
+  "category": "meal_kits",
+  "request": "Meal kit companies available in {city}",
+  "place": "city"
+ },
+ {
+  "id": "meal_kits-11",
+  "category": "meal_kits",
+  "request": "Family sized meal kits for four people",
+  "place": "none"
+ },
+ {
+  "id": "meal_kits-12",
+  "category": "meal_kits",
+  "request": "Meal kits with gluten free and nut free options",
+  "place": "none"
+ },
+ {
+  "id": "meal_kits-13",
+  "category": "meal_kits",
+  "request": "Fresh ready meal and kit shops nearby",
+  "place": "near"
+ },
+ {
+  "id": "diets_nutrition-01",
+  "category": "diets_nutrition",
+  "request": "What is a balanced diet for an adult?",
+  "place": "none"
+ },
+ {
+  "id": "diets_nutrition-02",
+  "category": "diets_nutrition",
+  "request": "How much protein do I need each day?",
+  "place": "none"
+ },
+ {
+  "id": "diets_nutrition-03",
+  "category": "diets_nutrition",
+  "request": "Registered dietitians near me accepting new clients",
+  "place": "near"
+ },
+ {
+  "id": "diets_nutrition-04",
+  "category": "diets_nutrition",
+  "request": "Compare keto and Mediterranean diets",
+  "place": "none"
+ },
+ {
+  "id": "diets_nutrition-05",
+  "category": "diets_nutrition",
+  "request": "High fibre foods that are cheap",
+  "place": "none"
+ },
+ {
+  "id": "diets_nutrition-06",
+  "category": "diets_nutrition",
+  "request": "Healthy snacks under 200 calories",
+  "place": "none"
+ },
+ {
+  "id": "diets_nutrition-07",
+  "category": "diets_nutrition",
+  "request": "Calories in common fast food meals",
+  "place": "none"
+ },
+ {
+  "id": "diets_nutrition-08",
+  "category": "diets_nutrition",
+  "request": "How to start intermittent fasting safely",
+  "place": "none"
+ },
+ {
+  "id": "diets_nutrition-09",
+  "category": "diets_nutrition",
+  "request": "Health food stores in {city} with vegan supplements",
+  "place": "city"
+ },
+ {
+  "id": "diets_nutrition-10",
+  "category": "diets_nutrition",
+  "request": "Nutrition workshops nearby this month",
+  "place": "near"
+ },
+ {
+  "id": "diets_nutrition-11",
+  "category": "diets_nutrition",
+  "request": "Best meal plans for building muscle",
+  "place": "none"
+ },
+ {
+  "id": "diets_nutrition-12",
+  "category": "diets_nutrition",
+  "request": "Foods to avoid with high blood pressure",
+  "place": "none"
+ },
+ {
+  "id": "diets_nutrition-13",
+  "category": "diets_nutrition",
+  "request": "Which fruits have the lowest sugar?",
+  "place": "none"
+ },
+ {
+  "id": "wine_beer_spirits-01",
+  "category": "wine_beer_spirits",
+  "request": "Wine shops near me open now",
+  "place": "near"
+ },
+ {
+  "id": "wine_beer_spirits-02",
+  "category": "wine_beer_spirits",
+  "request": "Craft breweries in {city} with tasting rooms",
+  "place": "city"
+ },
+ {
+  "id": "wine_beer_spirits-03",
+  "category": "wine_beer_spirits",
+  "request": "Best red wine under 20 for a dinner party",
+  "place": "none"
+ },
+ {
+  "id": "wine_beer_spirits-04",
+  "category": "wine_beer_spirits",
+  "request": "How to pair wine with steak",
+  "place": "none"
+ },
+ {
+  "id": "wine_beer_spirits-05",
+  "category": "wine_beer_spirits",
+  "request": "Difference between whisky, bourbon and scotch",
+  "place": "none"
+ },
+ {
+  "id": "wine_beer_spirits-06",
+  "category": "wine_beer_spirits",
+  "request": "Bottle shops nearby with a good whisky selection",
+  "place": "near"
+ },
+ {
+  "id": "wine_beer_spirits-07",
+  "category": "wine_beer_spirits",
+  "request": "Cheapest sparkling wine for a celebration",
+  "place": "none"
+ },
+ {
+  "id": "wine_beer_spirits-08",
+  "category": "wine_beer_spirits",
+  "request": "Wine tasting tours in {city} this weekend",
+  "place": "city"
+ },
+ {
+  "id": "wine_beer_spirits-09",
+  "category": "wine_beer_spirits",
+  "request": "Best non alcoholic beers and spirits",
+  "place": "none"
+ },
+ {
+  "id": "wine_beer_spirits-10",
+  "category": "wine_beer_spirits",
+  "request": "How long can an opened bottle of wine last?",
+  "place": "none"
+ },
+ {
+  "id": "wine_beer_spirits-11",
+  "category": "wine_beer_spirits",
+  "request": "Top rated gin brands for cocktails",
+  "place": "none"
+ },
+ {
+  "id": "wine_beer_spirits-12",
+  "category": "wine_beer_spirits",
+  "request": "Beer styles explained for beginners",
+  "place": "none"
+ },
+ {
+  "id": "wine_beer_spirits-13",
+  "category": "wine_beer_spirits",
+  "request": "Vineyards to visit in {city2} on a trip from {city}",
+  "place": "route"
+ }
+]

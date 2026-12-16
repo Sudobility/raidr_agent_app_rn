@@ -1,0 +1,1484 @@
+[
+ {
+  "id": "cooking_techniques-01",
+  "category": "cooking_techniques",
+  "request": "How to poach an egg perfectly",
+  "place": "none"
+ },
+ {
+  "id": "cooking_techniques-02",
+  "category": "cooking_techniques",
+  "request": "Difference between braising and stewing",
+  "place": "none"
+ },
+ {
+  "id": "cooking_techniques-03",
+  "category": "cooking_techniques",
+  "request": "How long to rest steak after cooking",
+  "place": "none"
+ },
+ {
+  "id": "cooking_techniques-04",
+  "category": "cooking_techniques",
+  "request": "Best way to sear scallops without sticking",
+  "place": "none"
+ },
+ {
+  "id": "cooking_techniques-05",
+  "category": "cooking_techniques",
+  "request": "How to make fluffy rice on the stove",
+  "place": "none"
+ },
+ {
+  "id": "cooking_techniques-06",
+  "category": "cooking_techniques",
+  "request": "Sous vide time and temperature for chicken breast",
+  "place": "none"
+ },
+ {
+  "id": "cooking_techniques-07",
+  "category": "cooking_techniques",
+  "request": "How to temper chocolate at home",
+  "place": "none"
+ },
+ {
+  "id": "cooking_techniques-08",
+  "category": "cooking_techniques",
+  "request": "How to knead bread dough properly",
+  "place": "none"
+ },
+ {
+  "id": "cooking_techniques-09",
+  "category": "cooking_techniques",
+  "request": "Cooking classes near me this weekend",
+  "place": "near"
+ },
+ {
+  "id": "cooking_techniques-10",
+  "category": "cooking_techniques",
+  "request": "Knife skills workshop in my area",
+  "place": "near"
+ },
+ {
+  "id": "cooking_techniques-11",
+  "category": "cooking_techniques",
+  "request": "Beginner pasta making class in {city}",
+  "place": "city"
+ },
+ {
+  "id": "cooking_techniques-12",
+  "category": "cooking_techniques",
+  "request": "Quickest way to peel garlic",
+  "place": "none"
+ },
+ {
+  "id": "cooking_techniques-13",
+  "category": "cooking_techniques",
+  "request": "Pastry baking course nearby under 100",
+  "place": "near"
+ },
+ {
+  "id": "kitchen_tools-01",
+  "category": "kitchen_tools",
+  "request": "Best chef knife under 100",
+  "place": "none"
+ },
+ {
+  "id": "kitchen_tools-02",
+  "category": "kitchen_tools",
+  "request": "Compare air fryers and convection ovens",
+  "place": "none"
+ },
+ {
+  "id": "kitchen_tools-03",
+  "category": "kitchen_tools",
+  "request": "Cast iron skillet vs stainless steel pan",
+  "place": "none"
+ },
+ {
+  "id": "kitchen_tools-04",
+  "category": "kitchen_tools",
+  "request": "Best stand mixer for bread dough",
+  "place": "none"
+ },
+ {
+  "id": "kitchen_tools-05",
+  "category": "kitchen_tools",
+  "request": "Kitchen supply store near me",
+  "place": "near"
+ },
+ {
+  "id": "kitchen_tools-06",
+  "category": "kitchen_tools",
+  "request": "Where to sharpen kitchen knives nearby",
+  "place": "near"
+ },
+ {
+  "id": "kitchen_tools-07",
+  "category": "kitchen_tools",
+  "request": "Cheapest immersion blender with good reviews",
+  "place": "none"
+ },
+ {
+  "id": "kitchen_tools-08",
+  "category": "kitchen_tools",
+  "request": "Instant pot vs slow cooker differences",
+  "place": "none"
+ },
+ {
+  "id": "kitchen_tools-09",
+  "category": "kitchen_tools",
+  "request": "Restaurant supply shop in {city} open today",
+  "place": "city"
+ },
+ {
+  "id": "kitchen_tools-10",
+  "category": "kitchen_tools",
+  "request": "How to choose a good cutting board",
+  "place": "none"
+ },
+ {
+  "id": "kitchen_tools-11",
+  "category": "kitchen_tools",
+  "request": "Best non-stick pan that is safe to use",
+  "place": "none"
+ },
+ {
+  "id": "kitchen_tools-12",
+  "category": "kitchen_tools",
+  "request": "Digital kitchen scale reviews",
+  "place": "none"
+ },
+ {
+  "id": "kitchen_tools-13",
+  "category": "kitchen_tools",
+  "request": "Compare prices for a high-speed blender this week",
+  "place": "none"
+ },
+ {
+  "id": "farmers_markets-01",
+  "category": "farmers_markets",
+  "request": "Farmers market near me this weekend",
+  "place": "near"
+ },
+ {
+  "id": "farmers_markets-02",
+  "category": "farmers_markets",
+  "request": "What days is the farmers market open in {city}",
+  "place": "city"
+ },
+ {
+  "id": "farmers_markets-03",
+  "category": "farmers_markets",
+  "request": "Organic farmers markets nearby open tomorrow",
+  "place": "near"
+ },
+ {
+  "id": "farmers_markets-04",
+  "category": "farmers_markets",
+  "request": "What fruits and vegetables are in season now",
+  "place": "none"
+ },
+ {
+  "id": "farmers_markets-05",
+  "category": "farmers_markets",
+  "request": "How to find a local farm that sells eggs",
+  "place": "none"
+ },
+ {
+  "id": "farmers_markets-06",
+  "category": "farmers_markets",
+  "request": "Benefits of buying produce at farmers markets",
+  "place": "none"
+ },
+ {
+  "id": "farmers_markets-07",
+  "category": "farmers_markets",
+  "request": "Community supported agriculture box sign-up in my area",
+  "place": "near"
+ },
+ {
+  "id": "farmers_markets-08",
+  "category": "farmers_markets",
+  "request": "Best time of day to shop at a farmers market",
+  "place": "none"
+ },
+ {
+  "id": "farmers_markets-09",
+  "category": "farmers_markets",
+  "request": "Farmers markets that accept food assistance benefits",
+  "place": "none"
+ },
+ {
+  "id": "farmers_markets-10",
+  "category": "farmers_markets",
+  "request": "Pick-your-own berry farms open this month",
+  "place": "none"
+ },
+ {
+  "id": "farmers_markets-11",
+  "category": "farmers_markets",
+  "request": "Cheapest seasonal produce right now",
+  "place": "none"
+ },
+ {
+  "id": "farmers_markets-12",
+  "category": "farmers_markets",
+  "request": "Do farmers markets take card payments",
+  "place": "none"
+ },
+ {
+  "id": "farmers_markets-13",
+  "category": "farmers_markets",
+  "request": "Weekend food markets worth visiting in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "takeout-01",
+  "category": "takeout",
+  "request": "Best takeout near me open now",
+  "place": "near"
+ },
+ {
+  "id": "takeout-02",
+  "category": "takeout",
+  "request": "Pizza delivery nearby under 20",
+  "place": "near"
+ },
+ {
+  "id": "takeout-03",
+  "category": "takeout",
+  "request": "Compare food delivery apps fees",
+  "place": "none"
+ },
+ {
+  "id": "takeout-04",
+  "category": "takeout",
+  "request": "Vegan takeout options in {city}",
+  "place": "city"
+ },
+ {
+  "id": "takeout-05",
+  "category": "takeout",
+  "request": "Late night food delivery open tonight in my area",
+  "place": "near"
+ },
+ {
+  "id": "takeout-06",
+  "category": "takeout",
+  "request": "How to reheat takeout food safely",
+  "place": "none"
+ },
+ {
+  "id": "takeout-07",
+  "category": "takeout",
+  "request": "Healthiest cuisines to order for takeout",
+  "place": "none"
+ },
+ {
+  "id": "takeout-08",
+  "category": "takeout",
+  "request": "How long does leftover takeout last in the fridge",
+  "place": "none"
+ },
+ {
+  "id": "takeout-09",
+  "category": "takeout",
+  "request": "Which takeout restaurants offer free delivery",
+  "place": "none"
+ },
+ {
+  "id": "takeout-10",
+  "category": "takeout",
+  "request": "Cheapest lunch delivery deals today",
+  "place": "none"
+ },
+ {
+  "id": "takeout-11",
+  "category": "takeout",
+  "request": "Gluten free takeout menus",
+  "place": "none"
+ },
+ {
+  "id": "takeout-12",
+  "category": "takeout",
+  "request": "Top rated sushi takeout in {city2} for visitors",
+  "place": "route"
+ },
+ {
+  "id": "takeout-13",
+  "category": "takeout",
+  "request": "Order dumplings for pickup tonight",
+  "place": "none"
+ },
+ {
+  "id": "trains-01",
+  "category": "trains",
+  "request": "Train times from {city} to {city2} tomorrow",
+  "place": "route"
+ },
+ {
+  "id": "trains-02",
+  "category": "trains",
+  "request": "Cheapest train tickets to {city2} next month",
+  "place": "route"
+ },
+ {
+  "id": "trains-03",
+  "category": "trains",
+  "request": "Is the night train worth it compared to flying",
+  "place": "none"
+ },
+ {
+  "id": "trains-04",
+  "category": "trains",
+  "request": "Train station near me opening hours",
+  "place": "near"
+ },
+ {
+  "id": "trains-05",
+  "category": "trains",
+  "request": "How to buy a multi-country rail pass",
+  "place": "none"
+ },
+ {
+  "id": "trains-06",
+  "category": "trains",
+  "request": "Are there train delays today on the main line",
+  "place": "none"
+ },
+ {
+  "id": "trains-07",
+  "category": "trains",
+  "request": "Compare high-speed train and bus prices to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "trains-08",
+  "category": "trains",
+  "request": "Do trains allow bicycles on board",
+  "place": "none"
+ },
+ {
+  "id": "trains-09",
+  "category": "trains",
+  "request": "Nearest train station with parking",
+  "place": "none"
+ },
+ {
+  "id": "trains-10",
+  "category": "trains",
+  "request": "First class vs standard class train seats",
+  "place": "none"
+ },
+ {
+  "id": "trains-11",
+  "category": "trains",
+  "request": "Scenic train journeys worth taking",
+  "place": "none"
+ },
+ {
+  "id": "trains-12",
+  "category": "trains",
+  "request": "How early should I arrive at the train station",
+  "place": "none"
+ },
+ {
+  "id": "trains-13",
+  "category": "trains",
+  "request": "Train strike schedule this week",
+  "place": "none"
+ },
+ {
+  "id": "buses-01",
+  "category": "buses",
+  "request": "Bus from {city} to {city2} tonight",
+  "place": "route"
+ },
+ {
+  "id": "buses-02",
+  "category": "buses",
+  "request": "Cheapest intercity bus tickets this weekend",
+  "place": "none"
+ },
+ {
+  "id": "buses-03",
+  "category": "buses",
+  "request": "Bus stop near me timetable",
+  "place": "near"
+ },
+ {
+  "id": "buses-04",
+  "category": "buses",
+  "request": "How to pay for a city bus fare",
+  "place": "none"
+ },
+ {
+  "id": "buses-05",
+  "category": "buses",
+  "request": "Bus routes to the airport from {city}",
+  "place": "city"
+ },
+ {
+  "id": "buses-06",
+  "category": "buses",
+  "request": "Do long distance buses have wifi and toilets",
+  "place": "none"
+ },
+ {
+  "id": "buses-07",
+  "category": "buses",
+  "request": "Night bus schedule in my area",
+  "place": "near"
+ },
+ {
+  "id": "buses-08",
+  "category": "buses",
+  "request": "Monthly bus pass price and where to buy",
+  "place": "none"
+ },
+ {
+  "id": "buses-09",
+  "category": "buses",
+  "request": "Is there a direct bus to {city2} tomorrow morning",
+  "place": "route"
+ },
+ {
+  "id": "buses-10",
+  "category": "buses",
+  "request": "Overnight coach travel tips",
+  "place": "none"
+ },
+ {
+  "id": "buses-11",
+  "category": "buses",
+  "request": "How to track a bus live",
+  "place": "none"
+ },
+ {
+  "id": "buses-12",
+  "category": "buses",
+  "request": "Bus luggage size limits",
+  "place": "none"
+ },
+ {
+  "id": "buses-13",
+  "category": "buses",
+  "request": "Student discount bus pass under 30",
+  "place": "none"
+ },
+ {
+  "id": "car_rental-01",
+  "category": "car_rental",
+  "request": "Cheapest car rental in {city} this weekend",
+  "place": "city"
+ },
+ {
+  "id": "car_rental-02",
+  "category": "car_rental",
+  "request": "Compare car rental prices for a week",
+  "place": "none"
+ },
+ {
+  "id": "car_rental-03",
+  "category": "car_rental",
+  "request": "Do I need an international driving permit to rent a car",
+  "place": "none"
+ },
+ {
+  "id": "car_rental-04",
+  "category": "car_rental",
+  "request": "Car rental near me with no deposit",
+  "place": "near"
+ },
+ {
+  "id": "car_rental-05",
+  "category": "car_rental",
+  "request": "One way car rental from {city} to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "car_rental-06",
+  "category": "car_rental",
+  "request": "What does rental car insurance cover",
+  "place": "none"
+ },
+ {
+  "id": "car_rental-07",
+  "category": "car_rental",
+  "request": "Minimum age to rent a car",
+  "place": "none"
+ },
+ {
+  "id": "car_rental-08",
+  "category": "car_rental",
+  "request": "Electric car rental options nearby",
+  "place": "near"
+ },
+ {
+  "id": "car_rental-09",
+  "category": "car_rental",
+  "request": "Rental car vs ride hailing for a week trip",
+  "place": "none"
+ },
+ {
+  "id": "car_rental-10",
+  "category": "car_rental",
+  "request": "How to avoid hidden car rental fees",
+  "place": "none"
+ },
+ {
+  "id": "car_rental-11",
+  "category": "car_rental",
+  "request": "Van rental for moving day tomorrow",
+  "place": "none"
+ },
+ {
+  "id": "car_rental-12",
+  "category": "car_rental",
+  "request": "Best site to find last minute car rental deals",
+  "place": "none"
+ },
+ {
+  "id": "car_rental-13",
+  "category": "car_rental",
+  "request": "Child seat rental rules",
+  "place": "none"
+ },
+ {
+  "id": "ride_hailing-01",
+  "category": "ride_hailing",
+  "request": "Compare ride hailing prices from {city} to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "ride_hailing-02",
+  "category": "ride_hailing",
+  "request": "Cheapest ride to the airport tonight",
+  "place": "none"
+ },
+ {
+  "id": "ride_hailing-03",
+  "category": "ride_hailing",
+  "request": "Is Uber cheaper than a taxi",
+  "place": "none"
+ },
+ {
+  "id": "ride_hailing-04",
+  "category": "ride_hailing",
+  "request": "Taxi stand near me",
+  "place": "near"
+ },
+ {
+  "id": "ride_hailing-05",
+  "category": "ride_hailing",
+  "request": "How surge pricing works in ride hailing apps",
+  "place": "none"
+ },
+ {
+  "id": "ride_hailing-06",
+  "category": "ride_hailing",
+  "request": "Ride hailing options in {city} late at night",
+  "place": "city"
+ },
+ {
+  "id": "ride_hailing-07",
+  "category": "ride_hailing",
+  "request": "Wheelchair accessible taxi nearby",
+  "place": "near"
+ },
+ {
+  "id": "ride_hailing-08",
+  "category": "ride_hailing",
+  "request": "Do ride hailing apps work abroad",
+  "place": "none"
+ },
+ {
+  "id": "ride_hailing-09",
+  "category": "ride_hailing",
+  "request": "How much to tip a taxi driver",
+  "place": "none"
+ },
+ {
+  "id": "ride_hailing-10",
+  "category": "ride_hailing",
+  "request": "Estimated taxi fare from the airport to central {city}",
+  "place": "city"
+ },
+ {
+  "id": "ride_hailing-11",
+  "category": "ride_hailing",
+  "request": "Shared ride options to save money",
+  "place": "none"
+ },
+ {
+  "id": "ride_hailing-12",
+  "category": "ride_hailing",
+  "request": "How to book a taxi in advance for early morning",
+  "place": "none"
+ },
+ {
+  "id": "ride_hailing-13",
+  "category": "ride_hailing",
+  "request": "Safest ride options to get home late in my area",
+  "place": "near"
+ },
+ {
+  "id": "cycling-01",
+  "category": "cycling",
+  "request": "Bike shops near me open today",
+  "place": "near"
+ },
+ {
+  "id": "cycling-02",
+  "category": "cycling",
+  "request": "Best bike lanes and cycling routes in {city}",
+  "place": "city"
+ },
+ {
+  "id": "cycling-03",
+  "category": "cycling",
+  "request": "How to choose the right bike frame size",
+  "place": "none"
+ },
+ {
+  "id": "cycling-04",
+  "category": "cycling",
+  "request": "Compare electric bikes under 1500",
+  "place": "none"
+ },
+ {
+  "id": "cycling-05",
+  "category": "cycling",
+  "request": "Bike rental in {city2} for a day",
+  "place": "route"
+ },
+ {
+  "id": "cycling-06",
+  "category": "cycling",
+  "request": "How to fix a flat tire on the road",
+  "place": "none"
+ },
+ {
+  "id": "cycling-07",
+  "category": "cycling",
+  "request": "Group cycling rides this weekend nearby",
+  "place": "near"
+ },
+ {
+  "id": "cycling-08",
+  "category": "cycling",
+  "request": "Best cycling helmets for safety ratings",
+  "place": "none"
+ },
+ {
+  "id": "cycling-09",
+  "category": "cycling",
+  "request": "How often should I service my bike",
+  "place": "none"
+ },
+ {
+  "id": "cycling-10",
+  "category": "cycling",
+  "request": "Bike sharing stations nearby",
+  "place": "near"
+ },
+ {
+  "id": "cycling-11",
+  "category": "cycling",
+  "request": "Training plan for a first long distance charity ride",
+  "place": "none"
+ },
+ {
+  "id": "cycling-12",
+  "category": "cycling",
+  "request": "Can I take my bike on a plane",
+  "place": "none"
+ },
+ {
+  "id": "cycling-13",
+  "category": "cycling",
+  "request": "Cheapest bike lock that is hard to cut",
+  "place": "none"
+ },
+ {
+  "id": "road_trips-01",
+  "category": "road_trips",
+  "request": "Plan a road trip from {city} to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "road_trips-02",
+  "category": "road_trips",
+  "request": "Best scenic drives for a weekend getaway",
+  "place": "none"
+ },
+ {
+  "id": "road_trips-03",
+  "category": "road_trips",
+  "request": "Road trip packing checklist",
+  "place": "none"
+ },
+ {
+  "id": "road_trips-04",
+  "category": "road_trips",
+  "request": "Cheap hotels along the way to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "road_trips-05",
+  "category": "road_trips",
+  "request": "Electric car charging stops on a long road trip",
+  "place": "none"
+ },
+ {
+  "id": "road_trips-06",
+  "category": "road_trips",
+  "request": "Petrol stations near me open 24 hours",
+  "place": "near"
+ },
+ {
+  "id": "road_trips-07",
+  "category": "road_trips",
+  "request": "Estimated fuel cost for a road trip to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "road_trips-08",
+  "category": "road_trips",
+  "request": "Road trip games for kids",
+  "place": "none"
+ },
+ {
+  "id": "road_trips-09",
+  "category": "road_trips",
+  "request": "Rest stops and restaurants nearby on the highway",
+  "place": "near"
+ },
+ {
+  "id": "road_trips-10",
+  "category": "road_trips",
+  "request": "Is it safe to drive at night on a long trip",
+  "place": "none"
+ },
+ {
+  "id": "road_trips-11",
+  "category": "road_trips",
+  "request": "Toll road costs between {city} and {city2}",
+  "place": "route"
+ },
+ {
+  "id": "road_trips-12",
+  "category": "road_trips",
+  "request": "Best road trip apps to find stops",
+  "place": "none"
+ },
+ {
+  "id": "road_trips-13",
+  "category": "road_trips",
+  "request": "Car checklist before a long drive",
+  "place": "none"
+ },
+ {
+  "id": "cruises-01",
+  "category": "cruises",
+  "request": "Cheapest cruises leaving {city} next month",
+  "place": "city"
+ },
+ {
+  "id": "cruises-02",
+  "category": "cruises",
+  "request": "Compare cruise lines for families",
+  "place": "none"
+ },
+ {
+  "id": "cruises-03",
+  "category": "cruises",
+  "request": "What is included in a cruise fare",
+  "place": "none"
+ },
+ {
+  "id": "cruises-04",
+  "category": "cruises",
+  "request": "Cruise terminals nearby and parking costs",
+  "place": "near"
+ },
+ {
+  "id": "cruises-05",
+  "category": "cruises",
+  "request": "Do I need a visa for a cruise stop",
+  "place": "none"
+ },
+ {
+  "id": "cruises-06",
+  "category": "cruises",
+  "request": "Best time of year for a tropical cruise",
+  "place": "none"
+ },
+ {
+  "id": "cruises-07",
+  "category": "cruises",
+  "request": "Last minute cruise deals this weekend",
+  "place": "none"
+ },
+ {
+  "id": "cruises-08",
+  "category": "cruises",
+  "request": "River cruise vs ocean cruise differences",
+  "place": "none"
+ },
+ {
+  "id": "cruises-09",
+  "category": "cruises",
+  "request": "How to avoid seasickness on a cruise",
+  "place": "none"
+ },
+ {
+  "id": "cruises-10",
+  "category": "cruises",
+  "request": "Cruise packing list for first timers",
+  "place": "none"
+ },
+ {
+  "id": "cruises-11",
+  "category": "cruises",
+  "request": "Cruises that sail from {city} to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "cruises-12",
+  "category": "cruises",
+  "request": "Cruise excursions worth booking",
+  "place": "none"
+ },
+ {
+  "id": "cruises-13",
+  "category": "cruises",
+  "request": "Gratuities and drink package costs on cruises",
+  "place": "none"
+ },
+ {
+  "id": "camping-01",
+  "category": "camping",
+  "request": "Campsites near me available this weekend",
+  "place": "near"
+ },
+ {
+  "id": "camping-02",
+  "category": "camping",
+  "request": "Best camping gear for beginners under 200",
+  "place": "none"
+ },
+ {
+  "id": "camping-03",
+  "category": "camping",
+  "request": "Compare two person tents for rain",
+  "place": "none"
+ },
+ {
+  "id": "camping-04",
+  "category": "camping",
+  "request": "How to start a campfire safely",
+  "place": "none"
+ },
+ {
+  "id": "camping-05",
+  "category": "camping",
+  "request": "Camping permit requirements for national parks",
+  "place": "none"
+ },
+ {
+  "id": "camping-06",
+  "category": "camping",
+  "request": "Dog friendly campgrounds nearby",
+  "place": "near"
+ },
+ {
+  "id": "camping-07",
+  "category": "camping",
+  "request": "Book a campsite in {city2} for next month",
+  "place": "route"
+ },
+ {
+  "id": "camping-08",
+  "category": "camping",
+  "request": "Campsites with showers and electricity in my area",
+  "place": "near"
+ },
+ {
+  "id": "camping-09",
+  "category": "camping",
+  "request": "What to pack for a camping trip",
+  "place": "none"
+ },
+ {
+  "id": "camping-10",
+  "category": "camping",
+  "request": "Cheapest camper van rental in {city}",
+  "place": "city"
+ },
+ {
+  "id": "camping-11",
+  "category": "camping",
+  "request": "How to keep food safe from bears while camping",
+  "place": "none"
+ },
+ {
+  "id": "camping-12",
+  "category": "camping",
+  "request": "Best sleeping bag for cold weather",
+  "place": "none"
+ },
+ {
+  "id": "camping-13",
+  "category": "camping",
+  "request": "Free camping spots legal rules",
+  "place": "none"
+ },
+ {
+  "id": "vacation_rentals-01",
+  "category": "vacation_rentals",
+  "request": "Vacation rentals in {city2} for next weekend",
+  "place": "route"
+ },
+ {
+  "id": "vacation_rentals-02",
+  "category": "vacation_rentals",
+  "request": "Compare holiday rental sites and fees",
+  "place": "none"
+ },
+ {
+  "id": "vacation_rentals-03",
+  "category": "vacation_rentals",
+  "request": "Pet friendly vacation rentals nearby",
+  "place": "near"
+ },
+ {
+  "id": "vacation_rentals-04",
+  "category": "vacation_rentals",
+  "request": "Cheapest beach house rental in summer",
+  "place": "none"
+ },
+ {
+  "id": "vacation_rentals-05",
+  "category": "vacation_rentals",
+  "request": "Cabin rentals with a hot tub for 4 guests",
+  "place": "none"
+ },
+ {
+  "id": "vacation_rentals-06",
+  "category": "vacation_rentals",
+  "request": "How to spot a fake rental listing",
+  "place": "none"
+ },
+ {
+  "id": "vacation_rentals-07",
+  "category": "vacation_rentals",
+  "request": "Cleaning fees and hidden costs for holiday rentals",
+  "place": "none"
+ },
+ {
+  "id": "vacation_rentals-08",
+  "category": "vacation_rentals",
+  "request": "Family friendly two bedroom apartments in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "vacation_rentals-09",
+  "category": "vacation_rentals",
+  "request": "Short term rental rules in {city}",
+  "place": "city"
+ },
+ {
+  "id": "vacation_rentals-10",
+  "category": "vacation_rentals",
+  "request": "Best areas to stay for first time visitors to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "vacation_rentals-11",
+  "category": "vacation_rentals",
+  "request": "Last minute rental deals tonight",
+  "place": "none"
+ },
+ {
+  "id": "vacation_rentals-12",
+  "category": "vacation_rentals",
+  "request": "Do vacation rentals offer free cancellation",
+  "place": "none"
+ },
+ {
+  "id": "vacation_rentals-13",
+  "category": "vacation_rentals",
+  "request": "Weekend getaway cottages in my area",
+  "place": "near"
+ },
+ {
+  "id": "travel_documents-01",
+  "category": "travel_documents",
+  "request": "How to renew a passport quickly",
+  "place": "none"
+ },
+ {
+  "id": "travel_documents-02",
+  "category": "travel_documents",
+  "request": "Visa requirements for traveling to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "travel_documents-03",
+  "category": "travel_documents",
+  "request": "How long does passport renewal take",
+  "place": "none"
+ },
+ {
+  "id": "travel_documents-04",
+  "category": "travel_documents",
+  "request": "Passport photo studio near me",
+  "place": "near"
+ },
+ {
+  "id": "travel_documents-05",
+  "category": "travel_documents",
+  "request": "Do I need a visa for a short holiday",
+  "place": "none"
+ },
+ {
+  "id": "travel_documents-06",
+  "category": "travel_documents",
+  "request": "Where to get passport photos taken near me",
+  "place": "near"
+ },
+ {
+  "id": "travel_documents-07",
+  "category": "travel_documents",
+  "request": "How to apply for an international driving licence",
+  "place": "none"
+ },
+ {
+  "id": "travel_documents-08",
+  "category": "travel_documents",
+  "request": "Documents needed to travel with a child",
+  "place": "none"
+ },
+ {
+  "id": "travel_documents-09",
+  "category": "travel_documents",
+  "request": "Passport office near me opening hours",
+  "place": "near"
+ },
+ {
+  "id": "travel_documents-10",
+  "category": "travel_documents",
+  "request": "Passport validity rules for entering other countries",
+  "place": "none"
+ },
+ {
+  "id": "travel_documents-11",
+  "category": "travel_documents",
+  "request": "How to replace a lost passport abroad",
+  "place": "none"
+ },
+ {
+  "id": "travel_documents-12",
+  "category": "travel_documents",
+  "request": "Electronic travel authorisation application steps",
+  "place": "none"
+ },
+ {
+  "id": "travel_documents-13",
+  "category": "travel_documents",
+  "request": "Express visa processing cost and time",
+  "place": "none"
+ },
+ {
+  "id": "electronics-01",
+  "category": "electronics",
+  "request": "Best budget TV under 500",
+  "place": "none"
+ },
+ {
+  "id": "electronics-02",
+  "category": "electronics",
+  "request": "Compare OLED and QLED televisions",
+  "place": "none"
+ },
+ {
+  "id": "electronics-03",
+  "category": "electronics",
+  "request": "Electronics repair shop near me",
+  "place": "near"
+ },
+ {
+  "id": "electronics-04",
+  "category": "electronics",
+  "request": "Electronics repair shops in {city} with same-day service",
+  "place": "city"
+ },
+ {
+  "id": "electronics-05",
+  "category": "electronics",
+  "request": "Where to buy a soundbar in {city}",
+  "place": "city"
+ },
+ {
+  "id": "electronics-06",
+  "category": "electronics",
+  "request": "How long do TVs usually last",
+  "place": "none"
+ },
+ {
+  "id": "electronics-07",
+  "category": "electronics",
+  "request": "Cheapest wireless earbuds with good battery life",
+  "place": "none"
+ },
+ {
+  "id": "electronics-08",
+  "category": "electronics",
+  "request": "Biggest electronics sales this weekend",
+  "place": "none"
+ },
+ {
+  "id": "electronics-09",
+  "category": "electronics",
+  "request": "Best portable power bank for travel",
+  "place": "none"
+ },
+ {
+  "id": "electronics-10",
+  "category": "electronics",
+  "request": "Smartwatch vs fitness tracker comparison",
+  "place": "none"
+ },
+ {
+  "id": "electronics-11",
+  "category": "electronics",
+  "request": "Recycle old electronics drop off nearby",
+  "place": "near"
+ },
+ {
+  "id": "electronics-12",
+  "category": "electronics",
+  "request": "Are refurbished electronics worth buying",
+  "place": "none"
+ },
+ {
+  "id": "electronics-13",
+  "category": "electronics",
+  "request": "Best gaming console deals tonight",
+  "place": "none"
+ },
+ {
+  "id": "phones-01",
+  "category": "phones",
+  "request": "iPhone vs Samsung Galaxy comparison",
+  "place": "none"
+ },
+ {
+  "id": "phones-02",
+  "category": "phones",
+  "request": "Cheapest phone with a great camera",
+  "place": "none"
+ },
+ {
+  "id": "phones-03",
+  "category": "phones",
+  "request": "Phone repair shop near me open now",
+  "place": "near"
+ },
+ {
+  "id": "phones-04",
+  "category": "phones",
+  "request": "Best phone plans for heavy data users",
+  "place": "none"
+ },
+ {
+  "id": "phones-05",
+  "category": "phones",
+  "request": "How to transfer data to a new phone",
+  "place": "none"
+ },
+ {
+  "id": "phones-06",
+  "category": "phones",
+  "request": "Phone screen replacement cost",
+  "place": "none"
+ },
+ {
+  "id": "phones-07",
+  "category": "phones",
+  "request": "Best phones under 300",
+  "place": "none"
+ },
+ {
+  "id": "phones-08",
+  "category": "phones",
+  "request": "Trade in my old phone for the best price",
+  "place": "none"
+ },
+ {
+  "id": "phones-09",
+  "category": "phones",
+  "request": "Unlocked phones available in {city}",
+  "place": "city"
+ },
+ {
+  "id": "phones-10",
+  "category": "phones",
+  "request": "How to check if a used phone is stolen",
+  "place": "none"
+ },
+ {
+  "id": "phones-11",
+  "category": "phones",
+  "request": "Best phone for long battery life",
+  "place": "none"
+ },
+ {
+  "id": "phones-12",
+  "category": "phones",
+  "request": "Phone stores nearby that sell prepaid SIM cards",
+  "place": "near"
+ },
+ {
+  "id": "phones-13",
+  "category": "phones",
+  "request": "Latest iPhone release date and price",
+  "place": "none"
+ },
+ {
+  "id": "computers-01",
+  "category": "computers",
+  "request": "Best laptop for students under 700",
+  "place": "none"
+ },
+ {
+  "id": "computers-02",
+  "category": "computers",
+  "request": "Compare MacBook and Windows laptops for work",
+  "place": "none"
+ },
+ {
+  "id": "computers-03",
+  "category": "computers",
+  "request": "Computer repair shop near me",
+  "place": "near"
+ },
+ {
+  "id": "computers-04",
+  "category": "computers",
+  "request": "How much RAM do I need",
+  "place": "none"
+ },
+ {
+  "id": "computers-05",
+  "category": "computers",
+  "request": "Best gaming laptops this year",
+  "place": "none"
+ },
+ {
+  "id": "computers-06",
+  "category": "computers",
+  "request": "Where to buy a desktop computer in {city}",
+  "place": "city"
+ },
+ {
+  "id": "computers-07",
+  "category": "computers",
+  "request": "Cheapest laptop with good battery life",
+  "place": "none"
+ },
+ {
+  "id": "computers-08",
+  "category": "computers",
+  "request": "How to check a used laptop before buying",
+  "place": "none"
+ },
+ {
+  "id": "computers-09",
+  "category": "computers",
+  "request": "SSD vs hard drive speed differences",
+  "place": "none"
+ },
+ {
+  "id": "computers-10",
+  "category": "computers",
+  "request": "Best monitors for home office",
+  "place": "none"
+ },
+ {
+  "id": "computers-11",
+  "category": "computers",
+  "request": "Laptop deals this weekend",
+  "place": "none"
+ },
+ {
+  "id": "computers-12",
+  "category": "computers",
+  "request": "Data recovery service nearby",
+  "place": "near"
+ },
+ {
+  "id": "computers-13",
+  "category": "computers",
+  "request": "Best Chromebook for kids",
+  "place": "none"
+ },
+ {
+  "id": "cameras-01",
+  "category": "cameras",
+  "request": "Best mirrorless camera for beginners",
+  "place": "none"
+ },
+ {
+  "id": "cameras-02",
+  "category": "cameras",
+  "request": "Compare camera and smartphone photo quality",
+  "place": "none"
+ },
+ {
+  "id": "cameras-03",
+  "category": "cameras",
+  "request": "Camera shop near me with used lenses",
+  "place": "near"
+ },
+ {
+  "id": "cameras-04",
+  "category": "cameras",
+  "request": "Best action camera under 300",
+  "place": "none"
+ },
+ {
+  "id": "cameras-05",
+  "category": "cameras",
+  "request": "How to choose a lens for portraits",
+  "place": "none"
+ },
+ {
+  "id": "cameras-06",
+  "category": "cameras",
+  "request": "Camera rental in {city} for the weekend",
+  "place": "city"
+ },
+ {
+  "id": "cameras-07",
+  "category": "cameras",
+  "request": "Cheapest full frame camera body",
+  "place": "none"
+ },
+ {
+  "id": "cameras-08",
+  "category": "cameras",
+  "request": "Best camera for vlogging",
+  "place": "none"
+ },
+ {
+  "id": "cameras-09",
+  "category": "cameras",
+  "request": "How to clean a camera sensor safely",
+  "place": "none"
+ },
+ {
+  "id": "cameras-10",
+  "category": "cameras",
+  "request": "Photography classes nearby for beginners",
+  "place": "near"
+ },
+ {
+  "id": "cameras-11",
+  "category": "cameras",
+  "request": "Instant camera vs digital camera",
+  "place": "none"
+ },
+ {
+  "id": "cameras-12",
+  "category": "cameras",
+  "request": "Best memory cards for 4K video",
+  "place": "none"
+ },
+ {
+  "id": "cameras-13",
+  "category": "cameras",
+  "request": "Camera repair service in {city}",
+  "place": "city"
+ },
+ {
+  "id": "smart_home-01",
+  "category": "smart_home",
+  "request": "Best smart speaker for a small home",
+  "place": "none"
+ },
+ {
+  "id": "smart_home-02",
+  "category": "smart_home",
+  "request": "Compare smart thermostats and energy savings",
+  "place": "none"
+ },
+ {
+  "id": "smart_home-03",
+  "category": "smart_home",
+  "request": "Smart lock installers near me",
+  "place": "near"
+ },
+ {
+  "id": "smart_home-04",
+  "category": "smart_home",
+  "request": "How to set up smart lights",
+  "place": "none"
+ },
+ {
+  "id": "smart_home-05",
+  "category": "smart_home",
+  "request": "Cheapest smart plugs that work with voice assistants",
+  "place": "none"
+ },
+ {
+  "id": "smart_home-06",
+  "category": "smart_home",
+  "request": "Best video doorbell with no subscription",
+  "place": "none"
+ },
+ {
+  "id": "smart_home-07",
+  "category": "smart_home",
+  "request": "Do smart home devices work without internet",
+  "place": "none"
+ },
+ {
+  "id": "smart_home-08",
+  "category": "smart_home",
+  "request": "Smart home starter kit under 150",
+  "place": "none"
+ },
+ {
+  "id": "smart_home-09",
+  "category": "smart_home",
+  "request": "Home security cameras compared this week",
+  "place": "none"
+ },
+ {
+  "id": "smart_home-10",
+  "category": "smart_home",
+  "request": "Smart home electricians in {city}",
+  "place": "city"
+ },
+ {
+  "id": "smart_home-11",
+  "category": "smart_home",
+  "request": "Is Matter worth it for a smart home",
+  "place": "none"
+ },
+ {
+  "id": "smart_home-12",
+  "category": "smart_home",
+  "request": "Where to buy a robot vacuum in my area",
+  "place": "near"
+ },
+ {
+  "id": "smart_home-13",
+  "category": "smart_home",
+  "request": "How to protect smart devices from hacking",
+  "place": "none"
+ }
+]

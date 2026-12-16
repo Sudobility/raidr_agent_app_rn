@@ -1,0 +1,1484 @@
+[
+ {
+  "id": "dog_training-01",
+  "category": "dog_training",
+  "request": "How to stop a puppy from biting",
+  "place": "none"
+ },
+ {
+  "id": "dog_training-02",
+  "category": "dog_training",
+  "request": "Dog obedience classes near me",
+  "place": "near"
+ },
+ {
+  "id": "dog_training-03",
+  "category": "dog_training",
+  "request": "Best age to start training a puppy",
+  "place": "none"
+ },
+ {
+  "id": "dog_training-04",
+  "category": "dog_training",
+  "request": "Find a certified dog trainer in {city}",
+  "place": "city"
+ },
+ {
+  "id": "dog_training-05",
+  "category": "dog_training",
+  "request": "How to teach a dog to stop pulling on the leash",
+  "place": "none"
+ },
+ {
+  "id": "dog_training-06",
+  "category": "dog_training",
+  "request": "Puppy socialisation classes this weekend nearby",
+  "place": "near"
+ },
+ {
+  "id": "dog_training-07",
+  "category": "dog_training",
+  "request": "Compare clicker training and treat-based training",
+  "place": "none"
+ },
+ {
+  "id": "dog_training-08",
+  "category": "dog_training",
+  "request": "Online dog training courses under 50",
+  "place": "none"
+ },
+ {
+  "id": "dog_training-09",
+  "category": "dog_training",
+  "request": "Why does my dog bark at night and how to stop it",
+  "place": "none"
+ },
+ {
+  "id": "dog_training-10",
+  "category": "dog_training",
+  "request": "Trainers for reactive or aggressive dogs in {city}",
+  "place": "city"
+ },
+ {
+  "id": "dog_training-11",
+  "category": "dog_training",
+  "request": "How long does it take to crate train a puppy",
+  "place": "none"
+ },
+ {
+  "id": "dog_training-12",
+  "category": "dog_training",
+  "request": "Best treats for training a dog",
+  "place": "none"
+ },
+ {
+  "id": "dog_training-13",
+  "category": "dog_training",
+  "request": "Board and train programs for dogs in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "aquariums_birds-01",
+  "category": "aquariums_birds",
+  "request": "How to set up a freshwater aquarium for beginners",
+  "place": "none"
+ },
+ {
+  "id": "aquariums_birds-02",
+  "category": "aquariums_birds",
+  "request": "Pet shops selling tropical fish near me",
+  "place": "near"
+ },
+ {
+  "id": "aquariums_birds-03",
+  "category": "aquariums_birds",
+  "request": "Which fish can live together in a community tank",
+  "place": "none"
+ },
+ {
+  "id": "aquariums_birds-04",
+  "category": "aquariums_birds",
+  "request": "Best pet birds for apartments",
+  "place": "none"
+ },
+ {
+  "id": "aquariums_birds-05",
+  "category": "aquariums_birds",
+  "request": "How often should I change aquarium water",
+  "place": "none"
+ },
+ {
+  "id": "aquariums_birds-06",
+  "category": "aquariums_birds",
+  "request": "Avian vets near me open today",
+  "place": "near"
+ },
+ {
+  "id": "aquariums_birds-07",
+  "category": "aquariums_birds",
+  "request": "Compare budgie and cockatiel as pets",
+  "place": "none"
+ },
+ {
+  "id": "aquariums_birds-08",
+  "category": "aquariums_birds",
+  "request": "Cheapest 100 litre fish tank with filter",
+  "place": "none"
+ },
+ {
+  "id": "aquariums_birds-09",
+  "category": "aquariums_birds",
+  "request": "Aquarium shops with live plants in {city}",
+  "place": "city"
+ },
+ {
+  "id": "aquariums_birds-10",
+  "category": "aquariums_birds",
+  "request": "What do parrots eat and what foods are toxic",
+  "place": "none"
+ },
+ {
+  "id": "aquariums_birds-11",
+  "category": "aquariums_birds",
+  "request": "Bird sanctuaries to visit in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "aquariums_birds-12",
+  "category": "aquariums_birds",
+  "request": "How to cycle a new fish tank",
+  "place": "none"
+ },
+ {
+  "id": "aquariums_birds-13",
+  "category": "aquariums_birds",
+  "request": "Where to adopt a rescued bird in {city}",
+  "place": "city"
+ },
+ {
+  "id": "photography-01",
+  "category": "photography",
+  "request": "Best beginner mirrorless camera under 800",
+  "place": "none"
+ },
+ {
+  "id": "photography-02",
+  "category": "photography",
+  "request": "Photography classes for beginners near me",
+  "place": "near"
+ },
+ {
+  "id": "photography-03",
+  "category": "photography",
+  "request": "How to take sharp photos of the moon",
+  "place": "none"
+ },
+ {
+  "id": "photography-04",
+  "category": "photography",
+  "request": "Compare Lightroom and Capture One for editing",
+  "place": "none"
+ },
+ {
+  "id": "photography-05",
+  "category": "photography",
+  "request": "Hire a wedding photographer in {city}",
+  "place": "city"
+ },
+ {
+  "id": "photography-06",
+  "category": "photography",
+  "request": "Camera shops that repair lenses near me",
+  "place": "near"
+ },
+ {
+  "id": "photography-07",
+  "category": "photography",
+  "request": "Best time of day for golden hour portraits",
+  "place": "none"
+ },
+ {
+  "id": "photography-08",
+  "category": "photography",
+  "request": "What does a 50mm lens do and when to use it",
+  "place": "none"
+ },
+ {
+  "id": "photography-09",
+  "category": "photography",
+  "request": "Good photo spots for sunrise in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "photography-10",
+  "category": "photography",
+  "request": "Cheapest place to print large photo canvases",
+  "place": "none"
+ },
+ {
+  "id": "photography-11",
+  "category": "photography",
+  "request": "How to shoot photos of the northern lights",
+  "place": "none"
+ },
+ {
+  "id": "photography-12",
+  "category": "photography",
+  "request": "Rent a camera lens for the weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "photography-13",
+  "category": "photography",
+  "request": "Best free photo editing apps for phone",
+  "place": "none"
+ },
+ {
+  "id": "arts_crafts-01",
+  "category": "arts_crafts",
+  "request": "Art supply stores near me",
+  "place": "near"
+ },
+ {
+  "id": "arts_crafts-02",
+  "category": "arts_crafts",
+  "request": "How to start watercolour painting as a beginner",
+  "place": "none"
+ },
+ {
+  "id": "arts_crafts-03",
+  "category": "arts_crafts",
+  "request": "Pottery classes this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "arts_crafts-04",
+  "category": "arts_crafts",
+  "request": "Compare acrylic and oil paints for beginners",
+  "place": "none"
+ },
+ {
+  "id": "arts_crafts-05",
+  "category": "arts_crafts",
+  "request": "Easy craft ideas for kids on a rainy day",
+  "place": "none"
+ },
+ {
+  "id": "arts_crafts-06",
+  "category": "arts_crafts",
+  "request": "Where to buy cheap canvases in bulk",
+  "place": "none"
+ },
+ {
+  "id": "arts_crafts-07",
+  "category": "arts_crafts",
+  "request": "Craft workshops for adults nearby tonight",
+  "place": "near"
+ },
+ {
+  "id": "arts_crafts-08",
+  "category": "arts_crafts",
+  "request": "How to make resin jewellery at home",
+  "place": "none"
+ },
+ {
+  "id": "arts_crafts-09",
+  "category": "arts_crafts",
+  "request": "Best sketchbook for pencil drawing",
+  "place": "none"
+ },
+ {
+  "id": "arts_crafts-10",
+  "category": "arts_crafts",
+  "request": "Art galleries selling local artists work in {city}",
+  "place": "city"
+ },
+ {
+  "id": "arts_crafts-11",
+  "category": "arts_crafts",
+  "request": "How to do macrame wall hanging step by step",
+  "place": "none"
+ },
+ {
+  "id": "arts_crafts-12",
+  "category": "arts_crafts",
+  "request": "Cheapest beginner calligraphy pen set",
+  "place": "none"
+ },
+ {
+  "id": "arts_crafts-13",
+  "category": "arts_crafts",
+  "request": "Craft fairs happening in {city2} next month",
+  "place": "route"
+ },
+ {
+  "id": "diy_tools-01",
+  "category": "diy_tools",
+  "request": "Best cordless drill for home use",
+  "place": "none"
+ },
+ {
+  "id": "diy_tools-02",
+  "category": "diy_tools",
+  "request": "Hardware stores open late near me",
+  "place": "near"
+ },
+ {
+  "id": "diy_tools-03",
+  "category": "diy_tools",
+  "request": "How to choose the right saw for cutting wood",
+  "place": "none"
+ },
+ {
+  "id": "diy_tools-04",
+  "category": "diy_tools",
+  "request": "Compare impact driver and drill driver",
+  "place": "none"
+ },
+ {
+  "id": "diy_tools-05",
+  "category": "diy_tools",
+  "request": "Rent a power tool for a day in {city}",
+  "place": "city"
+ },
+ {
+  "id": "diy_tools-06",
+  "category": "diy_tools",
+  "request": "How to sharpen a chisel properly",
+  "place": "none"
+ },
+ {
+  "id": "diy_tools-07",
+  "category": "diy_tools",
+  "request": "Cheapest tool set for first-time homeowners",
+  "place": "none"
+ },
+ {
+  "id": "diy_tools-08",
+  "category": "diy_tools",
+  "request": "Workshop classes for woodworking beginners near me",
+  "place": "near"
+ },
+ {
+  "id": "diy_tools-09",
+  "category": "diy_tools",
+  "request": "What tools do I need to hang a shelf",
+  "place": "none"
+ },
+ {
+  "id": "diy_tools-10",
+  "category": "diy_tools",
+  "request": "Where to buy a second-hand table saw in {city}",
+  "place": "city"
+ },
+ {
+  "id": "diy_tools-11",
+  "category": "diy_tools",
+  "request": "How to use a stud finder",
+  "place": "none"
+ },
+ {
+  "id": "diy_tools-12",
+  "category": "diy_tools",
+  "request": "Best tool storage box with wheels",
+  "place": "none"
+ },
+ {
+  "id": "diy_tools-13",
+  "category": "diy_tools",
+  "request": "Tool libraries I can borrow from in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "sewing_knitting-01",
+  "category": "sewing_knitting",
+  "request": "How to thread a sewing machine step by step",
+  "place": "none"
+ },
+ {
+  "id": "sewing_knitting-02",
+  "category": "sewing_knitting",
+  "request": "Fabric shops near me",
+  "place": "near"
+ },
+ {
+  "id": "sewing_knitting-03",
+  "category": "sewing_knitting",
+  "request": "Best beginner sewing machine under 200",
+  "place": "none"
+ },
+ {
+  "id": "sewing_knitting-04",
+  "category": "sewing_knitting",
+  "request": "Easy knitting patterns for a first scarf",
+  "place": "none"
+ },
+ {
+  "id": "sewing_knitting-05",
+  "category": "sewing_knitting",
+  "request": "Knitting circles meeting this week in {city}",
+  "place": "city"
+ },
+ {
+  "id": "sewing_knitting-06",
+  "category": "sewing_knitting",
+  "request": "Compare merino and cotton yarn for baby clothes",
+  "place": "none"
+ },
+ {
+  "id": "sewing_knitting-07",
+  "category": "sewing_knitting",
+  "request": "How to sew a button on securely",
+  "place": "none"
+ },
+ {
+  "id": "sewing_knitting-08",
+  "category": "sewing_knitting",
+  "request": "Where to get clothes altered nearby today",
+  "place": "near"
+ },
+ {
+  "id": "sewing_knitting-09",
+  "category": "sewing_knitting",
+  "request": "Free crochet patterns for a simple blanket",
+  "place": "none"
+ },
+ {
+  "id": "sewing_knitting-10",
+  "category": "sewing_knitting",
+  "request": "Sewing classes for adults in {city}",
+  "place": "city"
+ },
+ {
+  "id": "sewing_knitting-11",
+  "category": "sewing_knitting",
+  "request": "How much fabric do I need for a curtain",
+  "place": "none"
+ },
+ {
+  "id": "sewing_knitting-12",
+  "category": "sewing_knitting",
+  "request": "Cheapest wool yarn in bulk",
+  "place": "none"
+ },
+ {
+  "id": "sewing_knitting-13",
+  "category": "sewing_knitting",
+  "request": "Yarn and fabric markets in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "collectibles-01",
+  "category": "collectibles",
+  "request": "How to tell if a coin is valuable",
+  "place": "none"
+ },
+ {
+  "id": "collectibles-02",
+  "category": "collectibles",
+  "request": "Coin and stamp dealers near me",
+  "place": "near"
+ },
+ {
+  "id": "collectibles-03",
+  "category": "collectibles",
+  "request": "What are vintage Pokemon cards worth",
+  "place": "none"
+ },
+ {
+  "id": "collectibles-04",
+  "category": "collectibles",
+  "request": "Compare grading services for trading cards",
+  "place": "none"
+ },
+ {
+  "id": "collectibles-05",
+  "category": "collectibles",
+  "request": "Collectors fairs happening this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "collectibles-06",
+  "category": "collectibles",
+  "request": "How to start collecting vinyl records",
+  "place": "none"
+ },
+ {
+  "id": "collectibles-07",
+  "category": "collectibles",
+  "request": "Most valuable comic books ever sold",
+  "place": "none"
+ },
+ {
+  "id": "collectibles-08",
+  "category": "collectibles",
+  "request": "Antique shops that buy collectibles nearby",
+  "place": "near"
+ },
+ {
+  "id": "collectibles-09",
+  "category": "collectibles",
+  "request": "How to check if a collectible figure is authentic",
+  "place": "none"
+ },
+ {
+  "id": "collectibles-10",
+  "category": "collectibles",
+  "request": "Where to sell my old toy collection in {city}",
+  "place": "city"
+ },
+ {
+  "id": "collectibles-11",
+  "category": "collectibles",
+  "request": "Best way to store and protect trading cards",
+  "place": "none"
+ },
+ {
+  "id": "collectibles-12",
+  "category": "collectibles",
+  "request": "Price guide for old postage stamps",
+  "place": "none"
+ },
+ {
+  "id": "collectibles-13",
+  "category": "collectibles",
+  "request": "Collectibles conventions in {city2} this year",
+  "place": "route"
+ },
+ {
+  "id": "writing_publishing-01",
+  "category": "writing_publishing",
+  "request": "How to self-publish a book step by step",
+  "place": "none"
+ },
+ {
+  "id": "writing_publishing-02",
+  "category": "writing_publishing",
+  "request": "Writing groups meeting near me",
+  "place": "near"
+ },
+ {
+  "id": "writing_publishing-03",
+  "category": "writing_publishing",
+  "request": "Compare Kindle Direct Publishing and other self-publishing platforms",
+  "place": "none"
+ },
+ {
+  "id": "writing_publishing-04",
+  "category": "writing_publishing",
+  "request": "How to write a query letter to a literary agent",
+  "place": "none"
+ },
+ {
+  "id": "writing_publishing-05",
+  "category": "writing_publishing",
+  "request": "Book editors and proofreaders in {city}",
+  "place": "city"
+ },
+ {
+  "id": "writing_publishing-06",
+  "category": "writing_publishing",
+  "request": "Best free software for writing a novel",
+  "place": "none"
+ },
+ {
+  "id": "writing_publishing-07",
+  "category": "writing_publishing",
+  "request": "How much does it cost to print 100 copies of a book",
+  "place": "none"
+ },
+ {
+  "id": "writing_publishing-08",
+  "category": "writing_publishing",
+  "request": "Writing workshops this weekend nearby",
+  "place": "near"
+ },
+ {
+  "id": "writing_publishing-09",
+  "category": "writing_publishing",
+  "request": "How to get an ISBN for my book",
+  "place": "none"
+ },
+ {
+  "id": "writing_publishing-10",
+  "category": "writing_publishing",
+  "request": "Creative writing courses in {city}",
+  "place": "city"
+ },
+ {
+  "id": "writing_publishing-11",
+  "category": "writing_publishing",
+  "request": "Literary festivals taking place in {city2} this year",
+  "place": "route"
+ },
+ {
+  "id": "writing_publishing-12",
+  "category": "writing_publishing",
+  "request": "Cheapest way to publish a poetry collection",
+  "place": "none"
+ },
+ {
+  "id": "writing_publishing-13",
+  "category": "writing_publishing",
+  "request": "How to copyright my short story",
+  "place": "none"
+ },
+ {
+  "id": "genealogy-01",
+  "category": "genealogy",
+  "request": "How to start researching my family tree",
+  "place": "none"
+ },
+ {
+  "id": "genealogy-02",
+  "category": "genealogy",
+  "request": "Genealogy societies near me",
+  "place": "near"
+ },
+ {
+  "id": "genealogy-03",
+  "category": "genealogy",
+  "request": "Compare free and paid family tree websites",
+  "place": "none"
+ },
+ {
+  "id": "genealogy-04",
+  "category": "genealogy",
+  "request": "How to find birth records of ancestors",
+  "place": "none"
+ },
+ {
+  "id": "genealogy-05",
+  "category": "genealogy",
+  "request": "Archives that hold old census records in {city}",
+  "place": "city"
+ },
+ {
+  "id": "genealogy-06",
+  "category": "genealogy",
+  "request": "Best DNA test for finding relatives",
+  "place": "none"
+ },
+ {
+  "id": "genealogy-07",
+  "category": "genealogy",
+  "request": "How to trace a surname's origin",
+  "place": "none"
+ },
+ {
+  "id": "genealogy-08",
+  "category": "genealogy",
+  "request": "Family history help desk at a library nearby",
+  "place": "near"
+ },
+ {
+  "id": "genealogy-09",
+  "category": "genealogy",
+  "request": "Where to find old immigration records online",
+  "place": "none"
+ },
+ {
+  "id": "genealogy-10",
+  "category": "genealogy",
+  "request": "Genealogists for hire in {city}",
+  "place": "city"
+ },
+ {
+  "id": "genealogy-11",
+  "category": "genealogy",
+  "request": "How to read old handwritten parish records",
+  "place": "none"
+ },
+ {
+  "id": "genealogy-12",
+  "category": "genealogy",
+  "request": "Cheapest ancestry DNA kit deal",
+  "place": "none"
+ },
+ {
+  "id": "genealogy-13",
+  "category": "genealogy",
+  "request": "Genealogy conferences in {city2} next year",
+  "place": "route"
+ },
+ {
+  "id": "used_goods-01",
+  "category": "used_goods",
+  "request": "Second-hand furniture shops near me",
+  "place": "near"
+ },
+ {
+  "id": "used_goods-02",
+  "category": "used_goods",
+  "request": "Where to sell my used phone for the best price",
+  "place": "none"
+ },
+ {
+  "id": "used_goods-03",
+  "category": "used_goods",
+  "request": "Compare second-hand laptop marketplaces",
+  "place": "none"
+ },
+ {
+  "id": "used_goods-04",
+  "category": "used_goods",
+  "request": "Cheap used bicycles in {city}",
+  "place": "city"
+ },
+ {
+  "id": "used_goods-05",
+  "category": "used_goods",
+  "request": "How to check a used car for hidden damage",
+  "place": "none"
+ },
+ {
+  "id": "used_goods-06",
+  "category": "used_goods",
+  "request": "Charity shops that accept donations nearby",
+  "place": "near"
+ },
+ {
+  "id": "used_goods-07",
+  "category": "used_goods",
+  "request": "Best apps for buying pre-owned clothes",
+  "place": "none"
+ },
+ {
+  "id": "used_goods-08",
+  "category": "used_goods",
+  "request": "Used baby cots under 50",
+  "place": "none"
+ },
+ {
+  "id": "used_goods-09",
+  "category": "used_goods",
+  "request": "How to avoid scams when buying second-hand online",
+  "place": "none"
+ },
+ {
+  "id": "used_goods-10",
+  "category": "used_goods",
+  "request": "Pre-owned designer bags in {city}",
+  "place": "city"
+ },
+ {
+  "id": "used_goods-11",
+  "category": "used_goods",
+  "request": "Is it safe to buy a refurbished iPhone",
+  "place": "none"
+ },
+ {
+  "id": "used_goods-12",
+  "category": "used_goods",
+  "request": "Free items being given away today in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "used_goods-13",
+  "category": "used_goods",
+  "request": "Where to sell old books for cash",
+  "place": "none"
+ },
+ {
+  "id": "auctions-01",
+  "category": "auctions",
+  "request": "Auction houses near me",
+  "place": "near"
+ },
+ {
+  "id": "auctions-02",
+  "category": "auctions",
+  "request": "How do online auctions work for beginners",
+  "place": "none"
+ },
+ {
+  "id": "auctions-03",
+  "category": "auctions",
+  "request": "Upcoming antique auctions this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "auctions-04",
+  "category": "auctions",
+  "request": "Compare auction sites for selling jewellery",
+  "place": "none"
+ },
+ {
+  "id": "auctions-05",
+  "category": "auctions",
+  "request": "How to bid at a live auction",
+  "place": "none"
+ },
+ {
+  "id": "auctions-06",
+  "category": "auctions",
+  "request": "Art auction results for this month",
+  "place": "none"
+ },
+ {
+  "id": "auctions-07",
+  "category": "auctions",
+  "request": "Car auctions open to the public nearby",
+  "place": "near"
+ },
+ {
+  "id": "auctions-08",
+  "category": "auctions",
+  "request": "What fees do auction houses charge sellers",
+  "place": "none"
+ },
+ {
+  "id": "auctions-09",
+  "category": "auctions",
+  "request": "Estate sale auctions in {city}",
+  "place": "city"
+ },
+ {
+  "id": "auctions-10",
+  "category": "auctions",
+  "request": "How to find out what my antique is worth before auctioning",
+  "place": "none"
+ },
+ {
+  "id": "auctions-11",
+  "category": "auctions",
+  "request": "Best sniping tools for online auctions",
+  "place": "none"
+ },
+ {
+  "id": "auctions-12",
+  "category": "auctions",
+  "request": "Property auctions coming up in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "auctions-13",
+  "category": "auctions",
+  "request": "Cheapest way to get an item valued for auction",
+  "place": "none"
+ },
+ {
+  "id": "coupons_deals-01",
+  "category": "coupons_deals",
+  "request": "Best deals on electronics today",
+  "place": "none"
+ },
+ {
+  "id": "coupons_deals-02",
+  "category": "coupons_deals",
+  "request": "Supermarket coupons valid this week in {city}",
+  "place": "city"
+ },
+ {
+  "id": "coupons_deals-03",
+  "category": "coupons_deals",
+  "request": "Supermarket weekly offers near me",
+  "place": "near"
+ },
+ {
+  "id": "coupons_deals-04",
+  "category": "coupons_deals",
+  "request": "Restaurant deals tonight in {city}",
+  "place": "city"
+ },
+ {
+  "id": "coupons_deals-05",
+  "category": "coupons_deals",
+  "request": "How to find student discounts",
+  "place": "none"
+ },
+ {
+  "id": "coupons_deals-06",
+  "category": "coupons_deals",
+  "request": "Browser extensions that find coupon codes automatically",
+  "place": "none"
+ },
+ {
+  "id": "coupons_deals-07",
+  "category": "coupons_deals",
+  "request": "Black Friday deals on laptops",
+  "place": "none"
+ },
+ {
+  "id": "coupons_deals-08",
+  "category": "coupons_deals",
+  "request": "Cheap cinema ticket offers nearby this week",
+  "place": "near"
+ },
+ {
+  "id": "coupons_deals-09",
+  "category": "coupons_deals",
+  "request": "Compare cashback sites and apps",
+  "place": "none"
+ },
+ {
+  "id": "coupons_deals-10",
+  "category": "coupons_deals",
+  "request": "Spa day voucher deals in {city}",
+  "place": "city"
+ },
+ {
+  "id": "coupons_deals-11",
+  "category": "coupons_deals",
+  "request": "Flash sales on sportswear this weekend",
+  "place": "none"
+ },
+ {
+  "id": "coupons_deals-12",
+  "category": "coupons_deals",
+  "request": "Hotel deals in {city2} under 80 a night",
+  "place": "route"
+ },
+ {
+  "id": "coupons_deals-13",
+  "category": "coupons_deals",
+  "request": "Best voucher sites for family days out",
+  "place": "none"
+ },
+ {
+  "id": "price_tracking-01",
+  "category": "price_tracking",
+  "request": "Price history for a PS5 console",
+  "place": "none"
+ },
+ {
+  "id": "price_tracking-02",
+  "category": "price_tracking",
+  "request": "Track the price of a flight and alert me when it drops",
+  "place": "none"
+ },
+ {
+  "id": "price_tracking-03",
+  "category": "price_tracking",
+  "request": "Compare prices of the iPhone across stores",
+  "place": "none"
+ },
+ {
+  "id": "price_tracking-04",
+  "category": "price_tracking",
+  "request": "Is now a good time to buy a laptop",
+  "place": "none"
+ },
+ {
+  "id": "price_tracking-05",
+  "category": "price_tracking",
+  "request": "Cheapest petrol prices near me",
+  "place": "near"
+ },
+ {
+  "id": "price_tracking-06",
+  "category": "price_tracking",
+  "request": "Best price comparison websites for appliances",
+  "place": "none"
+ },
+ {
+  "id": "price_tracking-07",
+  "category": "price_tracking",
+  "request": "Price drop tracker for Amazon products",
+  "place": "none"
+ },
+ {
+  "id": "price_tracking-08",
+  "category": "price_tracking",
+  "request": "Compare grocery prices at supermarkets in {city}",
+  "place": "city"
+ },
+ {
+  "id": "price_tracking-09",
+  "category": "price_tracking",
+  "request": "Has the price of this TV been lower before",
+  "place": "none"
+ },
+ {
+  "id": "price_tracking-10",
+  "category": "price_tracking",
+  "request": "Fuel price comparison nearby today",
+  "place": "near"
+ },
+ {
+  "id": "price_tracking-11",
+  "category": "price_tracking",
+  "request": "Track hotel prices for a weekend in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "price_tracking-12",
+  "category": "price_tracking",
+  "request": "Cheapest flight prices from {city} to {city2} next month",
+  "place": "route"
+ },
+ {
+  "id": "price_tracking-13",
+  "category": "price_tracking",
+  "request": "Which online store has the lowest price for AirPods",
+  "place": "none"
+ },
+ {
+  "id": "returns_warranty-01",
+  "category": "returns_warranty",
+  "request": "How long is the standard warranty on electronics",
+  "place": "none"
+ },
+ {
+  "id": "returns_warranty-02",
+  "category": "returns_warranty",
+  "request": "How to return an online order without a receipt",
+  "place": "none"
+ },
+ {
+  "id": "returns_warranty-03",
+  "category": "returns_warranty",
+  "request": "Authorised repair centres for phones near me",
+  "place": "near"
+ },
+ {
+  "id": "returns_warranty-04",
+  "category": "returns_warranty",
+  "request": "Compare extended warranty options for laptops",
+  "place": "none"
+ },
+ {
+  "id": "returns_warranty-05",
+  "category": "returns_warranty",
+  "request": "What are my rights if a product breaks within a year",
+  "place": "none"
+ },
+ {
+  "id": "returns_warranty-06",
+  "category": "returns_warranty",
+  "request": "Return policies of major online fashion stores",
+  "place": "none"
+ },
+ {
+  "id": "returns_warranty-07",
+  "category": "returns_warranty",
+  "request": "Where to get a refurbished warranty-covered washing machine in {city}",
+  "place": "city"
+ },
+ {
+  "id": "returns_warranty-08",
+  "category": "returns_warranty",
+  "request": "How to claim warranty on a faulty headphone",
+  "place": "none"
+ },
+ {
+  "id": "returns_warranty-09",
+  "category": "returns_warranty",
+  "request": "Apple service centres open today nearby",
+  "place": "near"
+ },
+ {
+  "id": "returns_warranty-10",
+  "category": "returns_warranty",
+  "request": "Does a warranty cover water damage",
+  "place": "none"
+ },
+ {
+  "id": "returns_warranty-11",
+  "category": "returns_warranty",
+  "request": "Free return shops accepting parcels in {city}",
+  "place": "city"
+ },
+ {
+  "id": "returns_warranty-12",
+  "category": "returns_warranty",
+  "request": "How long do I have to return shoes bought online",
+  "place": "none"
+ },
+ {
+  "id": "returns_warranty-13",
+  "category": "returns_warranty",
+  "request": "Warranty repair shops in {city2} for cameras",
+  "place": "route"
+ },
+ {
+  "id": "subscriptions-01",
+  "category": "subscriptions",
+  "request": "Compare streaming service prices",
+  "place": "none"
+ },
+ {
+  "id": "subscriptions-02",
+  "category": "subscriptions",
+  "request": "How to cancel a gym membership",
+  "place": "none"
+ },
+ {
+  "id": "subscriptions-03",
+  "category": "subscriptions",
+  "request": "Cheapest family plan for music streaming",
+  "place": "none"
+ },
+ {
+  "id": "subscriptions-04",
+  "category": "subscriptions",
+  "request": "Best meal kit subscription boxes",
+  "place": "none"
+ },
+ {
+  "id": "subscriptions-05",
+  "category": "subscriptions",
+  "request": "Gyms with no contract in {city}",
+  "place": "city"
+ },
+ {
+  "id": "subscriptions-06",
+  "category": "subscriptions",
+  "request": "Which subscriptions offer a student discount?",
+  "place": "none"
+ },
+ {
+  "id": "subscriptions-07",
+  "category": "subscriptions",
+  "request": "Compare cloud storage plans under 5 a month",
+  "place": "none"
+ },
+ {
+  "id": "subscriptions-08",
+  "category": "subscriptions",
+  "request": "Newspaper subscription deals nearby",
+  "place": "near"
+ },
+ {
+  "id": "subscriptions-09",
+  "category": "subscriptions",
+  "request": "Free trials for audiobook services",
+  "place": "none"
+ },
+ {
+  "id": "subscriptions-10",
+  "category": "subscriptions",
+  "request": "Magazine subscription discounts this month",
+  "place": "none"
+ },
+ {
+  "id": "subscriptions-11",
+  "category": "subscriptions",
+  "request": "Monthly pet food delivery boxes near me",
+  "place": "near"
+ },
+ {
+  "id": "subscriptions-12",
+  "category": "subscriptions",
+  "request": "Coworking space monthly memberships in {city}",
+  "place": "city"
+ },
+ {
+  "id": "subscriptions-13",
+  "category": "subscriptions",
+  "request": "Compare mobile phone monthly plans in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "toys-01",
+  "category": "toys",
+  "request": "Best toys for a 3 year old",
+  "place": "none"
+ },
+ {
+  "id": "toys-02",
+  "category": "toys",
+  "request": "Toy shops near me",
+  "place": "near"
+ },
+ {
+  "id": "toys-03",
+  "category": "toys",
+  "request": "Most popular toys this Christmas",
+  "place": "none"
+ },
+ {
+  "id": "toys-04",
+  "category": "toys",
+  "request": "Compare Lego and other building block brands",
+  "place": "none"
+ },
+ {
+  "id": "toys-05",
+  "category": "toys",
+  "request": "Educational toys for toddlers under 30",
+  "place": "none"
+ },
+ {
+  "id": "toys-06",
+  "category": "toys",
+  "request": "Toy libraries or toy swaps in {city}",
+  "place": "city"
+ },
+ {
+  "id": "toys-07",
+  "category": "toys",
+  "request": "Safe toys for babies under one year",
+  "place": "none"
+ },
+ {
+  "id": "toys-08",
+  "category": "toys",
+  "request": "Board game cafes open tonight nearby",
+  "place": "near"
+ },
+ {
+  "id": "toys-09",
+  "category": "toys",
+  "request": "Best outdoor toys for kids in summer",
+  "place": "none"
+ },
+ {
+  "id": "toys-10",
+  "category": "toys",
+  "request": "Cheapest remote control cars for kids",
+  "place": "none"
+ },
+ {
+  "id": "toys-11",
+  "category": "toys",
+  "request": "Second-hand toy sales this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "toys-12",
+  "category": "toys",
+  "request": "How to check if a toy has been recalled",
+  "place": "none"
+ },
+ {
+  "id": "toys-13",
+  "category": "toys",
+  "request": "Toy fairs happening in {city2} this year",
+  "place": "route"
+ },
+ {
+  "id": "baby_products-01",
+  "category": "baby_products",
+  "request": "Best baby stroller for travel",
+  "place": "none"
+ },
+ {
+  "id": "baby_products-02",
+  "category": "baby_products",
+  "request": "Baby stores near me",
+  "place": "near"
+ },
+ {
+  "id": "baby_products-03",
+  "category": "baby_products",
+  "request": "Compare car seats for newborns",
+  "place": "none"
+ },
+ {
+  "id": "baby_products-04",
+  "category": "baby_products",
+  "request": "Cheapest baby monitor with camera",
+  "place": "none"
+ },
+ {
+  "id": "baby_products-05",
+  "category": "baby_products",
+  "request": "How to choose a safe crib",
+  "place": "none"
+ },
+ {
+  "id": "baby_products-06",
+  "category": "baby_products",
+  "request": "Second-hand baby clothes sales in {city}",
+  "place": "city"
+ },
+ {
+  "id": "baby_products-07",
+  "category": "baby_products",
+  "request": "Best nappies for sensitive skin",
+  "place": "none"
+ },
+ {
+  "id": "baby_products-08",
+  "category": "baby_products",
+  "request": "Pharmacies open late with baby formula nearby",
+  "place": "near"
+ },
+ {
+  "id": "baby_products-09",
+  "category": "baby_products",
+  "request": "Baby carriers for hot weather",
+  "place": "none"
+ },
+ {
+  "id": "baby_products-10",
+  "category": "baby_products",
+  "request": "How to install an infant car seat",
+  "place": "none"
+ },
+ {
+  "id": "baby_products-11",
+  "category": "baby_products",
+  "request": "Baby product recalls this month",
+  "place": "none"
+ },
+ {
+  "id": "baby_products-12",
+  "category": "baby_products",
+  "request": "Baby gear rental for visitors in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "baby_products-13",
+  "category": "baby_products",
+  "request": "Baby shower gift ideas under 40",
+  "place": "none"
+ },
+ {
+  "id": "office_supplies-01",
+  "category": "office_supplies",
+  "request": "Stationery stores near me",
+  "place": "near"
+ },
+ {
+  "id": "office_supplies-02",
+  "category": "office_supplies",
+  "request": "Where to buy printer paper in bulk near me",
+  "place": "near"
+ },
+ {
+  "id": "office_supplies-03",
+  "category": "office_supplies",
+  "request": "Cheap printer paper in bulk",
+  "place": "none"
+ },
+ {
+  "id": "office_supplies-04",
+  "category": "office_supplies",
+  "request": "Compare ink cartridges and refill options",
+  "place": "none"
+ },
+ {
+  "id": "office_supplies-05",
+  "category": "office_supplies",
+  "request": "Office furniture suppliers in {city}",
+  "place": "city"
+ },
+ {
+  "id": "office_supplies-06",
+  "category": "office_supplies",
+  "request": "Best label printers for small business",
+  "place": "none"
+ },
+ {
+  "id": "office_supplies-07",
+  "category": "office_supplies",
+  "request": "Where to buy printer toner nearby today",
+  "place": "near"
+ },
+ {
+  "id": "office_supplies-08",
+  "category": "office_supplies",
+  "request": "Compare height adjustable standing desk models",
+  "place": "none"
+ },
+ {
+  "id": "office_supplies-09",
+  "category": "office_supplies",
+  "request": "How to choose a good laser printer for home office",
+  "place": "none"
+ },
+ {
+  "id": "office_supplies-10",
+  "category": "office_supplies",
+  "request": "Custom business card printing in {city}",
+  "place": "city"
+ },
+ {
+  "id": "office_supplies-11",
+  "category": "office_supplies",
+  "request": "Best whiteboards and markers for meetings",
+  "place": "none"
+ },
+ {
+  "id": "office_supplies-12",
+  "category": "office_supplies",
+  "request": "Office supply wholesalers in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "office_supplies-13",
+  "category": "office_supplies",
+  "request": "Notebooks and planners for 2027 on sale",
+  "place": "none"
+ },
+ {
+  "id": "party_supplies-01",
+  "category": "party_supplies",
+  "request": "Party supply shops near me",
+  "place": "near"
+ },
+ {
+  "id": "party_supplies-02",
+  "category": "party_supplies",
+  "request": "Balloon decoration ideas for a birthday",
+  "place": "none"
+ },
+ {
+  "id": "party_supplies-03",
+  "category": "party_supplies",
+  "request": "Cheap party favours for kids",
+  "place": "none"
+ },
+ {
+  "id": "party_supplies-04",
+  "category": "party_supplies",
+  "request": "Compare party venues for a child's birthday in {city}",
+  "place": "city"
+ },
+ {
+  "id": "party_supplies-05",
+  "category": "party_supplies",
+  "request": "Where to rent a bouncy castle this weekend",
+  "place": "none"
+ },
+ {
+  "id": "party_supplies-06",
+  "category": "party_supplies",
+  "request": "Party planning checklist for a surprise birthday",
+  "place": "none"
+ },
+ {
+  "id": "party_supplies-07",
+  "category": "party_supplies",
+  "request": "Fancy dress costume shops nearby open today",
+  "place": "near"
+ },
+ {
+  "id": "party_supplies-08",
+  "category": "party_supplies",
+  "request": "Best theme ideas for a 40th birthday",
+  "place": "none"
+ },
+ {
+  "id": "party_supplies-09",
+  "category": "party_supplies",
+  "request": "Order a custom cake in {city}",
+  "place": "city"
+ },
+ {
+  "id": "party_supplies-10",
+  "category": "party_supplies",
+  "request": "Disposable tableware in bulk under 20",
+  "place": "none"
+ },
+ {
+  "id": "party_supplies-11",
+  "category": "party_supplies",
+  "request": "Karaoke machine hire for a party",
+  "place": "none"
+ },
+ {
+  "id": "party_supplies-12",
+  "category": "party_supplies",
+  "request": "Party hire companies in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "party_supplies-13",
+  "category": "party_supplies",
+  "request": "How much food to buy for 30 guests",
+  "place": "none"
+ }
+]

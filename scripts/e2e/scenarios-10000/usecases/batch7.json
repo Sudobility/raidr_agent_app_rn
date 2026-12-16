@@ -1,0 +1,1484 @@
+[
+ {
+  "id": "baby_parenting-01",
+  "category": "baby_parenting",
+  "request": "Parent and baby groups meeting in {city} this week",
+  "place": "city"
+ },
+ {
+  "id": "baby_parenting-02",
+  "category": "baby_parenting",
+  "request": "Paediatrician accepting new patients near me",
+  "place": "near"
+ },
+ {
+  "id": "baby_parenting-03",
+  "category": "baby_parenting",
+  "request": "How much sleep does a 6 month old need?",
+  "place": "none"
+ },
+ {
+  "id": "baby_parenting-04",
+  "category": "baby_parenting",
+  "request": "Compare baby monitors with video under 100",
+  "place": "none"
+ },
+ {
+  "id": "baby_parenting-05",
+  "category": "baby_parenting",
+  "request": "Baby swimming classes in {city}",
+  "place": "city"
+ },
+ {
+  "id": "baby_parenting-06",
+  "category": "baby_parenting",
+  "request": "Safest cribs and sleep products for infants",
+  "place": "none"
+ },
+ {
+  "id": "baby_parenting-07",
+  "category": "baby_parenting",
+  "request": "When should I start introducing solid foods to my baby?",
+  "place": "none"
+ },
+ {
+  "id": "baby_parenting-08",
+  "category": "baby_parenting",
+  "request": "Find a lactation consultant nearby",
+  "place": "near"
+ },
+ {
+  "id": "baby_parenting-09",
+  "category": "baby_parenting",
+  "request": "Cheapest baby formula prices this week",
+  "place": "none"
+ },
+ {
+  "id": "baby_parenting-10",
+  "category": "baby_parenting",
+  "request": "Parent and baby groups in my area",
+  "place": "near"
+ },
+ {
+  "id": "baby_parenting-11",
+  "category": "baby_parenting",
+  "request": "Best lightweight strollers for travel",
+  "place": "none"
+ },
+ {
+  "id": "baby_parenting-12",
+  "category": "baby_parenting",
+  "request": "Daycare centres with openings in {city}",
+  "place": "city"
+ },
+ {
+  "id": "baby_parenting-13",
+  "category": "baby_parenting",
+  "request": "Baby friendly restaurants open tonight near me",
+  "place": "near"
+ },
+ {
+  "id": "dating-01",
+  "category": "dating",
+  "request": "Best dating apps for people over 40",
+  "place": "none"
+ },
+ {
+  "id": "dating-02",
+  "category": "dating",
+  "request": "Speed dating events this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "dating-03",
+  "category": "dating",
+  "request": "First date ideas that are cheap",
+  "place": "none"
+ },
+ {
+  "id": "dating-04",
+  "category": "dating",
+  "request": "Singles meetup groups near me",
+  "place": "near"
+ },
+ {
+  "id": "dating-05",
+  "category": "dating",
+  "request": "How to write a good dating profile bio",
+  "place": "none"
+ },
+ {
+  "id": "dating-06",
+  "category": "dating",
+  "request": "Compare free and paid dating sites",
+  "place": "none"
+ },
+ {
+  "id": "dating-07",
+  "category": "dating",
+  "request": "Romantic restaurants for a first date in {city}",
+  "place": "city"
+ },
+ {
+  "id": "dating-08",
+  "category": "dating",
+  "request": "Signs a dating profile is fake",
+  "place": "none"
+ },
+ {
+  "id": "dating-09",
+  "category": "dating",
+  "request": "Dating apps for serious relationships only",
+  "place": "none"
+ },
+ {
+  "id": "dating-10",
+  "category": "dating",
+  "request": "Singles cooking classes nearby",
+  "place": "near"
+ },
+ {
+  "id": "dating-11",
+  "category": "dating",
+  "request": "Cheap date night ideas tonight",
+  "place": "none"
+ },
+ {
+  "id": "dating-12",
+  "category": "dating",
+  "request": "Matchmaking services in my area",
+  "place": "near"
+ },
+ {
+  "id": "dating-13",
+  "category": "dating",
+  "request": "Best conversation starters for a first date",
+  "place": "none"
+ },
+ {
+  "id": "senior_living-01",
+  "category": "senior_living",
+  "request": "Assisted living facilities near me",
+  "place": "near"
+ },
+ {
+  "id": "senior_living-02",
+  "category": "senior_living",
+  "request": "Compare costs of nursing homes and home care",
+  "place": "none"
+ },
+ {
+  "id": "senior_living-03",
+  "category": "senior_living",
+  "request": "Retirement communities in {city} with a pool",
+  "place": "city"
+ },
+ {
+  "id": "senior_living-04",
+  "category": "senior_living",
+  "request": "Best mobility scooters for seniors",
+  "place": "none"
+ },
+ {
+  "id": "senior_living-05",
+  "category": "senior_living",
+  "request": "Senior exercise classes nearby",
+  "place": "near"
+ },
+ {
+  "id": "senior_living-06",
+  "category": "senior_living",
+  "request": "What questions to ask when touring a care home",
+  "place": "none"
+ },
+ {
+  "id": "senior_living-07",
+  "category": "senior_living",
+  "request": "Memory care facilities with openings in {city}",
+  "place": "city"
+ },
+ {
+  "id": "senior_living-08",
+  "category": "senior_living",
+  "request": "Medical alert devices for elderly living alone",
+  "place": "none"
+ },
+ {
+  "id": "senior_living-09",
+  "category": "senior_living",
+  "request": "Cheapest walk-in bathtubs for seniors",
+  "place": "none"
+ },
+ {
+  "id": "senior_living-10",
+  "category": "senior_living",
+  "request": "Day centres for older adults in my area",
+  "place": "near"
+ },
+ {
+  "id": "senior_living-11",
+  "category": "senior_living",
+  "request": "How to choose a hearing aid",
+  "place": "none"
+ },
+ {
+  "id": "senior_living-12",
+  "category": "senior_living",
+  "request": "Senior discount travel deals this month",
+  "place": "none"
+ },
+ {
+  "id": "senior_living-13",
+  "category": "senior_living",
+  "request": "Retirement communities in {city} with on-site medical care",
+  "place": "city"
+ },
+ {
+  "id": "funerals-01",
+  "category": "funerals",
+  "request": "Funeral homes near me",
+  "place": "near"
+ },
+ {
+  "id": "funerals-02",
+  "category": "funerals",
+  "request": "Average cost of a funeral",
+  "place": "none"
+ },
+ {
+  "id": "funerals-03",
+  "category": "funerals",
+  "request": "How to write an obituary",
+  "place": "none"
+ },
+ {
+  "id": "funerals-04",
+  "category": "funerals",
+  "request": "Cremation services in {city} under 2000",
+  "place": "city"
+ },
+ {
+  "id": "funerals-05",
+  "category": "funerals",
+  "request": "What to do when a family member dies",
+  "place": "none"
+ },
+ {
+  "id": "funerals-06",
+  "category": "funerals",
+  "request": "Cemetery plots available in my area",
+  "place": "near"
+ },
+ {
+  "id": "funerals-07",
+  "category": "funerals",
+  "request": "Sympathy flower delivery for tomorrow",
+  "place": "none"
+ },
+ {
+  "id": "funerals-08",
+  "category": "funerals",
+  "request": "Green burial options and natural cemeteries",
+  "place": "none"
+ },
+ {
+  "id": "funerals-09",
+  "category": "funerals",
+  "request": "Funeral planning checklist for first timers",
+  "place": "none"
+ },
+ {
+  "id": "funerals-10",
+  "category": "funerals",
+  "request": "Grief support groups in {city}",
+  "place": "city"
+ },
+ {
+  "id": "funerals-11",
+  "category": "funerals",
+  "request": "Compare prepaid funeral plans",
+  "place": "none"
+ },
+ {
+  "id": "funerals-12",
+  "category": "funerals",
+  "request": "Florists that deliver to a funeral nearby",
+  "place": "near"
+ },
+ {
+  "id": "funerals-13",
+  "category": "funerals",
+  "request": "What to say in a condolence message",
+  "place": "none"
+ },
+ {
+  "id": "religion_community-01",
+  "category": "religion_community",
+  "request": "Places of worship near me",
+  "place": "near"
+ },
+ {
+  "id": "religion_community-02",
+  "category": "religion_community",
+  "request": "Interfaith events this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "religion_community-03",
+  "category": "religion_community",
+  "request": "Religious holiday dates this year",
+  "place": "none"
+ },
+ {
+  "id": "religion_community-04",
+  "category": "religion_community",
+  "request": "Bible study groups in my area",
+  "place": "near"
+ },
+ {
+  "id": "religion_community-05",
+  "category": "religion_community",
+  "request": "Meditation centres nearby open today",
+  "place": "near"
+ },
+ {
+  "id": "religion_community-06",
+  "category": "religion_community",
+  "request": "What is the schedule for prayer times today",
+  "place": "none"
+ },
+ {
+  "id": "religion_community-07",
+  "category": "religion_community",
+  "request": "Volunteer opportunities with faith charities in {city}",
+  "place": "city"
+ },
+ {
+  "id": "religion_community-08",
+  "category": "religion_community",
+  "request": "Online religious services streaming now",
+  "place": "none"
+ },
+ {
+  "id": "religion_community-09",
+  "category": "religion_community",
+  "request": "Pilgrimage routes and how to plan them",
+  "place": "none"
+ },
+ {
+  "id": "religion_community-10",
+  "category": "religion_community",
+  "request": "Comparing world religions basics",
+  "place": "none"
+ },
+ {
+  "id": "religion_community-11",
+  "category": "religion_community",
+  "request": "Religious education classes for children",
+  "place": "none"
+ },
+ {
+  "id": "religion_community-12",
+  "category": "religion_community",
+  "request": "Community kitchens serving free meals tonight",
+  "place": "none"
+ },
+ {
+  "id": "religion_community-13",
+  "category": "religion_community",
+  "request": "Wedding ceremony venues for religious services",
+  "place": "none"
+ },
+ {
+  "id": "kids_activities-01",
+  "category": "kids_activities",
+  "request": "Kids activities this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "kids_activities-02",
+  "category": "kids_activities",
+  "request": "Best indoor playgrounds near me",
+  "place": "near"
+ },
+ {
+  "id": "kids_activities-03",
+  "category": "kids_activities",
+  "request": "Summer camps for 8 year olds",
+  "place": "none"
+ },
+ {
+  "id": "kids_activities-04",
+  "category": "kids_activities",
+  "request": "Free things to do with children tomorrow",
+  "place": "none"
+ },
+ {
+  "id": "kids_activities-05",
+  "category": "kids_activities",
+  "request": "Kids swimming lessons nearby",
+  "place": "near"
+ },
+ {
+  "id": "kids_activities-06",
+  "category": "kids_activities",
+  "request": "Birthday party venues for toddlers in {city}",
+  "place": "city"
+ },
+ {
+  "id": "kids_activities-07",
+  "category": "kids_activities",
+  "request": "Best board games for family night",
+  "place": "none"
+ },
+ {
+  "id": "kids_activities-08",
+  "category": "kids_activities",
+  "request": "Craft ideas for kids at home",
+  "place": "none"
+ },
+ {
+  "id": "kids_activities-09",
+  "category": "kids_activities",
+  "request": "Children's theatre shows this month",
+  "place": "none"
+ },
+ {
+  "id": "kids_activities-10",
+  "category": "kids_activities",
+  "request": "Kids coding classes online",
+  "place": "none"
+ },
+ {
+  "id": "kids_activities-11",
+  "category": "kids_activities",
+  "request": "Youth sports clubs in my area",
+  "place": "near"
+ },
+ {
+  "id": "kids_activities-12",
+  "category": "kids_activities",
+  "request": "Educational toys for 5 year olds under 30",
+  "place": "none"
+ },
+ {
+  "id": "kids_activities-13",
+  "category": "kids_activities",
+  "request": "Museums with kids programs near me",
+  "place": "near"
+ },
+ {
+  "id": "teens-01",
+  "category": "teens",
+  "request": "Best part time jobs for teenagers",
+  "place": "none"
+ },
+ {
+  "id": "teens-02",
+  "category": "teens",
+  "request": "Teen driving lessons near me",
+  "place": "near"
+ },
+ {
+  "id": "teens-03",
+  "category": "teens",
+  "request": "Study tips for exams",
+  "place": "none"
+ },
+ {
+  "id": "teens-04",
+  "category": "teens",
+  "request": "Summer programs for teens in {city}",
+  "place": "city"
+ },
+ {
+  "id": "teens-05",
+  "category": "teens",
+  "request": "Best laptops for high school students under 600",
+  "place": "none"
+ },
+ {
+  "id": "teens-06",
+  "category": "teens",
+  "request": "Teen mental health helplines",
+  "place": "none"
+ },
+ {
+  "id": "teens-07",
+  "category": "teens",
+  "request": "Youth clubs and hangouts in my area",
+  "place": "near"
+ },
+ {
+  "id": "teens-08",
+  "category": "teens",
+  "request": "How to apply for a first passport as a teenager",
+  "place": "none"
+ },
+ {
+  "id": "teens-09",
+  "category": "teens",
+  "request": "Volunteer opportunities for teens nearby",
+  "place": "near"
+ },
+ {
+  "id": "teens-10",
+  "category": "teens",
+  "request": "Scholarships available for high school graduates",
+  "place": "none"
+ },
+ {
+  "id": "teens-11",
+  "category": "teens",
+  "request": "Things for teens to do this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "teens-12",
+  "category": "teens",
+  "request": "Best apps to learn a new language for teens",
+  "place": "none"
+ },
+ {
+  "id": "teens-13",
+  "category": "teens",
+  "request": "Prom dress and suit rentals",
+  "place": "none"
+ },
+ {
+  "id": "real_estate_buying-01",
+  "category": "real_estate_buying",
+  "request": "Houses for sale in {city} under 400000",
+  "place": "city"
+ },
+ {
+  "id": "real_estate_buying-02",
+  "category": "real_estate_buying",
+  "request": "Mortgage rates today compared by lender",
+  "place": "none"
+ },
+ {
+  "id": "real_estate_buying-03",
+  "category": "real_estate_buying",
+  "request": "Open houses this weekend near me",
+  "place": "near"
+ },
+ {
+  "id": "real_estate_buying-04",
+  "category": "real_estate_buying",
+  "request": "Open house viewings near me this weekend",
+  "place": "near"
+ },
+ {
+  "id": "real_estate_buying-05",
+  "category": "real_estate_buying",
+  "request": "Real estate agents in my area with good reviews",
+  "place": "near"
+ },
+ {
+  "id": "real_estate_buying-06",
+  "category": "real_estate_buying",
+  "request": "First time buyer grants and schemes",
+  "place": "none"
+ },
+ {
+  "id": "real_estate_buying-07",
+  "category": "real_estate_buying",
+  "request": "New build apartments for sale in {city}",
+  "place": "city"
+ },
+ {
+  "id": "real_estate_buying-08",
+  "category": "real_estate_buying",
+  "request": "What to check during a home inspection",
+  "place": "none"
+ },
+ {
+  "id": "real_estate_buying-09",
+  "category": "real_estate_buying",
+  "request": "Home buying process step by step",
+  "place": "none"
+ },
+ {
+  "id": "real_estate_buying-10",
+  "category": "real_estate_buying",
+  "request": "Cheapest places to buy land",
+  "place": "none"
+ },
+ {
+  "id": "real_estate_buying-11",
+  "category": "real_estate_buying",
+  "request": "Condos for sale nearby with parking",
+  "place": "near"
+ },
+ {
+  "id": "real_estate_buying-12",
+  "category": "real_estate_buying",
+  "request": "Mortgage calculator for monthly payments",
+  "place": "none"
+ },
+ {
+  "id": "real_estate_buying-13",
+  "category": "real_estate_buying",
+  "request": "Average price per square metre for flats in {city}",
+  "place": "city"
+ },
+ {
+  "id": "renting-01",
+  "category": "renting",
+  "request": "Apartments for rent in {city} under 1500",
+  "place": "city"
+ },
+ {
+  "id": "renting-02",
+  "category": "renting",
+  "request": "Pet friendly rentals near me",
+  "place": "near"
+ },
+ {
+  "id": "renting-03",
+  "category": "renting",
+  "request": "Tenant rights when landlord raises rent",
+  "place": "none"
+ },
+ {
+  "id": "renting-04",
+  "category": "renting",
+  "request": "Cheap furnished rooms to rent nearby",
+  "place": "near"
+ },
+ {
+  "id": "renting-05",
+  "category": "renting",
+  "request": "How to check if a landlord is legitimate",
+  "place": "none"
+ },
+ {
+  "id": "renting-06",
+  "category": "renting",
+  "request": "Short term rentals in {city2} for next month",
+  "place": "route"
+ },
+ {
+  "id": "renting-07",
+  "category": "renting",
+  "request": "Studio apartments available this month",
+  "place": "none"
+ },
+ {
+  "id": "renting-08",
+  "category": "renting",
+  "request": "Rental agreement template free",
+  "place": "none"
+ },
+ {
+  "id": "renting-09",
+  "category": "renting",
+  "request": "What deposit can a landlord ask for?",
+  "place": "none"
+ },
+ {
+  "id": "renting-10",
+  "category": "renting",
+  "request": "Roommate finder websites that verify people",
+  "place": "none"
+ },
+ {
+  "id": "renting-11",
+  "category": "renting",
+  "request": "Two bedroom flats to rent in {city} with a balcony",
+  "place": "city"
+ },
+ {
+  "id": "renting-12",
+  "category": "renting",
+  "request": "Compare renting and buying a home",
+  "place": "none"
+ },
+ {
+  "id": "renting-13",
+  "category": "renting",
+  "request": "Student accommodation near the university",
+  "place": "near"
+ },
+ {
+  "id": "interior_design-01",
+  "category": "interior_design",
+  "request": "Living room design ideas for small spaces",
+  "place": "none"
+ },
+ {
+  "id": "interior_design-02",
+  "category": "interior_design",
+  "request": "Interior designers in {city} with portfolios",
+  "place": "city"
+ },
+ {
+  "id": "interior_design-03",
+  "category": "interior_design",
+  "request": "Best paint colours for a bedroom",
+  "place": "none"
+ },
+ {
+  "id": "interior_design-04",
+  "category": "interior_design",
+  "request": "Furniture stores near me open today",
+  "place": "near"
+ },
+ {
+  "id": "interior_design-05",
+  "category": "interior_design",
+  "request": "Cheap sofas under 500",
+  "place": "none"
+ },
+ {
+  "id": "interior_design-06",
+  "category": "interior_design",
+  "request": "How to choose a rug size",
+  "place": "none"
+ },
+ {
+  "id": "interior_design-07",
+  "category": "interior_design",
+  "request": "Home staging services in my area",
+  "place": "near"
+ },
+ {
+  "id": "interior_design-08",
+  "category": "interior_design",
+  "request": "Scandinavian style decor ideas",
+  "place": "none"
+ },
+ {
+  "id": "interior_design-09",
+  "category": "interior_design",
+  "request": "Lighting ideas for a dark kitchen",
+  "place": "none"
+ },
+ {
+  "id": "interior_design-10",
+  "category": "interior_design",
+  "request": "Second hand furniture shops in {city}",
+  "place": "city"
+ },
+ {
+  "id": "interior_design-11",
+  "category": "interior_design",
+  "request": "Compare smart home lighting systems",
+  "place": "none"
+ },
+ {
+  "id": "interior_design-12",
+  "category": "interior_design",
+  "request": "Custom curtain makers nearby for tall windows",
+  "place": "near"
+ },
+ {
+  "id": "interior_design-13",
+  "category": "interior_design",
+  "request": "Free interior design planner tools",
+  "place": "none"
+ },
+ {
+  "id": "renovation-01",
+  "category": "renovation",
+  "request": "Kitchen renovation cost estimate",
+  "place": "none"
+ },
+ {
+  "id": "renovation-02",
+  "category": "renovation",
+  "request": "Contractors for bathroom remodel near me",
+  "place": "near"
+ },
+ {
+  "id": "renovation-03",
+  "category": "renovation",
+  "request": "How long does a full house renovation take?",
+  "place": "none"
+ },
+ {
+  "id": "renovation-04",
+  "category": "renovation",
+  "request": "Building permit requirements for an extension",
+  "place": "none"
+ },
+ {
+  "id": "renovation-05",
+  "category": "renovation",
+  "request": "Architects in {city} for home extensions",
+  "place": "city"
+ },
+ {
+  "id": "renovation-06",
+  "category": "renovation",
+  "request": "Cheapest flooring options for a living room",
+  "place": "none"
+ },
+ {
+  "id": "renovation-07",
+  "category": "renovation",
+  "request": "Roof replacement quotes in my area",
+  "place": "near"
+ },
+ {
+  "id": "renovation-08",
+  "category": "renovation",
+  "request": "Best insulation for old houses",
+  "place": "none"
+ },
+ {
+  "id": "renovation-09",
+  "category": "renovation",
+  "request": "Loft conversion ideas and costs",
+  "place": "none"
+ },
+ {
+  "id": "renovation-10",
+  "category": "renovation",
+  "request": "Tile shops open now in {city}",
+  "place": "city"
+ },
+ {
+  "id": "renovation-11",
+  "category": "renovation",
+  "request": "Compare renovation loans and rates",
+  "place": "none"
+ },
+ {
+  "id": "renovation-12",
+  "category": "renovation",
+  "request": "Skip hire and waste removal nearby",
+  "place": "near"
+ },
+ {
+  "id": "renovation-13",
+  "category": "renovation",
+  "request": "Window replacement prices under 5000",
+  "place": "none"
+ },
+ {
+  "id": "plumbing_electrical-01",
+  "category": "plumbing_electrical",
+  "request": "Emergency plumber near me tonight",
+  "place": "near"
+ },
+ {
+  "id": "plumbing_electrical-02",
+  "category": "plumbing_electrical",
+  "request": "Licensed electricians in {city} for rewiring an old house",
+  "place": "city"
+ },
+ {
+  "id": "plumbing_electrical-03",
+  "category": "plumbing_electrical",
+  "request": "Electrician in {city} for rewiring a house",
+  "place": "city"
+ },
+ {
+  "id": "plumbing_electrical-04",
+  "category": "plumbing_electrical",
+  "request": "Cost to replace a water heater",
+  "place": "none"
+ },
+ {
+  "id": "plumbing_electrical-05",
+  "category": "plumbing_electrical",
+  "request": "Why is my circuit breaker tripping?",
+  "place": "none"
+ },
+ {
+  "id": "plumbing_electrical-06",
+  "category": "plumbing_electrical",
+  "request": "Blocked drain cleaning services nearby",
+  "place": "near"
+ },
+ {
+  "id": "plumbing_electrical-07",
+  "category": "plumbing_electrical",
+  "request": "Best smart thermostats compared",
+  "place": "none"
+ },
+ {
+  "id": "plumbing_electrical-08",
+  "category": "plumbing_electrical",
+  "request": "How to unclog a toilet without a plunger",
+  "place": "none"
+ },
+ {
+  "id": "plumbing_electrical-09",
+  "category": "plumbing_electrical",
+  "request": "Install an electric car charger at home cost",
+  "place": "none"
+ },
+ {
+  "id": "plumbing_electrical-10",
+  "category": "plumbing_electrical",
+  "request": "Licensed gas fitters in my area",
+  "place": "near"
+ },
+ {
+  "id": "plumbing_electrical-11",
+  "category": "plumbing_electrical",
+  "request": "Plumbers in {city} with same day service",
+  "place": "city"
+ },
+ {
+  "id": "plumbing_electrical-12",
+  "category": "plumbing_electrical",
+  "request": "Cheapest tankless water heaters",
+  "place": "none"
+ },
+ {
+  "id": "plumbing_electrical-13",
+  "category": "plumbing_electrical",
+  "request": "Signs of faulty wiring in a house",
+  "place": "none"
+ },
+ {
+  "id": "pest_control-01",
+  "category": "pest_control",
+  "request": "Pest control services near me",
+  "place": "near"
+ },
+ {
+  "id": "pest_control-02",
+  "category": "pest_control",
+  "request": "How to get rid of ants in the kitchen",
+  "place": "none"
+ },
+ {
+  "id": "pest_control-03",
+  "category": "pest_control",
+  "request": "Bed bug treatment cost",
+  "place": "none"
+ },
+ {
+  "id": "pest_control-04",
+  "category": "pest_control",
+  "request": "Rodent exterminators in {city} open today",
+  "place": "city"
+ },
+ {
+  "id": "pest_control-05",
+  "category": "pest_control",
+  "request": "Signs of termite damage",
+  "place": "none"
+ },
+ {
+  "id": "pest_control-06",
+  "category": "pest_control",
+  "request": "Natural ways to repel mosquitoes",
+  "place": "none"
+ },
+ {
+  "id": "pest_control-07",
+  "category": "pest_control",
+  "request": "Wasp nest removal nearby this week",
+  "place": "near"
+ },
+ {
+  "id": "pest_control-08",
+  "category": "pest_control",
+  "request": "Cockroach control for apartments in my area",
+  "place": "near"
+ },
+ {
+  "id": "pest_control-09",
+  "category": "pest_control",
+  "request": "Best mouse traps compared",
+  "place": "none"
+ },
+ {
+  "id": "pest_control-10",
+  "category": "pest_control",
+  "request": "Humane wildlife removal in {city}",
+  "place": "city"
+ },
+ {
+  "id": "pest_control-11",
+  "category": "pest_control",
+  "request": "How to prevent flea infestations in pets",
+  "place": "none"
+ },
+ {
+  "id": "pest_control-12",
+  "category": "pest_control",
+  "request": "Cheapest pest control plans yearly",
+  "place": "none"
+ },
+ {
+  "id": "pest_control-13",
+  "category": "pest_control",
+  "request": "How to tell if I have mice in the walls",
+  "place": "none"
+ },
+ {
+  "id": "storage-01",
+  "category": "storage",
+  "request": "Self storage units near me",
+  "place": "near"
+ },
+ {
+  "id": "storage-02",
+  "category": "storage",
+  "request": "Cheapest storage unit per month in {city}",
+  "place": "city"
+ },
+ {
+  "id": "storage-03",
+  "category": "storage",
+  "request": "Climate controlled storage nearby",
+  "place": "near"
+ },
+ {
+  "id": "storage-04",
+  "category": "storage",
+  "request": "Compare storage unit sizes for a one bedroom move",
+  "place": "none"
+ },
+ {
+  "id": "storage-05",
+  "category": "storage",
+  "request": "Car storage options for long periods",
+  "place": "none"
+ },
+ {
+  "id": "storage-06",
+  "category": "storage",
+  "request": "How to pack items for long term storage",
+  "place": "none"
+ },
+ {
+  "id": "storage-07",
+  "category": "storage",
+  "request": "Boat and caravan storage in my area",
+  "place": "near"
+ },
+ {
+  "id": "storage-08",
+  "category": "storage",
+  "request": "Storage insurance what does it cover",
+  "place": "none"
+ },
+ {
+  "id": "storage-09",
+  "category": "storage",
+  "request": "Wardrobe and garage storage ideas",
+  "place": "none"
+ },
+ {
+  "id": "storage-10",
+  "category": "storage",
+  "request": "Storage units open 24 hours in {city}",
+  "place": "city"
+ },
+ {
+  "id": "storage-11",
+  "category": "storage",
+  "request": "Moving boxes and packing supplies under 50",
+  "place": "none"
+ },
+ {
+  "id": "storage-12",
+  "category": "storage",
+  "request": "Pop up storage containers delivered to home",
+  "place": "none"
+ },
+ {
+  "id": "storage-13",
+  "category": "storage",
+  "request": "Student storage over the summer",
+  "place": "none"
+ },
+ {
+  "id": "security_systems-01",
+  "category": "security_systems",
+  "request": "Best home security cameras without subscription",
+  "place": "none"
+ },
+ {
+  "id": "security_systems-02",
+  "category": "security_systems",
+  "request": "Alarm system installers near me",
+  "place": "near"
+ },
+ {
+  "id": "security_systems-03",
+  "category": "security_systems",
+  "request": "Compare video doorbells with night vision",
+  "place": "none"
+ },
+ {
+  "id": "security_systems-04",
+  "category": "security_systems",
+  "request": "Smart locks for front doors",
+  "place": "none"
+ },
+ {
+  "id": "security_systems-05",
+  "category": "security_systems",
+  "request": "Home security companies in {city} with reviews",
+  "place": "city"
+ },
+ {
+  "id": "security_systems-06",
+  "category": "security_systems",
+  "request": "How to secure a garage against break ins",
+  "place": "none"
+ },
+ {
+  "id": "security_systems-07",
+  "category": "security_systems",
+  "request": "Cheapest wireless alarm kits under 200",
+  "place": "none"
+ },
+ {
+  "id": "security_systems-08",
+  "category": "security_systems",
+  "request": "Locksmiths open now nearby",
+  "place": "near"
+ },
+ {
+  "id": "security_systems-09",
+  "category": "security_systems",
+  "request": "Do security cameras need wifi?",
+  "place": "none"
+ },
+ {
+  "id": "security_systems-10",
+  "category": "security_systems",
+  "request": "CCTV installation for small shops in my area",
+  "place": "near"
+ },
+ {
+  "id": "security_systems-11",
+  "category": "security_systems",
+  "request": "Baby and pet cameras for home",
+  "place": "none"
+ },
+ {
+  "id": "security_systems-12",
+  "category": "security_systems",
+  "request": "Neighbourhood crime statistics for {city}",
+  "place": "city"
+ },
+ {
+  "id": "security_systems-13",
+  "category": "security_systems",
+  "request": "Best smoke and carbon monoxide detectors",
+  "place": "none"
+ },
+ {
+  "id": "energy_solar-01",
+  "category": "energy_solar",
+  "request": "Solar panel installers near me",
+  "place": "near"
+ },
+ {
+  "id": "energy_solar-02",
+  "category": "energy_solar",
+  "request": "How much do solar panels cost for a house?",
+  "place": "none"
+ },
+ {
+  "id": "energy_solar-03",
+  "category": "energy_solar",
+  "request": "Compare home battery storage systems",
+  "place": "none"
+ },
+ {
+  "id": "energy_solar-04",
+  "category": "energy_solar",
+  "request": "Solar panel payback time calculator",
+  "place": "none"
+ },
+ {
+  "id": "energy_solar-05",
+  "category": "energy_solar",
+  "request": "Government incentives for solar in {city}",
+  "place": "city"
+ },
+ {
+  "id": "energy_solar-06",
+  "category": "energy_solar",
+  "request": "Cheapest electricity plans compared",
+  "place": "none"
+ },
+ {
+  "id": "energy_solar-07",
+  "category": "energy_solar",
+  "request": "Heat pump installers in my area",
+  "place": "near"
+ },
+ {
+  "id": "energy_solar-08",
+  "category": "energy_solar",
+  "request": "Are solar panels worth it in cloudy weather?",
+  "place": "none"
+ },
+ {
+  "id": "energy_solar-09",
+  "category": "energy_solar",
+  "request": "Electric car home charger installation under 1000",
+  "place": "none"
+ },
+ {
+  "id": "energy_solar-10",
+  "category": "energy_solar",
+  "request": "Energy saving tips to cut my bill",
+  "place": "none"
+ },
+ {
+  "id": "energy_solar-11",
+  "category": "energy_solar",
+  "request": "Energy audits for homes in {city}",
+  "place": "city"
+ },
+ {
+  "id": "energy_solar-12",
+  "category": "energy_solar",
+  "request": "Best portable solar panels for camping",
+  "place": "none"
+ },
+ {
+  "id": "energy_solar-13",
+  "category": "energy_solar",
+  "request": "Wind turbine options for homes nearby",
+  "place": "near"
+ },
+ {
+  "id": "landscaping-01",
+  "category": "landscaping",
+  "request": "Landscapers near me for a small garden",
+  "place": "near"
+ },
+ {
+  "id": "landscaping-02",
+  "category": "landscaping",
+  "request": "Garden design ideas for small yards",
+  "place": "none"
+ },
+ {
+  "id": "landscaping-03",
+  "category": "landscaping",
+  "request": "Best lawn grass for shade",
+  "place": "none"
+ },
+ {
+  "id": "landscaping-04",
+  "category": "landscaping",
+  "request": "Tree removal services in {city}",
+  "place": "city"
+ },
+ {
+  "id": "landscaping-05",
+  "category": "landscaping",
+  "request": "How much does a patio cost?",
+  "place": "none"
+ },
+ {
+  "id": "landscaping-06",
+  "category": "landscaping",
+  "request": "Plant nurseries open today nearby",
+  "place": "near"
+ },
+ {
+  "id": "landscaping-07",
+  "category": "landscaping",
+  "request": "Low maintenance plants for a sunny garden",
+  "place": "none"
+ },
+ {
+  "id": "landscaping-08",
+  "category": "landscaping",
+  "request": "Cheapest artificial grass per square metre",
+  "place": "none"
+ },
+ {
+  "id": "landscaping-09",
+  "category": "landscaping",
+  "request": "When to plant vegetables in spring",
+  "place": "none"
+ },
+ {
+  "id": "landscaping-10",
+  "category": "landscaping",
+  "request": "Lawn mowing services in my area",
+  "place": "near"
+ },
+ {
+  "id": "landscaping-11",
+  "category": "landscaping",
+  "request": "Garden centres in {city} with weekend sales",
+  "place": "city"
+ },
+ {
+  "id": "landscaping-12",
+  "category": "landscaping",
+  "request": "Garden irrigation systems compared by price",
+  "place": "none"
+ },
+ {
+  "id": "landscaping-13",
+  "category": "landscaping",
+  "request": "Best mulch for flower beds",
+  "place": "none"
+ },
+ {
+  "id": "fashion-01",
+  "category": "fashion",
+  "request": "Summer outfit ideas for women",
+  "place": "none"
+ },
+ {
+  "id": "fashion-02",
+  "category": "fashion",
+  "request": "Men's suits for a wedding under 300",
+  "place": "none"
+ },
+ {
+  "id": "fashion-03",
+  "category": "fashion",
+  "request": "Clothing boutiques near me open today",
+  "place": "near"
+ },
+ {
+  "id": "fashion-04",
+  "category": "fashion",
+  "request": "Sustainable fashion brands with fair pay",
+  "place": "none"
+ },
+ {
+  "id": "fashion-05",
+  "category": "fashion",
+  "request": "Where to buy second hand designer clothes in {city}",
+  "place": "city"
+ },
+ {
+  "id": "fashion-06",
+  "category": "fashion",
+  "request": "What to wear to a job interview",
+  "place": "none"
+ },
+ {
+  "id": "fashion-07",
+  "category": "fashion",
+  "request": "Tailors for alterations nearby",
+  "place": "near"
+ },
+ {
+  "id": "fashion-08",
+  "category": "fashion",
+  "request": "Fashion trends for next season",
+  "place": "none"
+ },
+ {
+  "id": "fashion-09",
+  "category": "fashion",
+  "request": "Plus size clothing stores in my area",
+  "place": "near"
+ },
+ {
+  "id": "fashion-10",
+  "category": "fashion",
+  "request": "Best winter coats on sale",
+  "place": "none"
+ },
+ {
+  "id": "fashion-11",
+  "category": "fashion",
+  "request": "Wedding guest dresses in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "fashion-12",
+  "category": "fashion",
+  "request": "How to style a blazer casually",
+  "place": "none"
+ },
+ {
+  "id": "fashion-13",
+  "category": "fashion",
+  "request": "Cheapest places to buy jeans online",
+  "place": "none"
+ },
+ {
+  "id": "shoes-01",
+  "category": "shoes",
+  "request": "Best running shoes for flat feet",
+  "place": "none"
+ },
+ {
+  "id": "shoes-02",
+  "category": "shoes",
+  "request": "Shoe stores near me open now",
+  "place": "near"
+ },
+ {
+  "id": "shoes-03",
+  "category": "shoes",
+  "request": "Compare sneakers under 100",
+  "place": "none"
+ },
+ {
+  "id": "shoes-04",
+  "category": "shoes",
+  "request": "Where to buy wide fit shoes in {city}",
+  "place": "city"
+ },
+ {
+  "id": "shoes-05",
+  "category": "shoes",
+  "request": "How to clean white leather trainers",
+  "place": "none"
+ },
+ {
+  "id": "shoes-06",
+  "category": "shoes",
+  "request": "Cobblers for shoe repair nearby",
+  "place": "near"
+ },
+ {
+  "id": "shoes-07",
+  "category": "shoes",
+  "request": "Best hiking boots for wet weather",
+  "place": "none"
+ },
+ {
+  "id": "shoes-08",
+  "category": "shoes",
+  "request": "How to measure my shoe size at home",
+  "place": "none"
+ },
+ {
+  "id": "shoes-09",
+  "category": "shoes",
+  "request": "Comfortable work shoes for standing all day",
+  "place": "none"
+ },
+ {
+  "id": "shoes-10",
+  "category": "shoes",
+  "request": "Shoe sales this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "shoes-11",
+  "category": "shoes",
+  "request": "Dress shoes for men on discount",
+  "place": "none"
+ },
+ {
+  "id": "shoes-12",
+  "category": "shoes",
+  "request": "Orthopedic shoes available in my area",
+  "place": "near"
+ },
+ {
+  "id": "shoes-13",
+  "category": "shoes",
+  "request": "Best kids school shoes for tomorrow delivery",
+  "place": "none"
+ }
+]

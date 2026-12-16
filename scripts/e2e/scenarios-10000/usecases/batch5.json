@@ -1,0 +1,1484 @@
+[
+ {
+  "id": "wearables-01",
+  "category": "wearables",
+  "request": "Best smartwatch for tracking running and heart rate",
+  "place": "near"
+ },
+ {
+  "id": "wearables-02",
+  "category": "wearables",
+  "request": "Compare Apple Watch and Galaxy Watch battery life",
+  "place": "none"
+ },
+ {
+  "id": "wearables-03",
+  "category": "wearables",
+  "request": "Which fitness tracker is the most accurate for sleep?",
+  "place": "none"
+ },
+ {
+  "id": "wearables-04",
+  "category": "wearables",
+  "request": "Cheapest fitness band with built-in GPS",
+  "place": "none"
+ },
+ {
+  "id": "wearables-05",
+  "category": "wearables",
+  "request": "Smartwatch with the longest battery life this year",
+  "place": "none"
+ },
+ {
+  "id": "wearables-06",
+  "category": "wearables",
+  "request": "How to pair a smartwatch with an iPhone",
+  "place": "none"
+ },
+ {
+  "id": "wearables-07",
+  "category": "wearables",
+  "request": "Best smartwatch for kids with location tracking",
+  "place": "none"
+ },
+ {
+  "id": "wearables-08",
+  "category": "wearables",
+  "request": "Where to buy a smart ring near me",
+  "place": "near"
+ },
+ {
+  "id": "wearables-09",
+  "category": "wearables",
+  "request": "Smartwatch repair shops in {city}",
+  "place": "city"
+ },
+ {
+  "id": "wearables-10",
+  "category": "wearables",
+  "request": "Waterproof fitness trackers good for swimming",
+  "place": "none"
+ },
+ {
+  "id": "wearables-11",
+  "category": "wearables",
+  "request": "Wearables that measure blood oxygen and ECG",
+  "place": "none"
+ },
+ {
+  "id": "wearables-12",
+  "category": "wearables",
+  "request": "Smartwatch deals under 100 this weekend",
+  "place": "near"
+ },
+ {
+  "id": "wearables-13",
+  "category": "wearables",
+  "request": "Best smart glasses available to buy right now",
+  "place": "none"
+ },
+ {
+  "id": "software_apps-01",
+  "category": "software_apps",
+  "request": "Best free alternative to Microsoft Office",
+  "place": "none"
+ },
+ {
+  "id": "software_apps-02",
+  "category": "software_apps",
+  "request": "Compare Notion and Obsidian for note taking",
+  "place": "none"
+ },
+ {
+  "id": "software_apps-03",
+  "category": "software_apps",
+  "request": "Best password manager app for families",
+  "place": "none"
+ },
+ {
+  "id": "software_apps-04",
+  "category": "software_apps",
+  "request": "Top video editing software for beginners",
+  "place": "none"
+ },
+ {
+  "id": "software_apps-05",
+  "category": "software_apps",
+  "request": "Is there a free app to scan documents on my phone?",
+  "place": "none"
+ },
+ {
+  "id": "software_apps-06",
+  "category": "software_apps",
+  "request": "Cheapest annual plan for a photo editing subscription",
+  "place": "none"
+ },
+ {
+  "id": "software_apps-07",
+  "category": "software_apps",
+  "request": "Best free app for scanning documents to PDF",
+  "place": "none"
+ },
+ {
+  "id": "software_apps-08",
+  "category": "software_apps",
+  "request": "Coding bootcamps and software training courses in {city}",
+  "place": "city"
+ },
+ {
+  "id": "software_apps-09",
+  "category": "software_apps",
+  "request": "Which PDF editor is best for filling in forms?",
+  "place": "none"
+ },
+ {
+  "id": "software_apps-10",
+  "category": "software_apps",
+  "request": "Best language learning apps ranked",
+  "place": "none"
+ },
+ {
+  "id": "software_apps-11",
+  "category": "software_apps",
+  "request": "Compare Zoom and Google Meet free plan limits",
+  "place": "none"
+ },
+ {
+  "id": "software_apps-12",
+  "category": "software_apps",
+  "request": "Computer shops near me that install software",
+  "place": "near"
+ },
+ {
+  "id": "software_apps-13",
+  "category": "software_apps",
+  "request": "Best photo backup apps with unlimited storage",
+  "place": "none"
+ },
+ {
+  "id": "internet_security-01",
+  "category": "internet_security",
+  "request": "Best VPN for streaming and privacy",
+  "place": "none"
+ },
+ {
+  "id": "internet_security-02",
+  "category": "internet_security",
+  "request": "How to tell if my email was in a data breach",
+  "place": "none"
+ },
+ {
+  "id": "internet_security-03",
+  "category": "internet_security",
+  "request": "Compare free antivirus programs for Windows",
+  "place": "none"
+ },
+ {
+  "id": "internet_security-04",
+  "category": "internet_security",
+  "request": "How to spot a phishing email",
+  "place": "none"
+ },
+ {
+  "id": "internet_security-05",
+  "category": "internet_security",
+  "request": "Best antivirus for Android phones",
+  "place": "none"
+ },
+ {
+  "id": "internet_security-06",
+  "category": "internet_security",
+  "request": "What is two-factor authentication and how do I set it up?",
+  "place": "none"
+ },
+ {
+  "id": "internet_security-07",
+  "category": "internet_security",
+  "request": "Cheapest VPN with a one year plan",
+  "place": "none"
+ },
+ {
+  "id": "internet_security-08",
+  "category": "internet_security",
+  "request": "Best parental control software for tablets",
+  "place": "none"
+ },
+ {
+  "id": "internet_security-09",
+  "category": "internet_security",
+  "request": "Cybersecurity training courses for small businesses in my area",
+  "place": "near"
+ },
+ {
+  "id": "internet_security-10",
+  "category": "internet_security",
+  "request": "How to remove malware from a laptop step by step",
+  "place": "none"
+ },
+ {
+  "id": "internet_security-11",
+  "category": "internet_security",
+  "request": "Is public Wi-Fi safe and how to protect yourself?",
+  "place": "none"
+ },
+ {
+  "id": "internet_security-12",
+  "category": "internet_security",
+  "request": "Computer security repair services in {city}",
+  "place": "city"
+ },
+ {
+  "id": "internet_security-13",
+  "category": "internet_security",
+  "request": "Best hardware security keys for online accounts",
+  "place": "none"
+ },
+ {
+  "id": "audio_gear-01",
+  "category": "audio_gear",
+  "request": "Best noise cancelling headphones for flights",
+  "place": "none"
+ },
+ {
+  "id": "audio_gear-02",
+  "category": "audio_gear",
+  "request": "Compare AirPods Pro and Sony wireless earbuds",
+  "place": "none"
+ },
+ {
+  "id": "audio_gear-03",
+  "category": "audio_gear",
+  "request": "Best budget Bluetooth speaker under 50",
+  "place": "none"
+ },
+ {
+  "id": "audio_gear-04",
+  "category": "audio_gear",
+  "request": "Top soundbars for a small living room",
+  "place": "none"
+ },
+ {
+  "id": "audio_gear-05",
+  "category": "audio_gear",
+  "request": "Hi-fi and audio shops near me",
+  "place": "near"
+ },
+ {
+  "id": "audio_gear-06",
+  "category": "audio_gear",
+  "request": "Best microphone for podcasting at home",
+  "place": "none"
+ },
+ {
+  "id": "audio_gear-07",
+  "category": "audio_gear",
+  "request": "How to choose studio monitor speakers",
+  "place": "none"
+ },
+ {
+  "id": "audio_gear-08",
+  "category": "audio_gear",
+  "request": "Best wireless gaming headset right now",
+  "place": "none"
+ },
+ {
+  "id": "audio_gear-09",
+  "category": "audio_gear",
+  "request": "Where to repair headphones in {city}",
+  "place": "city"
+ },
+ {
+  "id": "audio_gear-10",
+  "category": "audio_gear",
+  "request": "Vinyl turntables for beginners reviews",
+  "place": "none"
+ },
+ {
+  "id": "audio_gear-11",
+  "category": "audio_gear",
+  "request": "Cheapest good pair of over-ear headphones",
+  "place": "none"
+ },
+ {
+  "id": "audio_gear-12",
+  "category": "audio_gear",
+  "request": "Which earbuds are best for running?",
+  "place": "none"
+ },
+ {
+  "id": "audio_gear-13",
+  "category": "audio_gear",
+  "request": "Second hand audio equipment for sale nearby",
+  "place": "near"
+ },
+ {
+  "id": "printers_office-01",
+  "category": "printers_office",
+  "request": "Best printer for home office with cheap ink",
+  "place": "none"
+ },
+ {
+  "id": "printers_office-02",
+  "category": "printers_office",
+  "request": "Compare laser and inkjet printers for occasional use",
+  "place": "none"
+ },
+ {
+  "id": "printers_office-03",
+  "category": "printers_office",
+  "request": "Which printers work with refillable ink tanks?",
+  "place": "none"
+ },
+ {
+  "id": "printers_office-04",
+  "category": "printers_office",
+  "request": "Print shops near me open late",
+  "place": "near"
+ },
+ {
+  "id": "printers_office-05",
+  "category": "printers_office",
+  "request": "Best ergonomic office chair under 300",
+  "place": "none"
+ },
+ {
+  "id": "printers_office-06",
+  "category": "printers_office",
+  "request": "Standing desks compared by price and stability",
+  "place": "none"
+ },
+ {
+  "id": "printers_office-07",
+  "category": "printers_office",
+  "request": "Best all-in-one printer with scanner and fax",
+  "place": "none"
+ },
+ {
+  "id": "printers_office-08",
+  "category": "printers_office",
+  "request": "Where to buy cheap printer paper in bulk in {city}",
+  "place": "city"
+ },
+ {
+  "id": "printers_office-09",
+  "category": "printers_office",
+  "request": "How to fix a printer that says offline",
+  "place": "none"
+ },
+ {
+  "id": "printers_office-10",
+  "category": "printers_office",
+  "request": "Best label printer for small business shipping",
+  "place": "none"
+ },
+ {
+  "id": "printers_office-11",
+  "category": "printers_office",
+  "request": "Best monitor for working from home",
+  "place": "none"
+ },
+ {
+  "id": "printers_office-12",
+  "category": "printers_office",
+  "request": "Office supply stores nearby that sell toner",
+  "place": "near"
+ },
+ {
+  "id": "printers_office-13",
+  "category": "printers_office",
+  "request": "How to connect a printer to wifi",
+  "place": "none"
+ },
+ {
+  "id": "doctors-01",
+  "category": "doctors",
+  "request": "Family doctors accepting new patients near me",
+  "place": "near"
+ },
+ {
+  "id": "doctors-02",
+  "category": "doctors",
+  "request": "Find a dermatologist who has appointments this week",
+  "place": "none"
+ },
+ {
+  "id": "doctors-03",
+  "category": "doctors",
+  "request": "Best rated pediatricians in {city}",
+  "place": "city"
+ },
+ {
+  "id": "doctors-04",
+  "category": "doctors",
+  "request": "How to find a good doctor when moving to a new city",
+  "place": "none"
+ },
+ {
+  "id": "doctors-05",
+  "category": "doctors",
+  "request": "Questions to ask on a first visit to a new doctor",
+  "place": "none"
+ },
+ {
+  "id": "doctors-06",
+  "category": "doctors",
+  "request": "Dentist open on Saturday nearby",
+  "place": "near"
+ },
+ {
+  "id": "doctors-07",
+  "category": "doctors",
+  "request": "Difference between a GP and a specialist",
+  "place": "none"
+ },
+ {
+  "id": "doctors-08",
+  "category": "doctors",
+  "request": "Doctors who offer video appointments today",
+  "place": "none"
+ },
+ {
+  "id": "doctors-09",
+  "category": "doctors",
+  "request": "How long does it take to see a specialist after referral?",
+  "place": "none"
+ },
+ {
+  "id": "doctors-10",
+  "category": "doctors",
+  "request": "Eye doctors in {city} that accept walk-ins",
+  "place": "city"
+ },
+ {
+  "id": "doctors-11",
+  "category": "doctors",
+  "request": "Cost of a doctor visit without insurance",
+  "place": "none"
+ },
+ {
+  "id": "doctors-12",
+  "category": "doctors",
+  "request": "Which doctor should I see for back pain?",
+  "place": "none"
+ },
+ {
+  "id": "doctors-13",
+  "category": "doctors",
+  "request": "Cardiologists near me with good reviews",
+  "place": "near"
+ },
+ {
+  "id": "mental_health-01",
+  "category": "mental_health",
+  "request": "Therapists near me with openings this week",
+  "place": "near"
+ },
+ {
+  "id": "mental_health-02",
+  "category": "mental_health",
+  "request": "Free helplines for anxiety and depression",
+  "place": "none"
+ },
+ {
+  "id": "mental_health-03",
+  "category": "mental_health",
+  "request": "Compare online therapy platforms by price",
+  "place": "none"
+ },
+ {
+  "id": "mental_health-04",
+  "category": "mental_health",
+  "request": "Signs of burnout and how to recover",
+  "place": "none"
+ },
+ {
+  "id": "mental_health-05",
+  "category": "mental_health",
+  "request": "Best meditation apps for beginners",
+  "place": "none"
+ },
+ {
+  "id": "mental_health-06",
+  "category": "mental_health",
+  "request": "Support groups for grief in {city}",
+  "place": "city"
+ },
+ {
+  "id": "mental_health-07",
+  "category": "mental_health",
+  "request": "How to find a psychiatrist for ADHD assessment",
+  "place": "none"
+ },
+ {
+  "id": "mental_health-08",
+  "category": "mental_health",
+  "request": "Cheapest way to see a counsellor",
+  "place": "none"
+ },
+ {
+  "id": "mental_health-09",
+  "category": "mental_health",
+  "request": "Techniques to calm a panic attack",
+  "place": "none"
+ },
+ {
+  "id": "mental_health-10",
+  "category": "mental_health",
+  "request": "Low cost counselling services in my area",
+  "place": "near"
+ },
+ {
+  "id": "mental_health-11",
+  "category": "mental_health",
+  "request": "Difference between a psychologist and a psychiatrist",
+  "place": "none"
+ },
+ {
+  "id": "mental_health-12",
+  "category": "mental_health",
+  "request": "Mental health resources for teenagers and parents",
+  "place": "none"
+ },
+ {
+  "id": "mental_health-13",
+  "category": "mental_health",
+  "request": "Workplace stress management courses online",
+  "place": "none"
+ },
+ {
+  "id": "hospitals_urgent_care-01",
+  "category": "hospitals_urgent_care",
+  "request": "Nearest emergency room open right now",
+  "place": "near"
+ },
+ {
+  "id": "hospitals_urgent_care-02",
+  "category": "hospitals_urgent_care",
+  "request": "Urgent care clinics near me with short wait times",
+  "place": "near"
+ },
+ {
+  "id": "hospitals_urgent_care-03",
+  "category": "hospitals_urgent_care",
+  "request": "Hospitals in {city} with a children's emergency department",
+  "place": "city"
+ },
+ {
+  "id": "hospitals_urgent_care-04",
+  "category": "hospitals_urgent_care",
+  "request": "When should I go to the emergency room versus urgent care?",
+  "place": "none"
+ },
+ {
+  "id": "hospitals_urgent_care-05",
+  "category": "hospitals_urgent_care",
+  "request": "How much does an ambulance ride cost?",
+  "place": "none"
+ },
+ {
+  "id": "hospitals_urgent_care-06",
+  "category": "hospitals_urgent_care",
+  "request": "24 hour pharmacy and clinic nearby tonight",
+  "place": "near"
+ },
+ {
+  "id": "hospitals_urgent_care-07",
+  "category": "hospitals_urgent_care",
+  "request": "Best hospitals in the world for heart surgery",
+  "place": "none"
+ },
+ {
+  "id": "hospitals_urgent_care-08",
+  "category": "hospitals_urgent_care",
+  "request": "Walk-in clinic hours in {city} this weekend",
+  "place": "city"
+ },
+ {
+  "id": "hospitals_urgent_care-09",
+  "category": "hospitals_urgent_care",
+  "request": "What to bring to the hospital for a hospital stay",
+  "place": "none"
+ },
+ {
+  "id": "hospitals_urgent_care-10",
+  "category": "hospitals_urgent_care",
+  "request": "Hospital visiting hours rules explained",
+  "place": "none"
+ },
+ {
+  "id": "hospitals_urgent_care-11",
+  "category": "hospitals_urgent_care",
+  "request": "How to compare hospital ratings and patient reviews",
+  "place": "none"
+ },
+ {
+  "id": "hospitals_urgent_care-12",
+  "category": "hospitals_urgent_care",
+  "request": "Emergency dentist open on Sunday",
+  "place": "none"
+ },
+ {
+  "id": "hospitals_urgent_care-13",
+  "category": "hospitals_urgent_care",
+  "request": "How to request medical records from a hospital",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-01",
+  "category": "symptoms_conditions",
+  "request": "What causes frequent headaches and when to worry?",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-02",
+  "category": "symptoms_conditions",
+  "request": "Early symptoms of diabetes",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-03",
+  "category": "symptoms_conditions",
+  "request": "Is a persistent cough after a cold normal?",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-04",
+  "category": "symptoms_conditions",
+  "request": "Difference between a cold, flu and covid symptoms",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-05",
+  "category": "symptoms_conditions",
+  "request": "How long does food poisoning usually last?",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-06",
+  "category": "symptoms_conditions",
+  "request": "What does a high fever in adults mean?",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-07",
+  "category": "symptoms_conditions",
+  "request": "Causes of constant fatigue even after sleeping",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-08",
+  "category": "symptoms_conditions",
+  "request": "Signs of dehydration and how to treat it",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-09",
+  "category": "symptoms_conditions",
+  "request": "Why do my joints ache in the morning?",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-10",
+  "category": "symptoms_conditions",
+  "request": "Home remedies for a sore throat",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-11",
+  "category": "symptoms_conditions",
+  "request": "Symptoms of vitamin D deficiency",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-12",
+  "category": "symptoms_conditions",
+  "request": "When is chest pain an emergency?",
+  "place": "none"
+ },
+ {
+  "id": "symptoms_conditions-13",
+  "category": "symptoms_conditions",
+  "request": "Is it safe to exercise with a mild cold?",
+  "place": "none"
+ },
+ {
+  "id": "medications-01",
+  "category": "medications",
+  "request": "Side effects of ibuprofen taken long term",
+  "place": "none"
+ },
+ {
+  "id": "medications-02",
+  "category": "medications",
+  "request": "Can I take paracetamol and ibuprofen together?",
+  "place": "none"
+ },
+ {
+  "id": "medications-03",
+  "category": "medications",
+  "request": "Pharmacy near me that has amoxicillin in stock",
+  "place": "near"
+ },
+ {
+  "id": "medications-04",
+  "category": "medications",
+  "request": "Cheapest generic version of common allergy tablets",
+  "place": "none"
+ },
+ {
+  "id": "medications-05",
+  "category": "medications",
+  "request": "Compare prescription prices at pharmacies in {city}",
+  "place": "city"
+ },
+ {
+  "id": "medications-06",
+  "category": "medications",
+  "request": "Which medicines should not be mixed with alcohol?",
+  "place": "none"
+ },
+ {
+  "id": "medications-07",
+  "category": "medications",
+  "request": "What is the maximum daily dose of aspirin?",
+  "place": "none"
+ },
+ {
+  "id": "medications-08",
+  "category": "medications",
+  "request": "Over the counter options for heartburn relief",
+  "place": "none"
+ },
+ {
+  "id": "medications-09",
+  "category": "medications",
+  "request": "Open late pharmacy nearby tonight",
+  "place": "near"
+ },
+ {
+  "id": "medications-10",
+  "category": "medications",
+  "request": "How to dispose of expired medication safely",
+  "place": "none"
+ },
+ {
+  "id": "medications-11",
+  "category": "medications",
+  "request": "Best antihistamine that doesn't make you drowsy",
+  "place": "none"
+ },
+ {
+  "id": "medications-12",
+  "category": "medications",
+  "request": "Is it safe to take supplements with blood pressure tablets?",
+  "place": "none"
+ },
+ {
+  "id": "medications-13",
+  "category": "medications",
+  "request": "Online pharmacies that are legitimate and licensed",
+  "place": "none"
+ },
+ {
+  "id": "sleep-01",
+  "category": "sleep",
+  "request": "Best mattress for back pain compared",
+  "place": "none"
+ },
+ {
+  "id": "sleep-02",
+  "category": "sleep",
+  "request": "How many hours of sleep do adults need?",
+  "place": "none"
+ },
+ {
+  "id": "sleep-03",
+  "category": "sleep",
+  "request": "Tips to fall asleep faster at night",
+  "place": "none"
+ },
+ {
+  "id": "sleep-04",
+  "category": "sleep",
+  "request": "Best sleep tracking apps and devices",
+  "place": "none"
+ },
+ {
+  "id": "sleep-05",
+  "category": "sleep",
+  "request": "Sleep clinics near me for sleep apnea testing",
+  "place": "near"
+ },
+ {
+  "id": "sleep-06",
+  "category": "sleep",
+  "request": "Does melatonin really help with insomnia?",
+  "place": "none"
+ },
+ {
+  "id": "sleep-07",
+  "category": "sleep",
+  "request": "Best pillows for side sleepers under 60",
+  "place": "none"
+ },
+ {
+  "id": "sleep-08",
+  "category": "sleep",
+  "request": "Mattress shops in {city} with a free trial",
+  "place": "city"
+ },
+ {
+  "id": "sleep-09",
+  "category": "sleep",
+  "request": "How to fix my sleep schedule after jet lag",
+  "place": "none"
+ },
+ {
+  "id": "sleep-10",
+  "category": "sleep",
+  "request": "Symptoms of sleep apnea in adults",
+  "place": "none"
+ },
+ {
+  "id": "sleep-11",
+  "category": "sleep",
+  "request": "Best white noise machines for light sleepers",
+  "place": "none"
+ },
+ {
+  "id": "sleep-12",
+  "category": "sleep",
+  "request": "How to get a baby to sleep through the night",
+  "place": "none"
+ },
+ {
+  "id": "sleep-13",
+  "category": "sleep",
+  "request": "Weighted blankets worth buying or not?",
+  "place": "none"
+ },
+ {
+  "id": "physiotherapy-01",
+  "category": "physiotherapy",
+  "request": "Physiotherapists near me with appointments this week",
+  "place": "near"
+ },
+ {
+  "id": "physiotherapy-02",
+  "category": "physiotherapy",
+  "request": "Exercises for lower back pain relief",
+  "place": "none"
+ },
+ {
+  "id": "physiotherapy-03",
+  "category": "physiotherapy",
+  "request": "Sports injury physio clinics in {city}",
+  "place": "city"
+ },
+ {
+  "id": "physiotherapy-04",
+  "category": "physiotherapy",
+  "request": "How long does physiotherapy take after knee surgery?",
+  "place": "none"
+ },
+ {
+  "id": "physiotherapy-05",
+  "category": "physiotherapy",
+  "request": "Difference between physiotherapy and chiropractic care",
+  "place": "none"
+ },
+ {
+  "id": "physiotherapy-06",
+  "category": "physiotherapy",
+  "request": "Cost of a physiotherapy session without insurance",
+  "place": "none"
+ },
+ {
+  "id": "physiotherapy-07",
+  "category": "physiotherapy",
+  "request": "Stretches for sciatica pain",
+  "place": "none"
+ },
+ {
+  "id": "physiotherapy-08",
+  "category": "physiotherapy",
+  "request": "How to fix a stiff neck from desk work",
+  "place": "none"
+ },
+ {
+  "id": "physiotherapy-09",
+  "category": "physiotherapy",
+  "request": "Home visit physiotherapist nearby",
+  "place": "near"
+ },
+ {
+  "id": "physiotherapy-10",
+  "category": "physiotherapy",
+  "request": "Online physiotherapy sessions by video",
+  "place": "none"
+ },
+ {
+  "id": "physiotherapy-11",
+  "category": "physiotherapy",
+  "request": "Best exercises after a sprained ankle",
+  "place": "none"
+ },
+ {
+  "id": "physiotherapy-12",
+  "category": "physiotherapy",
+  "request": "Physical therapy for frozen shoulder explained",
+  "place": "none"
+ },
+ {
+  "id": "physiotherapy-13",
+  "category": "physiotherapy",
+  "request": "Cheapest physio clinic for pelvic floor treatment",
+  "place": "none"
+ },
+ {
+  "id": "womens_health-01",
+  "category": "womens_health",
+  "request": "Early signs of pregnancy before a missed period",
+  "place": "none"
+ },
+ {
+  "id": "womens_health-02",
+  "category": "womens_health",
+  "request": "Gynaecologists near me taking new patients",
+  "place": "near"
+ },
+ {
+  "id": "womens_health-03",
+  "category": "womens_health",
+  "request": "How often should I get a cervical screening?",
+  "place": "none"
+ },
+ {
+  "id": "womens_health-04",
+  "category": "womens_health",
+  "request": "Best period tracking apps with privacy",
+  "place": "none"
+ },
+ {
+  "id": "womens_health-05",
+  "category": "womens_health",
+  "request": "Symptoms and treatment of endometriosis",
+  "place": "none"
+ },
+ {
+  "id": "womens_health-06",
+  "category": "womens_health",
+  "request": "Breast screening clinics in {city}",
+  "place": "city"
+ },
+ {
+  "id": "womens_health-07",
+  "category": "womens_health",
+  "request": "Options for birth control compared",
+  "place": "none"
+ },
+ {
+  "id": "womens_health-08",
+  "category": "womens_health",
+  "request": "What to expect during menopause",
+  "place": "none"
+ },
+ {
+  "id": "womens_health-09",
+  "category": "womens_health",
+  "request": "How to prepare for a first prenatal appointment",
+  "place": "none"
+ },
+ {
+  "id": "womens_health-10",
+  "category": "womens_health",
+  "request": "Free or low cost women's health clinic open tomorrow",
+  "place": "none"
+ },
+ {
+  "id": "womens_health-11",
+  "category": "womens_health",
+  "request": "Foods that help with iron deficiency during pregnancy",
+  "place": "none"
+ },
+ {
+  "id": "womens_health-12",
+  "category": "womens_health",
+  "request": "Midwives and birthing centres in my area",
+  "place": "near"
+ },
+ {
+  "id": "womens_health-13",
+  "category": "womens_health",
+  "request": "Causes of irregular periods",
+  "place": "none"
+ },
+ {
+  "id": "mens_health-01",
+  "category": "mens_health",
+  "request": "Recommended health checks for men over 40",
+  "place": "none"
+ },
+ {
+  "id": "mens_health-02",
+  "category": "mens_health",
+  "request": "Signs of low testosterone",
+  "place": "none"
+ },
+ {
+  "id": "mens_health-03",
+  "category": "mens_health",
+  "request": "Urologists near me accepting new patients",
+  "place": "near"
+ },
+ {
+  "id": "mens_health-04",
+  "category": "mens_health",
+  "request": "How to do a testicular self exam",
+  "place": "none"
+ },
+ {
+  "id": "mens_health-05",
+  "category": "mens_health",
+  "request": "Causes and treatments of hair loss in men",
+  "place": "none"
+ },
+ {
+  "id": "mens_health-06",
+  "category": "mens_health",
+  "request": "How to lower cholesterol naturally",
+  "place": "none"
+ },
+ {
+  "id": "mens_health-07",
+  "category": "mens_health",
+  "request": "Men's health clinics in {city} open on weekends",
+  "place": "city"
+ },
+ {
+  "id": "mens_health-08",
+  "category": "mens_health",
+  "request": "Prostate cancer screening: when to start?",
+  "place": "none"
+ },
+ {
+  "id": "mens_health-09",
+  "category": "mens_health",
+  "request": "Best exercises to reduce belly fat for men",
+  "place": "none"
+ },
+ {
+  "id": "mens_health-10",
+  "category": "mens_health",
+  "request": "Is online treatment for erectile dysfunction safe?",
+  "place": "none"
+ },
+ {
+  "id": "mens_health-11",
+  "category": "mens_health",
+  "request": "Cheapest vasectomy cost and recovery time",
+  "place": "none"
+ },
+ {
+  "id": "mens_health-12",
+  "category": "mens_health",
+  "request": "Warning signs of heart disease in men",
+  "place": "none"
+ },
+ {
+  "id": "mens_health-13",
+  "category": "mens_health",
+  "request": "Best multivitamins for men reviewed",
+  "place": "none"
+ },
+ {
+  "id": "kids_health-01",
+  "category": "kids_health",
+  "request": "Recommended vaccination schedule for babies",
+  "place": "none"
+ },
+ {
+  "id": "kids_health-02",
+  "category": "kids_health",
+  "request": "Pediatrician near me open today",
+  "place": "near"
+ },
+ {
+  "id": "kids_health-03",
+  "category": "kids_health",
+  "request": "How to treat a fever in a toddler",
+  "place": "none"
+ },
+ {
+  "id": "kids_health-04",
+  "category": "kids_health",
+  "request": "When should a child with a cough see a doctor?",
+  "place": "none"
+ },
+ {
+  "id": "kids_health-05",
+  "category": "kids_health",
+  "request": "Normal growth chart for boys and girls by age",
+  "place": "none"
+ },
+ {
+  "id": "kids_health-06",
+  "category": "kids_health",
+  "request": "Child dentists in {city} with weekend hours",
+  "place": "city"
+ },
+ {
+  "id": "kids_health-07",
+  "category": "kids_health",
+  "request": "Signs of ear infection in babies",
+  "place": "none"
+ },
+ {
+  "id": "kids_health-08",
+  "category": "kids_health",
+  "request": "How much sleep does a 5 year old need?",
+  "place": "none"
+ },
+ {
+  "id": "kids_health-09",
+  "category": "kids_health",
+  "request": "Safe medicines for children with a cold",
+  "place": "none"
+ },
+ {
+  "id": "kids_health-10",
+  "category": "kids_health",
+  "request": "Healthy lunchbox ideas for picky eaters",
+  "place": "none"
+ },
+ {
+  "id": "kids_health-11",
+  "category": "kids_health",
+  "request": "When do babies start teething and how to soothe?",
+  "place": "none"
+ },
+ {
+  "id": "kids_health-12",
+  "category": "kids_health",
+  "request": "Child allergy testing: where and how much?",
+  "place": "none"
+ },
+ {
+  "id": "kids_health-13",
+  "category": "kids_health",
+  "request": "Children's urgent care nearby tonight",
+  "place": "near"
+ },
+ {
+  "id": "personal_loans-01",
+  "category": "personal_loans",
+  "request": "Best personal loan rates compared",
+  "place": "none"
+ },
+ {
+  "id": "personal_loans-02",
+  "category": "personal_loans",
+  "request": "Lowest interest personal loan for 5 years",
+  "place": "none"
+ },
+ {
+  "id": "personal_loans-03",
+  "category": "personal_loans",
+  "request": "How to get a personal loan with bad credit",
+  "place": "none"
+ },
+ {
+  "id": "personal_loans-04",
+  "category": "personal_loans",
+  "request": "Personal loan versus credit card for debt consolidation",
+  "place": "none"
+ },
+ {
+  "id": "personal_loans-05",
+  "category": "personal_loans",
+  "request": "Banks near me offering personal loans with quick approval",
+  "place": "near"
+ },
+ {
+  "id": "personal_loans-06",
+  "category": "personal_loans",
+  "request": "Use a loan calculator to estimate monthly repayments",
+  "place": "none"
+ },
+ {
+  "id": "personal_loans-07",
+  "category": "personal_loans",
+  "request": "Which lenders give same day loan approval?",
+  "place": "none"
+ },
+ {
+  "id": "personal_loans-08",
+  "category": "personal_loans",
+  "request": "Are peer to peer loans safe?",
+  "place": "none"
+ },
+ {
+  "id": "personal_loans-09",
+  "category": "personal_loans",
+  "request": "How to avoid predatory payday lenders",
+  "place": "none"
+ },
+ {
+  "id": "personal_loans-10",
+  "category": "personal_loans",
+  "request": "Credit unions in {city} with low rate personal loans",
+  "place": "city"
+ },
+ {
+  "id": "personal_loans-11",
+  "category": "personal_loans",
+  "request": "Cheapest way to borrow money for a wedding",
+  "place": "none"
+ },
+ {
+  "id": "personal_loans-12",
+  "category": "personal_loans",
+  "request": "Documents needed to apply for a personal loan",
+  "place": "none"
+ },
+ {
+  "id": "personal_loans-13",
+  "category": "personal_loans",
+  "request": "Can I get a loan without a guarantor?",
+  "place": "none"
+ },
+ {
+  "id": "credit_cards-01",
+  "category": "credit_cards",
+  "request": "Best travel credit cards with no foreign fees",
+  "place": "none"
+ },
+ {
+  "id": "credit_cards-02",
+  "category": "credit_cards",
+  "request": "Compare cashback credit cards for everyday spending",
+  "place": "none"
+ },
+ {
+  "id": "credit_cards-03",
+  "category": "credit_cards",
+  "request": "Credit cards with 0 percent interest balance transfers",
+  "place": "none"
+ },
+ {
+  "id": "credit_cards-04",
+  "category": "credit_cards",
+  "request": "How to build credit with a first credit card",
+  "place": "none"
+ },
+ {
+  "id": "credit_cards-05",
+  "category": "credit_cards",
+  "request": "Best student credit cards compared",
+  "place": "none"
+ },
+ {
+  "id": "credit_cards-06",
+  "category": "credit_cards",
+  "request": "Credit cards that give airport lounge access",
+  "place": "none"
+ },
+ {
+  "id": "credit_cards-07",
+  "category": "credit_cards",
+  "request": "Lowest annual fee credit card",
+  "place": "none"
+ },
+ {
+  "id": "credit_cards-08",
+  "category": "credit_cards",
+  "request": "Bank branches nearby where I can apply for a credit card",
+  "place": "near"
+ },
+ {
+  "id": "credit_cards-09",
+  "category": "credit_cards",
+  "request": "How does credit card interest actually work?",
+  "place": "none"
+ },
+ {
+  "id": "credit_cards-10",
+  "category": "credit_cards",
+  "request": "What to do if my credit card is lost or stolen",
+  "place": "none"
+ },
+ {
+  "id": "credit_cards-11",
+  "category": "credit_cards",
+  "request": "Secured credit cards for people with poor credit",
+  "place": "none"
+ },
+ {
+  "id": "credit_cards-12",
+  "category": "credit_cards",
+  "request": "Banks in {city} with the best credit card sign up bonus",
+  "place": "city"
+ },
+ {
+  "id": "credit_cards-13",
+  "category": "credit_cards",
+  "request": "Difference between debit, credit and charge cards",
+  "place": "none"
+ },
+ {
+  "id": "mortgages-01",
+  "category": "mortgages",
+  "request": "Compare fixed and variable rate mortgages",
+  "place": "none"
+ },
+ {
+  "id": "mortgages-02",
+  "category": "mortgages",
+  "request": "Current best mortgage rates for first time buyers",
+  "place": "none"
+ },
+ {
+  "id": "mortgages-03",
+  "category": "mortgages",
+  "request": "How much deposit do I need to buy a house?",
+  "place": "none"
+ },
+ {
+  "id": "mortgages-04",
+  "category": "mortgages",
+  "request": "Mortgage calculator for monthly repayments",
+  "place": "none"
+ },
+ {
+  "id": "mortgages-05",
+  "category": "mortgages",
+  "request": "Mortgage brokers in {city} with good reviews",
+  "place": "city"
+ },
+ {
+  "id": "mortgages-06",
+  "category": "mortgages",
+  "request": "How to refinance a mortgage and when it's worth it",
+  "place": "none"
+ },
+ {
+  "id": "mortgages-07",
+  "category": "mortgages",
+  "request": "Is it better to rent or buy a home?",
+  "place": "none"
+ },
+ {
+  "id": "mortgages-08",
+  "category": "mortgages",
+  "request": "Mortgage approval steps from application to closing",
+  "place": "none"
+ },
+ {
+  "id": "mortgages-09",
+  "category": "mortgages",
+  "request": "Banks near me offering mortgage advice appointments",
+  "place": "near"
+ },
+ {
+  "id": "mortgages-10",
+  "category": "mortgages",
+  "request": "Can I get a mortgage when self employed?",
+  "place": "none"
+ },
+ {
+  "id": "mortgages-11",
+  "category": "mortgages",
+  "request": "Lowest mortgage rate for a 15 year term",
+  "place": "none"
+ },
+ {
+  "id": "mortgages-12",
+  "category": "mortgages",
+  "request": "What fees are involved when buying a house?",
+  "place": "none"
+ },
+ {
+  "id": "mortgages-13",
+  "category": "mortgages",
+  "request": "Mortgage options for buying an investment property",
+  "place": "none"
+ },
+ {
+  "id": "investing-01",
+  "category": "investing",
+  "request": "Best low cost index funds for beginners",
+  "place": "none"
+ },
+ {
+  "id": "investing-02",
+  "category": "investing",
+  "request": "How to start investing with a small amount",
+  "place": "none"
+ },
+ {
+  "id": "investing-03",
+  "category": "investing",
+  "request": "Compare brokers by trading fees",
+  "place": "none"
+ },
+ {
+  "id": "investing-04",
+  "category": "investing",
+  "request": "Difference between stocks, bonds and ETFs",
+  "place": "none"
+ },
+ {
+  "id": "investing-05",
+  "category": "investing",
+  "request": "Best investing apps for beginners",
+  "place": "none"
+ },
+ {
+  "id": "investing-06",
+  "category": "investing",
+  "request": "Is Bitcoin a good long term investment?",
+  "place": "none"
+ },
+ {
+  "id": "investing-07",
+  "category": "investing",
+  "request": "How to invest in gold safely",
+  "place": "none"
+ },
+ {
+  "id": "investing-08",
+  "category": "investing",
+  "request": "What is dollar cost averaging?",
+  "place": "none"
+ },
+ {
+  "id": "investing-09",
+  "category": "investing",
+  "request": "Financial advisors near me who charge flat fees",
+  "place": "near"
+ },
+ {
+  "id": "investing-10",
+  "category": "investing",
+  "request": "Investment seminars and workshops in {city} this month",
+  "place": "city"
+ },
+ {
+  "id": "investing-11",
+  "category": "investing",
+  "request": "How are dividends taxed and paid out?",
+  "place": "none"
+ },
+ {
+  "id": "investing-12",
+  "category": "investing",
+  "request": "Best way to invest for retirement in your thirties",
+  "place": "none"
+ },
+ {
+  "id": "investing-13",
+  "category": "investing",
+  "request": "Cheapest brokerage account with no minimum deposit",
+  "place": "none"
+ }
+]

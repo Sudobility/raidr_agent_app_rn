@@ -1,0 +1,1484 @@
+[
+ {
+  "id": "weather-01",
+  "category": "weather",
+  "request": "What is the weather forecast for {city} this weekend?",
+  "place": "city"
+ },
+ {
+  "id": "weather-02",
+  "category": "weather",
+  "request": "Will it rain tomorrow near me?",
+  "place": "near"
+ },
+ {
+  "id": "weather-03",
+  "category": "weather",
+  "request": "Ten day weather forecast for {city2}",
+  "place": "route"
+ },
+ {
+  "id": "weather-04",
+  "category": "weather",
+  "request": "What is the UV index today in my area?",
+  "place": "near"
+ },
+ {
+  "id": "weather-05",
+  "category": "weather",
+  "request": "Best time of year to visit a tropical island for good weather",
+  "place": "none"
+ },
+ {
+  "id": "weather-06",
+  "category": "weather",
+  "request": "Current air quality and pollen levels in {city}",
+  "place": "city"
+ },
+ {
+  "id": "weather-07",
+  "category": "weather",
+  "request": "How hot does it get in a desert in summer?",
+  "place": "none"
+ },
+ {
+  "id": "weather-08",
+  "category": "weather",
+  "request": "Is there a storm warning nearby tonight?",
+  "place": "near"
+ },
+ {
+  "id": "weather-09",
+  "category": "weather",
+  "request": "Sunrise and sunset times for {city2} next week",
+  "place": "route"
+ },
+ {
+  "id": "weather-10",
+  "category": "weather",
+  "request": "What is the average rainfall by month for a rainforest?",
+  "place": "none"
+ },
+ {
+  "id": "weather-11",
+  "category": "weather",
+  "request": "Hourly temperature forecast for tomorrow in {city}",
+  "place": "city"
+ },
+ {
+  "id": "weather-12",
+  "category": "weather",
+  "request": "How do meteorologists predict a hurricane path?",
+  "place": "none"
+ },
+ {
+  "id": "weather-13",
+  "category": "weather",
+  "request": "Snow forecast for ski resorts this weekend",
+  "place": "none"
+ },
+ {
+  "id": "travel-01",
+  "category": "travel",
+  "request": "Things to do in {city2} for three days",
+  "place": "route"
+ },
+ {
+  "id": "travel-02",
+  "category": "travel",
+  "request": "Do I need a visa to travel to {city2}?",
+  "place": "route"
+ },
+ {
+  "id": "travel-03",
+  "category": "travel",
+  "request": "Best beach destinations in the world for families",
+  "place": "none"
+ },
+ {
+  "id": "travel-04",
+  "category": "travel",
+  "request": "Cheap weekend getaways from {city} under 300",
+  "place": "city"
+ },
+ {
+  "id": "travel-05",
+  "category": "travel",
+  "request": "Travel insurance comparison for a two week trip",
+  "place": "none"
+ },
+ {
+  "id": "travel-06",
+  "category": "travel",
+  "request": "What vaccines are needed for travel to tropical countries?",
+  "place": "none"
+ },
+ {
+  "id": "travel-07",
+  "category": "travel",
+  "request": "Top rated guided day tours in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "travel-08",
+  "category": "travel",
+  "request": "Compare train versus bus from {city} to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "travel-09",
+  "category": "travel",
+  "request": "Car rental near me for next weekend",
+  "place": "near"
+ },
+ {
+  "id": "travel-10",
+  "category": "travel",
+  "request": "How to get from the airport to the city centre in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "travel-11",
+  "category": "travel",
+  "request": "Best time of year to see the northern lights",
+  "place": "none"
+ },
+ {
+  "id": "travel-12",
+  "category": "travel",
+  "request": "Tourist attractions open late tonight in {city}",
+  "place": "city"
+ },
+ {
+  "id": "travel-13",
+  "category": "travel",
+  "request": "Packing list for a week of backpacking",
+  "place": "none"
+ },
+ {
+  "id": "tech-01",
+  "category": "tech",
+  "request": "iPhone 17 versus Samsung Galaxy flagship comparison",
+  "place": "none"
+ },
+ {
+  "id": "tech-02",
+  "category": "tech",
+  "request": "Best laptop for programming under 1000",
+  "place": "none"
+ },
+ {
+  "id": "tech-03",
+  "category": "tech",
+  "request": "How to speed up a slow Windows laptop",
+  "place": "none"
+ },
+ {
+  "id": "tech-04",
+  "category": "tech",
+  "request": "Phone repair shops near me with same day service",
+  "place": "near"
+ },
+ {
+  "id": "tech-05",
+  "category": "tech",
+  "request": "Best noise cancelling headphones this year",
+  "place": "none"
+ },
+ {
+  "id": "tech-06",
+  "category": "tech",
+  "request": "When is the next iPhone release date?",
+  "place": "none"
+ },
+ {
+  "id": "tech-07",
+  "category": "tech",
+  "request": "Compare broadband internet plans in my area",
+  "place": "near"
+ },
+ {
+  "id": "tech-08",
+  "category": "tech",
+  "request": "Cheapest place to buy a 4K monitor",
+  "place": "none"
+ },
+ {
+  "id": "tech-09",
+  "category": "tech",
+  "request": "How to back up photos from Android to the cloud",
+  "place": "none"
+ },
+ {
+  "id": "tech-10",
+  "category": "tech",
+  "request": "Is a Mac Mini good for video editing?",
+  "place": "none"
+ },
+ {
+  "id": "tech-11",
+  "category": "tech",
+  "request": "Computer store in {city} with a graphics card in stock",
+  "place": "city"
+ },
+ {
+  "id": "tech-12",
+  "category": "tech",
+  "request": "Best password manager for a family",
+  "place": "none"
+ },
+ {
+  "id": "tech-13",
+  "category": "tech",
+  "request": "Which smartwatch has the longest battery life?",
+  "place": "none"
+ },
+ {
+  "id": "sports-01",
+  "category": "sports",
+  "request": "Champions League fixtures this week",
+  "place": "none"
+ },
+ {
+  "id": "sports-02",
+  "category": "sports",
+  "request": "Local football league results from last weekend in my area",
+  "place": "near"
+ },
+ {
+  "id": "sports-03",
+  "category": "sports",
+  "request": "Who won the Olympics 100 metre final?",
+  "place": "none"
+ },
+ {
+  "id": "sports-04",
+  "category": "sports",
+  "request": "Tennis grand slam schedule for this year",
+  "place": "none"
+ },
+ {
+  "id": "sports-05",
+  "category": "sports",
+  "request": "Where can I watch the basketball game tonight?",
+  "place": "none"
+ },
+ {
+  "id": "sports-06",
+  "category": "sports",
+  "request": "Formula 1 standings after the latest race",
+  "place": "none"
+ },
+ {
+  "id": "sports-07",
+  "category": "sports",
+  "request": "Join a recreational running club near me",
+  "place": "near"
+ },
+ {
+  "id": "sports-08",
+  "category": "sports",
+  "request": "Tickets for a football match in {city} this weekend",
+  "place": "city"
+ },
+ {
+  "id": "sports-09",
+  "category": "sports",
+  "request": "Cricket World Cup upcoming match schedule",
+  "place": "none"
+ },
+ {
+  "id": "sports-10",
+  "category": "sports",
+  "request": "Public swimming pool opening hours near me",
+  "place": "near"
+ },
+ {
+  "id": "sports-11",
+  "category": "sports",
+  "request": "Best running shoes for beginners under 100",
+  "place": "none"
+ },
+ {
+  "id": "sports-12",
+  "category": "sports",
+  "request": "Home team next game and ticket prices in {city}",
+  "place": "city"
+ },
+ {
+  "id": "sports-13",
+  "category": "sports",
+  "request": "How are table tennis rankings calculated?",
+  "place": "none"
+ },
+ {
+  "id": "shopping-01",
+  "category": "shopping",
+  "request": "Cheapest price for the latest iPhone",
+  "place": "none"
+ },
+ {
+  "id": "shopping-02",
+  "category": "shopping",
+  "request": "Compare robot vacuum cleaners under 300",
+  "place": "none"
+ },
+ {
+  "id": "shopping-03",
+  "category": "shopping",
+  "request": "Where to buy a second hand bicycle near me",
+  "place": "near"
+ },
+ {
+  "id": "shopping-04",
+  "category": "shopping",
+  "request": "Biggest sale deals on televisions this month",
+  "place": "none"
+ },
+ {
+  "id": "shopping-05",
+  "category": "shopping",
+  "request": "Best electric toothbrush reviews",
+  "place": "none"
+ },
+ {
+  "id": "shopping-06",
+  "category": "shopping",
+  "request": "Is there a mattress sale this weekend in {city}?",
+  "place": "city"
+ },
+ {
+  "id": "shopping-07",
+  "category": "shopping",
+  "request": "Compare prices for a 65 inch OLED TV",
+  "place": "none"
+ },
+ {
+  "id": "shopping-08",
+  "category": "shopping",
+  "request": "Furniture store open now near me",
+  "place": "near"
+ },
+ {
+  "id": "shopping-09",
+  "category": "shopping",
+  "request": "Discount codes for online clothing stores",
+  "place": "none"
+ },
+ {
+  "id": "shopping-10",
+  "category": "shopping",
+  "request": "Best running watch gift ideas for dad",
+  "place": "none"
+ },
+ {
+  "id": "shopping-11",
+  "category": "shopping",
+  "request": "Where can I buy fresh flowers in {city} tomorrow?",
+  "place": "city"
+ },
+ {
+  "id": "shopping-12",
+  "category": "shopping",
+  "request": "Which air fryer is best value?",
+  "place": "none"
+ },
+ {
+  "id": "shopping-13",
+  "category": "shopping",
+  "request": "Used car dealers nearby with cheap hatchbacks",
+  "place": "near"
+ },
+ {
+  "id": "restaurants-01",
+  "category": "restaurants",
+  "request": "Best Italian restaurants near me",
+  "place": "near"
+ },
+ {
+  "id": "restaurants-02",
+  "category": "restaurants",
+  "request": "Vegan restaurants open tonight in {city}",
+  "place": "city"
+ },
+ {
+  "id": "restaurants-03",
+  "category": "restaurants",
+  "request": "Book a table for four this Saturday night",
+  "place": "none"
+ },
+ {
+  "id": "restaurants-04",
+  "category": "restaurants",
+  "request": "Cheap lunch spots nearby under 10",
+  "place": "near"
+ },
+ {
+  "id": "restaurants-05",
+  "category": "restaurants",
+  "request": "Highly rated sushi places in {city}",
+  "place": "city"
+ },
+ {
+  "id": "restaurants-06",
+  "category": "restaurants",
+  "request": "Restaurants with gluten free menus",
+  "place": "none"
+ },
+ {
+  "id": "restaurants-07",
+  "category": "restaurants",
+  "request": "Best brunch places open Sunday morning",
+  "place": "none"
+ },
+ {
+  "id": "restaurants-08",
+  "category": "restaurants",
+  "request": "Late night food delivery in my area",
+  "place": "near"
+ },
+ {
+  "id": "restaurants-09",
+  "category": "restaurants",
+  "request": "How much to tip at a restaurant in {city2}?",
+  "place": "route"
+ },
+ {
+  "id": "restaurants-10",
+  "category": "restaurants",
+  "request": "Michelin starred restaurants for a special anniversary",
+  "place": "none"
+ },
+ {
+  "id": "restaurants-11",
+  "category": "restaurants",
+  "request": "Kid friendly restaurants with play areas",
+  "place": "none"
+ },
+ {
+  "id": "restaurants-12",
+  "category": "restaurants",
+  "request": "Compare food delivery apps for fees",
+  "place": "none"
+ },
+ {
+  "id": "restaurants-13",
+  "category": "restaurants",
+  "request": "Romantic rooftop dinner in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "recipes-01",
+  "category": "recipes",
+  "request": "Easy chicken curry recipe for beginners",
+  "place": "none"
+ },
+ {
+  "id": "recipes-02",
+  "category": "recipes",
+  "request": "Vegan dinner ideas that take thirty minutes",
+  "place": "none"
+ },
+ {
+  "id": "recipes-03",
+  "category": "recipes",
+  "request": "How long to boil an egg for a soft yolk?",
+  "place": "none"
+ },
+ {
+  "id": "recipes-04",
+  "category": "recipes",
+  "request": "Gluten free chocolate cake recipe",
+  "place": "none"
+ },
+ {
+  "id": "recipes-05",
+  "category": "recipes",
+  "request": "What can I cook with rice, eggs and spinach?",
+  "place": "none"
+ },
+ {
+  "id": "recipes-06",
+  "category": "recipes",
+  "request": "Healthy school lunch ideas for kids",
+  "place": "none"
+ },
+ {
+  "id": "recipes-07",
+  "category": "recipes",
+  "request": "Slow cooker beef stew recipe",
+  "place": "none"
+ },
+ {
+  "id": "recipes-08",
+  "category": "recipes",
+  "request": "Where to buy fresh seafood for a stew near me",
+  "place": "near"
+ },
+ {
+  "id": "recipes-09",
+  "category": "recipes",
+  "request": "Meal prep plan for the week under 50",
+  "place": "none"
+ },
+ {
+  "id": "recipes-10",
+  "category": "recipes",
+  "request": "Substitute for buttermilk in pancakes",
+  "place": "none"
+ },
+ {
+  "id": "recipes-11",
+  "category": "recipes",
+  "request": "Traditional recipes from {city2} cuisine",
+  "place": "route"
+ },
+ {
+  "id": "recipes-12",
+  "category": "recipes",
+  "request": "Cooking classes in {city} this month",
+  "place": "city"
+ },
+ {
+  "id": "recipes-13",
+  "category": "recipes",
+  "request": "Quick dessert recipes with no oven",
+  "place": "none"
+ },
+ {
+  "id": "news-01",
+  "category": "news",
+  "request": "Latest world news headlines today",
+  "place": "none"
+ },
+ {
+  "id": "news-02",
+  "category": "news",
+  "request": "What is happening in {city} today?",
+  "place": "city"
+ },
+ {
+  "id": "news-03",
+  "category": "news",
+  "request": "Top technology news this week",
+  "place": "none"
+ },
+ {
+  "id": "news-04",
+  "category": "news",
+  "request": "Local news near me about road closures",
+  "place": "near"
+ },
+ {
+  "id": "news-05",
+  "category": "news",
+  "request": "Why are interest rates changing this month?",
+  "place": "none"
+ },
+ {
+  "id": "news-06",
+  "category": "news",
+  "request": "Latest news on the climate summit",
+  "place": "none"
+ },
+ {
+  "id": "news-07",
+  "category": "news",
+  "request": "Election results and what they mean",
+  "place": "none"
+ },
+ {
+  "id": "news-08",
+  "category": "news",
+  "request": "Breaking news about the Olympics",
+  "place": "none"
+ },
+ {
+  "id": "news-09",
+  "category": "news",
+  "request": "Business news about the stock market today",
+  "place": "none"
+ },
+ {
+  "id": "news-10",
+  "category": "news",
+  "request": "Health news about the new flu outbreak",
+  "place": "none"
+ },
+ {
+  "id": "news-11",
+  "category": "news",
+  "request": "Newspapers covering {city2} news in English",
+  "place": "route"
+ },
+ {
+  "id": "news-12",
+  "category": "news",
+  "request": "Science discoveries announced this week",
+  "place": "none"
+ },
+ {
+  "id": "news-13",
+  "category": "news",
+  "request": "Entertainment news from the weekend awards",
+  "place": "none"
+ },
+ {
+  "id": "local-01",
+  "category": "local",
+  "request": "Plumber near me available tomorrow",
+  "place": "near"
+ },
+ {
+  "id": "local-02",
+  "category": "local",
+  "request": "Best dry cleaner nearby",
+  "place": "near"
+ },
+ {
+  "id": "local-03",
+  "category": "local",
+  "request": "Pharmacy open late tonight in {city}",
+  "place": "city"
+ },
+ {
+  "id": "local-04",
+  "category": "local",
+  "request": "Locksmith open now in my area",
+  "place": "near"
+ },
+ {
+  "id": "local-05",
+  "category": "local",
+  "request": "Post office opening hours near me",
+  "place": "near"
+ },
+ {
+  "id": "local-06",
+  "category": "local",
+  "request": "Cheap car wash near me",
+  "place": "near"
+ },
+ {
+  "id": "local-07",
+  "category": "local",
+  "request": "Hair salon in {city} with openings this Saturday",
+  "place": "city"
+ },
+ {
+  "id": "local-08",
+  "category": "local",
+  "request": "Where to recycle old electronics in {city}",
+  "place": "city"
+ },
+ {
+  "id": "local-09",
+  "category": "local",
+  "request": "Public library opening hours near me",
+  "place": "near"
+ },
+ {
+  "id": "local-10",
+  "category": "local",
+  "request": "Dog groomer nearby with good reviews",
+  "place": "near"
+ },
+ {
+  "id": "local-11",
+  "category": "local",
+  "request": "Find a reliable electrician in {city} under 100",
+  "place": "city"
+ },
+ {
+  "id": "local-12",
+  "category": "local",
+  "request": "Petrol station near me with the cheapest fuel",
+  "place": "near"
+ },
+ {
+  "id": "local-13",
+  "category": "local",
+  "request": "Farmers market this weekend in my area",
+  "place": "near"
+ },
+ {
+  "id": "learning-01",
+  "category": "learning",
+  "request": "Free online courses to learn Python",
+  "place": "none"
+ },
+ {
+  "id": "learning-02",
+  "category": "learning",
+  "request": "Best way to learn a new language in six months",
+  "place": "none"
+ },
+ {
+  "id": "learning-03",
+  "category": "learning",
+  "request": "Compare language learning apps",
+  "place": "none"
+ },
+ {
+  "id": "learning-04",
+  "category": "learning",
+  "request": "How does photosynthesis work?",
+  "place": "none"
+ },
+ {
+  "id": "learning-05",
+  "category": "learning",
+  "request": "Evening art classes in {city} for beginners",
+  "place": "city"
+ },
+ {
+  "id": "learning-06",
+  "category": "learning",
+  "request": "Coding bootcamps near me with job placement",
+  "place": "near"
+ },
+ {
+  "id": "learning-07",
+  "category": "learning",
+  "request": "Cheapest university courses in data science online",
+  "place": "none"
+ },
+ {
+  "id": "learning-08",
+  "category": "learning",
+  "request": "How to prepare for an English proficiency exam",
+  "place": "none"
+ },
+ {
+  "id": "learning-09",
+  "category": "learning",
+  "request": "Best free resources for learning guitar",
+  "place": "none"
+ },
+ {
+  "id": "learning-10",
+  "category": "learning",
+  "request": "Piano teacher nearby for adult beginners",
+  "place": "near"
+ },
+ {
+  "id": "learning-11",
+  "category": "learning",
+  "request": "Study abroad programs in {city2} for engineering",
+  "place": "route"
+ },
+ {
+  "id": "learning-12",
+  "category": "learning",
+  "request": "Explain the basics of machine learning",
+  "place": "none"
+ },
+ {
+  "id": "learning-13",
+  "category": "learning",
+  "request": "Tutor for school maths in {city} under 30 per hour",
+  "place": "city"
+ },
+ {
+  "id": "jobs-01",
+  "category": "jobs",
+  "request": "Remote software developer jobs",
+  "place": "none"
+ },
+ {
+  "id": "jobs-02",
+  "category": "jobs",
+  "request": "Part time jobs near me for students",
+  "place": "near"
+ },
+ {
+  "id": "jobs-03",
+  "category": "jobs",
+  "request": "Average salary of a nurse",
+  "place": "none"
+ },
+ {
+  "id": "jobs-04",
+  "category": "jobs",
+  "request": "Marketing manager jobs in {city}",
+  "place": "city"
+ },
+ {
+  "id": "jobs-05",
+  "category": "jobs",
+  "request": "How to write a good CV",
+  "place": "none"
+ },
+ {
+  "id": "jobs-06",
+  "category": "jobs",
+  "request": "Entry level jobs hiring now in my area",
+  "place": "near"
+ },
+ {
+  "id": "jobs-07",
+  "category": "jobs",
+  "request": "Companies hiring graduates this month",
+  "place": "none"
+ },
+ {
+  "id": "jobs-08",
+  "category": "jobs",
+  "request": "Typical interview questions for a project manager",
+  "place": "none"
+ },
+ {
+  "id": "jobs-09",
+  "category": "jobs",
+  "request": "Freelance design work available this week",
+  "place": "none"
+ },
+ {
+  "id": "jobs-10",
+  "category": "jobs",
+  "request": "Jobs in {city2} for English speakers",
+  "place": "route"
+ },
+ {
+  "id": "jobs-11",
+  "category": "jobs",
+  "request": "Which careers pay the most without a degree?",
+  "place": "none"
+ },
+ {
+  "id": "jobs-12",
+  "category": "jobs",
+  "request": "Job fairs happening this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "jobs-13",
+  "category": "jobs",
+  "request": "Salary comparison for data analysts",
+  "place": "none"
+ },
+ {
+  "id": "housing-01",
+  "category": "housing",
+  "request": "Apartments for rent in {city} under 1500 per month",
+  "place": "city"
+ },
+ {
+  "id": "housing-02",
+  "category": "housing",
+  "request": "Two bedroom flats to rent near me",
+  "place": "near"
+ },
+ {
+  "id": "housing-03",
+  "category": "housing",
+  "request": "Average house prices in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "housing-04",
+  "category": "housing",
+  "request": "How to buy a house as a first time buyer",
+  "place": "none"
+ },
+ {
+  "id": "housing-05",
+  "category": "housing",
+  "request": "Cheapest cities to rent a studio",
+  "place": "none"
+ },
+ {
+  "id": "housing-06",
+  "category": "housing",
+  "request": "Houses for sale nearby with a garden",
+  "place": "near"
+ },
+ {
+  "id": "housing-07",
+  "category": "housing",
+  "request": "Compare mortgage rates today",
+  "place": "none"
+ },
+ {
+  "id": "housing-08",
+  "category": "housing",
+  "request": "Student accommodation near the university in {city}",
+  "place": "city"
+ },
+ {
+  "id": "housing-09",
+  "category": "housing",
+  "request": "Pet friendly rentals available from next month",
+  "place": "none"
+ },
+ {
+  "id": "housing-10",
+  "category": "housing",
+  "request": "What is a typical rental deposit?",
+  "place": "none"
+ },
+ {
+  "id": "housing-11",
+  "category": "housing",
+  "request": "Moving companies in my area with free quotes",
+  "place": "near"
+ },
+ {
+  "id": "housing-12",
+  "category": "housing",
+  "request": "Shared flats for rent in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "housing-13",
+  "category": "housing",
+  "request": "How much does a home inspection cost?",
+  "place": "none"
+ },
+ {
+  "id": "hotels-01",
+  "category": "hotels",
+  "request": "Cheap hotels in {city2} for next weekend",
+  "place": "route"
+ },
+ {
+  "id": "hotels-02",
+  "category": "hotels",
+  "request": "Hotels near me with free parking tonight",
+  "place": "near"
+ },
+ {
+  "id": "hotels-03",
+  "category": "hotels",
+  "request": "Best family resorts with a kids club",
+  "place": "none"
+ },
+ {
+  "id": "hotels-04",
+  "category": "hotels",
+  "request": "Compare hotel prices for a five night stay",
+  "place": "none"
+ },
+ {
+  "id": "hotels-05",
+  "category": "hotels",
+  "request": "Boutique hotels in {city} with breakfast included",
+  "place": "city"
+ },
+ {
+  "id": "hotels-06",
+  "category": "hotels",
+  "request": "Hostels in {city2} under 30 per night",
+  "place": "route"
+ },
+ {
+  "id": "hotels-07",
+  "category": "hotels",
+  "request": "Pet friendly hotels nearby",
+  "place": "near"
+ },
+ {
+  "id": "hotels-08",
+  "category": "hotels",
+  "request": "Hotels with free cancellation for this summer",
+  "place": "none"
+ },
+ {
+  "id": "hotels-09",
+  "category": "hotels",
+  "request": "Best luxury hotels with a spa",
+  "place": "none"
+ },
+ {
+  "id": "hotels-10",
+  "category": "hotels",
+  "request": "Airport hotels with a shuttle service",
+  "place": "none"
+ },
+ {
+  "id": "hotels-11",
+  "category": "hotels",
+  "request": "Is it cheaper to book a hotel directly or online?",
+  "place": "none"
+ },
+ {
+  "id": "hotels-12",
+  "category": "hotels",
+  "request": "Last minute hotel deals tonight in {city}",
+  "place": "city"
+ },
+ {
+  "id": "hotels-13",
+  "category": "hotels",
+  "request": "Accessible hotel rooms for wheelchair users",
+  "place": "none"
+ },
+ {
+  "id": "health-01",
+  "category": "health",
+  "request": "Doctor near me accepting new patients",
+  "place": "near"
+ },
+ {
+  "id": "health-02",
+  "category": "health",
+  "request": "What are the symptoms of the flu?",
+  "place": "none"
+ },
+ {
+  "id": "health-03",
+  "category": "health",
+  "request": "Dentist open on Saturday in {city}",
+  "place": "city"
+ },
+ {
+  "id": "health-04",
+  "category": "health",
+  "request": "How much sleep do adults need?",
+  "place": "none"
+ },
+ {
+  "id": "health-05",
+  "category": "health",
+  "request": "Urgent care clinic open now nearby",
+  "place": "near"
+ },
+ {
+  "id": "health-06",
+  "category": "health",
+  "request": "Healthy foods high in protein",
+  "place": "none"
+ },
+ {
+  "id": "health-07",
+  "category": "health",
+  "request": "Which vitamins help with low energy?",
+  "place": "none"
+ },
+ {
+  "id": "health-08",
+  "category": "health",
+  "request": "How to lower blood pressure naturally",
+  "place": "none"
+ },
+ {
+  "id": "health-09",
+  "category": "health",
+  "request": "Physiotherapist in {city} with openings this week",
+  "place": "city"
+ },
+ {
+  "id": "health-10",
+  "category": "health",
+  "request": "Eye test prices and opticians in my area",
+  "place": "near"
+ },
+ {
+  "id": "health-11",
+  "category": "health",
+  "request": "Beginner workout plan for weight loss at home",
+  "place": "none"
+ },
+ {
+  "id": "health-12",
+  "category": "health",
+  "request": "Side effects of common painkillers",
+  "place": "none"
+ },
+ {
+  "id": "health-13",
+  "category": "health",
+  "request": "Cheapest gym membership in {city} under 30",
+  "place": "city"
+ },
+ {
+  "id": "flights-01",
+  "category": "flights",
+  "request": "Cheap flights from {city} to {city2} next month",
+  "place": "route"
+ },
+ {
+  "id": "flights-02",
+  "category": "flights",
+  "request": "Direct flights to {city2} this weekend",
+  "place": "route"
+ },
+ {
+  "id": "flights-03",
+  "category": "flights",
+  "request": "Cheapest day of the week to book flights",
+  "place": "none"
+ },
+ {
+  "id": "flights-04",
+  "category": "flights",
+  "request": "Flight status for departures from {city} today",
+  "place": "city"
+ },
+ {
+  "id": "flights-05",
+  "category": "flights",
+  "request": "Compare airlines for baggage allowance",
+  "place": "none"
+ },
+ {
+  "id": "flights-06",
+  "category": "flights",
+  "request": "Business class deals to {city2} under 2000",
+  "place": "route"
+ },
+ {
+  "id": "flights-07",
+  "category": "flights",
+  "request": "How early should I arrive at the airport?",
+  "place": "none"
+ },
+ {
+  "id": "flights-08",
+  "category": "flights",
+  "request": "Last minute flights from {city} tomorrow",
+  "place": "city"
+ },
+ {
+  "id": "flights-09",
+  "category": "flights",
+  "request": "Which airlines fly nonstop on long haul routes?",
+  "place": "none"
+ },
+ {
+  "id": "flights-10",
+  "category": "flights",
+  "request": "Round trip fares to {city2} in spring",
+  "place": "route"
+ },
+ {
+  "id": "flights-11",
+  "category": "flights",
+  "request": "What is the carry on size limit for budget airlines?",
+  "place": "none"
+ },
+ {
+  "id": "flights-12",
+  "category": "flights",
+  "request": "Airport parking prices near {city}",
+  "place": "city"
+ },
+ {
+  "id": "flights-13",
+  "category": "flights",
+  "request": "Flight delay compensation rules explained",
+  "place": "none"
+ },
+ {
+  "id": "finance-01",
+  "category": "finance",
+  "request": "Best savings account interest rates right now",
+  "place": "none"
+ },
+ {
+  "id": "finance-02",
+  "category": "finance",
+  "request": "Compare credit cards with no annual fee",
+  "place": "none"
+ },
+ {
+  "id": "finance-03",
+  "category": "finance",
+  "request": "Current Bitcoin price and today's change",
+  "place": "none"
+ },
+ {
+  "id": "finance-04",
+  "category": "finance",
+  "request": "How to start investing with a small budget",
+  "place": "none"
+ },
+ {
+  "id": "finance-05",
+  "category": "finance",
+  "request": "Current exchange rate for converting between major currencies",
+  "place": "none"
+ },
+ {
+  "id": "finance-06",
+  "category": "finance",
+  "request": "Banks near me with free current accounts",
+  "place": "near"
+ },
+ {
+  "id": "finance-07",
+  "category": "finance",
+  "request": "Compare personal loan rates under 5 percent",
+  "place": "none"
+ },
+ {
+  "id": "finance-08",
+  "category": "finance",
+  "request": "Best budgeting apps for couples",
+  "place": "none"
+ },
+ {
+  "id": "finance-09",
+  "category": "finance",
+  "request": "Financial advisor in {city} for retirement planning",
+  "place": "city"
+ },
+ {
+  "id": "finance-10",
+  "category": "finance",
+  "request": "Cheapest way to send money to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "finance-11",
+  "category": "finance",
+  "request": "What is an index fund?",
+  "place": "none"
+ },
+ {
+  "id": "finance-12",
+  "category": "finance",
+  "request": "Is gold a good investment this year?",
+  "place": "none"
+ },
+ {
+  "id": "finance-13",
+  "category": "finance",
+  "request": "Tax accountant nearby open this week",
+  "place": "near"
+ },
+ {
+  "id": "events-01",
+  "category": "events",
+  "request": "What events are on in {city} this weekend?",
+  "place": "city"
+ },
+ {
+  "id": "events-02",
+  "category": "events",
+  "request": "Free things to do near me tonight",
+  "place": "near"
+ },
+ {
+  "id": "events-03",
+  "category": "events",
+  "request": "Food festivals happening this month",
+  "place": "none"
+ },
+ {
+  "id": "events-04",
+  "category": "events",
+  "request": "Art exhibitions in {city2} next week",
+  "place": "route"
+ },
+ {
+  "id": "events-05",
+  "category": "events",
+  "request": "Kids activities nearby this Saturday",
+  "place": "near"
+ },
+ {
+  "id": "events-06",
+  "category": "events",
+  "request": "Tech conferences happening next year",
+  "place": "none"
+ },
+ {
+  "id": "events-07",
+  "category": "events",
+  "request": "Comedy shows tonight in {city}",
+  "place": "city"
+ },
+ {
+  "id": "events-08",
+  "category": "events",
+  "request": "New Year's Eve parties for under 50",
+  "place": "none"
+ },
+ {
+  "id": "events-09",
+  "category": "events",
+  "request": "Charity runs and marathons this autumn",
+  "place": "none"
+ },
+ {
+  "id": "events-10",
+  "category": "events",
+  "request": "Local markets and fairs in my area tomorrow",
+  "place": "near"
+ },
+ {
+  "id": "events-11",
+  "category": "events",
+  "request": "When is the next total solar eclipse?",
+  "place": "none"
+ },
+ {
+  "id": "events-12",
+  "category": "events",
+  "request": "Wine tasting events for couples",
+  "place": "none"
+ },
+ {
+  "id": "events-13",
+  "category": "events",
+  "request": "Public holidays and festivals in {city2} this year",
+  "place": "route"
+ },
+ {
+  "id": "entertainment-01",
+  "category": "entertainment",
+  "request": "What movies are showing at the cinema near me tonight?",
+  "place": "near"
+ },
+ {
+  "id": "entertainment-02",
+  "category": "entertainment",
+  "request": "Best new series on Netflix this month",
+  "place": "none"
+ },
+ {
+  "id": "entertainment-03",
+  "category": "entertainment",
+  "request": "Where can I stream the latest superhero movie?",
+  "place": "none"
+ },
+ {
+  "id": "entertainment-04",
+  "category": "entertainment",
+  "request": "Top rated video games released this year",
+  "place": "none"
+ },
+ {
+  "id": "entertainment-05",
+  "category": "entertainment",
+  "request": "Family movie night ideas for kids under ten",
+  "place": "none"
+ },
+ {
+  "id": "entertainment-06",
+  "category": "entertainment",
+  "request": "Escape rooms in {city} for a group of six",
+  "place": "city"
+ },
+ {
+  "id": "entertainment-07",
+  "category": "entertainment",
+  "request": "Compare Netflix and Disney Plus prices",
+  "place": "none"
+ },
+ {
+  "id": "entertainment-08",
+  "category": "entertainment",
+  "request": "Best podcasts about true crime",
+  "place": "none"
+ },
+ {
+  "id": "entertainment-09",
+  "category": "entertainment",
+  "request": "Bowling alley nearby open late",
+  "place": "near"
+ },
+ {
+  "id": "entertainment-10",
+  "category": "entertainment",
+  "request": "Upcoming movie releases next month",
+  "place": "none"
+ },
+ {
+  "id": "entertainment-11",
+  "category": "entertainment",
+  "request": "Theatre shows in {city2} cheapest tickets",
+  "place": "route"
+ },
+ {
+  "id": "entertainment-12",
+  "category": "entertainment",
+  "request": "Best board games for adults",
+  "place": "none"
+ },
+ {
+  "id": "entertainment-13",
+  "category": "entertainment",
+  "request": "Museums open on Monday in {city}",
+  "place": "city"
+ },
+ {
+  "id": "concerts-01",
+  "category": "concerts",
+  "request": "Upcoming concerts in {city} this month",
+  "place": "city"
+ },
+ {
+  "id": "concerts-02",
+  "category": "concerts",
+  "request": "Tickets for a pop concert near me this weekend",
+  "place": "near"
+ },
+ {
+  "id": "concerts-03",
+  "category": "concerts",
+  "request": "Taylor Swift tour dates next year",
+  "place": "none"
+ },
+ {
+  "id": "concerts-04",
+  "category": "concerts",
+  "request": "Cheapest concert tickets under 60 tonight",
+  "place": "none"
+ },
+ {
+  "id": "concerts-05",
+  "category": "concerts",
+  "request": "Classical music concerts in {city2} next month",
+  "place": "route"
+ },
+ {
+  "id": "concerts-06",
+  "category": "concerts",
+  "request": "Which bands are touring internationally this summer?",
+  "place": "none"
+ },
+ {
+  "id": "concerts-07",
+  "category": "concerts",
+  "request": "Music festivals with camping this summer",
+  "place": "none"
+ },
+ {
+  "id": "concerts-08",
+  "category": "concerts",
+  "request": "Jazz clubs nearby with live music tonight",
+  "place": "near"
+ },
+ {
+  "id": "concerts-09",
+  "category": "concerts",
+  "request": "How to avoid resale ticket scams",
+  "place": "none"
+ },
+ {
+  "id": "concerts-10",
+  "category": "concerts",
+  "request": "Seating chart for the biggest arena in {city}",
+  "place": "city"
+ },
+ {
+  "id": "concerts-11",
+  "category": "concerts",
+  "request": "Free outdoor concerts in my area",
+  "place": "near"
+ },
+ {
+  "id": "concerts-12",
+  "category": "concerts",
+  "request": "When do tickets go on sale for Coldplay?",
+  "place": "none"
+ },
+ {
+  "id": "concerts-13",
+  "category": "concerts",
+  "request": "Compare ticket sites for fees",
+  "place": "none"
+ }
+]

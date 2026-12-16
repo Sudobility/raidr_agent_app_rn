@@ -25,8 +25,8 @@
  *
  * Exits 1 when any check fails. Every check is printed with ✓ / ✗.
  */
-import { cert, getApps, initializeApp } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
+import { cert, getApps, initializeApp } from 'firebase-admin/app';
+import { getAuth } from 'firebase-admin/auth';
 import type {
   AgentIntent,
   AgentRouteResult,
@@ -37,10 +37,10 @@ import type {
   ResultItem,
   RunDetail,
   SiteContext,
-} from "@sudobility/raidr_agent_types";
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname } from "node:path";
-import { getEnv } from "./lib/env-helper";
+} from '@sudobility/raidr_agent_types';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { getEnv } from './lib/env-helper';
 
 interface Scenario {
   id: string;
@@ -51,15 +51,20 @@ interface Scenario {
   timeZone: string;
   location: { latitude: number; longitude: number };
   /** The selection the intent should get, when the request makes it clear. */
-  selection?: AgentIntent["selection"];
+  selection?: AgentIntent['selection'];
+  /**
+   * The language `request` is already written in (a key of LANGUAGES). A
+   * set that mixes languages says it per scenario; `--lang` still wins.
+   */
+  lang?: string;
 }
 
 /** The scenarios: everyday consumer requests, by category (`scripts/e2e/scenarios.json`). */
 const SCENARIOS: Scenario[] = JSON.parse(
   readFileSync(
     process.env.E2E_SCENARIOS ??
-      new URL("./e2e/scenarios.json", import.meta.url),
-    "utf8"
+      new URL('./e2e/scenarios.json', import.meta.url),
+    'utf8'
   )
 ) as Scenario[];
 
@@ -69,14 +74,17 @@ const flag = (name: string) =>
 /** A boolean `--name` flag (no value). */
 const has = (name: string) => args.includes(`--${name}`);
 const API =
-  (flag("api") ?? `http://localhost:${getEnv("PORT", "8038")}`) + "/api/v1";
-const only = flag("only");
+  (flag('api') ?? `http://localhost:${getEnv('PORT', '8038')}`) + '/api/v1';
+const only = flag('only');
 /** Exactly this scenario id (the suite runs one per process). */
-const exactId = flag("id");
+const exactId = flag('id');
 /** Write this scenario's outcome as JSON here (one scenario per run). */
-const reportFile = flag("report");
+const reportFile = flag('report');
 /** Run the request in this language (`scripts/e2e/translations/<lang>.json`); en when absent. */
-const lang = flag("lang") ?? "en";
+const ownLang = flag('lang')
+  ? undefined
+  : SCENARIOS.find(s => s.id === exactId)?.lang;
+const lang = flag('lang') ?? ownLang ?? 'en';
 
 /**
  * The languages the e2e requests come in: the BCP 47 tag the intent should
@@ -84,29 +92,29 @@ const lang = flag("lang") ?? "en";
  * user-facing text (site reasons, result summaries) must contain.
  */
 const LANGUAGES: Record<string, { tag: string; script?: RegExp }> = {
-  en: { tag: "en" },
-  de: { tag: "de" },
-  es: { tag: "es" },
-  fr: { tag: "fr" },
-  it: { tag: "it" },
-  pt: { tag: "pt" },
-  sv: { tag: "sv" },
-  ru: { tag: "ru", script: /[\u0400-\u04FF]/ },
-  uk: { tag: "uk", script: /[\u0400-\u04FF]/ },
-  ja: { tag: "ja", script: /[\u3040-\u30FF\u4E00-\u9FFF]/ },
-  ko: { tag: "ko", script: /[\uAC00-\uD7AF]/ },
-  th: { tag: "th", script: /[\u0E00-\u0E7F]/ },
+  en: { tag: 'en' },
+  de: { tag: 'de' },
+  es: { tag: 'es' },
+  fr: { tag: 'fr' },
+  it: { tag: 'it' },
+  pt: { tag: 'pt' },
+  sv: { tag: 'sv' },
+  ru: { tag: 'ru', script: /[\u0400-\u04FF]/ },
+  uk: { tag: 'uk', script: /[\u0400-\u04FF]/ },
+  ja: { tag: 'ja', script: /[\u3040-\u30FF\u4E00-\u9FFF]/ },
+  ko: { tag: 'ko', script: /[\uAC00-\uD7AF]/ },
+  th: { tag: 'th', script: /[\u0E00-\u0E7F]/ },
   vi: {
-    tag: "vi",
+    tag: 'vi',
     script: /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i,
   },
-  zh: { tag: "zh", script: /[\u4E00-\u9FFF]/ },
-  "zh-hant": { tag: "zh-Hant", script: /[\u4E00-\u9FFF]/ },
+  zh: { tag: 'zh', script: /[\u4E00-\u9FFF]/ },
+  'zh-hant': { tag: 'zh-Hant', script: /[\u4E00-\u9FFF]/ },
 };
 const LANG = LANGUAGES[lang]!;
 if (!LANGUAGES[lang]) {
   console.error(
-    `Unknown --lang=${lang}; one of ${Object.keys(LANGUAGES).join(", ")}`
+    `Unknown --lang=${lang}; one of ${Object.keys(LANGUAGES).join(', ')}`
   );
   process.exit(2);
 }
@@ -124,212 +132,212 @@ const FOREIGN_SCRIPT = /[Ͱ-ϿЀ-ӿ֐-׿؀-ۿऀ-ॿ฀-๿぀-ヿ㐀-鿿가-힯
 // identified and rejected rather than passing as "undetermined".
 const STOPWORDS: Record<string, string[]> = {
   en: [
-    "the",
-    "and",
-    "of",
-    "to",
-    "in",
-    "is",
-    "for",
-    "on",
-    "with",
-    "that",
-    "are",
-    "this",
-    "from",
-    "how",
-    "what",
-    "best",
-    "near",
-    "your",
+    'the',
+    'and',
+    'of',
+    'to',
+    'in',
+    'is',
+    'for',
+    'on',
+    'with',
+    'that',
+    'are',
+    'this',
+    'from',
+    'how',
+    'what',
+    'best',
+    'near',
+    'your',
   ],
   es: [
-    "el",
-    "la",
-    "de",
-    "que",
-    "en",
-    "los",
-    "las",
-    "por",
-    "con",
-    "para",
-    "una",
-    "un",
-    "del",
-    "es",
-    "su",
-    "más",
-    "cómo",
-    "qué",
+    'el',
+    'la',
+    'de',
+    'que',
+    'en',
+    'los',
+    'las',
+    'por',
+    'con',
+    'para',
+    'una',
+    'un',
+    'del',
+    'es',
+    'su',
+    'más',
+    'cómo',
+    'qué',
   ],
   de: [
-    "der",
-    "die",
-    "das",
-    "und",
-    "den",
-    "von",
-    "mit",
-    "ist",
-    "für",
-    "auf",
-    "ein",
-    "eine",
-    "nicht",
-    "wie",
-    "was",
-    "beste",
+    'der',
+    'die',
+    'das',
+    'und',
+    'den',
+    'von',
+    'mit',
+    'ist',
+    'für',
+    'auf',
+    'ein',
+    'eine',
+    'nicht',
+    'wie',
+    'was',
+    'beste',
   ],
   fr: [
-    "le",
-    "la",
-    "les",
-    "des",
-    "et",
-    "une",
-    "est",
-    "du",
-    "dans",
-    "pour",
-    "que",
-    "qui",
-    "sur",
-    "avec",
-    "au",
-    "comment",
-    "meilleur",
+    'le',
+    'la',
+    'les',
+    'des',
+    'et',
+    'une',
+    'est',
+    'du',
+    'dans',
+    'pour',
+    'que',
+    'qui',
+    'sur',
+    'avec',
+    'au',
+    'comment',
+    'meilleur',
   ],
   it: [
-    "il",
-    "di",
-    "che",
-    "un",
-    "una",
-    "per",
-    "con",
-    "del",
-    "della",
-    "sono",
-    "non",
-    "le",
-    "gli",
-    "come",
-    "più",
-    "migliore",
+    'il',
+    'di',
+    'che',
+    'un',
+    'una',
+    'per',
+    'con',
+    'del',
+    'della',
+    'sono',
+    'non',
+    'le',
+    'gli',
+    'come',
+    'più',
+    'migliore',
   ],
   pt: [
-    "que",
-    "do",
-    "da",
-    "em",
-    "um",
-    "uma",
-    "para",
-    "com",
-    "não",
-    "os",
-    "as",
-    "por",
-    "no",
-    "na",
-    "dos",
-    "como",
-    "mais",
-    "melhor",
+    'que',
+    'do',
+    'da',
+    'em',
+    'um',
+    'uma',
+    'para',
+    'com',
+    'não',
+    'os',
+    'as',
+    'por',
+    'no',
+    'na',
+    'dos',
+    'como',
+    'mais',
+    'melhor',
   ],
   sv: [
-    "och",
-    "att",
-    "det",
-    "som",
-    "på",
-    "är",
-    "av",
-    "för",
-    "med",
-    "den",
-    "till",
-    "ett",
-    "om",
-    "inte",
-    "hur",
-    "bästa",
+    'och',
+    'att',
+    'det',
+    'som',
+    'på',
+    'är',
+    'av',
+    'för',
+    'med',
+    'den',
+    'till',
+    'ett',
+    'om',
+    'inte',
+    'hur',
+    'bästa',
   ],
   hr: [
-    "je",
-    "su",
-    "se",
-    "za",
-    "od",
-    "da",
-    "ne",
-    "što",
-    "ili",
-    "koji",
-    "kako",
-    "nije",
-    "ovaj",
-    "najnovije",
-    "vijesti",
+    'je',
+    'su',
+    'se',
+    'za',
+    'od',
+    'da',
+    'ne',
+    'što',
+    'ili',
+    'koji',
+    'kako',
+    'nije',
+    'ovaj',
+    'najnovije',
+    'vijesti',
   ],
   pl: [
-    "nie",
-    "się",
-    "jest",
-    "oraz",
-    "dla",
-    "przez",
-    "który",
-    "jak",
-    "czy",
-    "tego",
-    "tym",
-    "które",
-    "najnowsze",
-    "wiadomości",
+    'nie',
+    'się',
+    'jest',
+    'oraz',
+    'dla',
+    'przez',
+    'który',
+    'jak',
+    'czy',
+    'tego',
+    'tym',
+    'które',
+    'najnowsze',
+    'wiadomości',
   ],
   nl: [
-    "het",
-    "een",
-    "van",
-    "met",
-    "voor",
-    "niet",
-    "dat",
-    "zijn",
-    "aan",
-    "op",
-    "te",
-    "hoe",
-    "beste",
+    'het',
+    'een',
+    'van',
+    'met',
+    'voor',
+    'niet',
+    'dat',
+    'zijn',
+    'aan',
+    'op',
+    'te',
+    'hoe',
+    'beste',
   ],
   tr: [
-    "ve",
-    "bir",
-    "bu",
-    "için",
-    "ile",
-    "çok",
-    "daha",
-    "olan",
-    "gibi",
-    "nasıl",
-    "haberler",
+    've',
+    'bir',
+    'bu',
+    'için',
+    'ile',
+    'çok',
+    'daha',
+    'olan',
+    'gibi',
+    'nasıl',
+    'haberler',
   ],
-  cs: ["se", "na", "že", "které", "pro", "jak", "není", "nejnovější", "zprávy"],
-  ro: ["și", "la", "în", "cu", "pentru", "care", "este", "nu", "mai", "cele"],
+  cs: ['se', 'na', 'že', 'které', 'pro', 'jak', 'není', 'nejnovější', 'zprávy'],
+  ro: ['și', 'la', 'în', 'cu', 'pentru', 'care', 'este', 'nu', 'mai', 'cele'],
   id: [
-    "yang",
-    "dan",
-    "di",
-    "untuk",
-    "dengan",
-    "ini",
-    "pada",
-    "adalah",
-    "tidak",
-    "berita",
+    'yang',
+    'dan',
+    'di',
+    'untuk',
+    'dengan',
+    'ini',
+    'pada',
+    'adalah',
+    'tidak',
+    'berita',
   ],
 };
 /** Best-guess Latin language of `text` (argmax of stopword hits), or null when
@@ -364,12 +372,12 @@ function resultInRequestLanguage(text: string): boolean {
 }
 /** The translated requests for `lang`, by scenario id. */
 const TRANSLATIONS: Record<string, string> =
-  lang === "en"
+  lang === 'en' || ownLang
     ? {}
     : (JSON.parse(
         readFileSync(
           new URL(`./e2e/translations/${lang}.json`, import.meta.url),
-          "utf8"
+          'utf8'
         )
       ) as Record<string, string>);
 
@@ -378,11 +386,11 @@ function sameLanguage(reported: string | undefined, expected: string): boolean {
   if (!reported) return false;
   const r = reported.toLowerCase();
   const e = expected.toLowerCase();
-  if (e === "zh-hant") return /^zh-(hant|tw|hk|mo)/.test(r);
-  if (e === "zh") return r === "zh" || /^zh-(hans|cn|sg)/.test(r);
+  if (e === 'zh-hant') return /^zh-(hant|tw|hk|mo)/.test(r);
+  if (e === 'zh') return r === 'zh' || /^zh-(hans|cn|sg)/.test(r);
   return r === e || r.startsWith(`${e}-`);
 }
-const dump = flag("dump");
+const dump = flag('dump');
 /** Most sites one run may call (the API's `POST /runs` cap; the app turns them all on). */
 const MAX_RUN_SITES = 8;
 
@@ -434,40 +442,44 @@ function brokeAt(r: ScenarioRecord): { stage: string; detail: string } {
   const codes =
     Object.entries(r.callStatuses)
       .map(([k, v]) => `${k}×${v}`)
-      .join(", ") || "none";
-  const threw = fc.find(c => c.endsWith(" threw"));
-  if (threw) return { stage: "threw", detail: threw };
-  if (fc.some(c => c.startsWith("POST /intent")))
-    return { stage: "intent", detail: "intent call failed" };
-  if (fc.some(c => c.startsWith("POST /route")))
-    return { stage: "route", detail: "route call failed" };
+      .join(', ') || 'none';
+  const threw = fc.find(c => c.endsWith(' threw'));
+  if (threw) return { stage: 'threw', detail: threw };
+  if (fc.some(c => c.startsWith('POST /intent')))
+    return { stage: 'intent', detail: 'intent call failed' };
+  if (fc.some(c => c.startsWith('POST /route')))
+    return { stage: 'route', detail: 'route call failed' };
   if (r.candidates.length === 0)
-    return { stage: "route", detail: "no candidates routed" };
-  if (fc.some(c => c.startsWith("POST /prepare")))
-    return { stage: "prepare", detail: "prepare call failed" };
+    return { stage: 'route', detail: 'no candidates routed' };
+  if (fc.some(c => c.startsWith('POST /prepare')))
+    return { stage: 'prepare', detail: 'prepare call failed' };
   if (r.ran.length === 0)
     return {
-      stage: "prepare",
-      detail: `candidates [${r.candidates.join(", ")}] but none runnable without sign-in`,
+      stage: 'prepare',
+      detail: `candidates [${r.candidates.join(', ')}] but none runnable without sign-in`,
     };
   if (r.results > 0) {
     const sites = Object.entries(r.resultSites)
       .map(([h, n]) => `${h}:${n}`)
-      .join(", ");
-    return { stage: "done", detail: `${r.results} results (${sites})` };
+      .join(', ');
+    return { stage: 'done', detail: `${r.results} results (${sites})` };
   }
   const failed = Object.entries(r.siteStatus)
-    .filter(([, st]) => st === "failed")
+    .filter(([, st]) => st === 'failed')
     .map(([h]) => h);
   if (failed.length > 0 && failed.length === r.ran.length)
     return {
-      stage: "run",
-      detail: `every site failed: ${failed.join(", ")} (calls ${codes})`,
+      stage: 'run',
+      detail: `every site failed: ${failed.join(', ')} (calls ${codes})`,
     };
-  if (!(r.callStatuses["200"] > 0) && Object.keys(r.callStatuses).length > 0)
-    return { stage: "run", detail: `no successful call (calls ${codes})` };
+  // Any 2xx is an answer (Home Depot's suggestions come back as 206).
+  const answered = Object.entries(r.callStatuses).some(
+    ([code, n]) => /^2\d\d$/.test(code) && n > 0
+  );
+  if (!answered && Object.keys(r.callStatuses).length > 0)
+    return { stage: 'run', detail: `no successful call (calls ${codes})` };
   return {
-    stage: "run",
+    stage: 'run',
     detail: `sites ran but returned 0 items (calls ${codes})`,
   };
 }
@@ -478,39 +490,39 @@ function check(ok: boolean, label: string, detail?: unknown): boolean {
   }
   const extra =
     detail === undefined
-      ? ""
-      : ` — ${typeof detail === "string" ? detail : JSON.stringify(detail)}`;
-  console.log(`  ${ok ? "✓" : "✗"} ${label}${extra.slice(0, 400)}`);
+      ? ''
+      : ` — ${typeof detail === 'string' ? detail : JSON.stringify(detail)}`;
+  console.log(`  ${ok ? '✓' : '✗'} ${label}${extra.slice(0, 400)}`);
   return ok;
 }
 
 async function idToken(): Promise<string> {
-  const given = getEnv("E2E_ID_TOKEN");
+  const given = getEnv('E2E_ID_TOKEN');
   if (given) return given;
-  const webKey = getEnv("FIREBASE_WEB_API_KEY");
-  if (!webKey) throw new Error("Set E2E_ID_TOKEN or FIREBASE_WEB_API_KEY");
+  const webKey = getEnv('FIREBASE_WEB_API_KEY');
+  if (!webKey) throw new Error('Set E2E_ID_TOKEN or FIREBASE_WEB_API_KEY');
   // A refresh token (saved by the suite) needs no password check.
-  const refreshToken = getEnv("E2E_REFRESH_TOKEN");
+  const refreshToken = getEnv('E2E_REFRESH_TOKEN');
   if (refreshToken) {
     const res = await fetch(
       `https://securetoken.googleapis.com/v1/token?key=${webKey}`,
       {
-        method: "POST",
-        headers: { "content-type": "application/x-www-form-urlencoded" },
+        method: 'POST',
+        headers: { 'content-type': 'application/x-www-form-urlencoded' },
         body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(refreshToken)}`,
       }
     );
     const body = (await res.json()) as { id_token?: string };
     if (body.id_token) return body.id_token;
   }
-  const email = getEnv("E2E_EMAIL");
-  const password = getEnv("E2E_PASSWORD");
+  const email = getEnv('E2E_EMAIL');
+  const password = getEnv('E2E_PASSWORD');
   if (email && password) {
     const res = await fetch(
       `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${webKey}`,
       {
-        method: "POST",
-        headers: { "content-type": "application/json" },
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ email, password, returnSecureToken: true }),
       }
     );
@@ -522,20 +534,20 @@ async function idToken(): Promise<string> {
   if (!getApps().length) {
     initializeApp({
       credential: cert({
-        projectId: getEnv("FIREBASE_PROJECT_ID")!,
-        clientEmail: getEnv("FIREBASE_CLIENT_EMAIL")!,
-        privateKey: getEnv("FIREBASE_PRIVATE_KEY")!.replace(/\\n/g, "\n"),
+        projectId: getEnv('FIREBASE_PROJECT_ID')!,
+        clientEmail: getEnv('FIREBASE_CLIENT_EMAIL')!,
+        privateKey: getEnv('FIREBASE_PRIVATE_KEY')!.replace(/\\n/g, '\n'),
       }),
     });
   }
   const custom = await getAuth().createCustomToken(
-    getEnv("E2E_UID", "raidr-agent-e2e")!
+    getEnv('E2E_UID', 'raidr-agent-e2e')!
   );
   const res = await fetch(
     `https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=${webKey}`,
     {
-      method: "POST",
-      headers: { "content-type": "application/json" },
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ token: custom, returnSecureToken: true }),
     }
   );
@@ -565,7 +577,7 @@ async function call<T>(
       method,
       headers: {
         authorization: `Bearer ${token}`,
-        ...(body ? { "content-type": "application/json" } : {}),
+        ...(body ? { 'content-type': 'application/json' } : {}),
       },
       ...(body ? { body: JSON.stringify(body) } : {}),
     });
@@ -613,10 +625,10 @@ async function streamRun(
 ): Promise<{ status: number; parts: StreamPart[]; ms: number }> {
   const started = Date.now();
   const res = await fetch(`${API}/runs`, {
-    method: "POST",
+    method: 'POST',
     headers: {
       authorization: `Bearer ${token}`,
-      "content-type": "application/json",
+      'content-type': 'application/json',
     },
     body: JSON.stringify(body),
   });
@@ -626,18 +638,18 @@ async function streamRun(
     return { status: res.status, parts, ms: Date.now() - started };
   }
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
-  let buffer = "";
+  let buffer = '';
   for (;;) {
     const { value, done } = await reader.read();
     if (done) break;
     buffer += value;
     let nl: number;
-    while ((nl = buffer.indexOf("\n")) >= 0) {
+    while ((nl = buffer.indexOf('\n')) >= 0) {
       const line = buffer.slice(0, nl).trim();
       buffer = buffer.slice(nl + 1);
-      if (!line.startsWith("data:")) continue;
+      if (!line.startsWith('data:')) continue;
       const payload = line.slice(5).trim();
-      if (payload === "[DONE]") continue;
+      if (payload === '[DONE]') continue;
       try {
         parts.push(JSON.parse(payload) as StreamPart);
       } catch {
@@ -650,7 +662,7 @@ async function streamRun(
 
 function hostOf(url: string): string | null {
   try {
-    return new URL(url).hostname.replace(/^www\./, "");
+    return new URL(url).hostname.replace(/^www\./, '');
   } catch {
     return null;
   }
@@ -666,17 +678,17 @@ function answers(
     if (f.default !== undefined && f.default !== null) {
       out[f.name] = f.default as FormValue;
     } else if (f.required) {
-      if (f.type === "select" && f.options?.length)
+      if (f.type === 'select' && f.options?.length)
         out[f.name] = f.options[0]!.value;
-      else if (f.type === "multiselect" && f.options?.length)
+      else if (f.type === 'multiselect' && f.options?.length)
         out[f.name] = [f.options[0]!.value];
-      else if (f.type === "number") out[f.name] = 1;
-      else if (f.type === "boolean") out[f.name] = true;
-      else if (f.type === "date")
+      else if (f.type === 'number') out[f.name] = 1;
+      else if (f.type === 'boolean') out[f.name] = true;
+      else if (f.type === 'date')
         out[f.name] = new Date(Date.now() + 7 * 864e5)
           .toISOString()
           .slice(0, 10);
-      else if (f.type === "datetime")
+      else if (f.type === 'datetime')
         out[f.name] = new Date(Date.now() + 7 * 864e5).toISOString();
       else out[f.name] = s.request;
     }
@@ -686,11 +698,11 @@ function answers(
 
 async function runScenario(token: string, base: Scenario): Promise<void> {
   const translated = TRANSLATIONS[base.id];
-  if (lang !== "en" && !translated)
+  if (lang !== 'en' && !translated && !ownLang)
     throw new Error(`no ${lang} translation for ${base.id}`);
   const s: Scenario = translated ? { ...base, request: translated } : base;
   console.log(
-    `\n━━ ${s.id}${lang === "en" ? "" : ` [${lang}]`}: "${s.request}"`
+    `\n━━ ${s.id}${lang === 'en' ? '' : ` [${lang}]`}: "${s.request}"`
   );
   record = {
     id: s.id,
@@ -710,8 +722,8 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     resultSites: {},
     sample: [],
     failedChecks: [],
-    stage: "intent",
-    stageDetail: "",
+    stage: 'intent',
+    stageDetail: '',
     ms: 0,
   };
   const rec = record;
@@ -722,7 +734,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   // candidates and feeds the Sites screen from `/route`
   // (`routedServersToCandidates` in agentFlow.ts), so the harness does the same.
   const now = new Date().toISOString();
-  const intentRes = await call<IntentResponse>(token, "POST", "/intent", {
+  const intentRes = await call<IntentResponse>(token, 'POST', '/intent', {
     request: s.request,
     country: s.country,
     locale: `${LANG.tag}-${s.country}`,
@@ -750,19 +762,19 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
       .candidates ?? []
   ).map(c => c.apiHost);
   console.log(
-    `    intent: what=${JSON.stringify(intent.what)} selection=${intent.selection} labels=${intent.labels.join(",")} location_needed=${intent.location_needed}`
+    `    intent: what=${JSON.stringify(intent.what)} selection=${intent.selection} labels=${intent.labels.join(',')} location_needed=${intent.location_needed}`
   );
   console.log(
     `    when=${JSON.stringify(intent.when)} where=${JSON.stringify(intent.where)} who=${JSON.stringify(intent.who)}`
   );
   // Which providers the model named: without this a canonical site missing
   // from the routed list cannot be told apart from one the model never named.
-  console.log(`    intent hosts: ${intentHosts.join(", ") || "(none)"}`);
-  check(intent.labels.length > 0, "intent has labels");
+  console.log(`    intent hosts: ${intentHosts.join(', ') || '(none)'}`);
+  check(intent.labels.length > 0, 'intent has labels');
   check(
     sameLanguage(intent.language, LANG.tag),
     `intent language is ${LANG.tag}`,
-    intent.language ?? "(none)"
+    intent.language ?? '(none)'
   );
   if (s.selection)
     check(
@@ -779,9 +791,9 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   //                    metric — it removes useful English sites (BBC for news)
   //                    and the metric is quality-blind — so it is opt-in.
   //  --max-servers=N   tune raidr_api's Stage-1 `topServers` cut.
-  const maxServersFlag = flag("max-servers");
+  const maxServersFlag = flag('max-servers');
   const maxServers = maxServersFlag ? Number(maxServersFlag) : undefined;
-  const routeRes = await call<AgentRouteResult>(token, "POST", "/route", {
+  const routeRes = await call<AgentRouteResult>(token, 'POST', '/route', {
     request: s.request,
     // The intent's resolved catalog labels: raidr_api uses them as a label
     // recall arm + ranking signal, so category-right hosts surface however the
@@ -794,7 +806,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     // returning 0 (a US recipe routed to a Swedish grocer, "warriors game" to a
     // Vietnamese ticket site). `--no-country` turns it off (A/B); gating it
     // behind a flag made the suite route far more foreign junk than the app.
-    ...(has("no-country") || !s.country ? {} : { country: s.country }),
+    ...(has('no-country') || !s.country ? {} : { country: s.country }),
     // The request's language, always sent: raidr_api treats it as a SOFT,
     // language-flexible-aware signal (a global English site, or one with a lang
     // param, is never penalised), so unlike the hard country filter it targets
@@ -812,13 +824,13 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     // `--known-hosts=a.com,b.com` overrides the /intent-derived set (diagnostic:
     // test whether raidr_api can force-recall specific canonical providers).
     ...(() => {
-      if (has("no-known")) return {};
-      const override = flag("known-hosts")
-        ?.split(",")
+      if (has('no-known')) return {};
+      const override = flag('known-hosts')
+        ?.split(',')
         .map(h => h.trim())
         .filter(Boolean);
       if (override?.length) return { knownHosts: override };
-      const cap = flag("known-cap") ? Number(flag("known-cap")) : 3;
+      const cap = flag('known-cap') ? Number(flag('known-cap')) : 3;
       return intentHosts.length > 0
         ? { knownHosts: intentHosts.slice(0, cap) }
         : {};
@@ -830,7 +842,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     return;
   const candidates: CandidateSite[] = routeRes.data!.servers.map(server => {
     const top =
-      server.tools.find(t => t.reason === "ranked") ?? server.tools[0];
+      server.tools.find(t => t.reason === 'ranked') ?? server.tools[0];
     const c = {
       apiHost: server.apiHost,
       title: server.title,
@@ -854,13 +866,13 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     return;
   for (const c of candidates.slice(0, 6))
     console.log(
-      `    • ${c.apiHost} — ${(c as CandidateSite & { reason?: string }).reason ?? ""}`
+      `    • ${c.apiHost} — ${(c as CandidateSite & { reason?: string }).reason ?? ''}`
     );
 
   // 2. Pick sites like the Sites screen: one for `single`, else up to three.
   // As the app does: every candidate on, up to the run's cap; or --sites.
-  const chosen = flag("sites")
-    ?.split(",")
+  const chosen = flag('sites')
+    ?.split(',')
     .map(h => h.trim())
     .filter(Boolean);
   const picked = chosen?.length
@@ -869,7 +881,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   const location = intent.location_needed ? s.location : undefined;
 
   // 3. Prepare.
-  const prepRes = await call<PrepareResponse>(token, "POST", "/prepare", {
+  const prepRes = await call<PrepareResponse>(token, 'POST', '/prepare', {
     request: s.request,
     intent,
     sites: picked,
@@ -887,7 +899,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   if (
     !check(
       !!prepRes.data,
-      `POST /prepare ${picked.join(", ")} (${prepRes.ms} ms)`,
+      `POST /prepare ${picked.join(', ')} (${prepRes.ms} ms)`,
       prepRes.error
     )
   )
@@ -895,18 +907,18 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   const prepared = prepRes.data!;
   for (const p of prepared.sites)
     console.log(
-      `    • ${p.apiHost}: login=${p.login} tools=[${p.tools.join(", ")}]${p.unsupported ? ` unsupported: ${p.unsupported}` : ""}`
+      `    • ${p.apiHost}: login=${p.login} tools=[${p.tools.join(', ')}]${p.unsupported ? ` unsupported: ${p.unsupported}` : ''}`
     );
   console.log(
-    `    form: ${prepared.form.map(f => `${f.name}:${f.type}${f.required ? "*" : ""}${f.default !== undefined ? `=${JSON.stringify(f.default)}` : ""}`).join(" ") || "(none)"}`
+    `    form: ${prepared.form.map(f => `${f.name}:${f.type}${f.required ? '*' : ''}${f.default !== undefined ? `=${JSON.stringify(f.default)}` : ''}`).join(' ') || '(none)'}`
   );
   check(
     prepared.sites.every(p => p.unsupported || p.tools.length > 0),
-    "every supported site has tools"
+    'every supported site has tools'
   );
   check(
     new Set(prepared.form.map(f => f.name)).size === prepared.form.length,
-    "form field names are unique"
+    'form field names are unique'
   );
   // The user must type nothing the agent could work out: a required field
   // with no default blocks Run until they do (a Craigslist area slug did).
@@ -917,21 +929,21 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     .filter(
       f =>
         f.required &&
-        (f.default === undefined || f.default === null || f.default === "")
+        (f.default === undefined || f.default === null || f.default === '')
     )
     .map(f => f.name);
   check(
     rec.formAsks.length === 0,
-    "the form needs nothing typed before Run",
+    'the form needs nothing typed before Run',
     rec.formAsks
   );
 
   // No site tokens in e2e: `required` sites are skipped, like an unsigned user.
   const runnable = prepared.sites.filter(
-    p => !p.unsupported && p.login !== "required"
+    p => !p.unsupported && p.login !== 'required'
   );
   rec.ran = runnable.map(p => p.apiHost);
-  if (!check(runnable.length > 0, "a site can run without signing in")) return;
+  if (!check(runnable.length > 0, 'a site can run without signing in')) return;
 
   // 4. Run.
   const inputs = answers(prepared, s);
@@ -944,7 +956,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   });
   check(run.status === 200, `POST /runs stream (${run.ms} ms)`, run.status);
   if (dump) {
-    const { mkdirSync, writeFileSync } = await import("node:fs");
+    const { mkdirSync, writeFileSync } = await import('node:fs');
     mkdirSync(dump, { recursive: true });
     writeFileSync(
       `${dump}/${s.id}.json`,
@@ -952,25 +964,25 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     );
   }
   const byType = (t: string) => run.parts.filter(p => p.type === t);
-  const runParts = byType("data-run").map(
+  const runParts = byType('data-run').map(
     p => p.data as { runId: string; status: string; resultCount?: number }
   );
   const last = runParts.at(-1);
-  check(last?.status === "done", "run finished", last);
-  for (const e of byType("error"))
-    check(false, "stream error part", e.errorText);
+  check(last?.status === 'done', 'run finished', last);
+  for (const e of byType('error'))
+    check(false, 'stream error part', e.errorText);
   const statuses = new Map<string, { status: string; error?: string }>();
-  for (const p of byType("data-site-status")) {
+  for (const p of byType('data-site-status')) {
     const d = p.data as { apiHost: string; status: string; error?: string };
     statuses.set(d.apiHost, d);
   }
   for (const [host, st] of statuses) {
     console.log(
-      `    site ${host}: ${st.status}${st.error ? ` (${st.error})` : ""}`
+      `    site ${host}: ${st.status}${st.error ? ` (${st.error})` : ''}`
     );
     rec.siteStatus[host] = st.status;
   }
-  const calls = byType("data-call").map(
+  const calls = byType('data-call').map(
     p =>
       p.data as {
         tool: string;
@@ -980,20 +992,20 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
       }
   );
   const finalCalls = new Map<string, (typeof calls)[number]>();
-  byType("data-call").forEach(p =>
+  byType('data-call').forEach(p =>
     finalCalls.set(
       p.id ?? JSON.stringify(p.data),
       p.data as (typeof calls)[number]
     )
   );
   console.log(
-    `    calls: ${[...finalCalls.values()].map(c => `${c.apiHost}/${c.tool}→${c.httpStatus ?? c.status ?? "?"}`).join(", ") || "(none)"}`
+    `    calls: ${[...finalCalls.values()].map(c => `${c.apiHost}/${c.tool}→${c.httpStatus ?? c.status ?? '?'}`).join(', ') || '(none)'}`
   );
   for (const c of finalCalls.values()) {
-    const key = String(c.httpStatus ?? c.status ?? "?");
+    const key = String(c.httpStatus ?? c.status ?? '?');
     rec.callStatuses[key] = (rec.callStatuses[key] ?? 0) + 1;
   }
-  const results = byType("data-result").map(p => p.data as ResultItem);
+  const results = byType('data-result').map(p => p.data as ResultItem);
   console.log(`    results: ${results.length}`);
   rec.results = results.length;
   rec.withPageUrl = results.filter(r => r.pageUrl).length;
@@ -1001,11 +1013,11 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     rec.resultSites[r.apiHost] = (rec.resultSites[r.apiHost] ?? 0) + 1;
   rec.sample = results
     .slice(0, 5)
-    .map(r => ({ site: r.apiHost, title: r.title, pageUrl: r.pageUrl ?? "" }));
+    .map(r => ({ site: r.apiHost, title: r.title, pageUrl: r.pageUrl ?? '' }));
   if (results.length > 0) {
     const written = results.map(
       r =>
-        `${r.title ?? ""} ${r.summary ?? ""} ${r.fields.map(f => `${f.label} ${f.value}`).join(" ")}`
+        `${r.title ?? ''} ${r.summary ?? ''} ${r.fields.map(f => `${f.label} ${f.value}`).join(' ')}`
     );
     const inLang = written.filter(resultInRequestLanguage);
     rec.usefulResults = inLang.length;
@@ -1027,7 +1039,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   for (const host of new Set(results.map(r => r.apiHost))) {
     const ctx = await call<SiteContext>(
       token,
-      "GET",
+      'GET',
       `/sites/${encodeURIComponent(host)}/context`
     );
     contexts.set(host, ctx.data);
@@ -1052,38 +1064,38 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     offSite.map(r => r.pageUrl)
   );
   check(
-    results.every(r => !r.pageUrl || r.pageUrl.startsWith("https://")),
-    "page URLs are https"
+    results.every(r => !r.pageUrl || r.pageUrl.startsWith('https://')),
+    'page URLs are https'
   );
   const withUrl = results.filter(r => r.pageUrl).length;
   console.log(`    page URLs: ${withUrl}/${results.length}`);
 
-  const best = byType("data-best")
+  const best = byType('data-best')
     .map(p => p.data as { resultId: string; reason: string })
     .at(-1);
-  if (intent.selection !== "all" && results.length > 0) {
-    check(!!best, "a best result is picked", best);
+  if (intent.selection !== 'all' && results.length > 0) {
+    check(!!best, 'a best result is picked', best);
     if (best)
       check(
         results.some(r => r.id === best.resultId),
-        "best id is one of the results"
+        'best id is one of the results'
       );
   }
 
   // 5. History.
   if (last?.runId) {
-    const detail = await call<RunDetail>(token, "GET", `/runs/${last.runId}`);
-    check(!!detail.data, "GET /runs/:id", detail.error);
+    const detail = await call<RunDetail>(token, 'GET', `/runs/${last.runId}`);
+    check(!!detail.data, 'GET /runs/:id', detail.error);
     if (detail.data) {
       check(
         detail.data.results.length === results.length,
-        "history has every result",
+        'history has every result',
         `${detail.data.results.length}/${results.length}`
       );
       if (best)
         check(
           detail.data.best?.resultId === best.resultId,
-          "history keeps the best pick"
+          'history keeps the best pick'
         );
     }
   }
@@ -1095,7 +1107,7 @@ const token = await idToken();
 let health = false;
 for (let attempt = 0; attempt < 30 && !health; attempt++) {
   if (attempt > 0) await new Promise(resolve => setTimeout(resolve, 2_000));
-  health = await fetch(`${API.replace(/\/api\/v1$/, "")}/health`)
+  health = await fetch(`${API.replace(/\/api\/v1$/, '')}/health`)
     .then(r => r.ok)
     .catch(() => false);
 }
@@ -1104,17 +1116,17 @@ if (!health) {
   process.exit(1);
 }
 console.log(`API ${API}`);
-const adHoc = flag("request");
+const adHoc = flag('request');
 const scenarios: Scenario[] = adHoc
   ? [
       {
-        id: "ad-hoc",
+        id: 'ad-hoc',
         request: adHoc,
-        country: flag("country") ?? "US",
-        timeZone: flag("tz") ?? "America/Los_Angeles",
+        country: flag('country') ?? 'US',
+        timeZone: flag('tz') ?? 'America/Los_Angeles',
         location: {
-          latitude: Number(flag("lat") ?? 37.7749),
-          longitude: Number(flag("lng") ?? -122.4194),
+          latitude: Number(flag('lat') ?? 37.7749),
+          longitude: Number(flag('lng') ?? -122.4194),
         },
       },
     ]
@@ -1141,7 +1153,7 @@ for (const s of scenarios) {
     record.stageDetail = b.detail;
     // One-glance triage: the line that says *why* a run produced nothing.
     console.log(
-      `  ${b.stage === "done" ? "→" : "⚠"} outcome: ${b.stage} — ${b.detail}`
+      `  ${b.stage === 'done' ? '→' : '⚠'} outcome: ${b.stage} — ${b.detail}`
     );
     if (reportFile) {
       mkdirSync(dirname(reportFile), { recursive: true });
@@ -1150,6 +1162,6 @@ for (const s of scenarios) {
   }
 }
 console.log(
-  `\n${failures === 0 ? "All checks passed" : `${failures} check(s) failed`}`
+  `\n${failures === 0 ? 'All checks passed' : `${failures} check(s) failed`}`
 );
 process.exit(failures === 0 ? 0 : 1);

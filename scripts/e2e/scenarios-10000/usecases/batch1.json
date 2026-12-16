@@ -1,0 +1,1484 @@
+[
+ {
+  "id": "cars-01",
+  "category": "cars",
+  "request": "Best used family SUV under 20000 with low mileage",
+  "place": "none"
+ },
+ {
+  "id": "cars-02",
+  "category": "cars",
+  "request": "Used car dealerships near me with certified pre-owned cars",
+  "place": "near"
+ },
+ {
+  "id": "cars-03",
+  "category": "cars",
+  "request": "Compare hybrid and fully electric cars for city driving",
+  "place": "none"
+ },
+ {
+  "id": "cars-04",
+  "category": "cars",
+  "request": "How much does a new electric car cost to own per year?",
+  "place": "none"
+ },
+ {
+  "id": "cars-05",
+  "category": "cars",
+  "request": "Cheapest new cars available in {city} right now",
+  "place": "city"
+ },
+ {
+  "id": "cars-06",
+  "category": "cars",
+  "request": "What is the most reliable small car for a first-time buyer?",
+  "place": "none"
+ },
+ {
+  "id": "cars-07",
+  "category": "cars",
+  "request": "Find a used pickup truck for sale nearby under 15000",
+  "place": "near"
+ },
+ {
+  "id": "cars-08",
+  "category": "cars",
+  "request": "Car rental prices for this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "cars-09",
+  "category": "cars",
+  "request": "Lease deals on compact cars this month",
+  "place": "none"
+ },
+ {
+  "id": "cars-10",
+  "category": "cars",
+  "request": "Which electric cars have the longest range?",
+  "place": "none"
+ },
+ {
+  "id": "cars-11",
+  "category": "cars",
+  "request": "How to check a used car's accident history before buying",
+  "place": "none"
+ },
+ {
+  "id": "cars-12",
+  "category": "cars",
+  "request": "Electric car charging stations in my area",
+  "place": "near"
+ },
+ {
+  "id": "cars-13",
+  "category": "cars",
+  "request": "Rent a car in {city2} for a week next month",
+  "place": "route"
+ },
+ {
+  "id": "volunteering-01",
+  "category": "volunteering",
+  "request": "Volunteer opportunities near me this weekend",
+  "place": "near"
+ },
+ {
+  "id": "volunteering-02",
+  "category": "volunteering",
+  "request": "Where can I volunteer at an animal shelter?",
+  "place": "none"
+ },
+ {
+  "id": "volunteering-03",
+  "category": "volunteering",
+  "request": "Volunteer abroad programs for students lasting one month",
+  "place": "none"
+ },
+ {
+  "id": "volunteering-04",
+  "category": "volunteering",
+  "request": "Food bank volunteering shifts in {city}",
+  "place": "city"
+ },
+ {
+  "id": "volunteering-05",
+  "category": "volunteering",
+  "request": "How to become a volunteer firefighter",
+  "place": "none"
+ },
+ {
+  "id": "volunteering-06",
+  "category": "volunteering",
+  "request": "Remote volunteering jobs I can do from home",
+  "place": "none"
+ },
+ {
+  "id": "volunteering-07",
+  "category": "volunteering",
+  "request": "Beach cleanup events nearby tomorrow",
+  "place": "near"
+ },
+ {
+  "id": "volunteering-08",
+  "category": "volunteering",
+  "request": "Charities that need volunteer tutors for children",
+  "place": "none"
+ },
+ {
+  "id": "volunteering-09",
+  "category": "volunteering",
+  "request": "Hospital volunteer programs in my area",
+  "place": "near"
+ },
+ {
+  "id": "volunteering-10",
+  "category": "volunteering",
+  "request": "Short-term volunteer projects for teenagers this summer",
+  "place": "none"
+ },
+ {
+  "id": "volunteering-11",
+  "category": "volunteering",
+  "request": "Habitat building volunteer trips for families",
+  "place": "none"
+ },
+ {
+  "id": "volunteering-12",
+  "category": "volunteering",
+  "request": "Disaster relief organizations accepting volunteers right now",
+  "place": "none"
+ },
+ {
+  "id": "volunteering-13",
+  "category": "volunteering",
+  "request": "Volunteer work in {city2} for a two week trip",
+  "place": "route"
+ },
+ {
+  "id": "vision-01",
+  "category": "vision",
+  "request": "Optometrist appointments near me this week",
+  "place": "near"
+ },
+ {
+  "id": "vision-02",
+  "category": "vision",
+  "request": "How much does laser eye surgery cost?",
+  "place": "none"
+ },
+ {
+  "id": "vision-03",
+  "category": "vision",
+  "request": "Compare daily contact lenses and monthly contact lenses",
+  "place": "none"
+ },
+ {
+  "id": "vision-04",
+  "category": "vision",
+  "request": "Cheapest place to buy prescription glasses online",
+  "place": "none"
+ },
+ {
+  "id": "vision-05",
+  "category": "vision",
+  "request": "Eye exam price in {city} under 60",
+  "place": "city"
+ },
+ {
+  "id": "vision-06",
+  "category": "vision",
+  "request": "Signs I need reading glasses",
+  "place": "none"
+ },
+ {
+  "id": "vision-07",
+  "category": "vision",
+  "request": "Best blue light glasses for computer work",
+  "place": "none"
+ },
+ {
+  "id": "vision-08",
+  "category": "vision",
+  "request": "Opticians open now in my area",
+  "place": "near"
+ },
+ {
+  "id": "vision-09",
+  "category": "vision",
+  "request": "Does laser eye surgery work for astigmatism?",
+  "place": "none"
+ },
+ {
+  "id": "vision-10",
+  "category": "vision",
+  "request": "How often should adults get an eye test?",
+  "place": "none"
+ },
+ {
+  "id": "vision-11",
+  "category": "vision",
+  "request": "Pediatric eye doctors in {city}",
+  "place": "city"
+ },
+ {
+  "id": "vision-12",
+  "category": "vision",
+  "request": "Where to get designer sunglasses with prescription lenses?",
+  "place": "none"
+ },
+ {
+  "id": "vision-13",
+  "category": "vision",
+  "request": "Compare progressive lens brands for glasses",
+  "place": "none"
+ },
+ {
+  "id": "veterinary-01",
+  "category": "veterinary",
+  "request": "Emergency vets open tonight near me",
+  "place": "near"
+ },
+ {
+  "id": "veterinary-02",
+  "category": "veterinary",
+  "request": "How much does a dog spay or neuter cost?",
+  "place": "none"
+ },
+ {
+  "id": "veterinary-03",
+  "category": "veterinary",
+  "request": "Affordable vet clinics in {city}",
+  "place": "city"
+ },
+ {
+  "id": "veterinary-04",
+  "category": "veterinary",
+  "request": "Why is my cat vomiting and what should I do?",
+  "place": "none"
+ },
+ {
+  "id": "veterinary-05",
+  "category": "veterinary",
+  "request": "Pet vaccination schedule for puppies",
+  "place": "none"
+ },
+ {
+  "id": "veterinary-06",
+  "category": "veterinary",
+  "request": "Is chocolate toxic to dogs and how much?",
+  "place": "none"
+ },
+ {
+  "id": "veterinary-07",
+  "category": "veterinary",
+  "request": "Cheapest pet dental cleaning this month",
+  "place": "none"
+ },
+ {
+  "id": "veterinary-08",
+  "category": "veterinary",
+  "request": "Find a vet who treats rabbits nearby",
+  "place": "near"
+ },
+ {
+  "id": "veterinary-09",
+  "category": "veterinary",
+  "request": "Pet insurance plans compared for cats",
+  "place": "none"
+ },
+ {
+  "id": "veterinary-10",
+  "category": "veterinary",
+  "request": "Mobile vet services in my area",
+  "place": "near"
+ },
+ {
+  "id": "veterinary-11",
+  "category": "veterinary",
+  "request": "Signs of dehydration in dogs",
+  "place": "none"
+ },
+ {
+  "id": "veterinary-12",
+  "category": "veterinary",
+  "request": "Low-cost vaccination clinics for pets this weekend in {city}",
+  "place": "city"
+ },
+ {
+  "id": "veterinary-13",
+  "category": "veterinary",
+  "request": "Vets that treat exotic birds in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "vehicle_service-01",
+  "category": "vehicle_service",
+  "request": "Oil change near me under 50",
+  "place": "near"
+ },
+ {
+  "id": "vehicle_service-02",
+  "category": "vehicle_service",
+  "request": "How often should I replace brake pads?",
+  "place": "none"
+ },
+ {
+  "id": "vehicle_service-03",
+  "category": "vehicle_service",
+  "request": "Car repair shops open Saturday in {city}",
+  "place": "city"
+ },
+ {
+  "id": "vehicle_service-04",
+  "category": "vehicle_service",
+  "request": "Cost to replace a car battery",
+  "place": "none"
+ },
+ {
+  "id": "vehicle_service-05",
+  "category": "vehicle_service",
+  "request": "Cheapest tire shops nearby",
+  "place": "near"
+ },
+ {
+  "id": "vehicle_service-06",
+  "category": "vehicle_service",
+  "request": "Tire rotation prices and how often to do it",
+  "place": "none"
+ },
+ {
+  "id": "vehicle_service-07",
+  "category": "vehicle_service",
+  "request": "What does a check engine light mean?",
+  "place": "none"
+ },
+ {
+  "id": "vehicle_service-08",
+  "category": "vehicle_service",
+  "request": "Book a car inspection near me tomorrow",
+  "place": "near"
+ },
+ {
+  "id": "vehicle_service-09",
+  "category": "vehicle_service",
+  "request": "Compare dealership service and independent mechanic prices",
+  "place": "none"
+ },
+ {
+  "id": "vehicle_service-10",
+  "category": "vehicle_service",
+  "request": "How to jump start a car safely",
+  "place": "none"
+ },
+ {
+  "id": "vehicle_service-11",
+  "category": "vehicle_service",
+  "request": "Windshield repair cost and insurance coverage",
+  "place": "none"
+ },
+ {
+  "id": "vehicle_service-12",
+  "category": "vehicle_service",
+  "request": "Car wash and detailing services in {city}",
+  "place": "city"
+ },
+ {
+  "id": "vehicle_service-13",
+  "category": "vehicle_service",
+  "request": "Mechanics offering a free brake check this week",
+  "place": "none"
+ },
+ {
+  "id": "utilities-01",
+  "category": "utilities",
+  "request": "Compare electricity providers in my area",
+  "place": "near"
+ },
+ {
+  "id": "utilities-02",
+  "category": "utilities",
+  "request": "How to lower my home energy bill",
+  "place": "none"
+ },
+ {
+  "id": "utilities-03",
+  "category": "utilities",
+  "request": "Cheapest home internet plans in {city}",
+  "place": "city"
+ },
+ {
+  "id": "utilities-04",
+  "category": "utilities",
+  "request": "How much does solar panel installation cost?",
+  "place": "none"
+ },
+ {
+  "id": "utilities-05",
+  "category": "utilities",
+  "request": "Compare natural gas suppliers for my home",
+  "place": "none"
+ },
+ {
+  "id": "utilities-06",
+  "category": "utilities",
+  "request": "Who do I call when the water supply is cut off?",
+  "place": "none"
+ },
+ {
+  "id": "utilities-07",
+  "category": "utilities",
+  "request": "Is there a power outage in {city} today?",
+  "place": "city"
+ },
+ {
+  "id": "utilities-08",
+  "category": "utilities",
+  "request": "Average monthly electricity cost for a small apartment",
+  "place": "none"
+ },
+ {
+  "id": "utilities-09",
+  "category": "utilities",
+  "request": "Set up utilities when moving to a new home",
+  "place": "none"
+ },
+ {
+  "id": "utilities-10",
+  "category": "utilities",
+  "request": "Best smart thermostats to save energy",
+  "place": "none"
+ },
+ {
+  "id": "utilities-11",
+  "category": "utilities",
+  "request": "Fixed rate versus variable rate electricity plans explained",
+  "place": "none"
+ },
+ {
+  "id": "utilities-12",
+  "category": "utilities",
+  "request": "Water bill assistance programs nearby",
+  "place": "near"
+ },
+ {
+  "id": "utilities-13",
+  "category": "utilities",
+  "request": "Cheapest energy tariff available this month",
+  "place": "none"
+ },
+ {
+  "id": "transit-01",
+  "category": "transit",
+  "request": "Next bus from here to the airport",
+  "place": "near"
+ },
+ {
+  "id": "transit-02",
+  "category": "transit",
+  "request": "Train from {city} to {city2} tomorrow morning",
+  "place": "route"
+ },
+ {
+  "id": "transit-03",
+  "category": "transit",
+  "request": "How to buy a monthly metro pass",
+  "place": "none"
+ },
+ {
+  "id": "transit-04",
+  "category": "transit",
+  "request": "Bus timetable for route to the city centre in {city}",
+  "place": "city"
+ },
+ {
+  "id": "transit-05",
+  "category": "transit",
+  "request": "Cheapest way to get to {city2} from {city}",
+  "place": "route"
+ },
+ {
+  "id": "transit-06",
+  "category": "transit",
+  "request": "Is there a train strike this week?",
+  "place": "none"
+ },
+ {
+  "id": "transit-07",
+  "category": "transit",
+  "request": "Public transport day pass price",
+  "place": "none"
+ },
+ {
+  "id": "transit-08",
+  "category": "transit",
+  "request": "Night buses running near me after midnight",
+  "place": "near"
+ },
+ {
+  "id": "transit-09",
+  "category": "transit",
+  "request": "Compare train and coach tickets between {city} and {city2}",
+  "place": "route"
+ },
+ {
+  "id": "transit-10",
+  "category": "transit",
+  "request": "Does public transport run on holidays?",
+  "place": "none"
+ },
+ {
+  "id": "transit-11",
+  "category": "transit",
+  "request": "Bike share stations nearby",
+  "place": "near"
+ },
+ {
+  "id": "transit-12",
+  "category": "transit",
+  "request": "Wheelchair accessible subway stations",
+  "place": "none"
+ },
+ {
+  "id": "transit-13",
+  "category": "transit",
+  "request": "Overnight sleeper train tickets under 100",
+  "place": "none"
+ },
+ {
+  "id": "telecom-01",
+  "category": "telecom",
+  "request": "Cheapest mobile phone plans with unlimited data",
+  "place": "none"
+ },
+ {
+  "id": "telecom-02",
+  "category": "telecom",
+  "request": "Compare fibre internet providers in {city}",
+  "place": "city"
+ },
+ {
+  "id": "telecom-03",
+  "category": "telecom",
+  "request": "Best prepaid SIM for traveling",
+  "place": "none"
+ },
+ {
+  "id": "telecom-04",
+  "category": "telecom",
+  "request": "How to unlock a phone to use another carrier",
+  "place": "none"
+ },
+ {
+  "id": "telecom-05",
+  "category": "telecom",
+  "request": "Mobile phone shops open now near me",
+  "place": "near"
+ },
+ {
+  "id": "telecom-06",
+  "category": "telecom",
+  "request": "5G coverage in my area",
+  "place": "near"
+ },
+ {
+  "id": "telecom-07",
+  "category": "telecom",
+  "request": "Compare iPhone deals from different carriers this month",
+  "place": "none"
+ },
+ {
+  "id": "telecom-08",
+  "category": "telecom",
+  "request": "International roaming charges explained",
+  "place": "none"
+ },
+ {
+  "id": "telecom-09",
+  "category": "telecom",
+  "request": "Cheapest family phone plan for four people",
+  "place": "none"
+ },
+ {
+  "id": "telecom-10",
+  "category": "telecom",
+  "request": "Is eSIM supported on my phone model?",
+  "place": "none"
+ },
+ {
+  "id": "telecom-11",
+  "category": "telecom",
+  "request": "Home internet with no contract nearby",
+  "place": "near"
+ },
+ {
+  "id": "telecom-12",
+  "category": "telecom",
+  "request": "Best phone plans for seniors",
+  "place": "none"
+ },
+ {
+  "id": "telecom-13",
+  "category": "telecom",
+  "request": "Tourist SIM card for a week in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "taxes-01",
+  "category": "taxes",
+  "request": "How to file a tax return as a freelancer",
+  "place": "none"
+ },
+ {
+  "id": "taxes-02",
+  "category": "taxes",
+  "request": "Tax filing deadline this year",
+  "place": "none"
+ },
+ {
+  "id": "taxes-03",
+  "category": "taxes",
+  "request": "Free tax preparation help near me",
+  "place": "near"
+ },
+ {
+  "id": "taxes-04",
+  "category": "taxes",
+  "request": "Which expenses can I deduct when working from home?",
+  "place": "none"
+ },
+ {
+  "id": "taxes-05",
+  "category": "taxes",
+  "request": "Compare online tax filing software prices",
+  "place": "none"
+ },
+ {
+  "id": "taxes-06",
+  "category": "taxes",
+  "request": "Accountants in {city} offering a free consultation",
+  "place": "city"
+ },
+ {
+  "id": "taxes-07",
+  "category": "taxes",
+  "request": "How is rental income taxed?",
+  "place": "none"
+ },
+ {
+  "id": "taxes-08",
+  "category": "taxes",
+  "request": "Tax rules for selling cryptocurrency",
+  "place": "none"
+ },
+ {
+  "id": "taxes-09",
+  "category": "taxes",
+  "request": "Child tax credit eligibility explained",
+  "place": "none"
+ },
+ {
+  "id": "taxes-10",
+  "category": "taxes",
+  "request": "How to check the status of my tax refund",
+  "place": "none"
+ },
+ {
+  "id": "taxes-11",
+  "category": "taxes",
+  "request": "Tax advisors near me open this week",
+  "place": "near"
+ },
+ {
+  "id": "taxes-12",
+  "category": "taxes",
+  "request": "How much tax do I pay on a lottery win?",
+  "place": "none"
+ },
+ {
+  "id": "taxes-13",
+  "category": "taxes",
+  "request": "Cheapest tax return preparation under 100",
+  "place": "none"
+ },
+ {
+  "id": "shipping-01",
+  "category": "shipping",
+  "request": "Cheapest way to ship a 5 kilo parcel abroad",
+  "place": "none"
+ },
+ {
+  "id": "shipping-02",
+  "category": "shipping",
+  "request": "Track a package with a tracking number",
+  "place": "none"
+ },
+ {
+  "id": "shipping-03",
+  "category": "shipping",
+  "request": "Courier services near me open now",
+  "place": "near"
+ },
+ {
+  "id": "shipping-04",
+  "category": "shipping",
+  "request": "Compare international shipping rates for a small box",
+  "place": "none"
+ },
+ {
+  "id": "shipping-05",
+  "category": "shipping",
+  "request": "Same day delivery in {city}",
+  "place": "city"
+ },
+ {
+  "id": "shipping-06",
+  "category": "shipping",
+  "request": "How long does international mail take to arrive?",
+  "place": "none"
+ },
+ {
+  "id": "shipping-07",
+  "category": "shipping",
+  "request": "Ship a bike overseas cost",
+  "place": "none"
+ },
+ {
+  "id": "shipping-08",
+  "category": "shipping",
+  "request": "Parcel lockers near me open late tonight",
+  "place": "near"
+ },
+ {
+  "id": "shipping-09",
+  "category": "shipping",
+  "request": "What items are banned from air shipping?",
+  "place": "none"
+ },
+ {
+  "id": "shipping-10",
+  "category": "shipping",
+  "request": "Cheapest overnight shipping to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "shipping-11",
+  "category": "shipping",
+  "request": "How to ship a large piece of furniture",
+  "place": "none"
+ },
+ {
+  "id": "shipping-12",
+  "category": "shipping",
+  "request": "Package pickup points nearby open late",
+  "place": "near"
+ },
+ {
+  "id": "shipping-13",
+  "category": "shipping",
+  "request": "Freight forwarding services for shopping from abroad",
+  "place": "none"
+ },
+ {
+  "id": "schools-01",
+  "category": "schools",
+  "request": "Best primary schools in {city}",
+  "place": "city"
+ },
+ {
+  "id": "schools-02",
+  "category": "schools",
+  "request": "School term dates for this year",
+  "place": "none"
+ },
+ {
+  "id": "schools-03",
+  "category": "schools",
+  "request": "How to choose a school for my child",
+  "place": "none"
+ },
+ {
+  "id": "schools-04",
+  "category": "schools",
+  "request": "Private school fees compared to public schools",
+  "place": "none"
+ },
+ {
+  "id": "schools-05",
+  "category": "schools",
+  "request": "International schools near me",
+  "place": "near"
+ },
+ {
+  "id": "schools-06",
+  "category": "schools",
+  "request": "Open days at secondary schools this month",
+  "place": "none"
+ },
+ {
+  "id": "schools-07",
+  "category": "schools",
+  "request": "Schools with special education support in my area",
+  "place": "near"
+ },
+ {
+  "id": "schools-08",
+  "category": "schools",
+  "request": "School uniform shops nearby",
+  "place": "near"
+ },
+ {
+  "id": "schools-09",
+  "category": "schools",
+  "request": "Boarding school costs for teenagers",
+  "place": "none"
+ },
+ {
+  "id": "schools-10",
+  "category": "schools",
+  "request": "Bilingual schools in {city2} for expat families",
+  "place": "route"
+ },
+ {
+  "id": "schools-11",
+  "category": "schools",
+  "request": "How do school admissions work for new students?",
+  "place": "none"
+ },
+ {
+  "id": "schools-12",
+  "category": "schools",
+  "request": "Montessori schools in {city}",
+  "place": "city"
+ },
+ {
+  "id": "schools-13",
+  "category": "schools",
+  "request": "Cheapest after school programs under 100 per month",
+  "place": "none"
+ },
+ {
+  "id": "recycling-01",
+  "category": "recycling",
+  "request": "Where can I recycle old electronics near me?",
+  "place": "near"
+ },
+ {
+  "id": "recycling-02",
+  "category": "recycling",
+  "request": "What can go in the recycling bin?",
+  "place": "none"
+ },
+ {
+  "id": "recycling-03",
+  "category": "recycling",
+  "request": "Recycling centre opening hours in {city}",
+  "place": "city"
+ },
+ {
+  "id": "recycling-04",
+  "category": "recycling",
+  "request": "How to dispose of old batteries safely",
+  "place": "none"
+ },
+ {
+  "id": "recycling-05",
+  "category": "recycling",
+  "request": "Can pizza boxes be recycled?",
+  "place": "none"
+ },
+ {
+  "id": "recycling-06",
+  "category": "recycling",
+  "request": "Bulky waste collection schedule in my area",
+  "place": "near"
+ },
+ {
+  "id": "recycling-07",
+  "category": "recycling",
+  "request": "Who buys scrap metal nearby?",
+  "place": "near"
+ },
+ {
+  "id": "recycling-08",
+  "category": "recycling",
+  "request": "How to recycle old mattresses",
+  "place": "none"
+ },
+ {
+  "id": "recycling-09",
+  "category": "recycling",
+  "request": "Glass recycling bins locations in {city}",
+  "place": "city"
+ },
+ {
+  "id": "recycling-10",
+  "category": "recycling",
+  "request": "Donate or recycle old clothes this weekend",
+  "place": "none"
+ },
+ {
+  "id": "recycling-11",
+  "category": "recycling",
+  "request": "How to dispose of paint and chemicals",
+  "place": "none"
+ },
+ {
+  "id": "recycling-12",
+  "category": "recycling",
+  "request": "Which plastics are recyclable by number?",
+  "place": "none"
+ },
+ {
+  "id": "recycling-13",
+  "category": "recycling",
+  "request": "Get paid for recycling cans and bottles",
+  "place": "none"
+ },
+ {
+  "id": "pharmacies-01",
+  "category": "pharmacies",
+  "request": "Pharmacies open late tonight near me",
+  "place": "near"
+ },
+ {
+  "id": "pharmacies-02",
+  "category": "pharmacies",
+  "request": "Compare prices for ibuprofen at pharmacies",
+  "place": "none"
+ },
+ {
+  "id": "pharmacies-03",
+  "category": "pharmacies",
+  "request": "24 hour pharmacy in {city}",
+  "place": "city"
+ },
+ {
+  "id": "pharmacies-04",
+  "category": "pharmacies",
+  "request": "Can I get a flu vaccine at a pharmacy?",
+  "place": "none"
+ },
+ {
+  "id": "pharmacies-05",
+  "category": "pharmacies",
+  "request": "Is paracetamol safe to take with ibuprofen?",
+  "place": "none"
+ },
+ {
+  "id": "pharmacies-06",
+  "category": "pharmacies",
+  "request": "Cheapest online pharmacy for vitamins",
+  "place": "none"
+ },
+ {
+  "id": "pharmacies-07",
+  "category": "pharmacies",
+  "request": "Pharmacy that has this medicine in stock nearby",
+  "place": "near"
+ },
+ {
+  "id": "pharmacies-08",
+  "category": "pharmacies",
+  "request": "Over the counter allergy medicine options",
+  "place": "none"
+ },
+ {
+  "id": "pharmacies-09",
+  "category": "pharmacies",
+  "request": "How to transfer a prescription to another pharmacy",
+  "place": "none"
+ },
+ {
+  "id": "pharmacies-10",
+  "category": "pharmacies",
+  "request": "Pharmacies offering COVID tests this weekend",
+  "place": "none"
+ },
+ {
+  "id": "pharmacies-11",
+  "category": "pharmacies",
+  "request": "Generic alternatives for a common blood pressure medicine",
+  "place": "none"
+ },
+ {
+  "id": "pharmacies-12",
+  "category": "pharmacies",
+  "request": "Pharmacy delivery service in {city}",
+  "place": "city"
+ },
+ {
+  "id": "pharmacies-13",
+  "category": "pharmacies",
+  "request": "Where to buy medicine abroad in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "pet_care-01",
+  "category": "pet_care",
+  "request": "Dog groomers near me open Saturday",
+  "place": "near"
+ },
+ {
+  "id": "pet_care-02",
+  "category": "pet_care",
+  "request": "Best dry food for senior cats",
+  "place": "none"
+ },
+ {
+  "id": "pet_care-03",
+  "category": "pet_care",
+  "request": "How much does a dog walker cost per hour?",
+  "place": "none"
+ },
+ {
+  "id": "pet_care-04",
+  "category": "pet_care",
+  "request": "Pet boarding in {city} for next weekend",
+  "place": "city"
+ },
+ {
+  "id": "pet_care-05",
+  "category": "pet_care",
+  "request": "How to train a puppy to stop biting",
+  "place": "none"
+ },
+ {
+  "id": "pet_care-06",
+  "category": "pet_care",
+  "request": "Cheapest pet food delivery subscription",
+  "place": "none"
+ },
+ {
+  "id": "pet_care-07",
+  "category": "pet_care",
+  "request": "Pet friendly hotels in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "pet_care-08",
+  "category": "pet_care",
+  "request": "Dog daycare nearby with openings tomorrow",
+  "place": "near"
+ },
+ {
+  "id": "pet_care-09",
+  "category": "pet_care",
+  "request": "How often should I bathe my dog?",
+  "place": "none"
+ },
+ {
+  "id": "pet_care-10",
+  "category": "pet_care",
+  "request": "Compare automatic cat litter boxes",
+  "place": "none"
+ },
+ {
+  "id": "pet_care-11",
+  "category": "pet_care",
+  "request": "Pet stores near me selling aquarium fish",
+  "place": "near"
+ },
+ {
+  "id": "pet_care-12",
+  "category": "pet_care",
+  "request": "Foods that are dangerous for cats",
+  "place": "none"
+ },
+ {
+  "id": "pet_care-13",
+  "category": "pet_care",
+  "request": "Best dog harness under 30 for large dogs",
+  "place": "none"
+ },
+ {
+  "id": "parking-01",
+  "category": "parking",
+  "request": "Cheap airport parking for a week",
+  "place": "none"
+ },
+ {
+  "id": "parking-02",
+  "category": "parking",
+  "request": "Parking garages near me open 24 hours",
+  "place": "near"
+ },
+ {
+  "id": "parking-03",
+  "category": "parking",
+  "request": "Reserve parking in {city} downtown for tomorrow",
+  "place": "city"
+ },
+ {
+  "id": "parking-04",
+  "category": "parking",
+  "request": "Stadium parking prices for tonight",
+  "place": "none"
+ },
+ {
+  "id": "parking-05",
+  "category": "parking",
+  "request": "How to appeal a parking ticket",
+  "place": "none"
+ },
+ {
+  "id": "parking-06",
+  "category": "parking",
+  "request": "Free parking spots nearby",
+  "place": "near"
+ },
+ {
+  "id": "parking-07",
+  "category": "parking",
+  "request": "Monthly parking rates in {city}",
+  "place": "city"
+ },
+ {
+  "id": "parking-08",
+  "category": "parking",
+  "request": "Airport parking compare short stay and long stay",
+  "place": "none"
+ },
+ {
+  "id": "parking-09",
+  "category": "parking",
+  "request": "Electric vehicle charging parking nearby",
+  "place": "near"
+ },
+ {
+  "id": "parking-10",
+  "category": "parking",
+  "request": "Rules for disabled parking permits",
+  "place": "none"
+ },
+ {
+  "id": "parking-11",
+  "category": "parking",
+  "request": "Best parking apps for travelers",
+  "place": "none"
+ },
+ {
+  "id": "parking-12",
+  "category": "parking",
+  "request": "Secure bike parking in {city2} city centre",
+  "place": "route"
+ },
+ {
+  "id": "parking-13",
+  "category": "parking",
+  "request": "Cheapest overnight parking under 15",
+  "place": "none"
+ },
+ {
+  "id": "outdoor-01",
+  "category": "outdoor",
+  "request": "Best hiking trails near me for beginners",
+  "place": "near"
+ },
+ {
+  "id": "outdoor-02",
+  "category": "outdoor",
+  "request": "Weather forecast for camping this weekend",
+  "place": "none"
+ },
+ {
+  "id": "outdoor-03",
+  "category": "outdoor",
+  "request": "Campsites available in {city2} next month",
+  "place": "route"
+ },
+ {
+  "id": "outdoor-04",
+  "category": "outdoor",
+  "request": "Compare waterproof hiking boots under 150",
+  "place": "none"
+ },
+ {
+  "id": "outdoor-05",
+  "category": "outdoor",
+  "request": "How to start rock climbing",
+  "place": "none"
+ },
+ {
+  "id": "outdoor-06",
+  "category": "outdoor",
+  "request": "Kayak rentals nearby today",
+  "place": "near"
+ },
+ {
+  "id": "outdoor-07",
+  "category": "outdoor",
+  "request": "Best backpacking tents for two people",
+  "place": "none"
+ },
+ {
+  "id": "outdoor-08",
+  "category": "outdoor",
+  "request": "National park entry fees and opening hours",
+  "place": "none"
+ },
+ {
+  "id": "outdoor-09",
+  "category": "outdoor",
+  "request": "Fishing spots in {city} that need no permit",
+  "place": "city"
+ },
+ {
+  "id": "outdoor-10",
+  "category": "outdoor",
+  "request": "What to pack for a day hike?",
+  "place": "none"
+ },
+ {
+  "id": "outdoor-11",
+  "category": "outdoor",
+  "request": "Bike trails in my area with scenic views",
+  "place": "near"
+ },
+ {
+  "id": "outdoor-12",
+  "category": "outdoor",
+  "request": "Ski resorts with the best snow conditions this week",
+  "place": "none"
+ },
+ {
+  "id": "outdoor-13",
+  "category": "outdoor",
+  "request": "How to light a campfire safely",
+  "place": "none"
+ },
+ {
+  "id": "moving-01",
+  "category": "moving",
+  "request": "Moving companies in {city} with quotes online",
+  "place": "city"
+ },
+ {
+  "id": "moving-02",
+  "category": "moving",
+  "request": "How much does it cost to move a two bedroom apartment?",
+  "place": "none"
+ },
+ {
+  "id": "moving-03",
+  "category": "moving",
+  "request": "Cheapest truck rental for moving this weekend",
+  "place": "none"
+ },
+ {
+  "id": "moving-04",
+  "category": "moving",
+  "request": "Moving checklist before the big day",
+  "place": "none"
+ },
+ {
+  "id": "moving-05",
+  "category": "moving",
+  "request": "Storage units near me with monthly rates",
+  "place": "near"
+ },
+ {
+  "id": "moving-06",
+  "category": "moving",
+  "request": "How to pack fragile items for moving",
+  "place": "none"
+ },
+ {
+  "id": "moving-07",
+  "category": "moving",
+  "request": "Compare international moving companies for relocating to {city2}",
+  "place": "route"
+ },
+ {
+  "id": "moving-08",
+  "category": "moving",
+  "request": "Packing supplies stores nearby open now",
+  "place": "near"
+ },
+ {
+  "id": "moving-09",
+  "category": "moving",
+  "request": "How to change my address with all services",
+  "place": "none"
+ },
+ {
+  "id": "moving-10",
+  "category": "moving",
+  "request": "Furniture removal services nearby tomorrow",
+  "place": "near"
+ },
+ {
+  "id": "moving-11",
+  "category": "moving",
+  "request": "Best time of year to move for lower prices",
+  "place": "none"
+ },
+ {
+  "id": "moving-12",
+  "category": "moving",
+  "request": "Man with a van hire in {city} under 80",
+  "place": "city"
+ },
+ {
+  "id": "moving-13",
+  "category": "moving",
+  "request": "How to move with pets across borders",
+  "place": "none"
+ },
+ {
+  "id": "libraries-01",
+  "category": "libraries",
+  "request": "Public libraries near me open on Sunday",
+  "place": "near"
+ },
+ {
+  "id": "libraries-02",
+  "category": "libraries",
+  "request": "How to get a library card",
+  "place": "none"
+ },
+ {
+  "id": "libraries-03",
+  "category": "libraries",
+  "request": "Library opening hours in {city}",
+  "place": "city"
+ },
+ {
+  "id": "libraries-04",
+  "category": "libraries",
+  "request": "Borrow ebooks and audiobooks for free online",
+  "place": "none"
+ },
+ {
+  "id": "libraries-05",
+  "category": "libraries",
+  "request": "Does the library have a quiet study room?",
+  "place": "none"
+ },
+ {
+  "id": "libraries-06",
+  "category": "libraries",
+  "request": "Is this book available at libraries in my area?",
+  "place": "near"
+ },
+ {
+  "id": "libraries-07",
+  "category": "libraries",
+  "request": "Library events for kids this weekend",
+  "place": "none"
+ },
+ {
+  "id": "libraries-08",
+  "category": "libraries",
+  "request": "Largest libraries in the world to visit",
+  "place": "none"
+ },
+ {
+  "id": "libraries-09",
+  "category": "libraries",
+  "request": "University library access for visitors",
+  "place": "none"
+ },
+ {
+  "id": "libraries-10",
+  "category": "libraries",
+  "request": "Free printing and computer access at libraries",
+  "place": "none"
+ },
+ {
+  "id": "libraries-11",
+  "category": "libraries",
+  "request": "Library late fees and how to renew books",
+  "place": "none"
+ },
+ {
+  "id": "libraries-12",
+  "category": "libraries",
+  "request": "Study spaces open late in {city}",
+  "place": "city"
+ },
+ {
+  "id": "libraries-13",
+  "category": "libraries",
+  "request": "Rare books library tours in {city2}",
+  "place": "route"
+ },
+ {
+  "id": "legal-01",
+  "category": "legal",
+  "request": "Free legal advice for tenants near me",
+  "place": "near"
+ },
+ {
+  "id": "legal-02",
+  "category": "legal",
+  "request": "How to write a basic will",
+  "place": "none"
+ },
+ {
+  "id": "legal-03",
+  "category": "legal",
+  "request": "Lawyers in {city} specializing in immigration",
+  "place": "city"
+ },
+ {
+  "id": "legal-04",
+  "category": "legal",
+  "request": "How much does a divorce lawyer cost?",
+  "place": "none"
+ },
+ {
+  "id": "legal-05",
+  "category": "legal",
+  "request": "What to do after a car accident legally",
+  "place": "none"
+ },
+ {
+  "id": "legal-06",
+  "category": "legal",
+  "request": "Compare online legal document services",
+  "place": "none"
+ },
+ {
+  "id": "legal-07",
+  "category": "legal",
+  "request": "How to register a small business",
+  "place": "none"
+ },
+ {
+  "id": "legal-08",
+  "category": "legal",
+  "request": "Notary services nearby open today",
+  "place": "near"
+ },
+ {
+  "id": "legal-09",
+  "category": "legal",
+  "request": "Employment lawyer consultation under 100",
+  "place": "none"
+ },
+ {
+  "id": "legal-10",
+  "category": "legal",
+  "request": "What are my rights if my flight is cancelled?",
+  "place": "none"
+ },
+ {
+  "id": "legal-11",
+  "category": "legal",
+  "request": "How to contest a speeding fine",
+  "place": "none"
+ },
+ {
+  "id": "legal-12",
+  "category": "legal",
+  "request": "Legal aid offices in my area",
+  "place": "near"
+ },
+ {
+  "id": "legal-13",
+  "category": "legal",
+  "request": "Do I need a lawyer to buy a house in {city2}?",
+  "place": "route"
+ }
+]
