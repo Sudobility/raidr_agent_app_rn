@@ -38,11 +38,14 @@ jest.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
 
+const mounted: ReactTestRenderer[] = [];
+
 function render(): ReactTestRenderer {
   let tree: ReactTestRenderer | undefined;
   act(() => {
     tree = create(<PasswordsSection />);
   });
+  mounted.push(tree!);
   return tree!;
 }
 
@@ -52,6 +55,12 @@ const press = (tree: ReactTestRenderer, id: string) =>
   );
 
 describe('PasswordsSection', () => {
+  afterEach(() => {
+    act(() => {
+      mounted.splice(0).forEach(tree => tree.unmount());
+    });
+  });
+
   beforeEach(() => {
     jest.clearAllMocks();
     usePasswordIndexStore.setState({ entries: [] });

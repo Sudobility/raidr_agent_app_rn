@@ -5486,7 +5486,7 @@
  {
   "id": "local-11.vi-vn-hochim",
   "category": "local",
-  "request": "Tìm thợ điện uy tín ở Thành phố Hồ Chí Minh dưới 100",
+  "request": "Tìm thợ điện uy tín ở Thành phố Hồ Chí Minh dưới 2,5 triệu đồng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -5498,7 +5498,7 @@
  {
   "id": "local-11.uk-ua-kyiv",
   "category": "local",
-  "request": "Знайти надійного електрика у Києві до 100",
+  "request": "Знайти надійного електрика у Києві до 4 000 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -5510,7 +5510,7 @@
  {
   "id": "local-11.ru-kz-almaty",
   "category": "local",
-  "request": "Найти надёжного электрика в Алматы до 100",
+  "request": "Найти надёжного электрика в Алматы до 50 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -6206,7 +6206,7 @@
  {
   "id": "learning-13.vi-vn-hochim",
   "category": "learning",
-  "request": "Gia sư toán cấp phổ thông ở Thành phố Hồ Chí Minh dưới 30 một giờ",
+  "request": "Gia sư toán cấp phổ thông ở Thành phố Hồ Chí Minh dưới 750.000 đồng một giờ",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -6218,7 +6218,7 @@
  {
   "id": "learning-13.uk-ua-kyiv",
   "category": "learning",
-  "request": "Репетитор зі шкільної математики у Києві до 30 за годину",
+  "request": "Репетитор зі шкільної математики у Києві до 1 200 грн за годину",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -6230,7 +6230,7 @@
  {
   "id": "learning-13.ru-kz-almaty",
   "category": "learning",
-  "request": "Репетитор по математике для школьника в Алматы до 30 в час",
+  "request": "Репетитор по математике для школьника в Алматы до 15 000 тенге в час",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -14366,7 +14366,7 @@
  {
   "id": "vehicle_service-01.vi-vn-hochim",
   "category": "vehicle_service",
-  "request": "Thay dầu gần đây dưới 50",
+  "request": "Thay dầu gần đây dưới 1,25 triệu đồng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -14378,7 +14378,7 @@
  {
   "id": "vehicle_service-01.uk-ua-kyiv",
   "category": "vehicle_service",
-  "request": "Заміна оливи поруч зі мною до 50",
+  "request": "Заміна оливи поруч зі мною до 2 000 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -14390,7 +14390,7 @@
  {
   "id": "vehicle_service-01.ru-kz-almaty",
   "category": "vehicle_service",
-  "request": "Замена масла рядом со мной до 50",
+  "request": "Замена масла рядом со мной до 25 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -18686,7 +18686,7 @@
  {
   "id": "schools-13.vi-vn-hochim",
   "category": "schools",
-  "request": "Chương trình sau giờ học rẻ nhất dưới 100 một tháng",
+  "request": "Chương trình sau giờ học rẻ nhất dưới 2,5 triệu đồng một tháng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -18698,7 +18698,7 @@
  {
   "id": "schools-13.uk-ua-kyiv",
   "category": "schools",
-  "request": "Найдешевші гуртки після школи до 100 на місяць",
+  "request": "Найдешевші гуртки після школи до 4 000 грн на місяць",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -18710,7 +18710,7 @@
  {
   "id": "schools-13.ru-kz-almaty",
   "category": "schools",
-  "request": "Самые недорогие кружки после уроков до 100 в месяц",
+  "request": "Самые недорогие кружки после уроков до 50 000 тенге в месяц",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -23486,7 +23486,7 @@
  {
   "id": "legal-09.vi-vn-hochim",
   "category": "legal",
-  "request": "Tư vấn luật sư lao động dưới 100",
+  "request": "Tư vấn luật sư lao động dưới 2,5 triệu đồng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -23498,7 +23498,7 @@
  {
   "id": "legal-09.uk-ua-kyiv",
   "category": "legal",
-  "request": "Консультація юриста з трудового права до 100",
+  "request": "Консультація юриста з трудового права до 4 000 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -23510,7 +23510,7 @@
  {
   "id": "legal-09.ru-kz-almaty",
   "category": "legal",
-  "request": "Консультация юриста по трудовому праву до 100",
+  "request": "Консультация юриста по трудовому праву до 50 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -36206,7 +36206,7 @@
  {
   "id": "appliances-01.vi-vn-hochim",
   "category": "appliances",
-  "request": "Máy giặt tốt nhất dưới 600 cho gia đình",
+  "request": "Máy giặt tốt nhất dưới 15 triệu đồng cho gia đình",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -36218,7 +36218,7 @@
  {
   "id": "appliances-01.uk-ua-kyiv",
   "category": "appliances",
-  "request": "Найкраща пральна машина для сім'ї до 600",
+  "request": "Найкраща пральна машина для сім'ї до 24 000 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -36230,7 +36230,7 @@
  {
   "id": "appliances-01.ru-kz-almaty",
   "category": "appliances",
-  "request": "Лучшая стиральная машина для семьи до 600",
+  "request": "Лучшая стиральная машина для семьи до 300 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -43886,7 +43886,7 @@
  {
   "id": "coffee_cafes-05.vi-vn-hochim",
   "category": "coffee_cafes",
-  "request": "Máy pha espresso tốt nhất dưới 500",
+  "request": "Máy pha espresso tốt nhất dưới 12,5 triệu đồng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -43898,7 +43898,7 @@
  {
   "id": "coffee_cafes-05.uk-ua-kyiv",
   "category": "coffee_cafes",
-  "request": "Найкращі еспресо-машини до 500",
+  "request": "Найкращі еспресо-машини до 20 000 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -43910,7 +43910,7 @@
  {
   "id": "coffee_cafes-05.ru-kz-almaty",
   "category": "coffee_cafes",
-  "request": "Лучшие эспрессо-машины до 500",
+  "request": "Лучшие эспрессо-машины до 250 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -57086,7 +57086,7 @@
  {
   "id": "phones-07.vi-vn-hochim",
   "category": "phones",
-  "request": "Điện thoại tốt nhất dưới 300",
+  "request": "Điện thoại tốt nhất dưới 7,5 triệu đồng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -57098,7 +57098,7 @@
  {
   "id": "phones-07.uk-ua-kyiv",
   "category": "phones",
-  "request": "Найкращі телефони до 300",
+  "request": "Найкращі телефони до 12 000 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -57110,7 +57110,7 @@
  {
   "id": "phones-07.ru-kz-almaty",
   "category": "phones",
-  "request": "Лучшие телефоны до 300",
+  "request": "Лучшие телефоны до 150 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -59006,7 +59006,7 @@
  {
   "id": "smart_home-08.vi-vn-hochim",
   "category": "smart_home",
-  "request": "Bộ khởi đầu nhà thông minh dưới 150",
+  "request": "Bộ khởi đầu nhà thông minh dưới 3,75 triệu đồng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -59018,7 +59018,7 @@
  {
   "id": "smart_home-08.uk-ua-kyiv",
   "category": "smart_home",
-  "request": "Стартовий набір для розумного дому до 150",
+  "request": "Стартовий набір для розумного дому до 6 000 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -59030,7 +59030,7 @@
  {
   "id": "smart_home-08.ru-kz-almaty",
   "category": "smart_home",
-  "request": "Стартовый набор умного дома до 150",
+  "request": "Стартовый набор умного дома до 75 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -77006,7 +77006,7 @@
  {
   "id": "tutoring-06.vi-vn-hochim",
   "category": "tutoring",
-  "request": "Gia sư tiếng Anh online rẻ nhất dưới 20 một giờ",
+  "request": "Gia sư tiếng Anh online rẻ nhất dưới 500.000 đồng một giờ",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -77018,7 +77018,7 @@
  {
   "id": "tutoring-06.uk-ua-kyiv",
   "category": "tutoring",
-  "request": "Найдешевший онлайн-репетитор з англійської до 20 за годину",
+  "request": "Найдешевший онлайн-репетитор з англійської до 800 грн за годину",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -77030,7 +77030,7 @@
  {
   "id": "tutoring-06.ru-kz-almaty",
   "category": "tutoring",
-  "request": "Самый дешёвый онлайн-репетитор по английскому до 20 в час",
+  "request": "Самый дешёвый онлайн-репетитор по английскому до 10 000 тенге в час",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -79406,7 +79406,7 @@
  {
   "id": "resumes_interviews-04.vi-vn-hochim",
   "category": "resumes_interviews",
-  "request": "Dịch vụ viết CV dưới 100",
+  "request": "Dịch vụ viết CV dưới 2,5 triệu đồng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -79418,7 +79418,7 @@
  {
   "id": "resumes_interviews-04.uk-ua-kyiv",
   "category": "resumes_interviews",
-  "request": "Послуги написання резюме до 100",
+  "request": "Послуги написання резюме до 4 000 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -79430,7 +79430,7 @@
  {
   "id": "resumes_interviews-04.ru-kz-almaty",
   "category": "resumes_interviews",
-  "request": "Услуги по составлению резюме до 100",
+  "request": "Услуги по составлению резюме до 50 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -95246,7 +95246,7 @@
  {
   "id": "jewelry-09.vi-vn-hochim",
   "category": "jewelry",
-  "request": "Gợi ý quà tặng lắc tay bạc cho cô ấy dưới 100",
+  "request": "Gợi ý quà tặng lắc tay bạc cho cô ấy dưới 2,5 triệu đồng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -95258,7 +95258,7 @@
  {
   "id": "jewelry-09.uk-ua-kyiv",
   "category": "jewelry",
-  "request": "Ідеї подарунка: срібний браслет для неї до 100",
+  "request": "Ідеї подарунка: срібний браслет для неї до 4 000 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -95270,7 +95270,7 @@
  {
   "id": "jewelry-09.ru-kz-almaty",
   "category": "jewelry",
-  "request": "Идеи подарка для неё: серебряный браслет до 100",
+  "request": "Идеи подарка для неё: серебряный браслет до 50 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -95486,7 +95486,7 @@
  {
   "id": "watches-01.vi-vn-hochim",
   "category": "watches",
-  "request": "Đồng hồ cơ tự động tốt nhất dưới 500",
+  "request": "Đồng hồ cơ tự động tốt nhất dưới 12,5 triệu đồng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -95498,7 +95498,7 @@
  {
   "id": "watches-01.uk-ua-kyiv",
   "category": "watches",
-  "request": "Найкращі механічні годинники з автопідзаводом до 500",
+  "request": "Найкращі механічні годинники з автопідзаводом до 20 000 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -95510,7 +95510,7 @@
  {
   "id": "watches-01.ru-kz-almaty",
   "category": "watches",
-  "request": "Лучшие механические часы с автоподзаводом до 500",
+  "request": "Лучшие механические часы с автоподзаводом до 250 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -96686,7 +96686,7 @@
  {
   "id": "cosmetics-13.vi-vn-hochim",
   "category": "cosmetics",
-  "request": "Nước hoa tự nhiên dưới 60",
+  "request": "Nước hoa tự nhiên dưới 1,5 triệu đồng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -96698,7 +96698,7 @@
  {
   "id": "cosmetics-13.uk-ua-kyiv",
   "category": "cosmetics",
-  "request": "Натуральні парфуми до 60",
+  "request": "Натуральні парфуми до 2 400 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -96710,7 +96710,7 @@
  {
   "id": "cosmetics-13.ru-kz-almaty",
   "category": "cosmetics",
-  "request": "Натуральные духи до 60",
+  "request": "Натуральные духи до 30 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {
@@ -107966,7 +107966,7 @@
  {
   "id": "photography-01.vi-vn-hochim",
   "category": "photography",
-  "request": "Máy ảnh mirrorless tốt nhất cho người mới bắt đầu dưới 800",
+  "request": "Máy ảnh mirrorless tốt nhất cho người mới bắt đầu dưới 20 triệu đồng",
   "country": "VN",
   "timeZone": "Asia/Ho_Chi_Minh",
   "location": {
@@ -107978,7 +107978,7 @@
  {
   "id": "photography-01.uk-ua-kyiv",
   "category": "photography",
-  "request": "Найкраща бездзеркальна камера для початківців до 800",
+  "request": "Найкраща бездзеркальна камера для початківців до 32 000 грн",
   "country": "UA",
   "timeZone": "Europe/Kyiv",
   "location": {
@@ -107990,7 +107990,7 @@
  {
   "id": "photography-01.ru-kz-almaty",
   "category": "photography",
-  "request": "Лучший беззеркальный фотоаппарат для начинающих до 800",
+  "request": "Лучший беззеркальный фотоаппарат для начинающих до 400 000 тенге",
   "country": "KZ",
   "timeZone": "Asia/Almaty",
   "location": {

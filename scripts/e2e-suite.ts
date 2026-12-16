@@ -30,7 +30,10 @@
  * none now; the suite exits 1 when there is one. Results vary between runs
  * (live sites, model answers), so a drop in count alone is reported, not
  * failed. Pass --require-results to also exit 1 when any request returns no
- * results or crashes before producing a report.
+ * results or crashes before producing a report. Confirmed planning outages
+ * are excluded from scoring and baseline updates and require a rerun (exit 3).
+ * For scenarios with a lang field, the suite uses the native request and
+ * --lang filters the locales to include.
  */
 import { spawn } from "node:child_process";
 import {
@@ -44,6 +47,7 @@ import { join } from "node:path";
 
 interface Scenario {
   id: string;
+  lang?: string;
   category?: string;
   request: string;
 }
@@ -64,6 +68,9 @@ interface ScenarioRecord {
   resultSites: Record<string, number>;
   sample: Array<{ site: string; title: string; pageUrl: string }>;
   failedChecks: string[];
+  infrastructure?: string;
+  usefulResults: number;
+  labels: string[];
   ms: number;
 }
 
@@ -102,8 +109,13 @@ const TRANSLATED = readdirSync(join(HERE, "translations"))
   .filter(f => f.endsWith(".json"))
   .map(f => f.slice(0, -5))
   .sort();
-const langFlag = flag("lang") ?? "en";
-const langs = langFlag === "all" ? ["en", ...TRANSLATED] : langFlag.split(",");
+const langFlag = flag("lang");
+const langs =
+  langFlag === "all"
+    ? ["en", ...TRANSLATED]
+    : langFlag
+      ? langFlag.split(",")
+      : [...new Set(chosen.map(s => s.lang ?? "en"))];
 for (const l of langs) {
   if (l !== "en" && !TRANSLATED.includes(l)) {
     console.error(
@@ -123,7 +135,7 @@ const translations = new Map<string, Record<string, string>>(
   ])
 );
 const requestIn = (lang: string, s: Scenario) =>
-  translations.get(lang)?.[s.id] ?? s.request;
+  s.lang === lang ? s.request : (translations.get(lang)?.[s.id] ?? s.request);
 
 /** One scenario in one language. */
 interface Job {
@@ -133,15 +145,24 @@ interface Job {
 }
 const keyOf = (lang: string, id: string) =>
   lang === "en" ? id : `${lang}:${id}`;
+// Localized fixtures already contain the native request. An explicit language
+// selects those fixtures, while untagged fixtures use the translation table.
+const scenariosIn = (lang: string) =>
+  chosen.filter(s => (s.lang ? s.lang === lang : langFlag || lang === "en"));
 const jobs: Job[] = langs.flatMap(lang =>
-  chosen.map(s => ({ s, lang, key: keyOf(lang, s.id) }))
+  scenariosIn(lang).map(s => ({ s, lang, key: keyOf(lang, s.id) }))
 );
+
+if (jobs.length === 0) {
+  console.error("No scenarios match the requested filters.");
+  process.exit(2);
+}
 
 const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
 const OUT = join(HERE, "results", stamp);
 for (const l of langs) mkdirSync(join(OUT, l), { recursive: true });
 console.log(
-  `${chosen.length} scenarios × ${langs.length} language(s) (${langs.join(", ")}), ` +
+  `${jobs.length} requests across ${langs.length} language(s) (${langs.join(", ")}), ` +
     `${concurrency} at a time → ${OUT}`
 );
 
@@ -330,9 +351,11 @@ const baseline: Record<string, BaselineEntry> = existsSync(BASELINE_FILE)
   ? JSON.parse(readFileSync(BASELINE_FILE, "utf8"))
   : {};
 
+const outages = jobs.filter(j => records.get(j.key)?.infrastructure);
+const scored = jobs.filter(j => !records.get(j.key)?.infrastructure);
 const regressions: string[] = [];
 const improvements: string[] = [];
-for (const { key } of jobs) {
+for (const { key } of scored) {
   const now = records.get(key)?.results ?? 0;
   const before = baseline[key];
   if (before && before.results > 0 && now === 0) regressions.push(key);
@@ -347,14 +370,14 @@ for (const s of chosen) {
 
 /** Checks about answering in the request's language (see e2e.ts). */
 const LANGUAGE_CHECK =
-  /^(intent language is|site reasons are in|result summaries are in)/;
+  /^(intent language is|site reasons are in|result summaries are in|results are in)/;
 const languageMisses = (r: ScenarioRecord | null | undefined) =>
   [...new Set(r?.failedChecks ?? [])].filter(c => LANGUAGE_CHECK.test(c))
     .length;
 
 const answered = jobs.filter(j => (records.get(j.key)?.results ?? 0) > 0);
 /** Answered AND most results are in the request's language — a useful answer. */
-const isUseful = (r: ScenarioRecord | undefined) => {
+const isUseful = (r: ScenarioRecord | null | undefined) => {
   const n = r?.results ?? 0;
   return n > 0 && (r?.usefulResults ?? 0) >= Math.ceil(n / 2);
 };
@@ -362,9 +385,9 @@ const usefulAnswered = jobs.filter(j => isUseful(records.get(j.key)));
 const lines: string[] = [
   `# e2e suite ${stamp}`,
   "",
-  `**${answered.length}/${jobs.length}** answered · ` +
-    `**${usefulAnswered.length}/${jobs.length}** useful (in-language) · ` +
-    `${regressions.length} regression(s) · ${improvements.length} newly answered`,
+  `**${answered.length}/${scored.length}** answered · ` +
+    `**${usefulAnswered.length}/${scored.length}** useful (in-language) · ` +
+    `${regressions.length} regression(s) · ${improvements.length} newly answered · ${outages.length} infrastructure failure(s)`,
   "",
 ];
 if (langs.length > 1) {
@@ -373,11 +396,13 @@ if (langs.length > 1) {
     "| --- | --- | --- | --- |"
   );
   for (const lang of langs) {
-    const recs = chosen.map(s => records.get(keyOf(lang, s.id)));
+    const recs = scenariosIn(lang)
+      .map(s => records.get(keyOf(lang, s.id)))
+      .filter(r => !r?.infrastructure);
     const n = recs.filter(r => (r?.results ?? 0) > 0).length;
     const results = recs.reduce((a, r) => a + (r?.results ?? 0), 0);
     const misses = recs.filter(r => languageMisses(r) > 0).length;
-    lines.push(`| ${lang} | ${n}/${chosen.length} | ${results} | ${misses} |`);
+    lines.push(`| ${lang} | ${n}/${recs.length} | ${results} | ${misses} |`);
   }
   lines.push("");
 }
@@ -390,14 +415,18 @@ for (const lang of langs) {
   );
   lines.push("| --- | --- | --- | --- | --- | --- |");
   for (const [cat, list] of byCategory) {
-    const recs = list.map(s => records.get(keyOf(lang, s.id)));
+    const recs = list
+      .filter(s => records.has(keyOf(lang, s.id)))
+      .map(s => records.get(keyOf(lang, s.id)))
+      .filter(r => !r?.infrastructure);
+    if (recs.length === 0) continue;
     const n = recs.filter(r => (r?.results ?? 0) > 0).length;
     const useful = recs.filter(isUseful).length;
     const results = recs.reduce((a, r) => a + (r?.results ?? 0), 0);
     const links = recs.reduce((a, r) => a + (r?.withPageUrl ?? 0), 0);
     const misses = recs.filter(r => languageMisses(r) > 0).length;
     lines.push(
-      `| ${cat} | ${n}/${list.length} | ${useful}/${list.length} | ${results} | ${links} | ${misses} |`
+      `| ${cat} | ${n}/${recs.length} | ${useful}/${recs.length} | ${results} | ${links} | ${misses} |`
     );
   }
   lines.push("");
@@ -413,7 +442,7 @@ for (const lang of langs) {
     "| Id | Request | Results | Links | Answered by | Failed checks |"
   );
   lines.push("| --- | --- | --- | --- | --- | --- |");
-  for (const s of chosen) {
+  for (const s of scenariosIn(lang)) {
     const r = records.get(keyOf(lang, s.id));
     const sites = r
       ? Object.entries(r.resultSites)
@@ -421,7 +450,7 @@ for (const lang of langs) {
           .join(", ")
       : "";
     const failed = r
-      ? [...new Set(r.failedChecks)].join("; ")
+      ? (r.infrastructure ?? [...new Set(r.failedChecks)].join("; "))
       : "no report (crashed or timed out)";
     lines.push(
       `| ${s.id} | ${requestIn(lang, s).replace(/\|/g, "/")} | ${r?.results ?? 0} | ${r?.withPageUrl ?? 0} | ${sites} | ${failed.replace(/\|/g, "/")} |`
@@ -438,6 +467,8 @@ writeFileSync(
       langs,
       answered: answered.length,
       total: jobs.length,
+      scored: scored.length,
+      infrastructureFailures: outages.map(j => j.key),
       regressions,
       improvements,
       scenarios: Object.fromEntries(records),
@@ -449,7 +480,7 @@ writeFileSync(
 
 if (has("update-baseline")) {
   const updated = { ...baseline };
-  for (const { key } of jobs) {
+  for (const { key } of scored) {
     const r = records.get(key);
     updated[key] = {
       results: r?.results ?? 0,
@@ -457,7 +488,7 @@ if (has("update-baseline")) {
     };
   }
   writeFileSync(BASELINE_FILE, JSON.stringify(updated, null, 2) + "\n");
-  console.log(`baseline updated (${jobs.length} scenarios)`);
+  console.log(`baseline updated (${scored.length} scenarios)`);
 }
 
 console.log(
@@ -472,7 +503,13 @@ if (regressions.length > 0) {
   );
   process.exit(1);
 }
-if (has("require-results") && answered.length !== jobs.length) {
+if (outages.length > 0) {
+  console.error(
+    `Infrastructure reruns required: ${outages.map(j => j.key).join(", ")}`
+  );
+  process.exit(3);
+}
+if (has("require-results") && answered.length !== scored.length) {
   console.log(
     `\n✗ ${jobs.length - answered.length} request(s) returned no result`
   );

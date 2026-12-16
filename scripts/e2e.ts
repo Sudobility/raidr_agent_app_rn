@@ -23,7 +23,7 @@
  *                           (FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY).
  *   FIREBASE_WEB_API_KEY    The project's web API key (for either sign-in).
  *
- * Exits 1 when any check fails. Every check is printed with ✓ / ✗.
+ * Exits 3 on a confirmed planning infrastructure failure, or 1 for other failed checks. Every check is printed with ✓ / ✗.
  */
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
@@ -81,10 +81,7 @@ const exactId = flag('id');
 /** Write this scenario's outcome as JSON here (one scenario per run). */
 const reportFile = flag('report');
 /** Run the request in this language (`scripts/e2e/translations/<lang>.json`); en when absent. */
-const ownLang = flag('lang')
-  ? undefined
-  : SCENARIOS.find(s => s.id === exactId)?.lang;
-const lang = flag('lang') ?? ownLang ?? 'en';
+const requestedLang = flag('lang');
 
 /**
  * The languages the e2e requests come in: the BCP 47 tag the intent should
@@ -111,10 +108,9 @@ const LANGUAGES: Record<string, { tag: string; script?: RegExp }> = {
   zh: { tag: 'zh', script: /[\u4E00-\u9FFF]/ },
   'zh-hant': { tag: 'zh-Hant', script: /[\u4E00-\u9FFF]/ },
 };
-const LANG = LANGUAGES[lang]!;
-if (!LANGUAGES[lang]) {
+if (requestedLang && !Object.hasOwn(LANGUAGES, requestedLang)) {
   console.error(
-    `Unknown --lang=${lang}; one of ${Object.keys(LANGUAGES).join(', ')}`
+    `Unknown --lang=${requestedLang}; one of ${Object.keys(LANGUAGES).join(', ')}`
   );
   process.exit(2);
 }
@@ -360,23 +356,26 @@ function latinLangOf(text: string): string | null {
  * need their script; Latin requests reject foreign-script text and any text
  * confidently identified as a different Latin language. Undetermined text (too
  * short, or function-word-sparse like a product listing) gets the benefit. */
-function resultInRequestLanguage(text: string): boolean {
+function resultInRequestLanguage(
+  text: string,
+  language: { tag: string; script?: RegExp }
+): boolean {
   const t = text.trim();
   if (t.length < 3) return true;
-  if (LANG.script) return LANG.script.test(t);
+  if (language.script) return language.script.test(t);
   const letters = (t.match(/\p{L}/gu) ?? []).length;
   const foreign = (t.match(FOREIGN_SCRIPT) ?? []).length;
   if (letters > 0 && foreign / letters > 0.2) return false;
   const guess = latinLangOf(t);
-  return guess === null || guess === LANG.tag;
+  return guess === null || guess === language.tag;
 }
 /** The translated requests for `lang`, by scenario id. */
 const TRANSLATIONS: Record<string, string> =
-  lang === 'en' || ownLang
+  !requestedLang || requestedLang === 'en'
     ? {}
     : (JSON.parse(
         readFileSync(
-          new URL(`./e2e/translations/${lang}.json`, import.meta.url),
+          new URL(`./e2e/translations/${requestedLang}.json`, import.meta.url),
           'utf8'
         )
       ) as Record<string, string>);
@@ -425,6 +424,7 @@ interface ScenarioRecord {
   /** Human reason for {@link stage}, e.g. "no candidates routed" or
    * "sites ran but returned 0 items (calls 200×1, 400×4)". */
   stageDetail: string;
+  infrastructure?: string;
   ms: number;
 }
 let record: ScenarioRecord | null = null;
@@ -438,6 +438,8 @@ let record: ScenarioRecord | null = null;
  * and the console now says which, instead of only "results: 0".
  */
 function brokeAt(r: ScenarioRecord): { stage: string; detail: string } {
+  if (r.infrastructure)
+    return { stage: 'infrastructure', detail: r.infrastructure };
   const fc = r.failedChecks;
   const codes =
     Object.entries(r.callStatuses)
@@ -561,7 +563,9 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 
 /** A provider-balance/quota error is not transient: retrying wastes calls. */
 const isFatalLlmError = (text: string) =>
-  /insufficient balance|insufficient_quota|\b402\b/i.test(text);
+  /insufficient balance|insufficient_quota|payment required|\bHTTP\s+402\b/i.test(
+    text
+  );
 
 async function call<T>(
   token: string,
@@ -571,6 +575,7 @@ async function call<T>(
   attempt = 1
 ): Promise<{ status: number; data?: T; error?: string; ms: number }> {
   const started = Date.now();
+  const planning = path === '/intent' || path === '/route';
   let res: Response;
   try {
     res = await fetch(`${API}${path}`, {
@@ -587,6 +592,8 @@ async function call<T>(
       await sleep(500 * attempt);
       return call<T>(token, method, path, body, attempt + 1);
     }
+    if (planning && record)
+      record.infrastructure = `${path}: connection failed after ${attempt} attempts`;
     return { status: 0, ms: Date.now() - started, error: String(networkErr) };
   }
   const json = (await res.json().catch(() => ({}))) as {
@@ -601,13 +608,31 @@ async function call<T>(
       data: json.data as T,
     };
   const error = json.error ?? `HTTP ${res.status}`;
-  // Retry a throttle or a server blip, but never a balance/quota error.
+  // Only explicit upstream signals identify an outage. A generic 500 could
+  // be a product bug, even if it took as long as a typical upstream timeout.
+  const fatal = res.status === 402 || isFatalLlmError(error);
+  let outage: string | undefined;
+  if (planning) {
+    if (fatal) outage = 'provider quota exhausted';
+    else if (/^(?:claude|codex) [\w-]+ exited \d+\b/i.test(error))
+      outage = 'engine process exited';
+    else if (
+      [408, 504].includes(res.status) ||
+      (res.status >= 500 && /\b(?:timed out|timeout)\b/i.test(error))
+    )
+      outage = 'upstream timeout';
+  }
   const transient =
-    (res.status === 429 || res.status >= 500) && !isFatalLlmError(error);
-  if (transient && attempt < 3) {
+    !fatal && (Boolean(outage) || res.status === 429 || res.status >= 500);
+  if (transient && attempt < (outage ? 2 : 3)) {
+    console.log(
+      `    retrying ${method} ${path} after ${outage ?? `HTTP ${res.status}`}`
+    );
     await sleep(500 * attempt);
     return call<T>(token, method, path, body, attempt + 1);
   }
+  if (outage && record)
+    record.infrastructure = `${path}: ${outage} (HTTP ${res.status}, attempts: ${attempt})`;
   return { status: res.status, ms: Date.now() - started, error };
 }
 
@@ -697,8 +722,14 @@ function answers(
 }
 
 async function runScenario(token: string, base: Scenario): Promise<void> {
-  const translated = TRANSLATIONS[base.id];
-  if (lang !== 'en' && !translated && !ownLang)
+  record = null;
+  const lang = requestedLang ?? base.lang ?? 'en';
+  const language = LANGUAGES[lang];
+  if (!language || !Object.hasOwn(LANGUAGES, lang))
+    throw new Error(`unknown scenario language: ${lang}`);
+  const needsTranslation = lang !== (base.lang ?? 'en');
+  const translated = needsTranslation ? TRANSLATIONS[base.id] : undefined;
+  if (needsTranslation && !translated)
     throw new Error(`no ${lang} translation for ${base.id}`);
   const s: Scenario = translated ? { ...base, request: translated } : base;
   console.log(
@@ -737,7 +768,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   const intentRes = await call<IntentResponse>(token, 'POST', '/intent', {
     request: s.request,
     country: s.country,
-    locale: `${LANG.tag}-${s.country}`,
+    locale: `${language.tag}-${s.country}`,
     timeZone: s.timeZone,
     now,
   });
@@ -772,8 +803,8 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   console.log(`    intent hosts: ${intentHosts.join(', ') || '(none)'}`);
   check(intent.labels.length > 0, 'intent has labels');
   check(
-    sameLanguage(intent.language, LANG.tag),
-    `intent language is ${LANG.tag}`,
+    sameLanguage(intent.language, language.tag),
+    `intent language is ${language.tag}`,
     intent.language ?? '(none)'
   );
   if (s.selection)
@@ -812,7 +843,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     // param, is never penalised), so unlike the hard country filter it targets
     // foreign-language junk (a Spanish-only recipe site for an English query)
     // without removing useful global sites.
-    language: LANG.tag,
+    language: language.tag,
     ...(maxServers ? { maxServers } : {}),
     // The model's best-known providers from `/intent`, force-recalled by
     // raidr_api so canonical sites (lu.ma, eventbrite, vividseats…) survive.
@@ -1019,14 +1050,14 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
       r =>
         `${r.title ?? ''} ${r.summary ?? ''} ${r.fields.map(f => `${f.label} ${f.value}`).join(' ')}`
     );
-    const inLang = written.filter(resultInRequestLanguage);
+    const inLang = written.filter(t => resultInRequestLanguage(t, language));
     rec.usefulResults = inLang.length;
     // A useful answer has its results in the request's language, not just any
     // non-empty result (a foreign-language site is not a useful answer).
     check(
       inLang.length >= Math.ceil(written.length / 2),
       `results are in ${lang}`,
-      written.find(t => !resultInRequestLanguage(t))?.slice(0, 120)
+      written.find(t => !resultInRequestLanguage(t, language))?.slice(0, 120)
     );
   }
   for (const r of results.slice(0, 5))
@@ -1101,6 +1132,31 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   }
 }
 
+const adHoc = flag('request');
+const scenarios: Scenario[] = adHoc
+  ? [
+      {
+        id: 'ad-hoc',
+        lang: requestedLang ?? 'en',
+        request: adHoc,
+        country: flag('country') ?? 'US',
+        timeZone: flag('tz') ?? 'America/Los_Angeles',
+        location: {
+          latitude: Number(flag('lat') ?? 37.7749),
+          longitude: Number(flag('lng') ?? -122.4194),
+        },
+      },
+    ]
+  : SCENARIOS.filter(
+      x =>
+        (!exactId || x.id === exactId) &&
+        (!only || x.category === only || x.id.includes(only))
+    );
+if (scenarios.length === 0) {
+  console.error('No scenarios match the requested filters.');
+  process.exit(2);
+}
+
 const token = await idToken();
 // The API may be restarting (a deploy between scenarios): give it a minute
 // before calling the whole scenario unreachable.
@@ -1116,25 +1172,7 @@ if (!health) {
   process.exit(1);
 }
 console.log(`API ${API}`);
-const adHoc = flag('request');
-const scenarios: Scenario[] = adHoc
-  ? [
-      {
-        id: 'ad-hoc',
-        request: adHoc,
-        country: flag('country') ?? 'US',
-        timeZone: flag('tz') ?? 'America/Los_Angeles',
-        location: {
-          latitude: Number(flag('lat') ?? 37.7749),
-          longitude: Number(flag('lng') ?? -122.4194),
-        },
-      },
-    ]
-  : SCENARIOS.filter(
-      x =>
-        (!exactId || x.id === exactId) &&
-        (!only || x.category === only || x.id.includes(only))
-    );
+let infrastructureFailure = false;
 for (const s of scenarios) {
   const started = Date.now();
   try {
@@ -1149,6 +1187,7 @@ for (const s of scenarios) {
   if (record) {
     record.ms = Date.now() - started;
     const b = brokeAt(record);
+    if (record.infrastructure) infrastructureFailure = true;
     record.stage = b.stage;
     record.stageDetail = b.detail;
     // One-glance triage: the line that says *why* a run produced nothing.
@@ -1164,4 +1203,4 @@ for (const s of scenarios) {
 console.log(
   `\n${failures === 0 ? 'All checks passed' : `${failures} check(s) failed`}`
 );
-process.exit(failures === 0 ? 0 : 1);
+process.exit(infrastructureFailure ? 3 : failures === 0 ? 0 : 1);

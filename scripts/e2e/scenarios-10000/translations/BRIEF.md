@@ -9,7 +9,10 @@ Rules:
 - Write what a native speaker in that country would naturally type: short,
   everyday, not a word-for-word rendering. Keep it one sentence or phrase.
 - Keep the meaning, including any time ("tonight", "this weekend") and
-  any limit ("under 50", "cheapest").
+  any limit ("under 50", "cheapest"). For a monetary budget, use a rounded
+  amount in the target locale’s currency and name the currency. Preserve the
+  purchasing intent and any per-hour, per-night or per-month qualifier. Keep
+  nonmonetary limits such as time, distance and percentages as written.
 - Keep the placeholders `{city}` and `{city2}` exactly as they are, each
   the same number of times as in the English. They are replaced later by
   city names in your language, so put them where a city name reads
