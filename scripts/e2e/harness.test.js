@@ -21,6 +21,11 @@ beforeEach(() => {
   ]) {
     fs.copyFileSync(path.join(scripts, file), path.join(root, 'scripts', file));
   }
+  fs.mkdirSync(path.join(root, 'src/lib'), { recursive: true });
+  fs.copyFileSync(
+    path.resolve(scripts, '../src/lib/prepare.ts'),
+    path.join(root, 'src/lib/prepare.ts')
+  );
   fs.symlinkSync(
     path.resolve(scripts, '../node_modules'),
     path.join(root, 'node_modules'),
@@ -146,6 +151,144 @@ it('makes one failed engine call when the batch owns the retry', () => {
   expect(result.status).toBe(3);
   expect(result.stdout).toContain('attempts: 1');
   expect(result.stdout).not.toContain('retrying POST /intent');
+});
+
+it('stops both single-process and suite dispatch on the shared database error', () => {
+  const trace = path.join(root, 'trace');
+  const report = path.join(root, 'report.json');
+  fixtures(
+    [{ id: 'first', request: 'Events near me' }, { id: 'second', request: 'More events' }],
+    `
+    require('node:fs').appendFileSync(${JSON.stringify(trace)}, path + '\\n');
+    return Response.json({success: false, code: 'DATABASE_UNAVAILABLE',
+      error: 'The service cannot connect to its database.'}, {status: 503});
+    `
+  );
+  expect(run('e2e.ts', '--report=' + report).status).toBe(4);
+  expect(JSON.parse(fs.readFileSync(report, 'utf8'))).toMatchObject({
+    id: 'first', infrastructureCode: 'DATABASE_UNAVAILABLE', stage: 'infrastructure',
+  });
+  fs.writeFileSync(trace, '');
+  const result = run('e2e-suite.ts', '--concurrency=1');
+  expect(result.status).toBe(4);
+  expect(fs.readFileSync(trace, 'utf8').trim().split('\n')).toHaveLength(1);
+});
+
+it('reuses prepare for a Run retest and makes a new plan when the sites change', () => {
+  const trace = path.join(root, 'trace');
+  const capture = path.join(root, 'plan.json');
+  fixtures(
+    [{ id: 'events', request: 'Events near me' }],
+    `
+    require('node:fs').appendFileSync(${JSON.stringify(trace)}, path.split('/').pop() + '\\n');
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['events'], language: 'en'}});
+    if (path.endsWith('/route')) return ok({servers: [{apiHost: 'example.test', tools: []}]});
+    if (path.endsWith('/prepare')) return ok({sites: [{apiHost: body.sites[0], tools: ['events']}], form: []});
+    if (path.endsWith('/runs')) return new Response('data: {"type":"data-run","data":{"status":"done"}}\\n\\n');
+    `
+  );
+  const probe = ['--id=events', '--through=run', '--reuse-plan=' + capture];
+  for (const [args, expected] of [
+    [probe, 'intent\nroute\nprepare\nruns\n'],
+    [probe, 'runs\n'],
+    [[...probe, '--refresh-from=route'], 'route\nprepare\nruns\n'],
+    [[...probe, '--sites=other.test'], 'prepare\nruns\n'],
+  ]) {
+    fs.writeFileSync(trace, '');
+    expect(run('e2e.ts', ...args).status).toBe(0);
+    expect(fs.readFileSync(trace, 'utf8')).toBe(expected);
+  }
+});
+
+it('pauses the batch when the provider fails during prepare', () => {
+  const report = path.join(root, 'report.json');
+  fixtures(
+    [{ id: 'blocked', request: 'Events near me' }],
+    `
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['events'], language: 'en'}});
+    if (path.endsWith('/route')) return ok({servers: [{apiHost: 'example.test', tools: []}]});
+    return fail(502, 'claude prepare exited 1');
+    `
+  );
+  const result = run('e2e.ts', '--id=blocked', '--batch-retry', '--report=' + report);
+  expect(result.status).toBe(3);
+  expect(result.stdout).not.toContain('retrying POST /prepare');
+  expect(JSON.parse(fs.readFileSync(report))).toMatchObject({
+    stage: 'infrastructure',
+    infrastructure: '/prepare: engine process exited (HTTP 502, attempts: 1)',
+  });
+});
+
+it('reports a Prepare failure without running sites when the app form is invalid', () => {
+  const report = path.join(root, 'report.json');
+  const capture = path.join(root, 'plan.json');
+  fixtures(
+    [{ id: 'events', request: 'Events near me' }],
+    `
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['events'], language: 'en'}});
+    if (path.endsWith('/route')) return ok({servers: [{apiHost: 'example.test', tools: []}]});
+    if (path.endsWith('/prepare')) return ok({sites: [{apiHost: 'example.test', tools: ['events']}],
+      form: [{name: 'location', type: 'string', required: true},
+        {name: 'start_date', type: 'date', required: true, default: '2030-02-30'}]});
+    `
+  );
+  const result = run('e2e.ts', '--id=events', '--through=run',
+    '--reuse-plan=' + capture, '--report=' + report);
+  expect(result.status).toBe(1);
+  expect(JSON.parse(fs.readFileSync(report))).toMatchObject({
+    stage: 'prepare',
+    stageDetail: 'form needs user input: location, start_date',
+    failedChecks: ['the form needs nothing typed before Run'],
+  });
+  fs.writeFileSync(path.join(root, 'api.js'), 'globalThis.fetch = () => { throw new Error("network forbidden"); };');
+  const replay = ['--id=events', '--through=prepare', '--replay-plan=' + capture];
+  const saved = run('e2e.ts', ...replay);
+  expect(saved.status).toBe(1);
+  expect(saved.stdout).toContain('replaying captured /prepare');
+  expect(saved.stdout).toContain('the form needs nothing typed before Run');
+  const mismatch = run('e2e.ts', ...replay, '--sites=other.test');
+  expect(mismatch.status).toBe(1);
+  expect(mismatch.stdout).toContain('No matching recorded response for /prepare');
+  expect(mismatch.stdout).not.toContain('network forbidden');
+});
+
+it('sends the local calendar date of the scenario to Intent', () => {
+  fixtures(
+    [{ id: 'events', request: 'Events tonight', timeZone: 'America/Los_Angeles' }],
+    `
+    if (path.endsWith('/intent') && body.now === '2026-12-20T21:30:00-08:00') {
+      return ok({intent: {labels: ['events'], language: 'en'}});
+    }
+    `
+  );
+  fs.appendFileSync(
+    path.join(root, 'api.js'),
+    '\nDate.now = () => Date.parse("2026-12-21T05:30:00Z");\n'
+  );
+  expect(run('e2e.ts', '--id=events', '--through=intent').status).toBe(0);
+});
+
+it.each([
+  ['ShapeShyft extract failed (HTTP 402): insufficient balance', 3, 'infrastructure'],
+  ['The site returned HTTP 402', 0, 'run'],
+])('distinguishes a provider outage from a site failure during Run (%s)', (message, code, stage) => {
+  const report = path.join(root, 'report.json');
+  fixtures(
+    [{ id: 'events', request: 'Events near me' }],
+    `
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['events'], language: 'en'}});
+    if (path.endsWith('/route')) return ok({servers: [{apiHost: 'example.test', tools: []}]});
+    if (path.endsWith('/prepare')) return ok({sites: [{apiHost: 'example.test', tools: ['events']}], form: []});
+    if (path.endsWith('/runs')) return new Response([
+      {type: 'data-site-status', data: {apiHost: 'example.test', status: 'failed', message: ${JSON.stringify(message)}}},
+      {type: 'data-run', data: {status: 'done'}},
+    ].map(part => 'data: ' + JSON.stringify(part) + '\\n\\n').join(''));
+    `
+  );
+  const result = run('e2e.ts', '--id=events', '--batch-retry', '--report=' + report);
+  expect(result.status).toBe(code);
+  expect(result.stdout).toContain(`site example.test: failed (${message})`);
+  expect(JSON.parse(fs.readFileSync(report)).stage).toBe(stage);
 });
 
 it('preserves answered baselines through upstream outages and still reports product regressions', () => {

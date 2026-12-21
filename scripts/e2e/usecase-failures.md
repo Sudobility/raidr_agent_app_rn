@@ -7,6 +7,38 @@ real agent flow (`/intent → /prepare → /runs`) and recording cases that retu
 Harness: `E2E_SCENARIOS=<file> bun run e2e:suite --api=http://localhost:<port> --require-results`
 Per-scenario transcripts + records land in `scripts/e2e/results/<timestamp>/` (gitignored).
 
+## Fix and retest
+
+Use the saved campaign to find a shared failure before spending model calls. The selector skips
+outages and stale requests and spreads the sample across languages. Keep retest batches in a
+separate results directory so they can be compared with the campaign receipts.
+
+```bash
+python3 scripts/e2e/batch.py --status --results scripts/e2e/results/loop-10000/results.d
+python3 scripts/e2e/select_failures.py --check 'form needs nothing typed' --limit 6
+python3 scripts/e2e/select_failures.py --outcome RUN_ZERO --limit 6
+```
+
+Verify code changes with `scripts/e2e/harness.test.js` and the relevant app or backend tests first.
+For a live probe, `--through=intent|route|prepare` stops at the failing step. `--reuse-plan=FILE`
+can replay upstream steps for a Route or Prepare check, and `--through=run --reuse-plan=FILE`
+can replay all three planning steps for a Run check. Add `--refresh-from=route` or
+`--refresh-from=prepare` to rerun a changed stage and its downstream steps. Live reuse requires
+matching inputs and a capture less than ten minutes old.
+
+`batch.py --ids-file FILE --results DIR` resumes a batch by receipt and saves a `*.plan.json`
+for failures with captured planning data. Add `--through intent`, `--through route`, or
+`--through prepare` to test one stage across a batch. Its receipts go to a separate subdirectory.
+Given the same scenario file, API URL and scenario ID,
+`--replay-plan=FILE --through=prepare` rechecks a captured Run plan without authentication, network
+requests, or model calls. A missing or mismatched response fails the replay. Use a fresh live
+sample after changes to prompts, routing, the catalog, or site behavior.
+
+For a large live campaign against a local `raidr_agent_api`, `AI_INTENT_SHORTLIST=1` uses
+catalog routing to recall labels for Intent and caps the vocabulary at 256. Check multilingual
+recall against a subset of existing results before starting a coverage batch. Set
+`AI_INTENT_CONTEXT` only for an isolated prompt comparison. These settings are opt-in.
+
 ## Root-cause tags
 - `stale-manifest` — catalog serves a pre-fix manifest (version path `/{id}/`, public key
   mislabeled as login). Code is fixed; needs the site re-processed + republished.

@@ -15,7 +15,7 @@ interface CapturedPlan {
 }
 
 /** Local upstream inputs for a single short debugging session. */
-export function openPlanFixture(file: string, key: string) {
+export function openPlanFixture(file: string, key: string, offline = false) {
   const fresh: CapturedPlan = {
     kind: 'raidr-e2e-plan-v1',
     key,
@@ -27,8 +27,13 @@ export function openPlanFixture(file: string, key: string) {
     : undefined;
   if (saved !== undefined && saved?.kind !== fresh.kind)
     throw new Error(`Expected an E2E plan fixture in ${file}`);
+  if (offline && saved?.key !== key)
+    throw new Error(`No matching recorded scenario in ${file}`);
   const age = saved ? Date.now() - Date.parse(saved.now) : NaN;
-  const plan = saved?.key === key && age >= 0 && age < 600_000 ? saved : fresh;
+  const plan =
+    saved?.key === key && (offline || (age >= 0 && age < 600_000))
+      ? saved
+      : fresh;
   let changed = false;
   return {
     now: plan.now,

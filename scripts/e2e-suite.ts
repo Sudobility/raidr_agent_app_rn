@@ -253,14 +253,14 @@ async function freshToken(): Promise<string> {
 await freshToken();
 
 /** One scenario in its own process; resolves when it ends or times out. */
-async function runOne(job: Job): Promise<void> {
+async function runOne(job: Job): Promise<number | null> {
   const idToken = await freshToken();
   return runWithToken(job, idToken);
 }
 
 function runWithToken({ s, lang }: Job, idToken: string): Promise<void> {
   const dir = join(OUT, lang);
-  return new Promise(resolve => {
+  return new Promise<number | null>(resolve => {
     const child = spawn(
       "bun",
       [
@@ -285,10 +285,10 @@ function runWithToken({ s, lang }: Job, idToken: string): Promise<void> {
       log.push(Buffer.from(`\n✗ timed out after ${timeoutMs / 1000} s\n`));
       child.kill("SIGKILL");
     }, timeoutMs);
-    child.on("close", () => {
+    child.on("close", code => {
       clearTimeout(timer);
       writeFileSync(join(dir, `${s.id}.log`), Buffer.concat(log));
-      resolve();
+      resolve(code);
     });
   });
 }
@@ -304,11 +304,12 @@ let next = 0;
 let finished = 0;
 let emptyStreak = 0;
 let aborted = false;
+let databaseUnavailable = false;
 await Promise.all(
   Array.from({ length: Math.min(concurrency, jobs.length) }, async () => {
-    while (next < jobs.length && !aborted) {
+    while (next < jobs.length && !aborted && !databaseUnavailable) {
       const job = jobs[next++]!;
-      await runOne(job);
+      if (await runOne(job) === 4) databaseUnavailable = true;
       finished++;
       const file = join(OUT, job.lang, `${job.s.id}.json`);
       let labels = 0;
@@ -325,6 +326,10 @@ await Promise.all(
   })
 );
 console.log("");
+if (databaseUnavailable) {
+  console.error(`Raidr database unavailable. Stopped after ${finished}/${jobs.length} cases.`);
+  process.exit(4);
+}
 if (aborted) {
   console.error(
     `\n✗ ABORTED after ${emptyStreak} runs in a row returned no intent — the ` +

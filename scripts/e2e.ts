@@ -1,15 +1,16 @@
 #!/usr/bin/env bun
 /**
  * End-to-end check of the agent flow against a running API, the way the app
- * drives it: `POST /intent` → `POST /prepare` → `POST /runs` (UI message
- * stream) → `GET /runs/:id`. Real Firebase auth, real ShapeShyft, real
- * catalog and site calls; nothing is mocked.
+ * drives it: `POST /intent` → `POST /route` → `POST /prepare` → `POST /runs`
+ * (UI message stream) → `GET /runs/:id`.
  *
  *   bun run e2e                          # every scenario
  *   bun run e2e --only=events            # scenarios whose id contains "events"
  *   bun run e2e --id=recipe-single --lang=ja   # one scenario, asked in Japanese
  *   bun run e2e --api=http://localhost:8038
  *   bun run e2e --dump=/tmp/e2e         # also write each run's stream parts as JSON
+ *   bun run e2e --id=recipe-single --through=run --reuse-plan=/tmp/recipe-plan.json
+ *   bun run e2e --id=recipe-single --through=prepare --replay-plan=/tmp/recipe-plan.json
  *   bun run e2e --request="…" --sites=humanitix.com,api.luma.com   # run these sites (default: every candidate, up to 8, as the app does)
  *   bun run e2e --request="Comedy in Sydney" --country=AU --tz=Australia/Sydney --lat=-33.87 --lng=151.21
  *
@@ -23,25 +24,27 @@
  *                           (FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY).
  *   FIREBASE_WEB_API_KEY    The project's web API key (for either sign-in).
  *
- * Exits 3 on a confirmed planning infrastructure failure, or 1 for other failed checks. Every check is printed with ✓ / ✗.
+ * Exits 3 on a confirmed infrastructure failure or 1 for other failed checks. Every check is printed with ✓ / ✗.
  */
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
+import { DATABASE_UNAVAILABLE, isDatabaseUnavailableResponse } from '@sudobility/types';
 import type {
   AgentIntent,
   AgentRouteResult,
   CandidateSite,
-  FormValue,
   IntentResponse,
   PrepareResponse,
   ResultItem,
   RunDetail,
   SiteContext,
+  SiteStatusData,
 } from '@sudobility/raidr_agent_types';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { getEnv } from './lib/env-helper';
 import { openPlanFixture } from './lib/e2e-plan-fixture';
+import { checkForm, initialDraft } from '../src/lib/prepare';
 
 interface Scenario {
   id: string;
@@ -84,19 +87,35 @@ if (
   through !== undefined &&
   (!exactId ||
     flag('request') !== undefined ||
-    !['intent', 'route', 'prepare'].includes(through))
+    !['intent', 'route', 'prepare', 'run'].includes(through))
 ) {
-  console.error('--through=intent|route|prepare requires an exact --id.');
+  console.error('--through=intent|route|prepare|run requires an exact --id.');
   process.exit(2);
 }
+const partial = through !== undefined && through !== 'run';
 const fixtureFile = flag('reuse-plan');
+const replayFile = flag('replay-plan');
+const planningPaths = ['/intent', '/route', '/prepare'];
+const refreshFrom = flag('refresh-from');
+const refreshIndex = planningPaths.indexOf('/' + refreshFrom);
 if (
   fixtureFile !== undefined &&
-  (!fixtureFile || (through !== 'route' && through !== 'prepare'))
+  (!fixtureFile ||
+    (through !== 'route' && through !== 'prepare' && through !== 'run'))
 ) {
   console.error(
-    '--reuse-plan needs a file and --through=route or --through=prepare.'
+    '--reuse-plan needs a file and --through=route|prepare|run.'
   );
+  process.exit(2);
+}
+if (replayFile !== undefined && (!replayFile || !partial || fixtureFile)) {
+  console.error(
+    '--replay-plan needs a recorded Run plan and --through=intent|route|prepare.'
+  );
+  process.exit(2);
+}
+if (refreshFrom !== undefined && (through !== 'run' || !fixtureFile || refreshIndex < 0)) {
+  console.error('--refresh-from=intent|route|prepare needs --through=run and --reuse-plan.');
   process.exit(2);
 }
 let planFixture: ReturnType<typeof openPlanFixture> | undefined;
@@ -449,6 +468,7 @@ interface ScenarioRecord {
   /** A diagnostic that exercises only the requested prefix of the E2E flow. */
   through?: string;
   infrastructure?: string;
+  infrastructureCode?: string;
   ms: number;
 }
 let record: ScenarioRecord | null = null;
@@ -479,6 +499,11 @@ function brokeAt(r: ScenarioRecord): { stage: string; detail: string } {
     return { stage: 'route', detail: 'no candidates routed' };
   if (fc.some(c => c.startsWith('POST /prepare')))
     return { stage: 'prepare', detail: 'prepare call failed' };
+  if (r.formAsks.length > 0)
+    return {
+      stage: 'prepare',
+      detail: `form needs user input: ${r.formAsks.join(', ')}`,
+    };
   if (r.ran.length === 0)
     return {
       stage: 'prepare',
@@ -590,6 +615,14 @@ const isFatalLlmError = (text: string) =>
   /insufficient balance|insufficient_quota|payment required|^claude [\w-]+ exited \d+: you(?:['’]ve| have) hit your (?:usage )?limit\b|\bHTTP\s+402\b/i.test(
     text
   );
+const isEngineExit = (text: string) =>
+  /^(?:claude|codex) [\w-]+ exited \d+\b/i.test(text);
+
+class DatabaseUnavailableError extends Error {
+  constructor(path: string) {
+    super(`${path}: Raidr database unavailable`);
+  }
+}
 
 async function call<T>(
   token: string,
@@ -599,14 +632,20 @@ async function call<T>(
   attempt = 1
 ): Promise<{ status: number; data?: T; error?: string; ms: number }> {
   const started = Date.now();
-  const planning = path === '/intent' || path === '/route';
+  const stepIndex = planningPaths.indexOf(path);
+  const beforeRun = stepIndex >= 0;
   const upstreamFixture =
-    planning && path !== '/' + through ? planFixture : undefined;
-  const captured = upstreamFixture?.read(path, body);
+    beforeRun && (replayFile || path !== '/' + through)
+      ? planFixture
+      : undefined;
+  const captured = refreshIndex < 0 || stepIndex < refreshIndex
+    ? upstreamFixture?.read(path, body)
+    : undefined;
   if (captured !== undefined) {
     console.log(`    replaying captured ${path}`);
     return { status: 200, ms: 0, data: captured as T };
   }
+  if (replayFile) throw new Error(`No matching recorded response for ${path}`);
   let res: Response;
   try {
     res = await fetch(`${API}${path}`, {
@@ -623,7 +662,7 @@ async function call<T>(
       await sleep(500 * attempt);
       return call<T>(token, method, path, body, attempt + 1);
     }
-    if (planning && record)
+    if (beforeRun && record)
       record.infrastructure = `${path}: connection failed after ${attempt} attempts`;
     return { status: 0, ms: Date.now() - started, error: String(networkErr) };
   }
@@ -632,6 +671,7 @@ async function call<T>(
     data?: T;
     error?: string;
   };
+  if (isDatabaseUnavailableResponse(json)) throw new DatabaseUnavailableError(path);
   if (json.success) {
     if (json.data !== undefined)
       upstreamFixture?.capture(path, body, json.data);
@@ -646,10 +686,11 @@ async function call<T>(
   // be a product bug, even if it took as long as a typical upstream timeout.
   const fatal = res.status === 402 || isFatalLlmError(error);
   let outage: string | undefined;
-  if (planning) {
+  if (beforeRun) {
     if (fatal) outage = 'provider quota exhausted';
-    else if (/^(?:claude|codex) [\w-]+ exited \d+\b/i.test(error))
-      outage = 'engine process exited';
+    else if (isEngineExit(error)) outage = 'engine process exited';
+    else if (error === 'Intent label recall unavailable')
+      outage = 'catalog label recall unavailable';
     else if (
       [408, 504].includes(res.status) ||
       (res.status >= 500 && /\b(?:timed out|timeout)\b/i.test(error))
@@ -694,7 +735,10 @@ async function streamRun(
   });
   const parts: StreamPart[] = [];
   if (!res.ok || !res.body) {
-    console.log(`    ${await res.text()}`);
+    const error = await res.text();
+    const response = await new Response(error).json().catch(() => null);
+    if (isDatabaseUnavailableResponse(response)) throw new DatabaseUnavailableError('/runs');
+    console.log(`    ${error}`);
     return { status: res.status, parts, ms: Date.now() - started };
   }
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
@@ -728,32 +772,22 @@ function hostOf(url: string): string | null {
   }
 }
 
-/** Fill the form: defaults first, then a plausible value for a required field. */
-function answers(
-  prepared: PrepareResponse,
-  s: Scenario
-): Record<string, FormValue> {
-  const out: Record<string, FormValue> = {};
-  for (const f of prepared.form) {
-    if (f.default !== undefined && f.default !== null) {
-      out[f.name] = f.default as FormValue;
-    } else if (f.required) {
-      if (f.type === 'select' && f.options?.length)
-        out[f.name] = f.options[0]!.value;
-      else if (f.type === 'multiselect' && f.options?.length)
-        out[f.name] = [f.options[0]!.value];
-      else if (f.type === 'number') out[f.name] = 1;
-      else if (f.type === 'boolean') out[f.name] = true;
-      else if (f.type === 'date')
-        out[f.name] = new Date(Date.now() + 7 * 864e5)
-          .toISOString()
-          .slice(0, 10);
-      else if (f.type === 'datetime')
-        out[f.name] = new Date(Date.now() + 7 * 864e5).toISOString();
-      else out[f.name] = s.request;
-    }
-  }
-  return out;
+/** Match the app's local ISO timestamp in the scenario's time zone. */
+function scenarioNow(date: Date, timeZone: string): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+    timeZoneName: 'longOffset',
+  }).formatToParts(date);
+  const time = Object.fromEntries(parts.map(p => [p.type, p.value]));
+  const offset = time.timeZoneName!.slice(3) || '+00:00';
+  return `${time.year}-${time.month}-${time.day}T${time.hour}:${time.minute}:${time.second}${offset}`;
 }
 
 async function runScenario(token: string, base: Scenario): Promise<void> {
@@ -800,12 +834,14 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   // and `/route` picks the servers/tools. The app discards `/intent`'s own
   // candidates and feeds the Sites screen from `/route`
   // (`routedServersToCandidates` in agentFlow.ts), so the harness does the same.
-  if (fixtureFile)
+  const planFile = replayFile ?? fixtureFile;
+  if (planFile)
     planFixture = openPlanFixture(
-      fixtureFile,
-      JSON.stringify([API, s, lang, through])
+      planFile,
+      JSON.stringify([API, s, lang, replayFile ? 'run' : through]),
+      Boolean(replayFile)
     );
-  const now = planFixture?.now ?? new Date().toISOString();
+  const now = scenarioNow(new Date(planFixture?.now ?? Date.now()), s.timeZone);
   const intentRes = await call<IntentResponse>(token, 'POST', '/intent', {
     request: s.request,
     country: s.country,
@@ -855,7 +891,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
       intent.selection
     );
 
-  if (through && rec.failedChecks.length) return;
+  if (partial && rec.failedChecks.length) return;
   planFixture?.commit();
   if (through === 'intent') return;
 
@@ -984,6 +1020,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   )
     return;
   const prepared = prepRes.data!;
+  planFixture?.commit();
   for (const p of prepared.sites)
     console.log(
       `    • ${p.apiHost}: login=${p.login} tools=[${p.tools.join(', ')}]${p.unsupported ? ` unsupported: ${p.unsupported}` : ''}`
@@ -999,20 +1036,14 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     new Set(prepared.form.map(f => f.name)).size === prepared.form.length,
     'form field names are unique'
   );
-  // The user must type nothing the agent could work out: a required field
-  // with no default blocks Run until they do (a Craigslist area slug did).
+  // Use the same initial values and validation that enable Run in the app.
   rec.unsupported = prepared.sites
     .filter(p => p.unsupported)
     .map(p => p.apiHost);
-  rec.formAsks = prepared.form
-    .filter(
-      f =>
-        f.required &&
-        (f.default === undefined || f.default === null || f.default === '')
-    )
-    .map(f => f.name);
+  const form = checkForm(prepared.form, initialDraft(prepared.form));
+  rec.formAsks = Object.keys(form.errors);
   check(
-    rec.formAsks.length === 0,
+    form.valid,
     'the form needs nothing typed before Run',
     rec.formAsks
   );
@@ -1022,11 +1053,15 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     p => !p.unsupported && p.login !== 'required'
   );
   rec.ran = runnable.map(p => p.apiHost);
-  if (!check(runnable.length > 0, 'a site can run without signing in')) return;
+  if (
+    !check(runnable.length > 0, 'a site can run without signing in') ||
+    !form.valid
+  )
+    return;
   if (through === 'prepare') return;
 
   // 4. Run.
-  const inputs = answers(prepared, s);
+  const { inputs } = form;
   const run = await streamRun(token, {
     request: s.request,
     intent,
@@ -1051,14 +1086,16 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   check(last?.status === 'done', 'run finished', last);
   for (const e of byType('error'))
     check(false, 'stream error part', e.errorText);
-  const statuses = new Map<string, { status: string; error?: string }>();
+  const statuses = new Map<string, SiteStatusData>();
   for (const p of byType('data-site-status')) {
-    const d = p.data as { apiHost: string; status: string; error?: string };
+    const d = p.data as SiteStatusData;
+    if (d.status === 'failed' && d.message === DATABASE_UNAVAILABLE)
+      throw new DatabaseUnavailableError('/runs');
     statuses.set(d.apiHost, d);
   }
   for (const [host, st] of statuses) {
     console.log(
-      `    site ${host}: ${st.status}${st.error ? ` (${st.error})` : ''}`
+      `    site ${host}: ${st.status}${st.message ? ` (${st.message})` : ''}`
     );
     rec.siteStatus[host] = st.status;
   }
@@ -1088,6 +1125,16 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   const results = byType('data-result').map(p => p.data as ResultItem);
   console.log(`    results: ${results.length}`);
   rec.results = results.length;
+  if (results.length === 0) {
+    const providerFailure = [...statuses.values()].find(
+      ({ status, message }) =>
+        status === 'failed' &&
+        message !== undefined &&
+        (isEngineExit(message) ||
+          (/^ShapeShyft\b/i.test(message) && isFatalLlmError(message)))
+    );
+    if (providerFailure) rec.infrastructure = `/runs: ${providerFailure.message}`;
+  }
   rec.withPageUrl = results.filter(r => r.pageUrl).length;
   for (const r of results)
     rec.resultSites[r.apiHost] = (rec.resultSites[r.apiHost] ?? 0) + 1;
@@ -1206,27 +1253,42 @@ if (scenarios.length === 0) {
   process.exit(2);
 }
 
-const token = await idToken();
-// The API may be restarting (a deploy between scenarios): give it a minute
-// before calling the whole scenario unreachable.
-let health = false;
-for (let attempt = 0; attempt < 30 && !health; attempt++) {
-  if (attempt > 0) await new Promise(resolve => setTimeout(resolve, 2_000));
-  health = await fetch(`${API.replace(/\/api\/v1$/, '')}/health`)
-    .then(r => r.ok)
-    .catch(() => false);
+const token = replayFile ? '' : await idToken();
+if (!replayFile) {
+  // The API may be restarting between scenarios.
+  let health = false;
+  for (let attempt = 0; attempt < 30 && !health; attempt++) {
+    if (attempt > 0) await sleep(2_000);
+    health = await fetch(`${API.replace(/\/api\/v1$/, '')}/health`)
+      .then(async r => {
+        if (!r.ok && isDatabaseUnavailableResponse(await r.json().catch(() => null))) {
+          console.error('Raidr database unavailable. Stopping E2E.');
+          process.exit(4);
+        }
+        return r.ok;
+      })
+      .catch(() => false);
+  }
+  if (!health) {
+    console.error(`API not reachable at ${API}`);
+    process.exit(1);
+  }
+  console.log(`API ${API}`);
 }
-if (!health) {
-  console.error(`API not reachable at ${API}`);
-  process.exit(1);
-}
-console.log(`API ${API}`);
 let infrastructureFailure = false;
+let databaseUnavailable = false;
 for (const s of scenarios) {
   const started = Date.now();
   try {
     await runScenario(token, s);
   } catch (error) {
+    if (error instanceof DatabaseUnavailableError) {
+      databaseUnavailable = true;
+      if (record) Object.assign(record, {
+        infrastructure: error.message,
+        infrastructureCode: DATABASE_UNAVAILABLE,
+      });
+    }
     check(
       false,
       `${s.id} threw`,
@@ -1236,7 +1298,7 @@ for (const s of scenarios) {
   if (record) {
     record.ms = Date.now() - started;
     const b =
-      through && !record.infrastructure
+      partial && !record.infrastructure
         ? {
             stage: 'partial',
             detail: `through ${through}: ${record.failedChecks.length ? record.failedChecks.join(', ') : 'checks passed'}`,
@@ -1254,8 +1316,9 @@ for (const s of scenarios) {
       writeFileSync(reportFile, JSON.stringify(record, null, 2));
     }
   }
+  if (databaseUnavailable) break;
 }
 console.log(
   `\n${failures === 0 ? 'All checks passed' : `${failures} check(s) failed`}`
 );
-process.exit(infrastructureFailure ? 3 : failures === 0 ? 0 : 1);
+process.exit(databaseUnavailable ? 4 : infrastructureFailure ? 3 : failures === 0 ? 0 : 1);
