@@ -808,3 +808,21 @@ test('community sports directory searches trade unnamed fixtures for nearby sear
   expect(preferNearbySearch(picks, [], servers, ['sports'])).toEqual(picks);
   expect(preferNearbySearch(picks, [], [], labels)).toEqual(picks);
 });
+
+test('sports products use a named catalog when the shortlist missed every hint', () => {
+  const { preferProductSearch } = require('../../src/lib/routeHosts');
+  const picked = ['www.thesportsdb.com', 'second', 'third'];
+  for (const [apiHost, names] of [
+    ['www.billiger.de', ['search_products']],
+    ['www.decathlon.es', ['list_listing_suggestions', 'get_listing']],
+  ]) {
+    const servers = [{apiHost, tools: names.map(name => ({name}))}];
+    const select = named => preferProductSearch(picked, named, servers, ['sports']);
+    expect(select([apiHost])).toEqual([apiHost, 'second', 'third']);
+    expect(select([])).toEqual(picked);
+    expect(select(['third', apiHost])).toEqual(picked);
+    expect(preferProductSearch(picked, [apiHost], servers)).toEqual(picked);
+    servers[0].tools.pop();
+    expect(select([apiHost])).toEqual(picked);
+  }
+});

@@ -109,6 +109,17 @@ export function preferProductSearch(
   labels: readonly string[] = []
 ): string[] {
   const last = picked[2];
+  // Sports labels can put league data ahead of equipment catalogs.
+  const scores = 'www.thesportsdb.com';
+  if (picked.length === 3 && labels.includes('sports') && picked.includes(scores) &&
+      !picked.some(host => named.includes(host))) {
+    const catalogs = servers.filter(s => named.includes(s.apiHost));
+    const search = catalogs.find(s => s.tools.some(t => t.name === 'search_products')) ??
+      catalogs.find(s => s.apiHost === 'www.decathlon.es' &&
+        s.tools.some(t => t.name === 'list_listing_suggestions') &&
+        s.tools.some(t => t.name === 'get_listing'));
+    if (search) return picked.map(host => host === scores ? search.apiHost : host);
+  }
   // Route can rank cart and navigation endpoints above fashion search.
   // Only replace the third pick when its entire tool list is ancillary.
   if (picked.length === 3 && labels.includes('fashion')) {
@@ -169,14 +180,19 @@ export function preferStudyGroupSearch(
 
 // Local storage quotes can be classified as products even when the
 // provider needs a city. Use the normal permission gate for place search.
-export function localStorageIntent<T extends { location_needed?: boolean; labels: readonly string[] }>(
+export function localStorageIntent<T extends { location_needed?: boolean; labels: readonly string[]; intent?: string; where?: unknown; slots?: unknown }>(
   intent: T,
   servers: readonly { apiHost: string; tools: readonly { name: string }[] }[]
 ) {
   const labels = intent.labels;
-  if (!intent.location_needed && labels.includes('local-services') &&
-      labels.includes('moving-services') &&
-      (labels.includes('storage-rental') || labels.includes('storage')) &&
+  const storage = labels.includes('local-services') && labels.includes('moving-services') &&
+    (labels.includes('storage-rental') || labels.includes('storage'));
+  // A product bundled with a local service can need a nearby provider.
+  const slots = Array.isArray(intent.slots) ? intent.slots : [];
+  const localService = intent.intent === 'product_search' && intent.where == null &&
+    (labels.includes('local-services') || labels.includes('business-directory')) &&
+    ['product', 'service'].every(name => slots.some(slot => slot?.name === name && slot.value));
+  if (!intent.location_needed && (storage || localService) &&
       servers.slice(0, 3).some(server => server.apiHost === 'nominatim.openstreetmap.org' &&
         server.tools.some(tool => tool.name === 'search_places'))) {
     return { ...intent, location_needed: true };

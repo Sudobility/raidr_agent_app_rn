@@ -17,3 +17,14 @@ test('shopping and general moving advice keep the original location decision', (
     expect(localStorageIntent(intent, [places])).toBe(intent);
   }
 });
+
+test.each(['business-directory', 'local-services'])('mixed product and service with %s uses the location gate', label => {
+  const intent = {
+    intent: 'product_search', labels: ['shopping', label], location_needed: false,
+    slots: [{ name: 'product', value: 'string' }, { name: 'service', value: 'restringing' }],
+  };
+  expect(localStorageIntent(intent, [places]).location_needed).toBe(true);
+  expect(localStorageIntent(intent, [catalog])).toBe(intent);
+  expect(localStorageIntent({ ...intent, where: 'London' }, [places]).location_needed).toBe(false);
+  expect(localStorageIntent({ ...intent, slots: intent.slots.slice(0, 1) }, [places]).location_needed).toBe(false);
+});

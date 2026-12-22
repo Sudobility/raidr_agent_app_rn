@@ -1,7 +1,7 @@
 """Match zero-result scenarios to public crawl seeds from existing site research."""
 
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter
 import json
 from pathlib import Path
 import re

@@ -25,8 +25,11 @@ def live_retest(campaign, output, affected, controls, api):
     )}
 
     def run(ident):
-        before = json.loads((campaign / f"{ident}.json").read_text())
-        _, baseline_code, _ = (campaign / f"{ident}.result").read_text().split()
+        _, baseline_code, baseline_outcome = (campaign / f"{ident}.result").read_text().split()
+        original = campaign / f"{ident}.json"
+        before = json.loads(original.read_text()) if original.exists() else (
+            {"results": 0} if baseline_outcome == "RUN_ZERO" else {}
+        )
         report = output / f"{ident}.json"
         report.unlink(missing_ok=True)
         with (output / f"{ident}.log").open("w") as log:
