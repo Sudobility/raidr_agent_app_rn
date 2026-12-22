@@ -96,6 +96,11 @@ const only = flag("only");
 const concurrency = Number(flag("concurrency") ?? 4);
 const timeoutMs = Number(flag("timeout") ?? 600) * 1000;
 const api = flag("api");
+const siteBudget = flag("site-budget");
+if (siteBudget !== undefined && !/^[1-8]$/.test(siteBudget)) {
+  console.error("--site-budget must be an integer from 1 to 8.");
+  process.exit(2);
+}
 /** Forwarded to each scenario's /route call to tune raidr_api's topServers cut. */
 const maxServers = flag("max-servers");
 /** Opt-in: send country to /route (service-area filter). Off by default. */
@@ -270,6 +275,7 @@ function runWithToken({ s, lang }: Job, idToken: string): Promise<void> {
         `--lang=${lang}`,
         `--report=${join(dir, `${s.id}.json`)}`,
         ...(api ? [`--api=${api}`] : []),
+        ...(siteBudget ? [`--site-budget=${siteBudget}`] : []),
         ...(maxServers ? [`--max-servers=${maxServers}`] : []),
         ...(countryFilter ? ["--country-filter"] : []),
       ],

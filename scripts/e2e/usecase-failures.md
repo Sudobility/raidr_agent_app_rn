@@ -9,6 +9,11 @@ Per-scenario transcripts + records land in `scripts/e2e/results/<timestamp>/` (g
 
 ## Fix and retest
 
+Start the local test API with `bun run e2e:api`. It uses Claude Code subscription
+authentication and listens on port 8071, the default for the single runner, suite,
+and batch. ShapeShyft renders the prompts.
+Use `RAIDR_E2E_ENGINE=cloud bun run e2e:api` for an explicit hosted-model comparison.
+
 Use the saved campaign to find a shared failure before spending model calls. The selector skips
 outages and stale requests and spreads the sample across languages. Keep retest batches in a
 separate results directory so they can be compared with the campaign receipts.
@@ -27,8 +32,31 @@ can replay all three planning steps for a Run check. Add `--refresh-from=route` 
 matching inputs and a capture less than ten minutes old.
 
 `batch.py --ids-file FILE --results DIR` resumes a batch by receipt and saves a `*.plan.json`
-for failures with captured planning data. Add `--through intent`, `--through route`, or
+for failures with captured planning data. A batch runs up to eight scenarios in parallel by
+default. Set `P` to override the worker count. Add `--through intent`, `--through route`, or
 `--through prepare` to test one stage across a batch. Its receipts go to a separate subdirectory.
+For a coverage batch with many categories, try `--interleave-categories` to spread adjacent
+requests across categories. The flag keeps each category's internal order and uses the same
+case IDs, checkpoints, and site budget. Leave it off for a targeted batch with a deliberate order.
+
+For the fix-and-retest campaign, add `--wave-size 120 --fix-command scripts/e2e/fix-checkpoint.sh`.
+At the end of each wave, the batch drains its workers and passes the fixer every current receipt
+since the last reviewed timestamp, with counts and multilingual examples. Use `--fix-since` with
+a Unix timestamp in nanoseconds when resuming an existing manually reviewed campaign. The
+default fixer uses local Codex for app and harness edits and checks. It moves on when a finding
+requires another checkout, a live retest, or additional evidence. The batch saves the deferred
+items, case IDs, and review manifest under `fix-deferred/` in its results directory and dispatches
+the next wave. The review cutoff advances so deferred findings do not repeatedly block dispatch.
+Measure each fix on the same affected cases and previously passing controls. The primary metric
+is cases that return results and pass every check. Cases returning any results are the secondary
+metric. A stage-only retest can verify the defect but does not measure either campaign outcome.
+When the fixer verifies a change, the checkpoint runner repeats the original affected cases
+end to end with a passing control, up to four affected cases per round. `fix-retests/` holds the
+comparison and transcripts, preserving the original campaign receipts for comparison.
+
+Live E2E scenarios try up to three sites by default, with no automatic widening. Use
+`--site-budget=8` with the single runner, suite, or batch for a wider check. Use a separate
+results directory for a wider batch so existing receipts do not skip the retests.
 Given the same scenario file, API URL and scenario ID,
 `--replay-plan=FILE --through=prepare` rechecks a captured Run plan without authentication, network
 requests, or model calls. A missing or mismatched response fails the replay. Use a fresh live
@@ -54,6 +82,10 @@ then add the site back to the queue** with `raidr-crawler enqueue <origin>` (or 
 --reuse` to re-parse its saved bundle without re-crawling). The worker fleet re-crawls/re-parses and
 republishes with the fix — do NOT hand-`rewrite`/publish each site. (Deploy caveat: the worker must
 be running the fixed crawler/processor/raidr_types for the enqueue to help.)
+For a test that needs a new manifest, record the scenario ID and the crawl job IDs.
+`retest_after_crawl.py` waits for those jobs, checks that at least one published a manifest,
+then repeats the original test end to end into a separate results directory. Use the same
+catalog that the E2E API reads from. A delivered crawl without a manifest remains deferred.
 
 ## Known blocker (affects most cases)
 The live catalog was **not** re-crawled after the crawler/processor fixes, so nearly every

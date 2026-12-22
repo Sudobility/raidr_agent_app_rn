@@ -1,0 +1,201 @@
+[
+ {
+  "id": "early-direct-train", "category": "trains", "place": "route",
+  "cities": ["New York", "London", "Sydney", "Berlin", "Paris", "Madrid", "Rome", "Stockholm", "Tokyo", "Seoul", "Taipei", "Bangkok", "Ho Chi Minh City", "Manchester", "Delhi", "Vienna", "Zurich", "Montreal", "Brussels", "Turin", "Lugano", "Lisbon", "Gothenburg", "Helsinki", "Osaka", "Fukuoka", "Sapporo", "Busan", "Daejeon", "Taichung", "Shanghai", "Kuala Lumpur", "Chiang Mai", "Khon Kaen", "Hanoi", "Da Nang"],
+  "requests": {
+   "en": "Direct trains from {city} to {city2} tomorrow before 9 am",
+   "de": "Direktzüge von {city} nach {city2} morgen vor 9 Uhr",
+   "fr": "Quels trains directs vont de {city} à {city2} demain avant 9 h ?",
+   "es": "Trenes directos de {city} a {city2} mañana antes de las 9",
+   "it": "Treni diretti da {city} a {city2} domani prima delle 9",
+   "pt": "Que comboios diretos saem de {city} para {city2} amanhã antes das 9?",
+   "sv": "Direkttåg från {city} till {city2} i morgon före klockan nio",
+   "ja": "明日の朝9時前に{city}から{city2}へ出る直通列車",
+   "ko": "내일 오전 9시 전에 {city}에서 {city2}로 가는 직행 열차",
+   "zh-hant": "明天早上九點前從{city}到{city2}的直達列車",
+   "zh": "明天早上九点前从{city}到{city2}的直达列车",
+   "th": "รถไฟตรงจาก{city}ไป{city2}พรุ่งนี้ก่อนเก้าโมงเช้า",
+   "vi": "Tàu đi thẳng từ {city} đến {city2} trước 9 giờ sáng mai"
+  }
+ },
+ {
+  "id": "late-flight-with-bag", "category": "flights", "place": "route",
+  "cities": ["San Francisco", "New York", "Chicago", "Austin", "London", "Sydney", "Toronto", "Bengaluru", "Berlin", "Paris", "Madrid", "Mexico City", "Rome", "São Paulo", "Stockholm", "Tokyo", "Singapore", "Bangkok", "Ho Chi Minh City", "Brisbane", "Delhi", "Dublin", "Bogota", "Buenos Aires", "Helsinki", "Fukuoka"],
+  "requests": {
+   "en": "Compare evening flights from {city} to {city2} next Friday with one checked bag included",
+   "de": "Abendflüge von {city} nach {city2} am nächsten Freitag mit einem Aufgabegepäckstück vergleichen",
+   "fr": "Comparer les vols du soir de {city} à {city2} vendredi prochain avec un bagage en soute inclus",
+   "es": "Compara vuelos nocturnos de {city} a {city2} el próximo viernes con una maleta facturada incluida",
+   "it": "Confronta i voli serali da {city} a {city2} di venerdì prossimo con un bagaglio in stiva incluso",
+   "pt": "Compare voos à noite de {city} para {city2} na próxima sexta-feira com uma mala de porão incluída",
+   "sv": "Jämför kvällsflyg från {city} till {city2} nästa fredag med en incheckad väska inkluderad",
+   "ja": "来週金曜の夜に{city}から{city2}へ行く、預け荷物1個込みの便を比較したい",
+   "ko": "다음 주 금요일 저녁 {city}에서 {city2}로 가는 위탁 수하물 1개 포함 항공편 비교",
+   "zh-hant": "比較下週五晚上從{city}飛往{city2}、含一件託運行李的航班",
+   "zh": "比较下周五晚上从{city}飞往{city2}、含一件托运行李的航班",
+   "th": "เปรียบเทียบเที่ยวบินเย็นวันศุกร์หน้าจาก{city}ไป{city2}ที่รวมกระเป๋าโหลดหนึ่งใบ",
+   "vi": "So sánh chuyến bay tối thứ Sáu tới từ {city} đến {city2} đã gồm một kiện hành lý ký gửi"
+  }
+ },
+ {
+  "id": "museum-monday-tickets", "category": "museums", "place": "near",
+  "requests": {
+   "en": "Which museums near me are open Monday afternoon and sell tickets at the door?",
+   "de": "Welche Museen in meiner Nähe haben montagnachmittags geöffnet und verkaufen Tickets an der Kasse?",
+   "fr": "Quels musées près de chez moi ouvrent le lundi après-midi et vendent des billets sur place ?",
+   "es": "¿Qué museos cerca de mí abren el lunes por la tarde y venden entradas en taquilla?",
+   "it": "Quali musei qui vicino sono aperti lunedì pomeriggio e vendono biglietti in biglietteria?",
+   "pt": "Que museus aqui perto abrem na segunda à tarde e vendem bilhetes à entrada?",
+   "sv": "Vilka museer i närheten har öppet på måndag eftermiddag och säljer biljetter i entrén?",
+   "ja": "近くで月曜の午後に開いていて、窓口でチケットを買える博物館はどこ？",
+   "ko": "근처에 월요일 오후에 문을 열고 현장에서 표를 파는 박물관이 있나요?",
+   "zh-hant": "我附近有哪些博物館星期一下午開放，而且可以現場買票？",
+   "zh": "我附近有哪些博物馆星期一下午开放，而且可以现场买票？",
+   "th": "พิพิธภัณฑ์ใกล้ฉันที่เปิดบ่ายวันจันทร์และซื้อตั๋วหน้างานได้มีที่ไหนบ้าง",
+   "vi": "Bảo tàng nào gần tôi mở cửa chiều thứ Hai và có bán vé tại chỗ?",
+   "uk": "Які музеї поблизу відчинені в понеділок після обіду й продають квитки на вході?",
+   "ru": "Какие музеи рядом открыты в понедельник после обеда и продают билеты на входе?"
+  }
+ },
+ {
+  "id": "step-free-restroom-cafe", "category": "accessibility", "place": "near",
+  "requests": {
+   "en": "Cafés near me with a step-free entrance and wheelchair-accessible restroom",
+   "de": "Cafés in meiner Nähe mit stufenlosem Eingang und rollstuhlgerechtem WC",
+   "fr": "Cafés près de chez moi avec une entrée sans marche et des toilettes accessibles en fauteuil roulant",
+   "es": "Cafeterías cerca de mí con entrada sin escalones y baño accesible para silla de ruedas",
+   "it": "Bar qui vicino con ingresso senza gradini e bagno accessibile in sedia a rotelle",
+   "pt": "Cafés aqui perto com entrada sem degraus e casa de banho acessível a cadeiras de rodas",
+   "sv": "Kaféer i närheten med entré utan trappsteg och rullstolsanpassad toalett",
+   "ja": "近くに段差のない入口と車いす対応トイレがあるカフェ",
+   "ko": "근처에 입구에 계단이 없고 휠체어 화장실이 있는 카페",
+   "zh-hant": "我附近有哪些咖啡店入口無階梯而且有無障礙洗手間？",
+   "zh": "我附近有哪些咖啡店入口无台阶而且有无障碍卫生间？",
+   "th": "คาเฟ่ใกล้ฉันที่ทางเข้าไม่มีขั้นบันไดและมีห้องน้ำสำหรับผู้ใช้รถเข็น",
+   "vi": "Quán cà phê gần tôi có lối vào không bậc và nhà vệ sinh dùng được với xe lăn",
+   "uk": "Кав’ярні поблизу з входом без сходинок і вбиральнею, доступною для крісла колісного",
+   "ru": "Кафе рядом со входом без ступенек и туалетом, доступным для инвалидной коляски"
+  }
+ },
+ {
+  "id": "saturday-repair-cafe", "category": "events", "place": "near",
+  "requests": {
+   "en": "Free repair cafés near me this Saturday that fix small appliances",
+   "de": "Kostenlose Repair-Cafés in meiner Nähe, die diesen Samstag kleine Elektrogeräte reparieren",
+   "fr": "Repair cafés gratuits près de chez moi ce samedi pour les petits appareils électriques",
+   "es": "Talleres gratuitos cerca de mí que reparen pequeños electrodomésticos este sábado",
+   "it": "Laboratori di riparazione gratuiti qui vicino per piccoli elettrodomestici questo sabato",
+   "pt": "Oficinas gratuitas aqui perto que consertem pequenos eletrodomésticos neste sábado",
+   "sv": "Gratis reparationskaféer i närheten som lagar små hushållsapparater på lördag",
+   "ja": "今週土曜に小型家電を無料で修理してくれる近くのイベント",
+   "ko": "이번 토요일에 가까운 곳에서 소형 가전을 무료로 고쳐 주는 수리 행사",
+   "zh-hant": "這週六我附近有免費修理小家電的活動嗎？",
+   "zh": "这周六我附近有免费修理小家电的活动吗？",
+   "th": "วันเสาร์นี้ใกล้ฉันมีกิจกรรมซ่อมเครื่องใช้ไฟฟ้าชิ้นเล็กฟรีที่ไหนบ้าง",
+   "vi": "Thứ Bảy này gần tôi có sự kiện sửa đồ điện gia dụng nhỏ miễn phí không?",
+   "uk": "Де поблизу цієї суботи безкоштовно ремонтують дрібну побутову техніку?",
+   "ru": "Где поблизости в эту субботу бесплатно ремонтируют мелкую бытовую технику?"
+  }
+ },
+ {
+  "id": "pickup-monitor-usb-c", "category": "shopping", "place": "near",
+  "requests": {
+   "en": "Compare 27-inch USB-C monitors available for pickup near me today",
+   "de": "27-Zoll-Monitore mit USB-C vergleichen, die ich heute in meiner Nähe abholen kann",
+   "fr": "Comparer les écrans 27 pouces USB-C disponibles en retrait près de chez moi aujourd’hui",
+   "es": "Compara monitores de 27 pulgadas con USB-C disponibles hoy para recoger cerca de mí",
+   "it": "Confronta i monitor USB-C da 27 pollici disponibili per il ritiro qui vicino oggi",
+   "pt": "Compare monitores de 27 polegadas com USB-C disponíveis para levantar hoje aqui perto",
+   "sv": "Jämför 27-tumsskärmar med USB-C som går att hämta i närheten i dag",
+   "ja": "近くの店で今日受け取れる27インチのUSB-Cモニターを比較したい",
+   "ko": "오늘 근처 매장에서 픽업할 수 있는 27인치 USB-C 모니터 비교",
+   "zh-hant": "比較今天能在附近門市取貨的 27 吋 USB-C 螢幕",
+   "zh": "比较今天能在附近门店自提的 27 英寸 USB-C 显示器",
+   "th": "เปรียบเทียบจอ 27 นิ้วที่มี USB-C และไปรับที่ร้านใกล้ฉันได้วันนี้",
+   "vi": "So sánh màn hình 27 inch có USB-C mà hôm nay tôi có thể đến lấy ở cửa hàng gần đây",
+   "uk": "Порівняй 27-дюймові монітори з USB-C, які сьогодні можна забрати в магазині поблизу",
+   "ru": "Сравни 27-дюймовые мониторы с USB-C, которые можно забрать сегодня в магазине рядом"
+  }
+ },
+ {
+  "id": "library-language-group", "category": "libraries", "place": "near",
+  "requests": {
+   "en": "Public libraries near me with free conversation groups for language learners",
+   "de": "Öffentliche Bibliotheken in meiner Nähe mit kostenlosen Gesprächsgruppen zum Sprachenlernen",
+   "fr": "Bibliothèques publiques près de chez moi avec des ateliers de conversation gratuits pour apprendre une langue",
+   "es": "Bibliotecas públicas cerca de mí con grupos gratuitos de conversación para aprender idiomas",
+   "it": "Biblioteche pubbliche qui vicino con gruppi di conversazione gratuiti per chi impara una lingua",
+   "pt": "Bibliotecas públicas aqui perto com grupos gratuitos de conversação para quem está a aprender um idioma",
+   "sv": "Bibliotek i närheten som ordnar gratis språkcaféer",
+   "ja": "近くの公共図書館で無料の語学交流会を開いているところは？",
+   "ko": "근처에 무료 외국어 회화 모임을 운영하는 공공도서관이 있나요?",
+   "zh-hant": "我附近有提供免費語言會話小組的公共圖書館嗎？",
+   "zh": "附近有哪些公共图书馆提供免费的语言口语练习活动？",
+   "th": "ห้องสมุดประชาชนใกล้ฉันที่มีกลุ่มฝึกสนทนาภาษาฟรี",
+   "vi": "Thư viện công cộng gần tôi có nhóm luyện hội thoại miễn phí cho người học ngoại ngữ",
+   "uk": "Публічні бібліотеки поблизу з безкоштовними розмовними клубами для вивчення мов",
+   "ru": "Публичные библиотеки поблизости с бесплатными разговорными клубами для изучающих языки"
+  }
+ },
+ {
+  "id": "vegan-lunch-with-menu", "category": "restaurants", "place": "near",
+  "requests": {
+   "en": "Vegan lunch spots near me open Monday with menu prices online",
+   "de": "Vegane Mittagslokale in meiner Nähe, die montags geöffnet sind und ihre Menüpreise online haben",
+   "fr": "Restaurants véganes près de chez moi ouverts le lundi midi avec les prix du menu en ligne",
+   "es": "Sitios veganos para comer cerca de mí que abran el lunes y publiquen el precio del menú",
+   "it": "Locali vegani qui vicino aperti lunedì a pranzo con i prezzi del menu online",
+   "pt": "Restaurantes veganos aqui perto abertos para almoço na segunda-feira com preços do menu online",
+   "sv": "Veganska lunchställen i närheten som har öppet på måndag och visar menypriser på nätet",
+   "ja": "近くで月曜のランチに営業していて、メニューの価格をネットで確認できるヴィーガンのお店",
+   "ko": "월요일 점심에 문을 열고 메뉴 가격을 온라인에서 확인할 수 있는 근처 비건 식당",
+   "zh-hant": "附近有哪些星期一中午營業、網上有菜單價格的純素餐廳？",
+   "zh": "附近有哪些周一中午营业、网上能看到菜单价格的纯素餐厅？",
+   "th": "ร้านอาหารวีแกนใกล้ฉันที่เปิดมื้อเที่ยงวันจันทร์และมีราคาเมนูออนไลน์",
+   "vi": "Quán thuần chay gần tôi mở cửa trưa thứ Hai và có giá món trên mạng",
+   "uk": "Де поблизу можна пообідати по-веганськи в понеділок і переглянути ціни онлайн?",
+   "ru": "Где рядом можно пообедать по-вегански в понедельник и посмотреть цены в меню онлайн?"
+  }
+ },
+ {
+  "id": "cargo-bike-half-day", "category": "cycling", "place": "near",
+  "requests": {
+   "en": "Where can I rent an electric cargo bike near me for half a day?",
+   "de": "Wo kann ich in meiner Nähe ein Elektro-Lastenrad für einen halben Tag mieten?",
+   "fr": "Où louer un vélo cargo électrique près de chez moi pour une demi-journée ?",
+   "es": "¿Dónde puedo alquilar una bicicleta eléctrica de carga cerca de mí por medio día?",
+   "it": "Dove posso noleggiare una bici cargo elettrica qui vicino per mezza giornata?",
+   "pt": "Onde posso alugar uma bicicleta elétrica de carga aqui perto por meio dia?",
+   "sv": "Var kan jag hyra en elektrisk lastcykel i närheten i en halv dag?",
+   "ja": "近くで電動カーゴバイクを半日借りられる店は？",
+   "ko": "근처에서 전기 화물 자전거를 반나절 빌릴 수 있는 곳은 어디인가요?",
+   "zh-hant": "我附近哪裡可以租半天的電動載貨自行車？",
+   "zh": "我附近哪里可以租半天的电动载货自行车？",
+   "th": "แถวนี้มีที่ไหนให้เช่าจักรยานไฟฟ้าบรรทุกของครึ่งวันบ้าง",
+   "vi": "Gần đây có chỗ nào cho thuê xe đạp điện chở hàng trong nửa ngày không?",
+   "uk": "Де поблизу можна орендувати вантажний електровелосипед на пів дня?",
+   "ru": "Где поблизости можно взять напрокат грузовой электровелосипед на полдня?"
+  }
+ },
+ {
+  "id": "ski-lessons-equipment", "category": "winter_sports", "place": "near",
+  "cities": ["Vancouver", "Zurich", "Vienna", "Turin", "Lugano", "Sapporo", "Stockholm", "Bishkek", "Almaty"],
+  "requests": {
+   "en": "Beginner group ski lessons near me this weekend with equipment rental included",
+   "de": "Gruppen-Skikurse für Anfänger in meiner Nähe an diesem Wochenende mit Leihausrüstung",
+   "fr": "Cours collectifs de ski pour débutants près de chez moi ce week-end avec location du matériel incluse",
+   "es": "Clases grupales de esquí para principiantes cerca de mí este fin de semana con alquiler de equipo incluido",
+   "it": "Lezioni di sci di gruppo per principianti qui vicino questo fine settimana con noleggio dell’attrezzatura incluso",
+   "pt": "Aulas de esqui em grupo para iniciantes aqui perto neste fim de semana com equipamento incluído",
+   "sv": "Skidlektioner i grupp för nybörjare i närheten i helgen där utrustning ingår",
+   "ja": "今週末に近くで受けられる、道具レンタル込みの初心者向けグループスキー教室",
+   "ko": "이번 주말 근처에서 장비 대여가 포함된 초보자 그룹 스키 강습",
+   "zh-hant": "這週末附近有包含裝備租借的初學者團體滑雪課嗎？",
+   "zh": "这周末附近有包含装备租赁的初学者团体滑雪课吗？",
+   "th": "คลาสเรียนสกีแบบกลุ่มสำหรับมือใหม่ใกล้ฉันสุดสัปดาห์นี้ที่รวมค่าเช่าอุปกรณ์",
+   "vi": "Lớp trượt tuyết theo nhóm cho người mới gần tôi cuối tuần này có kèm thuê thiết bị",
+   "uk": "Групові уроки катання на лижах для початківців поблизу на ці вихідні з прокатом спорядження",
+   "ru": "Групповые уроки горных лыж для новичков поблизости в эти выходные с прокатом снаряжения"
+  }
+ }
+]

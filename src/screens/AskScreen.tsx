@@ -35,6 +35,7 @@ import {
   routeRequest,
   routedServersToCandidates,
 } from '@/lib/agentFlow';
+import { localStorageIntent, routeHosts } from '@/lib/routeHosts';
 import { askErrorKey } from '@/lib/askErrors';
 import { getDeviceContext } from '@/lib/deviceContext';
 import { initialSelection } from '@/lib/sites';
@@ -95,9 +96,12 @@ export default function AskScreen({ navigation }: AskScreenProps) {
       // and keeps them through its relevance floor), while the rest of the small
       // run set stays with `/route`'s proven recall — so a handful of weak picks
       // cannot crowd out a site that already works.
-      const knownHosts = understood.candidates
-        .slice(0, KNOWN_HOSTS_SENT)
-        .map(c => c.apiHost);
+      const knownHosts = routeHosts(
+        intent.intent,
+        understood.candidates.slice(0, KNOWN_HOSTS_SENT).map(c => c.apiHost),
+        intent.labels,
+        intent.resultKind
+      ).slice(0, KNOWN_HOSTS_SENT);
       const routed = await routeRequest(client, getToken, {
         request: text,
         ...(intent.labels.length > 0 ? { labels: intent.labels } : {}),
@@ -105,7 +109,7 @@ export default function AskScreen({ navigation }: AskScreenProps) {
         ...(intent.language ? { language: intent.language } : {}),
         ...(knownHosts.length > 0 ? { knownHosts } : {}),
       });
-      return { intent, routed };
+      return { intent: localStorageIntent(intent, routed.servers), routed };
     },
   });
   const setFlow = useRunFlowStore(s => s.setFlow);

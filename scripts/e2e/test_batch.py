@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,12 +8,120 @@ from threading import Lock
 import time
 import unittest
 
-from batch import EngineGate, campaign_status, current_result, main, run_case
+from batch import EngineGate, campaign_status, current_result, interleave_categories, main, run_case
+from live_retest import live_retest
 from select_failures import select
 from unittest.mock import patch
 
 
 class BatchTest(unittest.TestCase):
+    def test_live_retest_compares_the_same_case_without_replacing_the_baseline(self):
+        from subprocess import CompletedProcess
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            receipt = root / "sample.result"
+            receipt.write_text("sample\t1\tDONE_ITEMS\n")
+            (root / "sample.json").write_text(json.dumps({"results": 3, "siteBudget": 3}))
+
+            def execute(args, **kwargs):
+                self.assertIn("--id=sample", args)
+                self.assertIn("--site-budget=3", args)
+                self.assertFalse(any(flag.startswith("--through=") for flag in args))
+                report = Path(next(arg[9:] for arg in args if arg.startswith("--report=")))
+                report.write_text(json.dumps({"results": 2, "failedChecks": []}))
+                return CompletedProcess(args, 0)
+
+            with patch("live_retest.subprocess.run", side_effect=execute):
+                results = live_retest(root, root / "retest", ["sample"], [], "http://example")
+            self.assertFalse(results[0]["before"]["passed"])
+            self.assertTrue(results[0]["after"]["passed"])
+            self.assertEqual(receipt.read_text(), "sample\t1\tDONE_ITEMS\n")
+
+    def test_checkpoint_separates_empty_runs_with_only_successful_http_calls(self):
+        from checkpoint import failure_kind
+
+        record = dict(outcome="RUN_ZERO", stage="run", results=0, callStatuses={"200": 2, "206": 1})
+        self.assertEqual(failure_kind(record), "zero results with only HTTP 2xx calls")
+        self.assertEqual(record["outcome"], "RUN_ZERO")
+        for calls in ({}, {"200": 0}, {"200": 1, "404": 1}, {"error": 1}):
+            self.assertEqual(failure_kind(dict(record, callStatuses=calls)), "RUN_ZERO")
+
+    def test_checkpoint_groups_only_exclusively_forbidden_calls(self):
+        from checkpoint import failure_kind
+
+        for outcome in ("RUN_ALLFAIL", "OTHER"):
+            record = dict(outcome=outcome, stage="run", results=0, callStatuses={"403": 2})
+            self.assertEqual(failure_kind(record), "all recorded calls returned HTTP 403")
+            self.assertEqual(record["outcome"], outcome)
+            for calls in ({}, {"403": 0}, {"403": 1, "400": 4}):
+                self.assertEqual(failure_kind(dict(record, callStatuses=calls)), outcome)
+
+    def test_interleaving_preserves_category_order_and_single_category_cases(self):
+        ids = ["a1", "a2", "b1", "b2", "b3", "c1", "misc"]
+        cases = {ident: {"category": ident[0]} for ident in ids if ident != "misc"}
+        cases["misc"] = {}
+        self.assertEqual(list(interleave_categories(ids, cases)),
+                         ["a1", "b1", "c1", "misc", "a2", "b2", "b3"])
+
+    def test_checkpoint_defers_unverified_findings_and_runs_remaining_waves(self):
+        from subprocess import CompletedProcess
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            fixtures = root / "cases.json"
+            fixtures.write_text(json.dumps([{"id": i, "request": i} for i in ("old", "next", "later")]))
+            (root / "old.result").write_text("old\t1\tPREPARE\n")
+            (root / "old.log").write_text('━━ old: "old"\n')
+            manifests = []
+            calls = []
+
+            def execute(args, **kwargs):
+                if args[0] == str(Path(sys.executable).resolve()):
+                    manifests.append(json.loads(Path(args[1]).read_text()))
+                    (root / "fix-last-attempt.json").write_text(json.dumps({
+                        "status": "verified", "summary": "One check passed",
+                        "deferred": ["old needs a live Run"],
+                    }))
+                    return CompletedProcess(args, 0)
+                ident = next(a[5:] for a in args if a.startswith("--id="))
+                calls.append(ident)
+                kwargs["stdout"].write(f'━━ {ident}: "{ident}"\n')
+                report = Path(next(a[9:] for a in args if a.startswith("--report=")))
+                report.write_text('{"stage":"done","results":1}')
+                return CompletedProcess(args, 0)
+
+            argv = ["batch.py", "--results", d, "--wave-size", "1",
+                    "--fix-command", sys.executable]
+            with patch("sys.argv", argv), patch.dict(os.environ, {"E2E_SCENARIOS": str(fixtures), "FORCE": ""}), \
+                    patch("batch.subprocess.run", side_effect=execute):
+                main()
+                main()
+            self.assertEqual(calls, ["next", "later"])
+            self.assertEqual(len(manifests), 1)
+            self.assertEqual(manifests[0]["receipts"], ["next", "old"])
+            self.assertEqual(manifests[0]["controls"], ["next"])
+            self.assertFalse((root / "fix-pending.json").exists())
+            deferred, = (root / "fix-deferred").glob("*.json")
+            record = json.loads(deferred.read_text())
+            self.assertEqual(record["deferred"], ["old needs a live Run"])
+            self.assertEqual(record["status"], "verified")
+            self.assertEqual(record["review"], manifests[0])
+            self.assertEqual(json.loads((root / "fix-checkpoint.json").read_text())["receipts"], 1)
+
+    def test_checkpoint_recovers_a_paused_review_without_rerunning_the_fixer(self):
+        from batch import fix_checkpoint, save
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "fix-pending.json").write_text(json.dumps({"throughNs": 100, "receipts": ["case"]}))
+            (root / "fix-last-attempt.json").write_text(json.dumps({
+                "status": "blocked", "summary": "Requires a live retest",
+            }))
+            with patch("batch.subprocess.run") as run:
+                fix_checkpoint(root, {}, Path(sys.executable), 0, current_result, save, root)
+                run.assert_not_called()
+            self.assertFalse((root / "fix-pending.json").exists())
+            deferred = json.loads((root / "fix-deferred" / "100.json").read_text())
+            self.assertEqual(deferred["deferred"], ["Requires a live retest"])
+
     def test_database_error_stops_dispatch_without_recording_a_result(self):
         from subprocess import CompletedProcess
         with TemporaryDirectory() as d:
@@ -56,10 +165,12 @@ class BatchTest(unittest.TestCase):
             root = Path(d)
             fixtures = root / "cases.json"
             fixtures.write_text('[{"id":"sample","request":"local museums"}]')
-            argv = ["batch.py", "--results", str(root), "--through", "intent"]
+            argv = ["batch.py", "--results", str(root), "--through", "intent",
+                    "--site-budget", "8"]
 
             def run(args, **kwargs):
                 self.assertIn("--through=intent", args)
+                self.assertIn("--site-budget=8", args)
                 self.assertFalse(any(a.startswith("--reuse-plan=") for a in args))
                 kwargs["stdout"].write('━━ sample: "local museums"\n')
                 report = Path(next(a[9:] for a in args if a.startswith("--report=")))

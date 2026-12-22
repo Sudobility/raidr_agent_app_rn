@@ -1,6 +1,6 @@
 """Resume a native E2E batch. Exit 3 from e2e.ts pauses dispatch across workers."""
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import fcntl
@@ -12,6 +12,8 @@ import subprocess
 import tempfile
 from threading import Event
 import time
+
+from checkpoint import fix_checkpoint
 
 ROOT = Path(__file__).resolve().parents[2]
 NETWORK_FAILURE = re.compile(
@@ -115,7 +117,19 @@ def campaign_status(directory, cases):
     return {"total": total, "languages": dict(sorted(by_language.items()))}
 
 
-def run_case(directory, case, api, force, gate, through="run"):
+def interleave_categories(ids, cases):
+    by_category = defaultdict(deque)
+    for ident in ids:
+        by_category[cases[ident].get("category")].append(ident)
+    categories = deque(by_category.values())
+    while categories:
+        category = categories.popleft()
+        yield category.popleft()
+        if category:
+            categories.append(category)
+
+
+def run_case(directory, case, api, force, gate, through="run", site_budget=3):
     if gate.database_unavailable.is_set():
         return
     ident = case["id"]
@@ -134,6 +148,7 @@ def run_case(directory, case, api, force, gate, through="run"):
                         rc = subprocess.run(
                             ["bun", "run", "scripts/e2e.ts", "--batch-retry", "--id=" + ident,
                              "--api=" + api, "--report=" + str(report), "--through=" + through,
+                             f"--site-budget={site_budget}",
                              *(["--reuse-plan=" + str(plan)] if through != "intent" else [])],
                             cwd=ROOT, stdout=output, stderr=subprocess.STDOUT,
                             timeout=300,
@@ -187,12 +202,20 @@ def main():
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--ids-file", type=Path, help="Run only the scenario IDs listed in this file, one per line.")
     parser.add_argument("--api", default="http://localhost:8071")
+    parser.add_argument("--site-budget", type=int, choices=range(1, 9), default=3,
+                        help="Maximum sites tried per scenario (default: 3).")
     parser.add_argument("--results", required=True, type=Path)
     parser.add_argument("--through", choices=("intent", "route", "prepare", "run"), default="run",
                         help="Stop after a stage and track partial results separately.")
     parser.add_argument("--status", action="store_true", help="Summarize current receipts without running any cases.")
     parser.add_argument("--wave-size", type=int, help="Checkpoint progress after this many queued cases.")
     parser.add_argument("--status-file", type=Path, help="Write a campaign-wide status snapshot at each checkpoint.")
+    parser.add_argument("--interleave-categories", action="store_true",
+                        help="Spread categories across workers while keeping their internal order.")
+    parser.add_argument("--fix-command", type=Path,
+                        help="Run this executable with a receipt summary after each completed wave.")
+    parser.add_argument("--fix-since", type=int,
+                        help="Initial reviewed receipt timestamp in Unix nanoseconds, before any saved fix checkpoint.")
     args = parser.parse_args()
     source = Path(os.environ.get("E2E_SCENARIOS", ROOT / "scripts/e2e/scenarios-10000.json")).resolve()
     os.environ["E2E_SCENARIOS"] = str(source)
@@ -210,6 +233,10 @@ def main():
         parser.error("invalid or unknown scenario ID")
     if args.wave_size is not None and args.wave_size < 1:
         parser.error("--wave-size must be positive")
+    if args.fix_command and (args.through != "run" or not args.wave_size or args.status):
+        parser.error("--fix-command needs a full run and --wave-size")
+    if args.fix_since is not None and (not args.fix_command or args.fix_since < 0):
+        parser.error("--fix-since needs --fix-command and a nonnegative timestamp")
     directory = args.results.resolve()
     if args.through != "run":
         directory /= "through-" + args.through
@@ -221,11 +248,23 @@ def main():
         args.status_file.parent.mkdir(parents=True, exist_ok=True)
     gate = EngineGate(directory)
     wave_size = args.wave_size or len(ids)
+    if (args.fix_command or args.interleave_categories) and not os.getenv("FORCE"):
+        ids = [ident for ident in ids if not current_result(directory, cases[ident])]
+    if args.interleave_categories:
+        ids = list(interleave_categories(ids, cases))
 
     def process(ident):
-        run_case(directory, cases[ident], args.api, bool(os.getenv("FORCE")), gate, args.through)
+        run_case(directory, cases[ident], args.api, bool(os.getenv("FORCE")), gate,
+                 args.through, args.site_budget)
 
-    with ThreadPoolExecutor(max_workers=int(os.environ.get("P", "3"))) as pool:
+    def checkpoint():
+        with locked(directory / "fix-checkpoint.lock"):
+            fix_checkpoint(directory, cases, args.fix_command.resolve(),
+                           args.fix_since or 0, current_result, save, ROOT, args.api)
+
+    if args.fix_command and ((directory / "fix-pending.json").exists() or not ids):
+        checkpoint()
+    with ThreadPoolExecutor(max_workers=int(os.environ.get("P", "8"))) as pool:
         for offset in range(0, len(ids), wave_size):
             wave = ids[offset:offset + wave_size]
             list(pool.map(process, wave))
@@ -236,6 +275,8 @@ def main():
                 raise SystemExit(4)
             if args.wave_size:
                 print(f"Checked {offset + len(wave)}/{len(ids)} queued cases", flush=True)
+            if args.fix_command:
+                checkpoint()
     print("BATCH COMPLETE", flush=True)
 
 

@@ -25,6 +25,7 @@
     "patches:sync": "bash ../workflows/scripts/sync_rn_patches.sh --project ${PWD##*/}",
     "store": "bash scripts/store.sh",
     "e2e": "bun run scripts/e2e.ts",
+    "e2e:api": "bash scripts/e2e/start-api.sh",
     "e2e:suite": "bun run scripts/e2e-suite.ts"
   },
   "dependencies": {
@@ -52,11 +53,11 @@
     "@sudobility/design": "^1.1.72",
     "@sudobility/di": "^1.5.91",
     "@sudobility/di_rn": "^0.1.200",
-    "@sudobility/raidr_agent_client": "^0.0.40",
-    "@sudobility/raidr_agent_lib": "^0.0.47",
-    "@sudobility/raidr_agent_types": "^0.0.38",
+    "@sudobility/raidr_agent_client": "^0.0.41",
+    "@sudobility/raidr_agent_lib": "^0.0.48",
+    "@sudobility/raidr_agent_types": "^0.0.39",
     "@sudobility/raidr_types": "^0.1.35",
-    "@sudobility/shapeshyft_engine": "^1.0.23",
+    "@sudobility/shapeshyft_engine": "^1.0.24",
     "@sudobility/signic_sdk": "^0.1.15",
     "@sudobility/types": "^1.11.3",
     "@tanstack/react-query": "~5.104.5",

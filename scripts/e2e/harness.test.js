@@ -26,6 +26,10 @@ beforeEach(() => {
     path.resolve(scripts, '../src/lib/prepare.ts'),
     path.join(root, 'src/lib/prepare.ts')
   );
+  fs.copyFileSync(
+    path.resolve(scripts, '../src/lib/routeHosts.ts'),
+    path.join(root, 'src/lib/routeHosts.ts')
+  );
   fs.symlinkSync(
     path.resolve(scripts, '../node_modules'),
     path.join(root, 'node_modules'),
@@ -83,6 +87,103 @@ function suite(...args) {
   );
   return { status: processResult.status, summary, out };
 }
+
+it.each([
+  [[], 3, 'events', 1],
+  [[], 3, 'charity', 1, 'charity_verification'],
+  [[], 3, 'mortgage-calculator', 1],
+  [[], 3, 'health', 17, 'app_search'],
+  [[], 3, 'meditation', 17, 'meditation_app_search'],
+  [[], 3, 'meditation', 17, 'app_recommendation'],
+  [[], 3, 'meditation', 1, 'meditation_search'],
+  [[], 3, 'software-downloads', 17],
+  [['--site-budget=1'], 1, 'software-downloads', 1],
+  [['--site-budget=8'], 8, 'events', 1],
+])('selects sites within budget for %j (%i, %s)', (flags, budget, label, second, intent = '') => {
+  const bodyFile = path.join(root, 'prepare.json');
+  const report = path.join(root, 'report.json');
+  fixtures(
+    [{ id: 'events', request: 'Events near me' }],
+    `
+    if (path.endsWith('/intent')) return ok({intent: {intent: '${intent}', labels: ['${label}'], language: 'en', resultKind: 'article'}});
+    if (path.endsWith('/route') && '${label}' === 'charity' &&
+        body.knownHosts?.[0] !== 'en.wikipedia.org') return ok({servers: []});
+    if (path.endsWith('/route') && '${label}' === 'mortgage-calculator' &&
+        body.knownHosts?.[0] !== 'www.bankrate.com') return ok({servers: []});
+    if (path.endsWith('/route') && '${intent}' === 'app_search' &&
+        body.knownHosts?.[0] !== 'itunes.apple.com') return ok({servers: []});
+    if (path.endsWith('/route')) return ok({servers: Array.from({length: 20}, (_, i) =>
+      ({apiHost: 'site' + i + '.test', tools: i === 17 ? [{name: 'search_apps'}] : i === 2 ? [{name: 'search_tags'}] : []}))});
+    if (path.endsWith('/prepare')) {
+      require('node:fs').writeFileSync(${JSON.stringify(bodyFile)}, JSON.stringify(body));
+      return ok({sites: body.sites.map(apiHost => ({apiHost, tools: ['events']})), form: []});
+    }
+    `
+  );
+  const result = run('e2e.ts', '--id=events', '--through=prepare', '--report=' + report, ...flags);
+  expect(result.status).toBe(0);
+  const body = JSON.parse(fs.readFileSync(bodyFile));
+  expect(body.sites).toEqual(Array.from({ length: budget }, (_, i) => `site${i === 1 ? second : i}.test`));
+  expect(body).not.toHaveProperty('alternates');
+  expect(JSON.parse(fs.readFileSync(report)).siteBudget).toBe(budget);
+});
+
+it.each([
+  ['career_guidance', 'article', 3, 'articles.test'],
+  ['career_guidance', 'article', 2, 'articles.test'],
+  ['career_guidance', 'course', 3, 'jobs.test'],
+  ['job_search', 'article', 3, 'jobs.test'],
+])('career article selection for %s, %s, rank index %i', (intent, kind, index, last) => {
+  const file = path.join(root, 'sites.json');
+  fixtures([{id: 'career', request: 'Changing careers'}], `
+    if (path.endsWith('/intent')) return ok({intent: {intent: '${intent}', labels: ['careers'],
+      language: 'en', resultKind: '${kind}', location_needed: false}});
+    if (path.endsWith('/route')) {
+      const hosts = ['courses.test', 'education.test', 'jobs.test'];
+      hosts.splice(${index}, 0, 'articles.test');
+      return ok({servers: hosts.map(apiHost => ({apiHost, tools:
+        [{name: apiHost === 'articles.test' ? 'search_articles' : 'list_entries'}]}))});
+    }
+    if (path.endsWith('/prepare')) {
+      require('node:fs').writeFileSync(${JSON.stringify(file)}, JSON.stringify(body.sites));
+      return ok({sites: body.sites.map(apiHost => ({apiHost, tools: ['search']})), form: []});
+    }
+  `);
+  expect(run('e2e.ts', '--id=career', '--through=prepare').status).toBe(0);
+  expect(JSON.parse(fs.readFileSync(file))).toEqual(['courses.test', 'education.test', last]);
+});
+
+it.each([false, true])('selects medical articles over duplicate maps only without location (location=%s)', location => {
+  const bodyFile = path.join(root, 'prepare.json');
+  fixtures([{ id: 'health', request: 'Health information' }], `
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['medical-information'], language: 'en', location_needed: ${location}}});
+    if (path.endsWith('/route')) return ok({servers:
+      ['health.test', 'photon.komoot.io', 'nominatim.openstreetmap.org', 'articles.test'].map((apiHost, i) =>
+        ({apiHost, tools: i === 3 ? [{name: 'search_articles'}] : []}))});
+    if (path.endsWith('/prepare')) {
+      require('node:fs').writeFileSync(${JSON.stringify(bodyFile)}, JSON.stringify(body.sites));
+      return ok({sites: body.sites.map(apiHost => ({apiHost, tools: ['search']})), form: []});
+    }
+  `);
+  expect(run('e2e.ts', '--id=health', '--through=prepare').status).toBe(0);
+  expect(JSON.parse(fs.readFileSync(bodyFile))).toEqual([
+    'health.test', 'photon.komoot.io', location ? 'nominatim.openstreetmap.org' : 'articles.test',
+  ]);
+});
+
+it.each([
+  [{ unsupported: 'Unrelated site', login: 'none' }, 'a selected site supports the request'],
+  [{ login: 'required' }, 'a site can run without signing in'],
+])('separates unsupported selections from sign-in requirements', (site, check) => {
+  const report = path.join(root, 'report.json');
+  fixtures([{ id: 'events', request: 'Events near me' }], `
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['events'], language: 'en'}});
+    if (path.endsWith('/route')) return ok({servers: [{apiHost: 'example.test', tools: []}]});
+    if (path.endsWith('/prepare')) return ok({sites: [{apiHost: 'example.test', tools: ['events'], ...${JSON.stringify(site)}}], form: []});
+  `);
+  expect(run('e2e.ts', '--id=events', '--through=prepare', '--report=' + report).status).toBe(1);
+  expect(JSON.parse(fs.readFileSync(report)).failedChecks).toEqual([check]);
+});
 
 it('runs only the selected stage and reuses matching upstream inputs on a repeated fix check', () => {
   const trace = path.join(root, 'trace');
@@ -200,14 +301,17 @@ it('reuses prepare for a Run retest and makes a new plan when the sites change',
   }
 });
 
-it('pauses the batch when the provider fails during prepare', () => {
+it.each([
+  ['claude prepare exited 1', 'engine process exited'],
+  ['ShapeShyft prepare-site failed (HTTP 522): <none>', 'provider gateway unavailable'],
+])('pauses the batch when the provider fails during prepare (%s)', (message, outage) => {
   const report = path.join(root, 'report.json');
   fixtures(
     [{ id: 'blocked', request: 'Events near me' }],
     `
     if (path.endsWith('/intent')) return ok({intent: {labels: ['events'], language: 'en'}});
     if (path.endsWith('/route')) return ok({servers: [{apiHost: 'example.test', tools: []}]});
-    return fail(502, 'claude prepare exited 1');
+    return fail(502, ${JSON.stringify(message)});
     `
   );
   const result = run('e2e.ts', '--id=blocked', '--batch-retry', '--report=' + report);
@@ -215,7 +319,7 @@ it('pauses the batch when the provider fails during prepare', () => {
   expect(result.stdout).not.toContain('retrying POST /prepare');
   expect(JSON.parse(fs.readFileSync(report))).toMatchObject({
     stage: 'infrastructure',
-    infrastructure: '/prepare: engine process exited (HTTP 502, attempts: 1)',
+    infrastructure: `/prepare: ${outage} (HTTP 502, attempts: 1)`,
   });
 });
 
@@ -240,6 +344,13 @@ it('reports a Prepare failure without running sites when the app form is invalid
     stageDetail: 'form needs user input: location, start_date',
     failedChecks: ['the form needs nothing typed before Run'],
   });
+  const savedPlan = JSON.parse(fs.readFileSync(capture));
+  const prepareRequest = JSON.parse(savedPlan.steps['/prepare'].request);
+  savedPlan.steps['/prepare'].request = JSON.stringify({
+    ...prepareRequest,
+    alternates: ['old-alternate.test'],
+  });
+  fs.writeFileSync(capture, JSON.stringify(savedPlan));
   fs.writeFileSync(path.join(root, 'api.js'), 'globalThis.fetch = () => { throw new Error("network forbidden"); };');
   const replay = ['--id=events', '--through=prepare', '--replay-plan=' + capture];
   const saved = run('e2e.ts', ...replay);
@@ -270,7 +381,9 @@ it('sends the local calendar date of the scenario to Intent', () => {
 
 it.each([
   ['ShapeShyft extract failed (HTTP 402): insufficient balance', 3, 'infrastructure'],
+  ['ShapeShyft extract-results failed (HTTP 522): <none>', 3, 'infrastructure'],
   ['The site returned HTTP 402', 0, 'run'],
+  ['The site returned HTTP 522', 0, 'run'],
 ])('distinguishes a provider outage from a site failure during Run (%s)', (message, code, stage) => {
   const report = path.join(root, 'report.json');
   fixtures(
@@ -289,6 +402,31 @@ it.each([
   expect(result.status).toBe(code);
   expect(result.stdout).toContain(`site example.test: failed (${message})`);
   expect(JSON.parse(fs.readFileSync(report)).stage).toBe(stage);
+});
+
+it('names failed sites alongside successful empty calls without changing the run outcome', () => {
+  const report = path.join(root, 'report.json');
+  fixtures(
+    [{ id: 'events', request: 'Events near me' }],
+    `
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['events'], language: 'en'}});
+    if (path.endsWith('/route')) return ok({servers: [{apiHost: 'good.test', tools: []}, {apiHost: 'example.test', tools: []}]});
+    if (path.endsWith('/prepare')) return ok({sites: [{apiHost: 'good.test', tools: ['events']}, {apiHost: 'example.test', tools: ['events']}], form: []});
+    if (path.endsWith('/runs')) return new Response([
+      {type: 'data-site-status', data: {apiHost: 'example.test', status: 'failed', message: 'Denied'}},
+      {type: 'data-site-status', data: {apiHost: 'good.test', status: 'done'}},
+      {type: 'data-call', data: {apiHost: 'good.test', tool: 'events', httpStatus: 200}},
+      {type: 'data-run', data: {status: 'done'}},
+    ].map(part => 'data: ' + JSON.stringify(part) + '\\n\\n').join(''));
+    `
+  );
+  const result = run('e2e.ts', '--id=events', '--batch-retry', '--report=' + report);
+  expect(result.status).toBe(0);
+  expect(JSON.parse(fs.readFileSync(report))).toMatchObject({
+    stage: 'run',
+    results: 0,
+    stageDetail: 'sites ran but returned 0 items (calls 200×1) — failed sites: example.test',
+  });
 });
 
 it('preserves answered baselines through upstream outages and still reports product regressions', () => {
@@ -410,4 +548,263 @@ it('reports an empty selection before authentication or baseline updates', () =>
     expect(result.stderr).toContain('No scenarios match');
   }
   expect(fs.existsSync(path.join(data, 'results'))).toBe(false);
+});
+
+it.each([
+  ['it', '10K run La corsa su 10 km è una gara su strada molto diffusa tra i non professionisti. La pagina non indica un tempo med', true],
+  ['es', '10K run La corsa su 10 km è una gara su strada molto diffusa tra i non professionisti. La pagina non indica un tempo med', false],
+  ['it', 'La carrera de 10 km es una prueba para los corredores en su ciudad', false],
+  ['it', 'Carlo La Barbera Ottica', true],
+  ['en', 'FOSTER GRANT SUNGLASSES MSRP $22.99 POLARIZED', true],
+  ['fr', 'Cabinet de kinésithérapie à Paris 12e. Les données ne précisent pas de spécialité en blessures', true],
+  ['es', 'Cabinet de kinésithérapie à Paris 12e. Les données ne précisent pas de spécialité en blessures', false],
+  ['pt', 'Travesseiro antialérgico de suporte firme para dormir', true],
+  ['fr', 'Travesseiro antialérgico de suporte firme para dormir', false],
+  ['pt', 'La almohada de espuma para dormir en casa', false],
+  ['pt', 'Equipamento de áudio usado à venda por perto', true],
+  ['es', 'Equipamento de áudio usado à venda por perto', false],
+  ['pt', 'Equipo de audio usado a la venta por aquí', false],
+  ['pt', 'Caixa de Som Portátil Bluetooth AIWA Boombox Plus BBS-01-B 200W IP66 Preto', true],
+  ['fr', 'Carte SDHC UHS-II 32 Go de Transcend, proposée à un prix de lancement de 50 €.', true],
+  ['es', 'Carte SDHC UHS-II 32 Go de Transcend, proposée à un prix de lancement de 50 €.', false],
+  ['fr', 'Pour une bonne sonnette connectée à prix abordable, privilégiez...', true],
+  ['es', 'Kit de cámara sin espejo y accesorios modelo ZV-E10K con lente zoom', true],
+])('checks %s product language for %s', (lang, title, matches) => {
+  fixtures([{ id: 'item', request: 'Camera', lang }], `
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['shopping'], language: '${lang}'}});
+    if (path.endsWith('/route')) return ok({servers: [{apiHost: 'example.test', tools: []}]});
+    if (path.endsWith('/prepare')) return ok({sites: [{apiHost: 'example.test', tools: ['search']}], form: []});
+    if (path.endsWith('/runs')) return new Response([
+      {type: 'data-result', data: {apiHost: 'example.test', title: ${JSON.stringify(title)}, fields: []}},
+      {type: 'data-run', data: {status: 'done'}},
+    ].map(part => 'data: ' + JSON.stringify(part) + '\\n\\n').join(''));
+  `);
+  const result = run('e2e.ts', '--id=item');
+  expect(result.stdout).toContain(`${matches ? '✓' : '✗'} results are in ${lang}`);
+});
+
+it('replays empty routes offline and retries them live', () => {
+  const capture = path.join(root, 'empty.json');
+  fixtures([{ id: 'records', request: 'Records' }], `
+    if (path.endsWith('/intent')) return ok({intent:{labels:['records'], language:'en'}});
+    if (path.endsWith('/route')) return ok({servers:[]});
+  `);
+  const live = ['--id=records', '--through=run', '--reuse-plan=' + capture];
+  expect(run('e2e.ts', ...live).status).toBe(1);
+  const replay = run('e2e.ts', '--id=records', '--through=route', '--replay-plan=' + capture);
+  expect(replay.status).toBe(1);
+  expect(replay.stdout).toContain('replaying captured /route');
+  expect(replay.stdout + replay.stderr).toContain('✗ candidates routed');
+  const retry = run('e2e.ts', ...live);
+  expect(retry.stdout).toContain('replaying captured /intent');
+  expect(retry.stdout).not.toContain('replaying captured /route');
+  expect(retry.stdout + retry.stderr).toContain('✗ candidates routed');
+});
+
+it('keeps a searchable course catalog within the three provider hints', () => {
+  const { routeHosts } = require('../../src/lib/routeHosts');
+  const hints = hosts => routeHosts(undefined, hosts, ['online-courses']).slice(0, 3);
+  const pair = ['www.udemy.com', 'www.skillshare.com'];
+  const catalog = 'www.coursera.org';
+  expect(hints(pair)).toEqual([...pair, catalog]);
+  expect(hints([...pair, 'domestika.org', catalog])).toEqual([pair[0], catalog, 'domestika.org']);
+  for (const hosts of [[catalog, ...pair], ['domestika.org', pair[0], catalog], [...pair, catalog]]) {
+    expect(hints(hosts)).toEqual(hosts);
+  }
+  expect(routeHosts(undefined, pair, ['education'])).toEqual(pair);
+});
+
+test('language tutor hints use the teacher API in either provider position', () => {
+  const { routeHosts } = require('../../src/lib/routeHosts');
+  const web = 'www.italki.com';
+  const api = 'api.italki.com';
+  const other = 'preply.com';
+  const labels = ['language-learning'];
+  expect(routeHosts('language_tutor_search', [web, other])).toEqual([api, other]);
+  expect(routeHosts('tutor_search', [other, web], labels)).toEqual([other, api]);
+  expect(routeHosts('tutor_search', [api, web, other], labels)).toEqual([api, other]);
+  expect(routeHosts('event_search', [web], labels)).toEqual([web]);
+  expect(routeHosts('tutor_search', [web], ['education'])).toEqual([web]);
+});
+
+it.each([
+  ['place', true, 'photon.komoot.io'],
+  ['place', false, 'shop.test'],
+  ['product', true, 'shop.test'],
+])('nearby search for %s with Photon suggested %s', (kind, suggested, last) => {
+  const file = path.join(root, 'sites.json');
+  fixtures([{id: 'nearby', request: 'Coworking in Miami'}], `
+    const hosts = ['workspace.test', 'nominatim.openstreetmap.org', 'shop.test', 'photon.komoot.io'];
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['maps'], language: 'en',
+      resultKind: '${kind}'}, candidates: ${suggested} ? [{apiHost: hosts[3]}] : []});
+    if (path.endsWith('/route')) return ok({servers: hosts.map(apiHost =>
+      ({apiHost, tools: [{name: 'search'}]}))});
+    if (path.endsWith('/prepare')) {
+      require('node:fs').writeFileSync(${JSON.stringify(file)}, JSON.stringify(body.sites));
+      return ok({sites: body.sites.map(apiHost => ({apiHost, tools: ['search']})), form: []});
+    }
+  `);
+  expect(run('e2e.ts', '--id=nearby', '--through=prepare').status).toBe(0);
+  expect(JSON.parse(fs.readFileSync(file))).toEqual(['workspace.test', 'nominatim.openstreetmap.org', last]);
+});
+
+it.each([
+  ['obs.cheqzone.com', 'photon.komoot.io'],
+  ['insights.sitesearch360.com', 'photon.komoot.io'],
+  ['zdbb.net', 'zdbb.net'],
+  ['photon.komoot.io', 'photon.komoot.io'],
+])('local place selection with %s', (third, expected) => {
+  const file = path.join(root, 'sites.json');
+  fixtures([{id: 'local', request: 'Find a lactation consultant'}], `
+    const hosts = ['provider.test', 'nominatim.openstreetmap.org', '${third}', 'photon.komoot.io'];
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['health'], language: 'en',
+      resultKind: 'place', location_needed: true}, candidates: []});
+    if (path.endsWith('/route')) return ok({servers: hosts.map(apiHost =>
+      ({apiHost, tools: [{name: apiHost === 'photon.komoot.io' ? 'search_places_near' : 'search'}]}))});
+    if (path.endsWith('/prepare')) {
+      require('node:fs').writeFileSync(${JSON.stringify(file)}, JSON.stringify(body.sites));
+      return ok({sites: body.sites.map(apiHost => ({apiHost, tools: ['search']})), form: []});
+    }
+  `);
+  expect(run('e2e.ts', '--id=local', '--through=prepare').status).toBe(0);
+  expect(JSON.parse(fs.readFileSync(file))).toEqual(['provider.test', 'nominatim.openstreetmap.org', expected]);
+});
+
+test('dating app search keeps the app catalog within the hint cap', () => {
+  const { routeHosts } = require('../../src/lib/routeHosts');
+  const hints = hosts => routeHosts('dating_app_search', hosts, ['online-dating']);
+  const store = 'itunes.apple.com';
+  expect(hints([])).toEqual([store]);
+  expect(hints(['boo.world'])).toEqual(['boo.world', store]);
+  expect(hints(['a','b','c',store])).toEqual(['a','b',store,'c']);
+  expect(hints([store])).toEqual([store]);
+  expect(routeHosts('dating_profile_advice', [], ['online-dating'])).toEqual([]);
+});
+
+test('product selection swaps analytics only for a routed named catalog', () => {
+  const { preferProductSearch } = require('../../src/lib/routeHosts');
+  const catalog = 'gdx-api.costco.com';
+  const picked = ['first', 'smetrics.costco.com', 'third'];
+  const servers = [{apiHost: catalog, tools: [{name: 'search_products'}]}];
+  expect(preferProductSearch(picked, [catalog], servers)).toEqual(['first', catalog, 'third']);
+  expect(preferProductSearch(picked, [], servers)).toEqual(picked);
+  expect(preferProductSearch(picked, [catalog], [])).toEqual(picked);
+  expect(preferProductSearch([catalog, ...picked], [catalog], servers)).toEqual([catalog, ...picked]);
+});
+
+test('local study groups can replace a locale-only third site with nearby search', () => {
+  const { preferStudyGroupSearch } = require('../../src/lib/routeHosts');
+  const bible = 'www.bible.com';
+  const photon = 'photon.komoot.io';
+  const picked = ['nominatim.openstreetmap.org', 'sxodim.com', bible];
+  const servers = [
+    { apiHost: bible, tools: [{ name: 'get_preferred_locale' }] },
+    { apiHost: photon, tools: [{ name: 'search_places_near' }] },
+  ];
+  expect(preferStudyGroupSearch(picked, [], servers)).toEqual([...picked.slice(0, 2), photon]);
+  expect(preferStudyGroupSearch(picked, [bible], servers)).toEqual(picked);
+  expect(preferStudyGroupSearch(picked, [], servers.slice(0, 1))).toEqual(picked);
+  servers[0].tools.push({ name: 'search_groups' });
+  expect(preferStudyGroupSearch(picked, [], servers)).toEqual(picked);
+});
+
+test.each([
+  ['search_articles', 'www.elektra.mx', 'search_products'],
+  ['list_newsletter_save', 'bffmobilesite.cdiscount.com', 'list_search_suggestions'],
+])('product selection replaces a third site limited to %s', (tool, host, search) => {
+  const { preferProductSearch } = require('../../src/lib/routeHosts');
+  const picked = ['first', 'second', 'third'];
+  const servers = [
+    {apiHost: 'third', tools: [{name: tool}]},
+    {apiHost: host, tools: [{name: search}]},
+  ];
+  expect(preferProductSearch(picked, [host], servers)).toEqual(['first', 'second', host]);
+  expect(preferProductSearch(picked, [], servers)).toEqual(picked);
+  expect(preferProductSearch(picked, ['third', host], servers)).toEqual(picked);
+  servers[0].tools.push({name: 'search_products'});
+  expect(preferProductSearch(picked, [host], servers)).toEqual(picked);
+});
+
+test('design articles use article search in place of the similar-products API', () => {
+  const { routeHosts } = require('../../src/lib/routeHosts');
+  const store = 'api.advanced-store.com';
+  const wiki = 'en.wikipedia.org';
+  const labels = ['design-inspiration', 'articles'];
+  const hints = (hosts, kind = 'article') =>
+    routeHosts('lighting_ideas', hosts, labels, kind).slice(0, 3);
+  expect(hints(['a', store, 'b'])).toEqual(['a', wiki, 'b']);
+  expect(hints([store, 'a', 'b', wiki])).toEqual([wiki, 'a', 'b']);
+  expect(hints(['a', 'b', 'c', store])).toEqual(['a', 'b', 'c']);
+  expect(hints([store], 'product')).toEqual([store]);
+  expect(hints(['a'])).toEqual(['a']);
+});
+
+it.each(['search_articles', 'list_events'])('Vietnamese article alternative with %s', tool => {
+  const file = path.join(root, 'sites.json');
+  fixtures([{id: 'news', lang: 'vi', request: 'Dấu hiệu mối mọt'}], `
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['articles'],
+      language: 'vi', resultKind: 'article', location_needed: false}});
+    if (path.endsWith('/route')) return ok({servers:
+      ['thanhnien.vn','en.wikipedia.org','vi.wikipedia.org','vietnamnet.vn'].map(apiHost =>
+        ({apiHost, tools: [{name: apiHost === 'vietnamnet.vn' ? '${tool}' : 'search_articles'}]}))});
+    if (path.endsWith('/prepare')) {
+      require('node:fs').writeFileSync(${JSON.stringify(file)}, JSON.stringify(body.sites));
+      return ok({sites: body.sites.map(apiHost => ({apiHost, tools: ['search']})), form: []});
+    }
+  `);
+  expect(run('e2e.ts', '--id=news', '--through=prepare').status).toBe(0);
+  expect(JSON.parse(fs.readFileSync(file))).toEqual(['thanhnien.vn',
+    tool === 'search_articles' ? 'vietnamnet.vn' : 'en.wikipedia.org', 'vi.wikipedia.org']);
+});
+
+test('city place search keeps a named map provider over a third storefront', () => {
+  const { preferNamedPlaceSearch } = require('../../src/lib/routeHosts');
+  const picked = ['first', 'second', 'shop'];
+  const servers = [
+    { apiHost: 'shop', tools: [{ name: 'get_product' }, { name: 'add_cart_item' }] },
+    { apiHost: 'map', tools: [{ name: 'search_places' }] },
+  ];
+  const select = (named, sites = picked) => preferNamedPlaceSearch(sites, named, servers);
+  expect(select(['map'])).toEqual(['first', 'second', 'map']);
+  expect(select([])).toEqual(picked);
+  expect(select(['map', 'shop'])).toEqual(picked);
+  expect(select(['map'], ['map', 'second', 'shop'])).toEqual(['map', 'second', 'shop']);
+  expect(select(['map'], picked.slice(0, 2))).toEqual(picked.slice(0, 2));
+  servers[0].tools.push({ name: 'search_stores' });
+  expect(select(['map'])).toEqual(picked);
+});
+
+test('fashion search replaces a cart-only third pick when a searchable catalog is routed', () => {
+  const { preferProductSearch } = require('../../src/lib/routeHosts');
+  const picked = ['first', 'second', 'third'];
+  const catalog = 'search.vestiairecollective.com';
+  const cart = { apiHost: 'third', tools: [{ name: 'list_firefly_vuestore_cart' }] };
+  const servers = [cart, { apiHost: catalog, tools: [{ name: 'search_products' }] }];
+  const select = (labels = ['fashion']) => preferProductSearch(picked, picked, servers, labels);
+  expect(select()).toEqual(['first', 'second', catalog]);
+  expect(select(['electronics'])).toEqual(picked);
+  cart.tools.push({ name: 'search_products' });
+  expect(select()).toEqual(picked);
+});
+
+it('recalls project search for tattoo ideas only when provider hints are missing', () => {
+  const { routeHosts } = require('../../src/lib/routeHosts');
+  const labels = ['articles', 'recommendations', 'community', 'search'];
+  expect(routeHosts('tattoo_ideas', [], labels, 'article')).toEqual(['artstation.com']);
+  expect(routeHosts('tattoo_ideas', ['www.behance.net'], labels, 'article')).toEqual(['www.behance.net']);
+  expect(routeHosts('tattoo_price', [], labels, 'article')).toEqual([]);
+  expect(routeHosts('tattoo_ideas', [], labels, 'place')).toEqual([]);
+});
+
+test('community sports directory searches trade unnamed fixtures for nearby search', () => {
+  const { preferNearbySearch } = require('../../src/lib/routeHosts');
+  const fixtures = 'www.thesportsdb.com';
+  const nearby = 'photon.komoot.io';
+  const servers = [{ apiHost: nearby, tools: [{ name: 'search_places_near' }] }];
+  const labels = ['sports', 'community', 'business-directory'];
+  const picks = ['first', fixtures, 'third'];
+  expect(preferNearbySearch(picks, ['third'], servers, labels)).toEqual(['first', nearby, 'third']);
+  expect(preferNearbySearch(picks, [fixtures], servers, labels)).toEqual(picks);
+  expect(preferNearbySearch(picks, [], servers, ['sports'])).toEqual(picks);
+  expect(preferNearbySearch(picks, [], [], labels)).toEqual(picks);
 });

@@ -37,6 +37,10 @@ export function openPlanFixture(file: string, key: string, offline = false) {
   let changed = false;
   return {
     now: plan.now,
+    recordedRequest<T>(path: string): T | undefined {
+      const step = plan.steps[path];
+      return step ? JSON.parse(step.request) as T : undefined;
+    },
     read(path: string, body: unknown) {
       const step = plan.steps[path];
       return step && step.request === JSON.stringify(body)
