@@ -9,6 +9,7 @@
  * client's API touches this file only.
  */
 
+import { instructionIntent } from './discoverySettings';
 import { craftIntent } from './craftIntent';
 import { historyRange } from './historyRange';
 import { requestLanguage } from './requestLanguage';
@@ -82,7 +83,7 @@ export async function understandRequest(
     'Understanding the request',
     'understand'
   );
-  return { ...response, intent: requestLanguage(historyRange(craftIntent(response.intent, body.request), body.request), body.request, body.locale) };
+  return { ...response, intent: requestLanguage(historyRange(instructionIntent(craftIntent(response.intent, body.request), body.request), body.request), body.request, body.locale) };
 }
 
 /**

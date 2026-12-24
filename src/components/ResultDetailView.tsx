@@ -7,7 +7,9 @@
  * time/servings; any other result shows its `fields` as label/value rows.
  * "Open on <site>" opens the result's page (`pageUrl`, built from the site's
  * routes) in the default browser on every platform, and is hidden when there
- * is none. A `sourceUrl` the extractor copied from the data is secondary.
+ * is none. A `sourceUrl` the extractor copied from the data is secondary,
+ * unless it is the only link the result has (a web search hit, whose page
+ * is on some other site): then it is the result's main button.
  */
 
 import React, { useCallback } from 'react';
@@ -191,7 +193,17 @@ export default function ResultDetailView({
           })}
         </Button>
       ) : null}
-      {sourceUrl ? (
+      {sourceUrl && !pageUrl ? (
+        <Button
+          variant='primary'
+          className='mb-2'
+          onPress={handleOpenSource}
+          accessibilityLabel={t('resultDetail.openPage')}
+        >
+          {t('resultDetail.openPage')}
+        </Button>
+      ) : null}
+      {sourceUrl && pageUrl ? (
         <Button
           variant='ghost'
           size='sm'

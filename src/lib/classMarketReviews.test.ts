@@ -44,3 +44,19 @@ test.each('en fr es de it pt sv ru uk vi ja ko th zh zh-hant'.split(' '))(
     expect(catalogHints(hosts, {...request, labels: ['clubs', 'community', 'nightlife']})).toEqual(hosts);
     expect(catalogHints(hosts, {...request, intent: 'membership_price'})).toEqual(hosts);
   });
+
+test.each(['guided', 'Geführte', 'guidées', 'guiadas', 'guidati', 'guiados', 'guidade',
+  'ガイド付き', '가이드', '導覽', '导游', 'มีไกด์', 'có hướng dẫn viên', 'екскурсійні', 'с гидом'])(
+  'scheduled activity search accepts the tour format %s', value => {
+    const activity = {name: 'activity', value: 'trekking'};
+    const request = {intent: 'tour_search', labels: ['travel'], selection: 'all',
+      location_needed: false, where: {kind: 'place'}, slots: [activity, {name: 'format', value}]};
+    const event = 'www.eventbrite.com';
+    expect(catalogHints([], request)).toContain(event);
+    expect(catalogHints([], {...request, intent: 'guided_tour_search', slots: [activity]})).toContain(event);
+    for (const override of [{where: null}, {when: {start: 'tomorrow'}}, {intent: 'trail_search'},
+      {slots: [activity, {name: 'format', value: 'self-guided'}]},
+      {slots: [...request.slots, {name: 'provider', value: 'AllTrails'}]}]) {
+      expect(catalogHints([], {...request, ...override})).not.toContain(event);
+    }
+  });

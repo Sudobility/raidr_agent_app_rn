@@ -1,5 +1,6 @@
 // Compare the same archived requests before and after a routing change.
 // Never issue a live request or infer a result from a changed route.
+import { instructionIntent } from '../../src/lib/discoverySettings';
 import {readFileSync} from 'node:fs';
 import {catalogHints, preferReadTools, rankLocalDirectory, routeHosts} from '../../src/lib/routeHosts';
 import {defaultSites} from '../../src/lib/siteBudget.json';
@@ -17,7 +18,7 @@ type Input = {
 
 function route(row: Input) {
   const {hosts, country, request} = row;
-  const intent = requestLanguage(historyRange(craftIntent(row.intent, request), request), request, row.lang);
+  const intent = requestLanguage(historyRange(instructionIntent(craftIntent(row.intent, request), request), request), request, row.lang);
   const input = {...intent, requestText: request};
   const hints = catalogHints(routeHosts(intent.intent, hosts, intent.labels, intent.resultKind,
     intent.what, intent.language, request), input, country, defaultSites).slice(0, defaultSites);

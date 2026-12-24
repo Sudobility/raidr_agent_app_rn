@@ -1,5 +1,5 @@
-import {legacySites} from './siteBudget.json';
-import { warrantyGuideEdition, travelAdviceEdition, alternateArticleEdition, discoverySetting, type DiscoveryRequest } from './discoverySettings';
+import {defaultSites, legacySites} from './siteBudget.json';
+import { namingGuideRequest, preferParcelServices, omitTransitHints, widgetMismatch, supplierFreightMismatch, nearbyPerformerDirectory, scheduledAuctionHosts, marketEventHosts, rankedDiningHosts, nearbyDishDirectory, regionalPowerTools, groceryPromotionBrowse, unrelatedVideoSource, localizedExplanation, currentMortgageFeeds, communityListings, localTransitRequirements, localServiceDirectory, fareLookupReplacement, nearbyAmenityDirectory, cameraClassComparison, storageDirectory, breachGuide, worldwideFestivalGuides, practiceAppSearch, backgroundGuideEdition, travelAdviceEdition, alternateArticleEdition, museumCollectionGuide, discoverySetting, supplementalSearch, type DiscoveryRequest } from './discoverySettings';
 
 const lensSchedules = /^comparar lentillas (?:diarias y (?:lentillas )?mensuales|mensuales y (?:lentillas )?diarias)[?.]?$/i;
 const spanishCoinGuide = /^¿?cómo (?:saber|determinar) si una moneda (?:tiene valor|es valiosa)[?.]?$/i;
@@ -17,7 +17,9 @@ function comparisonReference({ labels, requestText, location_needed, where }: Di
   return location_needed === false && where == null && (antivirusGuide || cooperativeGames);
 }
 
-function consumerReviews({ requestText, location_needed, labels, where }: DiscoveryRequest) {
+function consumerReviews(request: DiscoveryRequest) {
+  if (cameraClassComparison(request)) return false;
+  const { requestText, location_needed, labels, where } = request;
   if (location_needed !== false) return false;
   // Retail catalogs rarely expose energy savings or subscription requirements.
   const text = requestText?.trim() ?? '';
@@ -134,13 +136,20 @@ function discoverySearch(request: DiscoveryRequest) {
       labels.includes('volunteer-opportunities')) {
     return {host: 'www.idealist.org', tool: 'search_volunteer_opportunities'};
   }
-  // A seasonal camp search can use dated listings even without a destination.
-  // Leave the location and age filters to Prepare.
-  if (intent === 'summer_camp_search' && request.resultKind === 'place' &&
-      labels.includes('children-activities') && labels.includes('summer-camps') &&
-      (labels.includes('events') || labels.includes('booking')) &&
-      (request.where || request.when)) {
+  if (communityListings(request)) {
     return {host: 'www.eventbrite.com', tool: 'search_events'};
+  }
+  // Guided outings have scheduled departures. A trail index only describes routes.
+  if (request.where && typeof request.where === 'object' && 'kind' in request.where &&
+      request.where.kind === 'place' && !request.when && location_needed === false &&
+      selection === 'all' && labels.includes('travel') &&
+      (intent === 'guided_tour_search' || intent === 'tour_search' || intent === 'excursion_search') &&
+      Array.isArray(request.slots) && request.slots.some(slot => slot?.name === 'activity') &&
+      request.slots.every(slot => ['activity', 'tour_type', 'format'].includes(slot?.name)) &&
+      (intent === 'guided_tour_search' || request.slots.some(slot =>
+        (slot.name === 'format' || slot.name === 'tour_type') &&
+        /^(?:guided|geführt[enrs]*|guidées?|guiad[ao]s?|guidat[ie]|guidade|ガイド付き|가이드|導覽|导游|มีไกด์|có hướng dẫn viên|екскурсійні|с гидом)$/iu.test(slot.value)))) {
+    return {host: 'www.eventbrite.com', tool: 'search_events', retainRegionalHints: true};
   }
   // Look for scheduled activities and markets, not team fixtures or resale inventory.
   if (request.where && (
@@ -521,6 +530,18 @@ function discoverySearch(request: DiscoveryRequest) {
 }
 
 // Ticket inventory does not locate theatres with particular amenities.
+function localAgencySearch(request: DiscoveryRequest) {
+  // Local agencies need a business search. Profile and coordinate lookup
+  // cannot find providers. Preserve named sites and constrained searches.
+  const area = request.where as {kind?: string; places?: unknown[]} | undefined;
+  return request.location_needed && area?.kind === 'current' &&
+      Array.isArray(area.places) && !area.places.length && request.when == null &&
+      request.selection === 'all' && Array.isArray(request.slots) && !request.slots.length &&
+      ['place', 'generic'].includes(request.resultKind ?? '') &&
+      ['matchmaking_service', 'matchmaking_service_search', 'matchmaking_search', 'dating_service_search'].includes(request.intent ?? '') &&
+      request.labels.some(label => ['matchmaking', 'matrimony', 'local-business'].includes(label));
+}
+
 function localVenueSearch(request: DiscoveryRequest) {
   if (!request.location_needed || request.resultKind !== 'place' || request.when != null) return false;
   const { intent, labels } = request;
@@ -555,7 +576,8 @@ function stopFinderApps({ labels, requestText }: DiscoveryRequest) {
 }
 
 // The requested items are apps, even when the product classifier picks clothing.
-function catalogApps({ requestText, intent, query, labels, location_needed, where }: DiscoveryRequest) {
+function catalogApps(request: DiscoveryRequest) {
+  const { requestText, intent, query, labels, location_needed, where } = request;
   if (location_needed !== false || where != null) return false;
   if (intent === 'parking_app_search' && labels.includes('parking')) return true;
   if (intent === 'app_search' && /^melhores aplicativos (?:gratuitos )?(?:para |de )/i.test(requestText ?? '')) return true;
@@ -573,10 +595,7 @@ function catalogApps({ requestText, intent, query, labels, location_needed, wher
       /website-baukästen/i.test(text)) return true;
   if (labels.includes('design') &&
       /^(?:free interior design planner tools?|免费的室内设计规划工具|免費的室內設計規劃工具|เครื่องมือวางแผนตกแต่งภายในฟรี)[?.？]?$/i.test(text)) return true;
-  // Practice apps can supply mock exams. Keep exam registration and seat lookup separate.
-  if (labels.includes('education') && labels.includes('government-services') &&
-      /^(?:practice_test|driving_theory_mock_exam|driving_theory_test_practice)$/.test(intent ?? '') &&
-      /^(?:free practice tests for the driving theory exam|đề thi thử miễn phí cho kỳ thi lý thuyết lái xe|бесплатные пробные тесты для теоретического экзамена по вождению|безкоштовні тести для підготовки до теоретичного іспиту з водіння)[?.]?$/iu.test(text)) return true;
+  if (practiceAppSearch(request)) return true;
   // Scanner app requests can be classified as document management without reviews.
   if (/(?:gratisapp för att skanna dokument|書類をスキャンできる無料アプリ)/i.test(text)) return true;
   if (labels.includes('recommendations') &&
@@ -736,7 +755,8 @@ function discoveryArticle({ where, intent, resultKind, labels, location_needed, 
 
 // General guidance has no individual listing or place to look up. Match the original wording because
 // the model's search query may already have lost the comparison.
-function generalReferences({ intent, resultKind, requestText, labels, location_needed, where, language }: DiscoveryRequest) {
+function generalReferences(request: DiscoveryRequest) {
+  const { intent, resultKind, requestText, labels, location_needed, where, language } = request;
   if (!requestText || location_needed !== false || where != null) return;
   const text = requestText.toLowerCase();
   // Worldwide chain profiles and general seasonal advice have no city input.
@@ -871,7 +891,7 @@ function generalReferences({ intent, resultKind, requestText, labels, location_n
   const studyMethod = labels.includes('language-learning') && labels.includes('education') &&
     /^best way to learn (?:vocabulary|a (?:new )?language)(?: quickly| in (?:\w+ )?(?:months|weeks))?[?.]?$/.test(text);
   // Model lookups require a specific camera even for comparisons of entire categories.
-  const cameraTypes = (intent === 'product_comparison' && labels.includes('reviews') &&
+  const cameraTypes = cameraClassComparison(request) || (intent === 'product_comparison' && labels.includes('reviews') &&
     /^(?:instant camera vs digital camera|bildqualität von kamera und smartphone im vergleich|comparer la qualité photo d['’]un appareil photo et d['’]un smartphone)[?.]?$/.test(text)) ||
     (labels.includes('cameras') && labels.includes('product-comparison') &&
     /^confronta (?:reflex e mirrorless|mirrorless e reflex)(?: entry level)?[?.]?$/.test(text));
@@ -881,9 +901,7 @@ function generalReferences({ intent, resultKind, requestText, labels, location_n
     /^(?:compare|jämför) lightroom (?:and|och) capture one (?:for editing|för redigering)[?.]?$/.test(text);
   // Choosing a name precedes a domain lookup. A specific proposed name
   // still needs the registrar and its required inputs.
-  const namingGuide = labels.includes('domain-registration') &&
-    (intent === 'name_availability' || intent === 'name_availability_check') &&
-    /^(?:how to (?:pick|choose) a name and check if it is taken|как выбрать название и проверить,? не занято ли оно|як вибрати назву і перевірити,? чи вона зайнята)[?.]?$/.test(text);
+  const namingGuide = namingGuideRequest(request, text);
   // A gear checklist asks what to bring. Product searches can return bags
   // matching "equipment" without identifying the gear needed to play.
   const gearChecklist = labels.includes('sports') && labels.includes('product-catalog') &&
@@ -913,6 +931,182 @@ export function preferReadTools<T extends { apiHost: string; satisfied?: boolean
   servers: T[], request: DiscoveryRequest, named: readonly string[],
 ): T[] {
   const { labels, resultKind, intent, query, language, location_needed } = request;
+  // Callers compare the returned list with the one they passed, so replace
+  // it only when a site was actually dropped.
+  const freight = servers.filter(site => named.includes(site.apiHost) || !supplierFreightMismatch(request, site));
+  if (freight.length < servers.length) servers = freight;
+  const alternatives = servers.filter(site => named.includes(site.apiHost) || !widgetMismatch(request, site));
+  if (alternatives.length && alternatives.length < servers.length) servers = alternatives;
+  servers = preferParcelServices(servers, request, named);
+  // Industrial product catalogs cannot locate retail branches. Keep dealer
+  // directories ahead of a geographic fallback, which cannot certify dealers.
+  const area = request.where as {kind?: string; places?: {role?: string; name?: string}[]};
+  if (['store_locator', 'dealer_search'].includes(intent ?? '') && resultKind === 'place' &&
+      request.selection === 'all' && request.when == null && area?.kind === 'place' &&
+      area.places?.length === 1 && area.places[0].role === 'area' && area.places[0].name &&
+      ['store-locations', 'business-directory', 'retail'].every(label => labels.includes(label))) {
+    const slot = servers.slice(0, defaultSites).findIndex(site =>
+      !named.includes(site.apiHost) && site.apiHost.endsWith('.en.made-in-china.com') &&
+      site.tools.some(t => t.name === 'list_recommended_products') &&
+      site.tools.every(t => /^(?:check_product_in_favorites|list_recommended_products|get_product_(?:details|awards|detail_flags|info)|list_similar_products|list_recent_order_records|check_supplier_business_license|search_cities|list_ports|submit_product_catalog_request)$/.test(t.name)));
+    const from = servers.findIndex(site => site.apiHost === 'photon.komoot.io' &&
+      site.tools.some(t => t.name === 'search_places_near'));
+    if (slot >= 0 && from >= defaultSites) {
+      servers = servers.slice();
+      [servers[slot], servers[from]] = [servers[from], servers[slot]];
+    }
+  }
+  if (!named.length && localAgencySearch(request)) {
+    const directories = servers.filter(site => site.tools.some(tool =>
+      (site.apiHost === 'nominatim.openstreetmap.org' && tool.name === 'search_places') ||
+      (site.apiHost === 'photon.komoot.io' && tool.name === 'search_places_near')));
+    if (directories.length) return [...directories, ...servers.filter(site => !directories.includes(site))];
+  }
+  // A class timetable cannot supply medical appointments. Keep mixed catalogs.
+  if (intent === 'appointment_booking' && labels.includes('find-doctors') &&
+      labels.includes('medical-specialties') && request.selection === 'all') {
+    const eligible = servers.filter(site => named.includes(site.apiHost) ||
+      !site.tools.some(tool => tool.name === 'list_studio_classes') ||
+      site.tools.some(tool => !['list_studio_classes', 'get_gift_card_storefront'].includes(tool.name)));
+    if (eligible.length && eligible.length < servers.length) servers = eligible;
+  }
+  if (groceryPromotionBrowse(request) && servers.slice(0, defaultSites).some(site =>
+      site.tools.some(tool => tool.name === 'list_sale_content'))) {
+    servers = servers.filter(site => named.includes(site.apiHost) ||
+      site.tools.length !== 1 || site.tools[0].name !== 'search_products');
+  }
+  if (intent === 'video_search' || labels.includes('video-streaming')) {
+    const relevant = servers.filter(site => named.includes(site.apiHost) || !unrelatedVideoSource(request, site));
+    if (relevant.length !== servers.length) servers = relevant;
+  }
+  // Keep named providers and replace only tools unrelated to locating outlets.
+  const storeDirectory = intent === 'store_search' && labels.includes('store-locations');
+  const rentalDirectory = labels.includes('business-directory') && labels.some(label =>
+    ['equipment-rental', 'boat-rental', 'boat-rentals'].includes(label)) &&
+    (request.where as {kind?: string} | null)?.kind === 'place';
+  if ((storeDirectory || rentalDirectory) && resultKind === 'place' &&
+      request.selection === 'all' && request.when == null) {
+    const slot = servers.slice(0, defaultSites).findIndex(site => !named.includes(site.apiHost) &&
+      site.tools.length > 0 && (
+        (storeDirectory && site.tools.every(tool =>
+          /^(get_currency_settings|get_username_info|create_mon|create_ct|get_cart|list_home_blocks)$/.test(tool.name))) ||
+        (rentalDirectory && ((site.apiHost === 'www.thesportsdb.com' &&
+          site.tools.some(t => t.name === 'search_teams') &&
+          !site.tools.some(t => /rental|place|venue/.test(t.name))) ||
+          site.tools.every(t => t.name === 'create_campaign_service_banner')))));
+    const directory = servers.findIndex(site => site.apiHost === 'photon.komoot.io' &&
+      site.satisfied !== false && site.tools.some(tool => tool.name === 'search_places_near'));
+    if (slot >= 0 && directory >= defaultSites) {
+      servers = servers.slice();
+      [servers[slot], servers[directory]] = [servers[directory], servers[slot]];
+    }
+  }
+  const powerTools = regionalPowerTools(request);
+  if (powerTools && !named.length) {
+    const regional = servers.findIndex(site => site.satisfied !== false &&
+      powerTools.every(name => site.tools.some(tool => tool.name === name)));
+    const generic = servers.slice(0, defaultSites).findIndex(site =>
+      site.tools.length === 1 && site.tools[0].name === 'get_service_status');
+    if (regional >= defaultSites && generic >= 0) {
+      servers = servers.slice();
+      [servers[generic], servers[regional]] = [servers[regional], servers[generic]];
+    }
+  }
+  const requiredTransit = localTransitRequirements(request);
+  const transitIndex = requiredTransit ? servers.findIndex(site => site.apiHost === 'api.raidr.dev' &&
+      site.satisfied !== false && requiredTransit.every(name => site.tools.some(t => t.name === name))) : -1;
+  if (transitIndex >= 0 && intent === 'bus_schedule') {
+    // Keep agency choices and replace only a generic place search outside the named set.
+    const slot = servers.slice(0, defaultSites).findIndex(site => !named.includes(site.apiHost) &&
+      site.tools.length > 0 && site.tools.every(t =>
+        ['search_places', 'search_places_near', 'list_places_of_kind_near'].includes(t.name)));
+    if (slot >= 0 && transitIndex > slot) {
+      servers = servers.slice();
+      [servers[slot], servers[transitIndex]] = [servers[transitIndex], servers[slot]];
+    }
+  } else if (transitIndex >= 0) {
+    servers = servers.filter(site =>
+      !(site.apiHost === 'www.rome2rio.com' && site.tools.some(t => t.name === 'list_1_landingpages_a2b')) &&
+      !(site.apiHost === 'www.omio.com' && site.tools.some(t => t.name === 'get_omio_pass_info')));
+  }
+  const fares = fareLookupReplacement(request);
+  if (fares) {
+    const ranked = servers.slice();
+    for (const [index, site] of ranked.slice(0, defaultSites).entries()) {
+      if (!fares.unrelated.includes(site.apiHost) || named.includes(site.apiHost)) continue;
+      const candidate = ranked.findIndex((s, i) => i >= defaultSites && s.satisfied !== false &&
+        s.tools.some(tool => fares.lookup.includes(tool.name) ||
+          (s.apiHost === fares.calendar.host && tool.name === fares.calendar.tool)));
+      if (candidate >= 0) [ranked[index], ranked[candidate]] = [ranked[candidate], site];
+    }
+    servers = ranked;
+  }
+  if (localServiceDirectory(request) && named.includes('photon.komoot.io')) {
+    const from = servers.findIndex(s => s.apiHost === 'photon.komoot.io' && s.satisfied !== false &&
+      s.tools.some(t => t.name === 'search_places_near'));
+    const slot = servers.slice(0, defaultSites).findIndex(s => !named.includes(s.apiHost) &&
+      s.tools.length > 0 && s.tools.every(t => t.name === 'list_chat_sessions'));
+    if (from >= defaultSites && slot >= 0) {
+      const ranked = servers.slice();
+      [ranked[slot], ranked[from]] = [ranked[from], ranked[slot]];
+      return ranked;
+    }
+  }
+  // Managing an event's presenters cannot find nearby performers.
+  if (!named.length && nearbyPerformerDirectory(request)) {
+    const from = servers.findIndex(s => s.apiHost === 'photon.komoot.io' &&
+      s.satisfied !== false && s.tools.some(t => t.name === 'search_places_near'));
+    const slot = servers.slice(0, defaultSites).findIndex(s => s.satisfied === false &&
+      s.tools.some(t => t.name === 'delete_event_presenter') &&
+      !s.tools.some(t => /^(search|list|find)_(performers|entertainers|businesses)/.test(t.name)));
+    if (from >= defaultSites && slot >= 0) {
+      const ranked = servers.slice();
+      [ranked[slot], ranked[from]] = [ranked[from], ranked[slot]];
+      return ranked;
+    }
+  }
+  const amenityDirectory = nearbyAmenityDirectory(request);
+  if (amenityDirectory && named.includes(amenityDirectory.host)) {
+    const from = servers.findIndex(s => s.apiHost === amenityDirectory.host && s.satisfied !== false &&
+      s.tools.some(t => t.name === amenityDirectory.tool));
+    const slot = defaultSites - 1;
+    if (from > slot && !named.includes(servers[slot].apiHost) &&
+        servers[slot].tools.length > 0 && servers[slot].tools.every(t =>
+          /^(create_basket|search_map_rental_listings|list_nearby_(building|area|address)_links)$/.test(t.name))) {
+      const ranked = servers.slice();
+      [ranked[slot], ranked[from]] = [ranked[from], ranked[slot]];
+      return ranked;
+    }
+  }
+  const storage = storageDirectory(request);
+  if (storage && !named.includes(storage.replace)) {
+    const slot = servers.findIndex(s => s.apiHost === storage.replace);
+    const from = servers.findIndex(s => s.apiHost === storage.host && s.satisfied !== false &&
+      s.tools.some(t => t.name === storage.tool));
+    if (slot >= 0 && slot < defaultSites && from >= defaultSites) {
+      const ranked = servers.slice();
+      [ranked[slot], ranked[from]] = [ranked[from], ranked[slot]];
+      return ranked;
+    }
+  }
+  // Local pass prices and eligibility come from agency fares. Keep named
+  // operators in their slots and leave trip planning and dated tickets alone.
+  if (location_needed && (request.selection === 'all' || request.selection === 'best') && request.when == null &&
+      (request.where as {kind?: string} | null)?.kind === 'current' &&
+      /^(?:bus|transit|commuter)_pass(?:_purchase|_search)?$/.test(intent ?? '') &&
+      labels.some(label => ['transit', 'public-transport', 'public-transit', 'bus', 'bus-tickets', 'transit-passes'].includes(label)) &&
+      Array.isArray(request.slots) && request.slots.every(slot =>
+        ['pass_duration', 'ticket_type', 'transport_mode', 'pass_type', 'discount', 'price_max', 'product'].includes(slot?.name))) {
+    const fare = servers.findIndex(s => s.apiHost === 'api.raidr.dev' && s.satisfied !== false &&
+      ['find_local_transit', 'find_transit_agencies', 'get_transit_fares'].every(name =>
+        s.tools.some(tool => tool.name === name)));
+    const slot = servers.findIndex(s => !named.includes(s.apiHost));
+    if (slot >= 0 && fare > slot) {
+      const ranked = servers.slice();
+      [ranked[slot], ranked[fare]] = [ranked[fare], ranked[slot]];
+      return ranked;
+    }
+  }
   // Local adult classes can be searched without choosing a language.
   // Online teacher recommendations ask for a language even after reranking.
   if (intent === 'course_search' && location_needed && resultKind === 'place' &&
@@ -966,6 +1160,23 @@ export function preferReadTools<T extends { apiHost: string; satisfied?: boolean
     const articles = servers.filter(s => s.tools.some(t => t.name === 'search_articles'));
     const local = articles.find(s => s.apiHost === language + '.wikipedia.org');
     if (local) return [local, ...articles.filter(s => s !== local && named.includes(s.apiHost))];
+  }
+  if (worldwideFestivalGuides(request) && servers.some(s => s.satisfied !== false &&
+      /^[a-z-]+\.wikivoyage\.org$/.test(s.apiHost) && s.tools.some(t => t.name === 'search_articles'))) {
+    servers = servers.filter(s => s.apiHost !== 'www.eventbrite.com' ||
+      !s.tools.some(t => t.name === 'search_events'));
+  }
+  // Ticketmajor's list_events requires concert, performance or sport.
+  // Generic nearby festivals have no matching kind. Keep the festival feed.
+  if (intent === 'event_search' && location_needed && request.selection === 'all' &&
+      (request.where as {kind?: string} | undefined)?.kind === 'current' &&
+      labels.includes('festivals') && labels.includes('events') &&
+      !labels.some(label => /ticket|concert|sport|performance|music|theat/.test(label)) &&
+      Array.isArray(request.slots) && request.slots.every(slot => slot?.name === 'event_type') &&
+      !/ticket\s*major|ไทยทิคเก็ต|คอนเสิร์ต|กีฬา|การแสดง|concert|sport|performance/i.test(text) &&
+      servers.some(s => s.apiHost === 'allthaievent.com' && s.tools.some(t => t.name === 'list_festival_events'))) {
+    servers = servers.filter(s => !(s.apiHost === 'www.thaiticketmajor.com' &&
+      s.tools.length === 1 && s.tools[0].name === 'list_events'));
   }
   // Scholastic's postcode lookup cannot consume a nearby coordinate.
   if (intent === 'school_search' && location_needed && resultKind === 'place' &&
@@ -1053,6 +1264,12 @@ export function preferReadTools<T extends { apiHost: string; satisfied?: boolean
   // For explanatory questions, a second English edition can dominate the
   // requested language. Keep the other specialist sources in the shortlist.
   const edition = language?.toLowerCase().split('-')[0];
+  if (edition && edition !== 'en' && localizedExplanation(request) &&
+      !named.includes('en.wikipedia.org') &&
+      servers.slice(0, defaultSites).some(s => s.apiHost === edition + '.wikipedia.org' &&
+        s.satisfied !== false && s.tools.some(t => t.name === 'search_articles'))) {
+    return servers.filter(s => s.apiHost !== 'en.wikipedia.org');
+  }
   if (edition && edition !== 'en' && location_needed === false && request.where == null &&
       (resultKind === 'article' || resultKind === 'generic') &&
       /^(?:international_mail_delivery_time|marriage_requirements|party_planning|treatment_duration_info|golf_handicap_rules)$/.test(intent ?? '') &&
@@ -1282,12 +1499,55 @@ export function preferReadTools<T extends { apiHost: string; satisfied?: boolean
       return ranked;
     }
   }
+  const collection = museumCollectionGuide(request);
+  if (collection && !named.some(host => text.toLowerCase().includes(host.replace(/^www\./, '')))) {
+    const directory = servers.find(s => s.apiHost === 'nominatim.openstreetmap.org' &&
+      s.satisfied !== false && s.tools.some(t => t.name === 'search_places'));
+    const guide = servers.find(s => s.apiHost === collection.host && s.satisfied !== false &&
+      s.tools.some(t => t.name === collection.tool));
+    // A collection topic can be searched without choosing a destination.
+    // Mixing in local directories can make a city mandatory for the whole form.
+    if (guide && !named.length && request.query?.trim() && request.who == null) return [guide];
+    if (directory && guide && servers.indexOf(guide) >= defaultSites) {
+      return [directory, guide, ...servers.filter(s => s !== directory && s !== guide)];
+    }
+  }
   const setting = discoverySetting(request);
   // Inferred booking hosts can accompany a guide. Keep any explicitly named site.
   const guide = setting && 'guideOnly' in setting && setting.guideOnly;
   if (guide && named.some(host => host.replace(/^www\./, '').split('.')[0].length > 2 &&
       text.toLowerCase().includes(host.replace(/^www\./, '').split('.')[0].toLowerCase()))) return servers;
-  const search = guide ? setting : discoverySearch(request) ?? setting;
+  const supplement = supplementalSearch(request);
+  if (supplement && 'replaceOnlyTools' in supplement && supplement.replaceOnlyTools && !named.length) {
+    const tools = supplement.replaceOnlyTools;
+    const from = servers.findIndex(s => s.apiHost === supplement.host && s.satisfied !== false &&
+      s.tools.some(t => t.name === supplement.tool));
+    const slot = servers.findIndex(s => s.tools.length && s.tools.every(t => tools.includes(t.name)));
+    if (from >= defaultSites && slot >= 0 && slot < defaultSites) {
+      const ranked = servers.slice();
+      [ranked[slot], ranked[from]] = [ranked[from], ranked[slot]];
+      return ranked;
+    }
+  }
+  if (supplement && 'replaceUnavailable' in supplement && supplement.replaceUnavailable) {
+    const slot = defaultSites - 1;
+    const from = servers.findIndex(site => site.apiHost === supplement.host &&
+      site.satisfied === true && site.tools.some(tool => tool.name === supplement.tool));
+    if (from > slot && servers[slot].satisfied === false && !named.includes(servers[slot].apiHost)) {
+      const ranked = servers.slice();
+      [ranked[slot], ranked[from]] = [ranked[from], ranked[slot]];
+      return ranked;
+    }
+  }
+  const only = supplement && 'incompatibleOnlyTool' in supplement && supplement.incompatibleOnlyTool;
+  if (only && supplement && servers.some(site => site.apiHost === supplement.host &&
+      site.satisfied !== false && site.tools.some(tool => tool.name === supplement.tool))) {
+    servers = servers.filter(site => site.tools.length !== 1 || site.tools[0].name !== only);
+  }
+  const extra = !named.length && supplement;
+  const planner = extra && extra.tool === 'plan_road_trip' &&
+    servers.some(s => s.apiHost === extra.host && s.tools.some(t => t.name === extra.tool));
+  const search = planner ? extra : guide ? setting : discoverySearch(request) ?? setting;
   if (search) {
     const source = servers.find(s => s.apiHost === search.host && s.tools.some(t => t.name === search.tool));
     // Sports fixtures cannot identify schools offering lessons.
@@ -1318,6 +1578,11 @@ export function preferReadTools<T extends { apiHost: string; satisfied?: boolean
       }
       if (search.host === 'de.wikivoyage.org' && intent === 'camping_permit') {
         return [source, ...servers.filter(s => s !== source && s.apiHost !== 'en.wikivoyage.org')];
+      }
+      const incompatible = 'incompatibleTool' in search && search.incompatibleTool;
+      if (incompatible && source.satisfied !== false) {
+        return [source, ...servers.filter(s => s !== source &&
+          (s.apiHost !== incompatible.host || !s.tools.some(t => t.name === incompatible.tool)))];
       }
       const localArticle = search.tool === 'search_articles' && !named.includes('en.wikipedia.org');
       return [source, ...servers.filter(s => s !== source && !(localArticle && s.apiHost === 'en.wikipedia.org'))];
@@ -1655,6 +1920,7 @@ export function preferReadTools<T extends { apiHost: string; satisfied?: boolean
             ((intent === 'court_booking' || intent === 'equipment_rental') &&
               fixtureOnly)
           )) ||
+            (resultKind === "place" && tools.length > 0 && tools.every(t => t.name === "list_blog")) ||
             (!facilityLookup && !localLookup && !localCommerce && apiHost.endsWith('.wikipedia.org')) ||
             (venueDirectory && directory && tools.length > 0 && tools.every(t =>
               /^(?:get_product_prices|get_product_variation)$/.test(t.name))) ||
@@ -1852,7 +2118,17 @@ function travelGuideAdvice({ intent, labels, location_needed, where, when, slots
     /ngày nào trong tuần|день тижня|день недели/i.test(requestText ?? '');
 }
 
-function topicalSource({ intent, language, query, labels, location_needed, where, when, requestText, resultKind }: DiscoveryRequest) {
+function topicalSource({ selection, intent, language, query, labels, location_needed, where, when, requestText, resultKind }: DiscoveryRequest) {
+  // The city feed is scoped to New York. Only use it for discovery of local classes.
+  const area = where as {kind?: string; places?: {name?: string; role?: string}[]} | null;
+  if (area?.kind === 'place' && Array.isArray(area.places) && area.places.length === 1 &&
+      area.places[0]?.role === 'area' && /^(?:new york(?: city)?|nyc)$/i.test(area.places[0].name ?? '') &&
+      location_needed === false && when == null && selection === 'all' && resultKind === 'generic' &&
+      ['event_search', 'class_search', 'course_search', 'workshop_search'].includes(intent ?? '') &&
+      ['education', 'classes', 'community'].every(label => labels.includes(label)) &&
+      !labels.includes('online-courses')) {
+    return {host: 'www.eventbrite.com', tool: 'list_new_york_events'};
+  }
   // Scheduled sessions can be listed as events. Registration still needs
   // confirmation from the organizer.
   if (when && labels.includes('careers') && (
@@ -1861,10 +2137,16 @@ function topicalSource({ intent, language, query, labels, location_needed, where
   )) return {host: 'www.eventbrite.com', tool: 'search_events'};
   // Named areas don't require GPS. Keep a directory alongside specialist sources.
   // A directory can locate centres, but cannot confirm vacancies.
+  // Locate security companies alongside review sources. Maps supply addresses only.
   const namedOffice =
+    (when == null && selection === 'all' && labels.includes('business-directory') &&
+      (resultKind === 'place' || resultKind === 'generic') &&
+      (intent === 'security_company_search' ||
+       (labels.includes('home-security') && (intent === 'business_search' || intent === 'home_security_search')))) ||
     ((resultKind === 'place' || resultKind === 'generic') && labels.includes('education') &&
       (intent === 'exam_center_search' || intent === 'exam_centre_search' ||
-       (intent === 'exam_seat_search' && /\b(?:exam|test) cent(?:er|re)s?\b/i.test(query ?? '')))) ||
+       ((intent === 'exam_seat_search' || intent === 'exam_seat_availability') &&
+        /\b(?:exam|test) cent(?:er|re)s?\b|prüfungszentr|centres? d['’]examen|centros? de (?:examen|provas?)|sed[ei] d['’]esame|provcenter|試験会場|시험장|考[試试]中心|ศูนย์สอบ|trung tâm thi|екзаменаційні центри|экзаменационные центры/iu.test(query ?? '')))) ||
     (resultKind === 'place' && intent === 'job_search' && labels.includes('careers') &&
       /\b(?:centros? de empleo|(?:employment|job) cent(?:er|re)s?)\b/i.test(query ?? '')) ||
     (resultKind === 'place' && intent === 'place_search' &&
@@ -2104,7 +2386,8 @@ function topicalSource({ intent, language, query, labels, location_needed, where
   }
 }
 
-function directProvider({ selection, when, intent, language, labels, location_needed, query, resultKind, requestText, where }: DiscoveryRequest, country?: string | null) {
+function directProvider(request: DiscoveryRequest, country?: string | null) {
+  const { selection, when, intent, language, labels, location_needed, query, resultKind, requestText, where } = request;
   // Keep local providers alongside course catalogs and donation portals.
   // Group formats and donation policies still need confirmation by Prepare.
   if ((location_needed && intent === 'clothing_donation' && resultKind === 'place' &&
@@ -2160,7 +2443,42 @@ function directProvider({ selection, when, intent, language, labels, location_ne
     }
   }
   const market = country?.toUpperCase();
+  // Bare trade queries can be classified as public information. Keep
+  // municipal sources available for permits and regulated work.
+  if (market === 'DE' && selection === 'all' && !when && !location_needed &&
+      Array.isArray(request.slots) && !request.slots.length &&
+      ['tree_felling', 'tree_removal_service', 'tree_service_search'].includes(intent ?? '')) {
+    const area = where as {kind?: string; places?: {role?: string; name?: string}[]} | null;
+    const place = area?.places?.[0];
+    if (area?.kind === 'place' && area.places?.length === 1 && place?.role === 'area' &&
+        typeof place.name === 'string' && place.name.trim() &&
+        ((resultKind === 'place' && labels.includes('business-directory')) ||
+         (resultKind === 'generic' && language === 'de' &&
+          /^(?:baumfällung(?:en)?|baumpflege|baumfällservice)$/iu.test(
+            query?.replace(place.name, '').trim() ?? '')))) {
+      return {host: 'profimap.de', tool: 'search_providers'};
+    }
+  }
   if (resultKind === 'place' && labels.includes('business-directory') && where) {
+    const area = where as {kind?: string; places?: {role?: string; name?: string}[]};
+    // Business discovery only. Keep availability, purchases and bookings separate.
+    if ((market === 'US' || market === 'CA') && selection === 'all' && when == null &&
+        !request.who && Array.isArray(request.slots) &&
+        request.slots.every(slot => ['item', 'service', 'category'].includes(slot?.name ?? '')) &&
+        ((location_needed && area.kind === 'current') ||
+         (location_needed === false && area.kind === 'place' && area.places?.length === 1 &&
+          area.places[0]?.role === 'area' && area.places[0].name?.trim())) &&
+        ((intent === 'storage_rental' && labels.includes('storage')) ||
+         (intent === 'service_search' && labels.includes('services')) ||
+         (intent === 'store_search' && labels.includes('second-hand') && labels.includes('stores')))) {
+      return {host: 'www.bbb.org', tool: 'suggest_search_terms'};
+    }
+    // German trade directory. Keep scheduled jobs and bookings on their own routes.
+    if (market === 'DE' && selection === 'all' && when == null &&
+        (intent === 'security_camera_installation' || intent === 'security_company_search' ||
+         intent === 'pest_control')) {
+      return { host: 'profimap.de', tool: 'search_providers' };
+    }
     if ((market === 'US' && intent === 'catering_search' && labels.includes('events')) ||
         (market === 'CA' && intent === 'equipment_rental' && /\bski rentals?\b/i.test(query ?? ''))) {
       return { host: 'www.bbb.org', tool: 'suggest_search_terms' };
@@ -2229,12 +2547,8 @@ function directProvider({ selection, when, intent, language, labels, location_ne
       labels.includes('business-banking') && labels.includes('bank-accounts')) {
     return { host: 'www.nerdwallet.com', tool: 'search_articles' };
   }
-  // Public instructions need no identifier. Preserve account-specific lookup routes.
-  if (location_needed === false && where == null && (resultKind === 'generic' || resultKind === 'article') &&
-      labels.includes('breach-monitoring') && labels.includes('email-security') &&
-      /^(?:how (?:to tell|do i check) if my email was in a data breach|自分のメールアドレスが情報漏えいしたか調べる方法|내 이메일이 해킹 유출됐는지 확인하는 방법)[?？.]?$/i.test(requestText ?? '')) {
-    return { host: 'en.wikipedia.org', tool: 'search_articles' };
-  }
+  const guidance = breachGuide(request);
+  if (guidance) return guidance;
   // Find local operators or shelters. Their listings cannot confirm
   // availability tonight or whether a specific animal will be accepted.
   if (where && typeof where === 'object' && 'kind' in where && where.kind === 'place' &&
@@ -2424,7 +2738,8 @@ function directProvider({ selection, when, intent, language, labels, location_ne
   // Studio listings can include unlimited-class offers. Generic subscription
   // calculators only quote their own service.
   if (labels.includes('membership-plans') && labels.includes('pricing') &&
-      (intent === 'yoga_membership_search' ||
+      ((intent === 'gym_membership' && resultKind === 'place' && location_needed && labels.includes('sports')) ||
+       intent === 'yoga_membership_search' ||
        (intent === 'membership_search' && labels.includes('fitness-classes')))) {
     return { host: 'prod-mkt-gateway.mindbody.io', tool: 'search_locations' };
   }
@@ -2544,6 +2859,21 @@ function isReadingGroup({ labels, intent, query }: DiscoveryRequest) {
 export function rankLocalDirectory<T extends { apiHost: string; tools: readonly { name: string }[] }>(
   servers: T[], request: DiscoveryRequest, country?: string | null,
 ): T[] {
+  // Multiple tenant schedulers can crowd public workspace inventory out of discovery.
+  if (request.intent === 'coworking_search' && request.resultKind === 'place' &&
+      request.location_needed && request.labels.includes('coworking') && request.when == null &&
+      request.selection === 'all') {
+    const scheduler = (server: T) => server.apiHost.endsWith('.chilipiper.com');
+    const first = servers.findIndex(scheduler);
+    const duplicate = servers.findIndex((server, index) => index > first && scheduler(server));
+    const inventory = servers.findIndex(server => server.apiHost === 'api.upflex.com' &&
+      server.tools.some(tool => tool.name === 'search_public_locations'));
+    if (duplicate >= 0 && inventory > duplicate) {
+      const ranked = servers.slice();
+      [ranked[duplicate], ranked[inventory]] = [ranked[inventory], ranked[duplicate]];
+      return ranked;
+    }
+  }
   // 11st header suggestions and search history cannot return priced inventory.
   if (country === 'KR' && request.intent === 'product_search' && request.resultKind === 'product') {
     const header = servers.slice(0, 3).findIndex(s => s.apiHost === 'apis.11st.co.kr' &&
@@ -2771,8 +3101,40 @@ export function catalogHints(
   country?: string | null,
   capacity = legacySites,
 ): string[] {
-  const hints = providerHints(hosts, request, country);
-  const guide = warrantyGuideEdition(request);
+  hosts = omitTransitHints(hosts, request);
+  const hints = primaryHints(hosts, request, country, capacity);
+  if (hints.length >= capacity) return hints;
+  const auctions = scheduledAuctionHosts(request);
+  if (auctions.length) return [...new Set([...hints, ...hosts, ...auctions])].slice(0, capacity);
+  const markets = !hosts.length && marketEventHosts(request);
+  if (markets && markets.length) return [...new Set([...hints, ...markets])].slice(0, capacity);
+  const dining = rankedDiningHosts(request, country);
+  if (dining.length) return [...new Set([...hints, ...hosts, ...dining])].slice(0, capacity);
+  if (nearbyDishDirectory(request)) {
+    return [...new Set([...hints, ...hosts, 'nominatim.openstreetmap.org', 'photon.komoot.io'])].slice(0, capacity);
+  }
+  if (!hosts.length) {
+    // Venue discovery can supplement local menus. Leave diet and menu
+    // verification to Prepare and keep any specialist hints first.
+    const nearbyMenu = request.resultKind === 'place' && request.selection === 'all' &&
+      request.location_needed && request.when == null && request.who == null &&
+      (request.where as {kind?: string} | null)?.kind === 'current' &&
+      ['takeout_menu_search', 'restaurant_search', 'menu_search'].includes(request.intent ?? '') &&
+      request.labels.includes('menu') && request.labels.some(l => ['eatery', 'restaurants'].includes(l)) &&
+      Array.isArray(request.slots) && request.slots.every(slot => slot?.name === 'diet');
+    if (localAgencySearch(request) || nearbyMenu) {
+      return [...new Set([...hints, 'nominatim.openstreetmap.org', 'photon.komoot.io'])].slice(0, capacity);
+    }
+    const feeds = currentMortgageFeeds(request, country);
+    if (feeds.length) return [...new Set([...hints, ...feeds.map(feed => feed.host)])].slice(0, capacity);
+  }
+  const extra = supplementalSearch(request);
+  return extra && !hints.includes(extra.host) ? [...hints, extra.host] : hints;
+}
+
+function primaryHints(hosts: string[], request: DiscoveryRequest, country: string | null | undefined, capacity: number) {
+  const hints = providerHints(hosts, request, country, capacity);
+  const guide = backgroundGuideEdition(request);
   if (guide && hints.length < capacity && !hints.includes(guide)) return [...hints, guide];
   const source = discoverySetting(request, country);
   if (!source || hints[0] === source.host) return hints;
@@ -2793,7 +3155,7 @@ export function catalogHints(
 function providerHints(
   hosts: string[],
   request: DiscoveryRequest,
-  country?: string | null,
+  country: string | null | undefined, capacity: number,
 ): string[] {
   const { labels, intent, resultKind } = request;
   // OLX messaging and scheduling tools cannot search for available studios.
@@ -2844,7 +3206,7 @@ function providerHints(
     const venue = intent === 'market_search' && resultKind === 'place' &&
       labels.includes('second-hand') && (request.where as {kind?: string} | null)?.kind === 'place'
       ? ['nominatim.openstreetmap.org'] : [];
-    return [...new Set([search.host, ...hosts, ...venue])].slice(0, 3);
+    return [...new Set([search.host, ...hosts, ...venue])].slice(0, search.retainRegionalHints ? capacity : legacySites);
   }
   if (consumerReviews(request)) {
     const fallback = familyPasswordApps(request) ? ['itunes.apple.com'] : [];
@@ -3746,7 +4108,7 @@ export function preferStudyGroupSearch(
 
 // Local storage quotes can be classified as products even when the
 // provider needs a city. Use the normal permission gate for place search.
-export function localStorageIntent<T extends { what?: string | null; location_needed?: boolean; labels: readonly string[]; intent?: string; resultKind?: string; where?: unknown; slots?: unknown }>(
+export function localStorageIntent<T extends { when?: unknown; what?: string | null; location_needed?: boolean; labels: readonly string[]; intent?: string; resultKind?: string; where?: unknown; slots?: unknown }>(
   intent: T,
   servers: readonly { apiHost: string; tools: readonly { name: string }[] }[]
 ) {
@@ -3767,6 +4129,11 @@ export function localStorageIntent<T extends { what?: string | null; location_ne
   const storeLookup = intent.intent === 'product_search' && intent.resultKind === 'product' &&
     labels.includes('store-locations') && labels.includes('shopping');
   const localVenue = findOptician(intent.intent, intent.resultKind, intent.what) || intent.resultKind === 'place' && (
+    (labels.includes('store-locations') && labels.includes('business-directory') &&
+      labels.includes('shopping') && slots.some(slot =>
+        ['pickup', 'fulfillment'].includes(slot?.name) && slot.value) &&
+      slots.every(slot => ['pickup', 'fulfillment', 'diet', 'product', 'product_type',
+        'dish', 'category', 'shop_type', 'item', 'store_type'].includes(slot?.name))) ||
     (intent.intent === 'venue_search' && labels.includes('business-directory') &&
       slots.some(slot => ['event', 'event_type', 'ceremony_type'].includes(slot?.name) &&
         /婚[禮礼]|\bwedding\b/i.test(slot.value))) ||
@@ -3777,7 +4144,27 @@ export function localStorageIntent<T extends { what?: string | null; location_ne
   );
   // Directory-backed service estimates need an area even when Intent
   // classifies the answer as a price or product.
+  // A local provider can be the subject of a quote or product search.
+  // Only accept the service details we can distinguish from an explicit area.
+  const localQuote = labels.includes('local-services') && (
+    (intent.intent === 'catering_search' && labels.includes('business-directory') &&
+      slots.some(s => s?.name === 'event_type' && s.value) &&
+      slots.every(s => ['event_type', 'guest_count', 'guests'].includes(s?.name))) ||
+    (intent.intent === 'membership_pricing' && labels.includes('sports') &&
+      slots.some(s => s?.name === 'activity' && s.value) &&
+      slots.every(s => ['activity', 'membership_period'].includes(s?.name))) ||
+    (intent.intent === 'object_appraisal' && labels.includes('auctions') && !slots.length) ||
+    (intent.intent === 'car_donation' && labels.includes('used-cars') && !slots.length) ||
+    (intent.intent === 'product_search' && labels.includes('shopping') &&
+      slots.some(s => s?.name === 'lens_type' && s.value) &&
+      slots.every(s => ['product', 'lens_type'].includes(s?.name)))
+  );
   const inPersonSearch = (
+    (intent.location_needed === false && !['article', 'video'].includes(intent.resultKind ?? '') &&
+      !labels.some(label => ['online-learning', 'telemedicine', 'telehealth', 'online-services'].includes(label)) &&
+      !/online|remote|virtual|en ligne|en línea|a distancia|a distanza|à distância|distans|オンライン|온라인|在线|在線|线上|線上|ออนไลน์|trực tuyến|онлайн|дистанц/iu.test([intent.what, ...slots.map(s => s?.value)].join(' ')) &&
+      (localQuote || (intent.intent === 'therapist_search' && intent.resultKind === 'place' &&
+        labels.includes('provider-lookup') && labels.includes('find-doctors') && !slots.length))) ||
     (intent.intent === 'class_search' && labels.includes('fitness') && labels.includes('events') &&
       slots.some(s => s?.name === 'activity' && /^boxe$/i.test(s.value)) &&
       slots.some(s => s?.name === 'offer' && /essai/i.test(s.value))) ||
@@ -3799,9 +4186,20 @@ export function localStorageIntent<T extends { what?: string | null; location_ne
       !labels.includes('online-learning') &&
       !/online|remote|virtual|en línea|オンライン/i.test([intent.what, ...slots.map(s => s?.value)].join(' ')))
   ) && !slots.some(s => s?.value && /^(region|area|country|postal_code|postcode|zip|venue)$/.test(s.name));
-  if ((serviceArea || localVenue || storage || localService || appointment || storeLookup) && servers.slice(0, 3).some(server =>
+  // Dated local listings can use the permission flow without a map provider.
+  const datedListings = intent.when != null && intent.location_needed === false &&
+    !['article', 'video'].includes(intent.resultKind ?? '') &&
+    !/online|remote|virtual|en ligne|en línea|a distancia|a distanza|à distância|distans|オンライン|온라인|在线|在線|线上|線上|ออนไลน์|trực tuyến|онлайн|дистанц/iu.test([intent.what, ...slots.map(s => s?.value)].join(' ')) &&
+    !labels.some(label => /online|virtual|remote/.test(label)) &&
+    !slots.some(s => s?.value && /region|area|country|postal|postcode|zip|venue|museum|district|neighborhood|location|city|destination|online|virtual/.test(s.name)) &&
+    servers.slice(0, defaultSites).some(server => server.tools.some(tool =>
+      (labels.includes('museum-exhibitions') && labels.includes('events') &&
+        ['search_exhibitions', 'list_exhibition_items', 'search_events'].includes(tool.name)) ||
+      (labels.includes('housing') && labels.includes('rental-listings') &&
+        ['suggest_listings', 'search_listings', 'search_rentals'].includes(tool.name))));
+  if (datedListings || ((serviceArea || localVenue || storage || localService || appointment || storeLookup) && servers.slice(0, 3).some(server =>
     (server.apiHost === 'nominatim.openstreetmap.org' && server.tools.some(t => t.name === 'search_places')) ||
-    (server.apiHost === 'photon.komoot.io' && server.tools.some(t => t.name === 'search_places_near')))) {
+    (server.apiHost === 'photon.komoot.io' && server.tools.some(t => t.name === 'search_places_near'))))) {
     // The permission gate reads location_needed. Prepare also checks where
     // before using the supplied position for a required location field.
     const { where: _where, location_needed: _needed, ...rest } = intent;

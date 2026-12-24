@@ -650,3 +650,14 @@ test.each([
   servers[3].tools = [{name}];
   expect(ranked()[2].apiHost).toBe(host);
 });
+
+test('local gym pricing can use studio search without a fitness-classes label', () => {
+  const request = {intent: 'gym_membership', location_needed: true, resultKind: 'place',
+    labels: ['sports', 'membership-plans', 'pricing']};
+  const apiHost = 'prod-mkt-gateway.mindbody.io';
+  expect(catalogHints([], request, 'KZ')).toContain(apiHost);
+  for (const change of [{location_needed: false}, {resultKind: 'product'},
+    {intent: 'membership_cancellation'}, {labels: ['sports']}]) {
+    expect(catalogHints([], {...request, ...change}, 'KZ')).not.toContain(apiHost);
+  }
+});

@@ -154,6 +154,7 @@
     "servings_one": "{{count}} serving",
     "servings_other": "{{count}} servings",
     "viewSource": "View source",
+    "openPage": "Open page",
     "openOn": "Open on {{site}}",
     "theSite": "the site"
   },

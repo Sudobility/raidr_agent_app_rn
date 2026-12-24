@@ -27,6 +27,8 @@
  *
  * Exits 3 on a confirmed infrastructure failure or 1 for other failed checks. Every check is printed with ✓ / ✗.
  */
+import { canonicalResult } from '../src/lib/resultLinks';
+import { instructionIntent } from '../src/lib/discoverySettings';
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { DATABASE_UNAVAILABLE, isDatabaseUnavailableResponse } from '@sudobility/types';
@@ -45,12 +47,15 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { getEnv } from './lib/env-helper';
 import { openPlanFixture } from './lib/e2e-plan-fixture';
+import { scenarioCity } from './lib/e2e-city';
+import { answerForm } from './lib/e2e-form-fill';
+import { judgeRelevance, type Relevance } from './lib/e2e-judge';
 import {defaultSites, legacySites} from '../src/lib/siteBudget.json';
 import { craftIntent } from '../src/lib/craftIntent';
 import { historyRange } from '../src/lib/historyRange';
 import { requestLanguage } from '../src/lib/requestLanguage';
 import { preferGermanDivingGuide, catalogHints, isBeautyAppointment, preferNamedPlaceSearch, preferStudyGroupSearch, preferLocalVendors, preferNearbySearch, preferProductSearch, preferReadTools, localStorageIntent, rankLocalDirectory, routeHosts } from '../src/lib/routeHosts';
-import { checkForm, initialDraft, restorePreparedSearch } from '../src/lib/prepare';
+import { checkForm, preparedDraft, restorePreparedSearch } from '../src/lib/prepare';
 
 interface Scenario {
   id: string;
@@ -78,11 +83,19 @@ const SCENARIOS: Scenario[] = JSON.parse(
   )
 ) as Scenario[];
 
-const args = process.argv.slice(2);
+// `E2E_FLAGS="--judge --no-host-rules"` adds options to every case of a batch,
+// which starts this script itself and passes only its own.
+const args = [
+  ...process.argv.slice(2),
+  ...(process.env.E2E_FLAGS?.split(/\s+/).filter(Boolean) ?? []),
+];
 const flag = (name: string) =>
   args.find(a => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 /** A boolean `--name` flag (no value). */
 const has = (name: string) => args.includes(`--${name}`);
+// `--no-host-rules` skips the hand-written routing and selection rules
+// (src/lib/routeHosts.ts), to measure whether a rule still earns its place.
+const hostRules = !has('no-host-rules');
 const API = (flag('api') ?? 'http://localhost:8071') + '/api/v1';
 const only = flag('only');
 /** Exactly this scenario id (the suite runs one per process). */
@@ -487,7 +500,10 @@ interface ScenarioRecord {
   ran: string[];
   unsupported: string[];
   signInRequired?: string[];
+  /** Required fields still empty after E2E answered the form: these block the run. */
   formAsks: string[];
+  /** Required fields E2E answered as the user would; the app asks for them on Prepare. */
+  formFilled?: string[];
   siteStatus: Record<string, string>;
   callStatuses: Record<string, number>;
   callDetails: Array<{
@@ -505,6 +521,7 @@ interface ScenarioRecord {
   usefulResults: number;
   withPageUrl: number;
   resultSites: Record<string, number>;
+  insecurePages?: Array<{ site: string; resultIndex: number; origin: string; sourceTool?: string; tools: string[] }>;
   sample: Array<{ site: string; title: string; pageUrl: string }>;
   failedChecks: string[];
   /** Where the scenario ended, for one-glance triage: intent | route |
@@ -518,6 +535,8 @@ interface ScenarioRecord {
   through?: string;
   infrastructure?: string;
   infrastructureCode?: string;
+  /** `--judge`: whether the results answer the request. Never scored. */
+  relevance?: Relevance | { error: string };
   ms: number;
 }
 let record: ScenarioRecord | null = null;
@@ -931,7 +950,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     )
   )
     return;
-  let intent = requestLanguage(historyRange(craftIntent(intentRes.data!.intent, s.request), s.request), s.request, `${language.tag}-${s.country}`);
+  let intent = requestLanguage(historyRange(instructionIntent(craftIntent(intentRes.data!.intent, s.request), s.request), s.request), s.request, `${language.tag}-${s.country}`);
   rec.labels = intent.labels;
   // `/intent`'s own candidate hosts — the model's best-known providers for the
   // request (plan-search + knownSites), e.g. lu.ma / eventbrite for tech events.
@@ -980,7 +999,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   //  --max-servers=N   tune raidr_api's Stage-1 `topServers` cut.
   const maxServersFlag = flag('max-servers');
   const maxServers = maxServersFlag ? Number(maxServersFlag) : undefined;
-  const recordedRoute = replayFile && planFixture?.recordedRequest<{intent?: unknown; knownHosts?: string[]}>('/route');
+  const recordedRoute = replayFile && planFixture?.recordedRequest<{intent?: unknown; knownHosts?: string[]; resultKind?: string}>('/route');
   const routeRes = await call<AgentRouteResult>(token, 'POST', '/route', {
     request: s.request,
     ...(!recordedRoute || recordedRoute.intent ? { intent } : {}),
@@ -1003,6 +1022,11 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     // foreign-language junk (a Spanish-only recipe site for an English query)
     // without removing useful global sites.
     language: language.tag,
+    // Lets the server judge each site's record for this kind of result.
+    // Replays send what the capture sent.
+    ...((recordedRoute ? recordedRoute.resultKind : intent.resultKind)
+      ? { resultKind: recordedRoute ? recordedRoute.resultKind : intent.resultKind }
+      : {}),
     ...(maxServers ? { maxServers } : {}),
     // The model's best-known providers from `/intent`, force-recalled by
     // raidr_api so canonical sites (lu.ma, eventbrite, vividseats…) survive.
@@ -1023,8 +1047,10 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
       const cap = flag('known-cap') ? Number(flag('known-cap')) : defaultSites;
       // Older captures predate the fallback. Replay their original route.
       if (recordedRoute) return recordedRoute.knownHosts ? { knownHosts: recordedRoute.knownHosts } : {};
-      const hosts = catalogHints(routeHosts(intent.intent, siteHosts, intent.labels, intent.resultKind,
-          intent.what, intent.language, s.request), { ...intent, requestText: s.request }, has('no-country') ? undefined : s.country, cap);
+      const hosts = hostRules
+        ? catalogHints(routeHosts(intent.intent, siteHosts, intent.labels, intent.resultKind,
+            intent.what, intent.language, s.request), { ...intent, requestText: s.request }, has('no-country') ? undefined : s.country, cap)
+        : siteHosts;
       const knownHosts = [...new Set([...hosts.slice(0, cap), ...providerHosts])].slice(0, 24);
       return knownHosts.length && cap > 0 ? { knownHosts } : {};
     })(),
@@ -1034,7 +1060,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   )
     return;
   const originalServers = routeRes.data!.servers;
-  if (!replayFile && !explicitSites.length && !has('no-known') && flag('known-hosts') === undefined) {
+  if (hostRules && !replayFile && !explicitSites.length && !has('no-known') && flag('known-hosts') === undefined) {
     routeRes.data!.servers = preferReadTools(rankLocalDirectory(originalServers, intent,
       has('no-country') ? undefined : s.country), { ...intent, requestText: s.request }, intentHosts);
   }
@@ -1072,55 +1098,57 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
 
   if (through === 'route') return;
 
-  // Live tests supply no alternates. Offline replay retains the original site selection.
+  // Offline replay retains the original site selection and alternates.
   const rankedHosts = [...new Set(candidates.map(c => c.apiHost))];
   const recordedSelection = replayFile && siteBudgetFlag === undefined && !explicitSites.length
     ? planFixture?.recordedRequest<{ sites: string[]; alternates?: string[] }>('/prepare')
     : undefined;
+  // The hand-written selection rules below apply to live, unpinned runs only.
+  const tuned = hostRules && !recordedSelection && !explicitSites.length;
   let picked = recordedSelection?.sites ??
     (explicitSites.length ? explicitSites : rankedHosts.slice(0, Math.min(siteBudget, legacySites)));
-  if (!recordedSelection && !explicitSites.length && intent.location_needed &&
+  if (tuned && intent.location_needed &&
       intent.labels.includes('bible-study') && intent.labels.includes('community')) {
     picked = preferStudyGroupSearch(picked, intentHosts, routeRes.data!.servers);
   }
   // Local classes and custom orders can be classified as events or products.
-  if (!recordedSelection && !explicitSites.length && picked.length === 3 &&
+  if (tuned && picked.length === 3 &&
       (intent.location_needed || intent.where?.kind === 'place')) {
     picked = preferLocalVendors(picked, intentHosts, routeRes.data!.servers, intent.labels);
   }
-  if (!recordedSelection && !explicitSites.length && picked.length === 3 &&
+  if (tuned && picked.length === 3 &&
       ((intent.resultKind === 'place' &&
         (intent.location_needed || intent.intent === 'club_search' ||
          (intent.where?.kind === 'place' && intent.labels.includes('business-directory') &&
           intent.labels.includes('retail')))) || isBeautyAppointment(intent.labels))) {
     picked = preferNearbySearch(picked, intentHosts, routeRes.data!.servers, intent.labels);
   }
-  if (!recordedSelection && !explicitSites.length && picked.length === 3 &&
+  if (tuned && picked.length === 3 &&
       intent.resultKind === 'product' && !has('no-known') && flag('known-hosts') === undefined) {
     picked = preferProductSearch(picked, intentHosts.slice(0, Number(flag('known-cap') ?? defaultSites)),
       routeRes.data!.servers, intent.labels);
   }
   // A city in the request can make GPS unnecessary for place searches.
-  if (!recordedSelection && !explicitSites.length && intent.resultKind === 'place' &&
+  if (tuned && intent.resultKind === 'place' &&
       intent.location_needed === false && !has('no-known') && flag('known-hosts') === undefined) {
     picked = preferNamedPlaceSearch(picked, intentHosts.slice(0, Number(flag('known-cap') ?? defaultSites)),
       routeRes.data!.servers);
   }
   // Route can append a requested nearby search provider after unrelated catalogs.
   const nearby = 'photon.komoot.io';
-  if (!recordedSelection && !explicitSites.length && picked.length === 3 &&
+  if (tuned && picked.length === 3 &&
       intent.resultKind === 'place' && !has('no-known') && flag('known-hosts') === undefined &&
       !directoryPromoted && intentHosts.slice(0, Number(flag('known-cap') ?? defaultSites)).includes(nearby) &&
       picked.slice(0, 2).includes('nominatim.openstreetmap.org') &&
       !intentHosts.includes(picked[2]) && !picked.includes(nearby) && rankedHosts.includes(nearby)) {
     picked[2] = nearby;
   }
-  if (!recordedSelection && !explicitSites.length && !flag('known-hosts') &&
+  if (tuned && !flag('known-hosts') &&
       /\bTauchschein\b/i.test(s.request) && intent.language === 'de') {
     picked = preferGermanDivingGuide(picked, intent.intent, language.tag, routeRes.data!.servers);
   }
   // Avoid a second Wikipedia edition when Vietnamese article search is available.
-  if (!recordedSelection && !explicitSites.length && language.tag === 'vi' &&
+  if (tuned && language.tag === 'vi' &&
       intent.resultKind === 'article' && !intent.location_needed &&
       picked.includes('vi.wikipedia.org') && picked.includes('en.wikipedia.org') &&
       !picked.includes('vietnamnet.vn') && routeRes.data!.servers.some(server =>
@@ -1128,7 +1156,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     picked = picked.map(host => host === 'en.wikipedia.org' ? 'vietnamnet.vn' : host);
   }
   // Career guidance can rank course catalogs and job boards ahead of article search.
-  if (!recordedSelection && !explicitSites.length && picked.length === 3 &&
+  if (tuned && picked.length === 3 &&
       intent.location_needed === false && intent.resultKind === 'article' &&
       (intent.intent === 'career_guidance' || intent.intent === 'career_advice')) {
     const articles = routeRes.data!.servers.find(server =>
@@ -1137,7 +1165,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   }
   // For medical information without a location, reserve the second place-search
   // slot for article search when the route offers it.
-  if (!recordedSelection && !explicitSites.length && intent.location_needed === false &&
+  if (tuned && intent.location_needed === false &&
       intent.labels.includes('medical-information')) {
     const places = picked.filter(host =>
       host === 'photon.komoot.io' || host === 'nominatim.openstreetmap.org');
@@ -1148,7 +1176,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     }
   }
   // Keep search-capable providers when making room for direct app discovery.
-  if (!recordedSelection && !explicitSites.length && picked.length > 1 &&
+  if (tuned && picked.length > 1 &&
       (intent.labels.includes('software-downloads') ||
        /(?:^|_)app_(?:search|recommendation)$/.test(intent.intent ?? ''))) {
     const servers = routeRes.data!.servers;
@@ -1168,13 +1196,22 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     picked = [...new Set([...picked, ...rankedHosts.slice(legacySites)])].slice(0, siteBudget);
   }
   const location = intent.location_needed ? s.location : undefined;
+  // As the app does: the candidates ranked below the chosen sites, which the
+  // server prepares when too few of the chosen ones can serve the request.
+  // An explicit site list is exact. `--no-alternates` restores the old runs.
+  const alternates = recordedSelection
+    ? recordedSelection.alternates
+    : explicitSites.length || has('no-alternates')
+      ? undefined
+      : rankedHosts.filter(host => !picked.includes(host)).slice(0, 24);
 
   // 3. Prepare.
   const prepRes = await call<PrepareResponse>(token, 'POST', '/prepare', {
     request: s.request,
     intent,
     sites: picked,
-    ...(recordedSelection?.alternates !== undefined ? { alternates: recordedSelection.alternates } : {}),
+    // Replay compares the serialized body, including an explicit empty list.
+    ...(alternates && (recordedSelection || alternates.length) ? { alternates } : {}),
     ...(location ? { location } : {}),
   });
   if (
@@ -1185,7 +1222,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     )
   )
     return;
-  const prepared = restorePreparedSearch(prepRes.data!, intent, routeRes.data?.servers ?? [], s.request);
+  const prepared = restorePreparedSearch(prepRes.data!, intent, routeRes.data?.servers ?? [], s.request, picked, targetCountry || has('no-country') ? undefined : s.country);
   planFixture?.commit();
   for (const p of prepared.sites)
     console.log(
@@ -1207,10 +1244,39 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     .filter(p => p.unsupported)
     .map(p => p.apiHost);
   const currentLocation =
-    intent.location_needed && intent.where?.kind === 'current'
+    // Any request that needs a position and names no place of its own.
+    intent.location_needed && intent.where?.kind !== 'place'
       ? location
       : undefined;
-  const form = checkForm(prepared.form, initialDraft(prepared.form, currentLocation));
+  let draft = preparedDraft(prepared, intent, currentLocation);
+  let form = checkForm(prepared.form, draft);
+  // The app asks the user for what the request left open. E2E answers as the
+  // scenario's user would (lib/e2e-form-fill); `--no-form-fill` leaves it open.
+  const open = prepared.form.filter(f => form.errors[f.name] === 'required');
+  if (open.length > 0 && !has('no-form-fill')) {
+    const cities = new Map<string, string>();
+    for (const field of open) {
+      const city = scenarioCity({ ...s, lang }, intent, field);
+      if (city) cities.set(field.name, city);
+    }
+    const answers = await answerForm(
+      {
+        intent: intent.intent,
+        request: s.request,
+        lang,
+        country: s.country,
+        timeZone: s.timeZone,
+        location: s.location,
+        today: now.slice(0, 10),
+      },
+      open.filter(field => !cities.has(field.name))
+    );
+    draft = { ...draft, ...answers, ...Object.fromEntries(cities) };
+    form = checkForm(prepared.form, draft);
+    rec.formFilled = open.map(f => f.name).filter(name => !form.errors[name]);
+    if (rec.formFilled.length > 0)
+      console.log(`    answered for the user: ${rec.formFilled.map(name => `${name}=${JSON.stringify(draft[name])}`).join(' ')}`);
+  }
   rec.formAsks = Object.keys(form.errors);
   check(
     form.valid,
@@ -1320,7 +1386,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     const key = String(c.httpStatus ?? c.status ?? '?');
     rec.callStatuses[key] = (rec.callStatuses[key] ?? 0) + 1;
   }
-  const results = byType('data-result').map(p => p.data as ResultItem);
+  const results = byType('data-result').map(p => canonicalResult(p.data as ResultItem));
   console.log(`    results: ${results.length}`);
   rec.results = results.length;
   if (results.length === 0) {
@@ -1359,6 +1425,12 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     console.log(
       `      - [${r.apiHost}] ${r.title} | pageUrl=${r.pageUrl || "''"}`
     );
+  if (has('judge') && results.length > 0) {
+    rec.relevance = await judgeRelevance(s.request, results.map(r => ({
+      site: r.apiHost, title: r.title ?? '', summary: r.summary ?? undefined,
+    })));
+    console.log(`    relevance: ${JSON.stringify(rec.relevance)}`);
+  }
 
   // Page URLs: '' or on the result site's own domain.
   const contexts = new Map<string, SiteContext | undefined>();
@@ -1389,10 +1461,26 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     "page URLs are on the site's own domain",
     offSite.map(r => r.pageUrl)
   );
-  check(
-    results.every(r => !r.pageUrl || r.pageUrl.startsWith('https://')),
-    'page URLs are https'
-  );
+  // A failing link may be outside the five-item sample. Keep its position
+  // and origin without logging credentials, paths or query parameters.
+  results.forEach((r, resultIndex) => {
+    if (!r.pageUrl || r.pageUrl.startsWith('https://')) return;
+    let origin = 'invalid';
+    try {
+      origin = new URL(r.pageUrl).origin;
+    } catch {
+      // Malformed URLs must still fail validation.
+    }
+    (rec.insecurePages ??= []).push({
+      site: r.apiHost,
+      resultIndex,
+      origin,
+      // Host-level calls are only candidates. A result ref identifies its operation.
+      sourceTool: r.source?.tool || undefined,
+      tools: [...new Set(rec.callDetails.filter(c => c.apiHost === r.apiHost).map(c => c.tool))],
+    });
+  });
+  check(!rec.insecurePages?.length, 'page URLs are https', rec.insecurePages);
   const withUrl = results.filter(r => r.pageUrl).length;
   console.log(`    page URLs: ${withUrl}/${results.length}`);
 

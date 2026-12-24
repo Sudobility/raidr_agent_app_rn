@@ -13,16 +13,22 @@ beforeEach(() => {
   data = path.join(root, 'scripts/e2e');
   fs.mkdirSync(path.join(data, 'translations'), { recursive: true });
   fs.mkdirSync(path.join(root, 'scripts/lib'), { recursive: true });
+  fs.mkdirSync(path.join(data, 'scenarios-10000'), { recursive: true });
   for (const file of [
     'e2e.ts',
     'e2e-suite.ts',
     'lib/env-helper.ts',
     'lib/e2e-plan-fixture.ts',
+    'lib/e2e-judge.ts',
+    'lib/e2e-form-fill.ts',
+    'lib/e2e-city.ts',
+    'e2e/scenarios-10000/locales.json',
   ]) {
     fs.copyFileSync(path.join(scripts, file), path.join(root, 'scripts', file));
   }
   fs.mkdirSync(path.join(root, 'src/lib'), { recursive: true });
   fs.copyFileSync(path.resolve(scripts, '../src/lib/craftIntent.ts'), path.join(root, 'src/lib/craftIntent.ts'));
+  fs.copyFileSync(path.resolve(scripts, '../src/lib/resultLinks.ts'), path.join(root, 'src/lib/resultLinks.ts'));
   fs.copyFileSync(path.resolve(scripts, '../src/lib/siteBudget.json'), path.join(root, 'src/lib/siteBudget.json'));
   fs.copyFileSync(path.resolve(scripts, '../src/lib/discoverySettings.ts'), path.join(root, 'src/lib/discoverySettings.ts'));
   fs.copyFileSync(path.resolve(scripts, '../src/lib/historyRange.ts'), path.join(root, 'src/lib/historyRange.ts'));
@@ -133,7 +139,9 @@ it.each([
   const expected = Array.from({length: 20}, (_, i) => i);
   if (second === 17) expected[1] = 17;
   expect(body.sites).toEqual(expected.slice(0, budget).map(i => `site${i}.test`));
-  expect(body).not.toHaveProperty('alternates');
+  // Like the app, live runs offer the lower-ranked candidates as alternates.
+  expect(body.alternates).toEqual(
+    Array.from({length: 20}, (_, i) => `site${i}.test`).filter(host => !body.sites.includes(host)));
   expect(JSON.parse(fs.readFileSync(report)).siteBudget).toBe(budget);
 });
 
@@ -366,6 +374,12 @@ it('reports a Prepare failure without running sites when the app form is invalid
   expect(saved.status).toBe(1);
   expect(saved.stdout).toContain('replaying captured /prepare');
   expect(saved.stdout).toContain('the form needs nothing typed before Run');
+  savedPlan.steps['/prepare'].request = JSON.stringify({
+    ...prepareRequest,
+    alternates: [],
+  });
+  fs.writeFileSync(capture, JSON.stringify(savedPlan));
+  expect(run('e2e.ts', ...replay).stdout).toContain('replaying captured /prepare');
   const mismatch = run('e2e.ts', ...replay, '--sites=other.test');
   expect(mismatch.status).toBe(1);
   expect(mismatch.stdout).toContain('No matching recorded response for /prepare');
@@ -965,4 +979,25 @@ it('carries structured intent and all three source methods into planning', () =>
     intent:{query:'GDP'},targetCountry:'GB',
     knownHosts:['one.example','two.example','learn.microsoft.com','api.worldbank.org'],
   });
+});
+
+test.each(['de', 'fr', 'es', 'it', 'pt', 'ko', 'zh-hant', 'zh', 'th', 'vi', 'uk', 'ru', 'en', 'sv', 'ja'])(
+  'reports insecure results beyond the sample without URL secrets in %s', lang => {
+  fixtures([{ id: 'item', request: 'Camera', lang }], `
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['shopping'], language: '${lang}'}});
+    if (path.endsWith('/route')) return ok({servers: [{apiHost: 'example.test', tools: []}]});
+    if (path.endsWith('/prepare')) return ok({sites: [{apiHost: 'example.test', tools: ['search']}], form: []});
+    if (path.endsWith('/runs')) return new Response([
+      ...Array.from({length: 6}, (_, i) => ({type: 'data-result', data: {
+        apiHost: 'example.test', title: 'Camera', fields: [],
+        source: {callId: 'c1', tool: 'search', endpoint: 'GET /private', itemPath: 'items[5]'},
+        pageUrl: i === 5 ? 'http://example.test/private?token=secret' : '',
+      }})),
+      {type: 'data-run', data: {status: 'done'}},
+    ].map(part => 'data: ' + JSON.stringify(part) + '\\n\\n').join(''));
+  `);
+  const result = run('e2e.ts', '--id=item');
+  expect(result.stdout).toContain('✗ page URLs are https');
+  expect(result.stdout).toContain('"resultIndex":5,"origin":"http://example.test","sourceTool":"search"');
+  expect(result.stdout).not.toContain('token=secret');
 });

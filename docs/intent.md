@@ -36,7 +36,7 @@ The API adds general sources where applicable, asks the catalog to rank relevant
 
 The app maps those servers into the Sites list and initializes the selection with up to eight ranked sites. The user can adjust the selection before continuing. The app keeps the request, intent, candidates, routed tool bundle, and later form data in the in-memory [run-flow store](../src/stores/runFlowStore.ts). It can update the location requirement for specific requests once it sees the routed tools, then prompts for location if needed.
 
-**App versus E2E.** The app supports up to eight selected sites. The E2E harness defaults to five, with eight available as an explicit diagnostic option. The app also supplies ranked alternates to Prepare. The standard live E2E flow sticks to its selected sites.
+**App versus E2E.** The app supports up to eight selected sites. The E2E harness defaults to five, with eight available as an explicit diagnostic option. Both supply the candidates ranked below the selection to Prepare as alternates. Pass `--no-alternates` to an E2E run to compare against older receipts, which sent none.
 
 The agent API adds relevant [reviewed data providers and MCP tools](providers/README.md) to the ranked site results. Keyed providers require a matching saved host. Public APIs and read-only MCP servers can run without user credentials. The same Prepare and Run flow handles these sources. The external discovery indexes are separate from the executable provider list.
 

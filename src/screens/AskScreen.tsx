@@ -122,7 +122,7 @@ export default function AskScreen({ navigation }: AskScreenProps) {
       });
       const servers = preferReadTools(rankLocalDirectory(routed.servers, intent, ctx.country),
         { ...intent, requestText: text }, understood.candidates.map(c => c.apiHost));
-      return { intent: localStorageIntent(intent, servers), routed: { ...routed, servers } };
+      return { intent: localStorageIntent(intent, servers), routed: { ...routed, servers, defaultMarket: understood.targetCountry ? undefined : ctx.country } };
     },
   });
   const setFlow = useRunFlowStore(s => s.setFlow);

@@ -4,6 +4,22 @@ The primary measure is the share of checked scenarios that return results **and 
 
 Review every failure in each fix phase. Attempt as many independent fixes as the evidence supports, without a quota on sites, cases, languages, or code changes. Start with shared causes that affect many requests. After each fix or blocker, continue through the remaining groups and isolated failures. Check earlier waves for the same defect and include all affected cases in verification. Keep the main campaign and crawl queue moving while individual findings await evidence, publication, or deployment.
 
+## December 24, 2026 failure review
+
+Round 1 stood at 7,397 of 9,880 passing (74.9%). Of the 2,483 failures, 1,868 ended during Run, 402 stopped at Prepare and 205 had no report. Four causes each covered many cases and none depends on a single site.
+
+**A crawl replaced the Photon place search.** At 06:59 UTC a crawl of a water-utility map published its own five routes as `photon.komoot.io`, because the map's code names Photon's search URL. From then on Prepare called Photon unsupported in 219 of the day's 1,265 receipts. The catalog entry was restored at 18:57 UTC from `curated/photon.komoot.io` in `raidr_crawler`. Two crawler changes keep it from recurring: a crawl no longer replaces a manifest ingested from an API's own reference (twelve hosts, among them Photon, Nominatim and Overpass), and a URL on another domain that merely ends in `/api` no longer takes a site's relative paths.
+
+**Cases waited on the shared Nominatim allowance until they timed out.** Nominatim ran in 654 of the 1,868 Run failures. A run sent up to six wordings of one search, seven in ten answers came back empty, and every worker of every campaign shares four lookups a minute. One lookup waited 125 seconds for its turn. All six timeouts in the benchmark retest were waits on Nominatim. See [Nominatim pacing](#nominatim-pacing) for the two limits that now apply.
+
+**Tools that never answer kept being called.** In seven days, 351 tools on 184 sites were refused in run after run without one answer: 4,906 calls, touching 2,406 of 35,688 site runs. A help-centre tool answered 404 in all 537 runs that tried it. In 561 site runs every call went to such a tool. Another 358 tools were refused only with 401 or 403. These tools are now blacklisted and their sites queued for a new crawl. See [Tools left out of a site](#tools-left-out-of-a-site).
+
+**A site's "where is the visitor" tool answered for the server.** A request for events "near me" from Stockholm searched San Francisco, because the events site's `get_place_from_request` reads the place from the connection and every call leaves from the agent API. These tools are now left out.
+
+**Most zero-result cases are parked.** The [zero-result hold](#zero-result-retests) keeps 1,786 cases pending until a manifest changes. Fixes that do not change a manifest, such as the web search fallback, form answers and the changes above, are never retested on them, so the score cannot show their effect.
+
+The benchmark retest of formerly failing cases, run before the Nominatim and tool changes were live, passed 37 of the first 45: 22 from sites and 15 from the web search alone.
+
 ## December 23, 2026 failure review
 
 **Most failures repeat across languages.** The 2,700 Round 1 failures covered 1,271 use cases. Of these failures, 2,208 (81.8%) had a failing translation of the same use case. All four tested versions failed for 185 use cases. Some translations stopped at different stages. Start with shared provider selection and request preparation, then verify the individual markets.
@@ -195,9 +211,86 @@ To resume, use the same scenario source, ID list, and results directory. The run
 
 Start both local E2E APIs with `scripts/e2e/start-api.sh` on the same machine. They share `scripts/e2e/results/provider-pacing/nominatim.sqlite` across workers, rounds, and restarts. Keep this file in place while the campaigns run. The [public Nominatim policy](https://operations.osmfoundation.org/policies/nominatim/) limits recurring scripts to four requests per minute. The API sends one lookup at a time and waits at least 15.1 seconds after it finishes before sending another. This includes retries and redirect hops. Unrelated sites can run in parallel.
 
-The API reuses successful anonymous JSON lookups for 24 hours. HTTP 429, 503, or 629 pauses new lookups for at least five minutes and longer when requested by `Retry-After`. Check both API logs for `[nominatim] dispatch`, `cache hit`, and `backing off`. Run `bun scripts/test-nominatim-pacing.ts` in the sibling `raidr_agent_api` repository to verify shared pacing and caching without calling the public service.
+The API reuses successful anonymous JSON lookups for 24 hours. HTTP 429, 503, or 629 pauses new lookups for at least five minutes and longer when requested by `Retry-After`. Check both API logs for `[nominatim] dispatch`, `cache hit`, `backing off`, and `no turn free`.
+
+Two limits keep a case from spending its five minutes in the queue:
+
+- **A lookup waits 30 seconds for its turn.** After that, or at once during a cool-off that lasts longer, the call fails with a plain reason and the run goes on with its other sites. The web search fallback still has time to run.
+- **One site of a run sends three lookups.** Reused answers are free and do not count. The planner is told not to call the site again. Run `bun scripts/test-nominatim-pacing.ts` in the sibling `raidr_agent_api` repository to verify shared pacing and caching without calling the public service.
 
 The Round 1 improvement runner and background Round 2 runner use [provider_queue.py](../scripts/e2e/provider_queue.py) to predict which cases need a paced API. A prior call in any language flags the use case across languages. Round 1 also considers the hosts targeted by a fix or publication. A candidate listing alone does not count as a call. A shared dispatch lock admits one predicted case per provider across the two runners when the API cooldown expires. While that lock is busy or the API is cooling down, free workers take other cases. A new route may still call a paced API unexpectedly. The API enforces the limit even on a prediction miss.
+
+### Web search fallback (Brave)
+
+The agent API has a built-in web search that runs only when the sites return nothing. It appears as `search.raidr.app` with one tool, `search_web`, and returns page titles, links and short excerpts from the [Brave Search API](https://brave.com/search/api/). Route never lists it, so it does not take a site's place. It steps in at two points:
+
+- **Prepare.** When no selected site or alternate can serve the request, Prepare adds `search.raidr.app` as the one site to run.
+- **Run.** When every site has run and none returned a result, the run searches the web before it ends.
+
+Settings:
+
+- **E2E uses the Claude Code CLI.** `scripts/e2e/start-api.sh` sets `RAIDR_WEB_FALLBACK_SEARCH=claude` when the engine is `claude`, so the search runs through the CLI's own web search on the Claude Code subscription and spends no Brave quota. Links come from the search's raw results. A link the model adds on its own is dropped. `RAIDR_WEB_FALLBACK_MODEL` picks the model (default `haiku`). A search takes about ten seconds. Production has no CLI, so a pass that rests on `search.raidr.app` shows what a search fallback would add there, not what users get today.
+- **Production uses Brave.** Set `BRAVE_SEARCH_API_KEY` in the environment of each agent API and restart it. Without a key or the CLI setting neither step happens. The same key already serves the optional site discovery search during Intent, which the CLI setting does not affect.
+- **Turn it off.** Set `RAIDR_WEB_FALLBACK=0` and restart. Use this for a comparison run against receipts collected before the fallback existed.
+- **Cost.** Only requests that would otherwise end empty search, at least once each. With Brave each search is a paid query; with the CLI it counts against the subscription's usage limits. That was about a third of Round 1 cases. Check the plan's monthly quota against the campaign size before enabling it for a full round.
+- **Scoring.** A case answered only by `search.raidr.app` passes the existing checks. Track these passes separately in `resultSites`, as with Wikipedia and OpenStreetMap, so gains from the fallback stay distinguishable from gains in site coverage.
+
+The implementation is in the sibling `raidr_agent_api` under `src/services/webFallback.ts`, `src/services/claudeSearch.ts`, `src/services/search.ts` and the `search.raidr.app` entry in `src/services/intentProviders.ts`.
+
+### Form answers in E2E
+
+When a request leaves a required field open, such as a city for "hotels with a roll-in shower", the app asks for it on the Prepare screen and keeps Run disabled until the user answers. E2E has no user, so it answers in the user's place and then runs. Earlier such a case failed at Prepare with "the form needs nothing typed before Run".
+
+- **How it answers.** `scripts/e2e.ts` passes the open required fields to the local Claude Code CLI with the scenario's request, language, country, time zone, position and date. The reply is what that person would type: their city for an unnamed place, words from the request for a keyword, an option value for a choice. The implementation is in `scripts/lib/e2e-form-fill.ts`.
+- **Checks still apply.** Each answer goes through the app's own form rules. A field the stand-in cannot answer, such as an order number, stays open and the case fails as before.
+- **In the report.** `formFilled` lists the fields E2E answered, which are the ones the app would ask a user for. `formAsks` lists only the fields still open.
+- **Turn it off.** `E2E_FLAGS="--no-form-fill"` restores the old behavior for a comparison with earlier receipts.
+
+### Tools left out of a site
+
+The agent API removes two kinds of tool from a site before Prepare and Run see it. Both rules read the tool and its record, never the site's name.
+
+**Tools that never answer are blacklisted.** A tool refused on every call most likely has a wrong or incomplete definition. The cycle has three steps:
+
+1. **Blacklist.** Every call is recorded. A tool refused at least five times in three or more runs during the last seven days, with no call answered, goes into `raidr_agent.tool_blocks` with a fingerprint of its definition and is no longer offered. The API log shows `[tools] <host>: blacklisted <tools>`.
+2. **Queue the site.** The site goes into the crawl queue to be crawled and parsed again: `force`, mode `api`, priority 990, requested by `agent-refused-tools`. A site is queued for this at most once a week. A manifest written by hand or ingested from an API reference is not queued, because a crawl may not replace it. It needs a person.
+3. **Compare the new definition.** When the catalog has a different fingerprint for the tool, it comes off the blacklist and is tried again. Its record starts over, so earlier refusals no longer count. The same definition stays blacklisted. The log shows `new definition, trying again`.
+
+Details:
+
+- **What counts as refused.** 400, 404, 405, 406, 410, 422 and redirects count on every site. 401 and 403 count only on a site that offers no sign-in, where nobody could do better. On a site with a sign-in the tool may work for a signed-in user, so it stays. 429 and 5xx never count.
+- **What the fingerprint covers.** The tool's request and inputs, and the site's base URL, fixed headers and credential style. Descriptions are left out, because their wording changes on every parse while the call does not.
+- **Retest after 30 days.** A blacklisted tool is tried again after 30 days even with an unchanged definition, in case the site fixed its side. Five more refusals blacklist it again and queue the site again. Set `RETEST_DAYS` in the source to change this.
+- **The crawl key.** Queueing needs `RAIDR_CRAWL_KEY`, and `RAIDR_CRAWL_URL` when the queue is not on `RAIDR_API_URL`. `scripts/e2e/start-api.sh` takes both from the sibling `raidr_crawler/.env`, so the E2E APIs queue into the same local queue the crawl workers read. Without a key the tool is still blacklisted and the site waits. It is queued by the first API that has a key. With the key set, the API also queues sites named during Intent that the catalog lacks, at the lowest priority.
+- **Review the list.** `select api_host, tool, blocked_at, released_at, requeued_at from raidr_agent.tool_blocks order by blocked_at desc`. A row with `released_at` set was taken off. A null `requeued_at` means the site still waits for a crawl.
+
+The implementation is in `src/services/toolTrackRecord.ts` and `src/services/crawlQueue.ts` of `raidr_agent_api`.
+
+**Tools that report the caller's place are dropped.** A tool that takes nothing and returns the visitor's inferred place, or is named for it (`place_from_request`, `location_by_ip`), would answer with the server's city. The user's position and the place in the request already reach the planner. The implementation is in `src/services/callerPlaceTools.ts`.
+
+### Self-hosted maps
+
+The public Nominatim and Photon servers cannot carry campaign or production traffic. Nominatim's limit forces the pacing above, and Photon often fails to answer. `RAIDR_HOST_OVERRIDES` sends calls for a public API host to an instance you run. The catalog and tools stay unchanged, path and query are kept, and Nominatim pacing is skipped for an overridden host.
+
+```sh
+RAIDR_HOST_OVERRIDES={"photon.komoot.io":"http://MAPS_HOST:2322","nominatim.openstreetmap.org":"http://MAPS_HOST:8080"}
+```
+
+Set it in the environment of each agent API and restart. Override one host or both. A host without an entry keeps using the public server.
+
+**Start with Photon.** It needs no import and its two tools cover the same questions as Nominatim's one.
+
+1. Use a separate Linux machine or VM with SSD storage. For the whole planet allow about 200 GB of disk, plus the same again while unpacking, and 32 to 64 GB of memory. A set of country extracts needs far less. Check the current index size before sizing the disk.
+2. Install Java 17 or newer and download the Photon jar from the [komoot/photon releases](https://github.com/komoot/photon/releases).
+3. Download a prebuilt index, planet or per country, from the location linked in the Photon README. Extract it beside the jar as `photon_data`.
+4. Run `java -jar photon-*.jar -listen-port 2322` and test with `curl "http://localhost:2322/api?q=berlin"`.
+
+**Nominatim is optional.** The planet needs about 1 TB of SSD, at least 64 GB of memory and several days of import. Hosting it removes rate-limit refusals and pacing delays. It does not change searches that already answer with no matches, because the data is the same. The [mediagis/nominatim](https://github.com/mediagis/nominatim-docker) Docker image runs the import from a `PBF_URL`. Copy the image tag and volume path from its README. Test with `curl "http://localhost:8080/search?q=berlin&format=json"`.
+
+- Keep the import and the servers off the machine running the campaigns. The load produces the same false regressions as heavy crawls.
+- Neither server has authentication. Restrict the ports to the agent API hosts.
+- Show “© OpenStreetMap contributors” wherever these results reach users.
+- The override has unit tests only. Verify one local-search case against the real instance before relying on it for a round.
 
 ### Zero-result retests
 
@@ -300,6 +393,30 @@ The campaign had **9,414 of 9,880** checked across 15 languages. **6,384 (67.8%)
 - 525 Prepare stops were classified as unsupported selections, and 188 required form input. Inspect both tool capability and the availability of required values.
 - 268 all-site failures included recorded status `629`. Trace the underlying call before changing retry behavior.
 - 51 distinct cases had a saved live comparison that went from failing to passing while the baseline receipt still showed a failure. This count describes saved recoveries and is separate from the campaign pass rate above.
+
+## Quick benchmark
+
+A full round takes days. To judge a change in hours, run the fixed 500-case sample in [benchmark-500.ids](../scripts/e2e/benchmark-500.ids). It takes use cases from every category in every language in proportion to the full set, and [benchmark_sample.py](../scripts/e2e/benchmark_sample.py) regenerates the same list from the scenario file. With 500 cases a pass rate carries a margin of about four points either way, so use it to rank changes and confirm the winner on a full round.
+
+```sh
+python3 scripts/e2e/batch.py --ids-file scripts/e2e/benchmark-500.ids \
+  --results scripts/e2e/results/benchmark/NAME
+```
+
+Use a new results directory for each build. Follow the [measurement rules](#measuring-progress): keep heavy crawls off the machine, and compare runs made with the same budget and options.
+
+`E2E_FLAGS` adds harness options to every case of a batch. Options that change what is measured:
+
+| Option | Effect |
+| --- | --- |
+| `--judge` | Asks the local Claude Code CLI whether the results answer the request and writes `relevance` (`answers`, `relevant`, `of`, `reason`) to the report. It never fails a case, so scores stay comparable. It adds one model call per case with results. |
+| `--no-host-rules` | Skips the hand-written routing and selection rules in [routeHosts.ts](../src/lib/routeHosts.ts). Compare against a normal run to see whether a rule still earns its place before removing it. |
+| `--no-alternates` | Sends no alternates to Prepare, as runs did before December 23. |
+
+```sh
+E2E_FLAGS="--judge" python3 scripts/e2e/batch.py --ids-file scripts/e2e/benchmark-500.ids \
+  --results scripts/e2e/results/benchmark/NAME
+```
 
 ## Commands and references
 

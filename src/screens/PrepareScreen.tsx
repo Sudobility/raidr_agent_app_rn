@@ -39,7 +39,7 @@ import { selectedInOrder } from '@/lib/sites';
 import {
   checkForm,
   fallbackSites,
-  initialDraft,
+  preparedDraft,
   isRunReady,
   sitesRequiringSignIn,
   supportedSites,
@@ -139,13 +139,14 @@ export default function PrepareScreen({ navigation }: PrepareScreenProps) {
         if (cancelled) {
           return;
         }
-        const prepared = restorePreparedSearch(response, intent, routed?.servers ?? [], request);
+        const prepared = restorePreparedSearch(response, intent, routed?.servers ?? [], request, sites, routed?.defaultMarket);
         setPlan(prepared);
         const currentLocation =
-          intent.location_needed && intent.where?.kind === 'current'
+          // Any request that needs a position and names no place of its own.
+          intent.location_needed && intent.where?.kind !== 'place'
             ? location
             : undefined;
-        setDraft(initialDraft(prepared.form, currentLocation));
+        setDraft(preparedDraft(prepared, intent, currentLocation));
         setTouched(new Set());
         trackEvent('prepare_ready', {
           sites: response.sites.length,

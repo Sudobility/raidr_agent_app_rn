@@ -331,3 +331,31 @@ it('requests undated discovery for Swedish pet-friendly hotel searches', () => {
   expect(preferReadTools([guide, booking, city], request, [])).toEqual([guide, city]);
   expect(catalogHints([], {...request, when: {text: 'imorgon'}})).not.toContain(city.apiHost);
 });
+
+it.each(['de','en','es','fr','it','ja','ko','pt','ru','sv','th','uk','vi','zh','zh-hant'])(
+  'uses nearby search ahead of a blog-only directory candidate in %s', language => {
+    const map = host('nominatim.openstreetmap.org', 'search_places');
+    const blog = host('example.org', 'list_blog');
+    const places = host('photon.komoot.io', 'search_places_near');
+    const input = {intent: 'farm_search', resultKind: 'place', language,
+      location_needed: true, labels: ['business-directory', 'maps']};
+    const sites = [map, second, blog, places];
+    expect(preferReadTools(sites, input, [])[2]).toBe(places);
+    expect(preferReadTools(sites, input, [blog.apiHost])[2]).toBe(blog);
+    const mixed = host(blog.apiHost, 'list_blog', 'search_locations');
+    expect(preferReadTools([map, second, mixed, places], input, [])[2]).toBe(mixed);
+    expect(preferReadTools(sites, {...input, location_needed: false}, [])[2]).toBe(blog);
+  });
+
+it.each('en de es fr it pt sv ru uk ja ko zh zh-hant th vi'.split(' '))(
+  'keeps retail comparisons clear of licence tables and help widgets in %s', language => {
+    const help = host('support.google.com', 'list_search', 'list_render', 'create_logjourney');
+    const licenses = host('benchmarks.ul.com', 'list_cooltown_ajax_prices', 'list_generate_204');
+    const retail = host('shop.example', 'search_products');
+    const sites = [help, licenses, retail];
+    const request = {language, labels: ['home-appliances'], intent: 'price_comparison_sites'};
+    expect(preferReadTools(sites, request, [])).toEqual([retail]);
+    expect(preferReadTools(sites, request, [help.apiHost])).toContain(help);
+    expect(preferReadTools(sites, {...request, labels: ['software']}, [])).toEqual(sites);
+    expect(preferReadTools([host(help.apiHost, 'compare_products'), retail], request, [])).toHaveLength(2);
+  });

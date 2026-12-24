@@ -98,3 +98,51 @@ test('boxing trials with fitness labels retain location safeguards', () => {
   const online = {...input, what: 'boxe en ligne'};
   expect(localStorageIntent(online, directory)).toBe(online);
 });
+
+test.each(['pickup', 'fulfillment'])('local shop discovery with %s needs consent', name => {
+  const input = {intent: 'store_search', resultKind: 'place',
+    labels: ['store-locations', 'business-directory', 'shopping'],
+    slots: [{name, value: 'collect today'}]};
+  expect(localStorageIntent(input, directory)).toMatchObject({location_needed: true});
+  expect(localStorageIntent(input, [])).toBe(input);
+  for (const change of [{where: {kind: 'place'}}, {resultKind: 'product'},
+    {labels: ['shopping']}, ...['brand', 'region', 'date', 'site'].map(field =>
+      ({slots: [...input.slots, {name: field, value: 'specified'}]}))]) {
+    const specific = {...input, ...change};
+    expect(localStorageIntent(specific, directory)).toBe(specific);
+  }
+});
+
+test.each([
+  ['car_donation', 'used-cars', ''],
+  ['object_appraisal', 'auctions', ''],
+  ['membership_pricing', 'sports', 'activity'],
+  ['product_search', 'shopping', 'lens_type'],
+  ['catering_search', 'business-directory', 'event_type'],
+  ['therapist_search', 'provider-lookup', ''],
+])('local %s requires an available directory and respects named areas', (intent, label, name) => {
+  const input = {intent, labels: [label, 'local-services', 'find-doctors'],
+    resultKind: intent === 'catering_search' ? 'generic' : 'place', location_needed: false, slots: name ? [{name, value: 'detail'}] : []};
+  expect(localStorageIntent(input, directory)).toMatchObject({location_needed: true});
+  expect(localStorageIntent(input, [])).toBe(input);
+  for (const other of [{what: 'en ligne'}, {where: {kind: 'place'}}, {slots: [{name: 'city', value: 'Rome'}]}]) {
+    const named = {...input, ...other};
+    expect(localStorageIntent(named, directory)).toBe(named);
+  }
+});
+
+test.each([
+  [['museum-exhibitions', 'events'], 'search_exhibitions'],
+  [['museum-exhibitions', 'events'], 'list_exhibition_items'],
+  [['housing', 'rental-listings'], 'suggest_listings'],
+] as const)('dated local listings respect explicit areas and consent %j', (labels, name) => {
+  const input = {labels, when: {start: '2027-01-01'}, location_needed: false};
+  const sites = [{apiHost: 'example.org', tools: [{name}]}];
+  expect(localStorageIntent(input, sites)).toMatchObject({location_needed: true, where: {kind: 'current'}});
+  expect(localStorageIntent(input, directory)).toBe(input);
+  for (const change of [{where: {kind: 'place'}}, {slots: [{name: 'city', value: 'Rome'}]},
+    {when: null}, {labels: [...labels, 'virtual']}]) {
+    const other = {...input, ...change};
+    expect(localStorageIntent(other, sites)).toBe(other);
+  }
+});

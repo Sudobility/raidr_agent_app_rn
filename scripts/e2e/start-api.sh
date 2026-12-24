@@ -8,6 +8,25 @@ export RAIDR_E2E_NOMINATIM_DB="$e2e_dir/results/provider-pacing/nominatim.sqlite
 export PORT="${PORT:-8071}"
 export RAIDR_E2E_ENGINE="${RAIDR_E2E_ENGINE:-claude}"
 export AI_INTENT_SHORTLIST="${AI_INTENT_SHORTLIST:-1}"
+# The last-resort web search runs on the Claude Code CLI, not a paid search API.
+if [[ "$RAIDR_E2E_ENGINE" == claude ]]; then
+  export RAIDR_WEB_FALLBACK_SEARCH="${RAIDR_WEB_FALLBACK_SEARCH:-claude}"
+fi
+
+# A site whose tools never answer is queued to be crawled and parsed again
+# (raidr_agent_api services/toolTrackRecord). The queue is the one the local
+# crawl workers read, and the key is the crawler's own.
+crawler_env="${RAIDR_CRAWLER_DIR:-$workspace/raidr_crawler}/.env"
+if [[ -z "${RAIDR_CRAWL_KEY:-}" && -f "$crawler_env" ]]; then
+  crawler_value() {
+    sed -n "s/^$1=//p" "$crawler_env" | head -n 1 | sed -e "s/^[\"']//" -e "s/[\"']\$//"
+  }
+  crawl_key=$(crawler_value RAIDR_API_KEY)
+  crawl_url=$(crawler_value RAIDR_API_URL)
+  if [[ -n "$crawl_key" && -n "$crawl_url" ]]; then
+    export RAIDR_CRAWL_KEY="$crawl_key" RAIDR_CRAWL_URL="$crawl_url"
+  fi
+fi
 
 if [[ "$RAIDR_E2E_ENGINE" != claude && "$RAIDR_E2E_ENGINE" != cloud ]]; then
   printf '%s\n' 'RAIDR_E2E_ENGINE must be claude or cloud.' >&2

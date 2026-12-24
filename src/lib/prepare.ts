@@ -1,3 +1,4 @@
+import { namingGuideRequest, discoverySetting, museumCollectionGuide } from './discoverySettings';
 /**
  * Pure rules for the Prepare step and the run it starts: the form the model
  * asked for (initial values, validation, coercion to {@link FormValue}s), which
@@ -109,10 +110,65 @@ export function initialDraftValue(field: FormField): DraftValue {
   }
 }
 
+/** A date field for when something begins: a stay, a trip, a rental. */
+const START_DATE_RE =
+  /(^|_)(start|begin|check_?in|arrival|arrive|departure|depart|pick_?up|outbound|from)(_|$)/i;
+/** A date field for when it ends. */
+const END_DATE_RE =
+  /(^|_)(end|check_?out|return|drop_?off|inbound|until|to)(_|$)/i;
+
+function isoDate(day: Date): string {
+  const two = (n: number) => String(n).padStart(2, '0');
+  return `${day.getFullYear()}-${two(day.getMonth() + 1)}-${two(day.getDate())}`;
+}
+
+function daysAfter(day: Date, days: number): Date {
+  return new Date(day.getFullYear(), day.getMonth(), day.getDate() + days);
+}
+
+/**
+ * Starting dates for a request that names none ("airport hotels with a
+ * shuttle"): a required start date begins tomorrow and a required end date
+ * is the day after the start, as a booking site's own form would open.
+ * They are ordinary editable values, shown to the user before Run. A date
+ * the plan already filled is kept, and an end date follows it.
+ */
+function defaultDates(
+  fields: FormField[],
+  draft: FormDraft,
+  today: Date
+): void {
+  const empty = (field: FormField) =>
+    field.type === 'date' && field.required && draft[field.name] === '';
+  const starts = fields.filter(
+    f => f.type === 'date' && START_DATE_RE.test(f.name)
+  );
+  for (const field of starts) {
+    if (empty(field)) draft[field.name] = isoDate(daysAfter(today, 1));
+  }
+  const started = starts
+    .map(f => draft[f.name])
+    .find((v): v is string => typeof v === 'string' && isIsoDate(v));
+  for (const field of fields) {
+    if (!empty(field) || START_DATE_RE.test(field.name)) continue;
+    if (!END_DATE_RE.test(field.name)) continue;
+    const [y, m, d] = (started ?? isoDate(daysAfter(today, 1)))
+      .split('-')
+      .map(Number);
+    draft[field.name] = isoDate(new Date(y, m - 1, d + 1));
+  }
+}
+
+// Some tools name a street address or postal code "location". A coordinate
+// pair cannot satisfy those formats, even when GPS access is available.
+const postalLocationLabel =
+  /\b(?:zip(?:[ -]?code)?|postcode|postal code|street address|address|adresse|adress|anschrift|postleitzahl|plz|code postal|dirección|código postal|indirizzo|cap|endereço|cep|postnummer)\b|gatuadress|straße|住所|郵便番号|주소|우편번호|地址|邮编|郵遞區號|ที่อยู่|รหัสไปรษณีย์|địa chỉ|mã bưu chính|адрес[а]?|поштовий індекс|почтовый индекс/iu;
+
 /** Every field's starting draft value, keyed by name. */
 export function initialDraft(
   fields: FormField[],
-  currentLocation?: { latitude: number; longitude: number } | null
+  currentLocation?: { latitude: number; longitude: number } | null,
+  today: Date = new Date()
 ): FormDraft {
   const draft: FormDraft = {};
   for (const field of fields) {
@@ -121,6 +177,7 @@ export function initialDraft(
     draft[field.name] =
       currentLocation &&
       field.name === 'location' &&
+      !postalLocationLabel.test(field.label) &&
       field.type === 'text' &&
       field.required &&
       value === '' &&
@@ -129,6 +186,7 @@ export function initialDraft(
         ? `${currentLocation.latitude}, ${currentLocation.longitude}`
         : value;
   }
+  defaultDates(fields, draft, today);
   return draft;
 }
 
@@ -288,16 +346,170 @@ const catalogMetadata = new Set([
 export function restorePreparedSearch(
   plan: PrepareResponse,
   intent: {
+    language?: string;
+    where?: unknown;
+    location_needed?: boolean;
     resultKind?: string | null;
     labels: readonly string[];
     intent?: string | null;
     slots?: unknown;
+    who?: unknown;
+    when?: unknown;
     selection?: unknown;
     query?: string | null;
   },
   servers: readonly { apiHost: string; tools: readonly { name: string }[] }[],
-  request = ''
+  request = '',
+  selected: readonly string[] = [],
+  country?: string
 ): PrepareResponse {
+  // Suggest the device market for unscoped labor statistics only when
+  // the indicator form explicitly accepts ISO codes. Keep it editable.
+  if (country && /^[A-Z]{2}$/.test(country) && intent.where === null &&
+      !('targetCountry' in intent && intent.targetCountry) &&
+      intent.labels.includes('labor-statistics') && intent.resultKind === 'generic' &&
+      Array.isArray(intent.slots) && intent.slots.every(slot =>
+        ['profession', 'metric'].includes(slot?.name)) &&
+      selected.includes('api.worldbank.org') &&
+      plan.sites.some(site => site.apiHost === 'api.worldbank.org' && !site.unsupported &&
+        site.login === 'none' && site.tools.includes('economic_indicator')) &&
+      servers.some(server => server.apiHost === 'api.worldbank.org' &&
+        server.tools.some(tool => tool.name === 'economic_indicator'))) {
+    return {...plan, form: plan.form.map(field =>
+      field.name === 'country' && field.type === 'text' && field.required &&
+      field.default == null && /\bISO\b/i.test(field.description ?? '') &&
+      /\bWLD\b/.test(field.description ?? '') ? {...field, default: country} : field)};
+  }
+  // An alternate's fuel-grade requirement must stay with that operation.
+  // Keep the selected map search only when it can run independently.
+  const chosen = plan.sites.filter(site => selected.includes(site.apiHost));
+  const supported = chosen.filter(site => !site.unsupported);
+  const map = supported[0];
+  // Online teacher alternates ask for a subject and language. A selected
+  // nearby place search can use the existing service query independently.
+  if (intent.intent === 'tutor_search' && intent.labels.includes('tutoring') &&
+      intent.resultKind === 'place' && intent.location_needed && intent.query?.trim() &&
+      (intent.where as {kind?: string} | null)?.kind === 'current' &&
+      supported.length === 1 && map.apiHost === 'nominatim.openstreetmap.org' &&
+      map.login === 'none' && map.tools.length === 1 && map.tools[0] === 'search_places' &&
+      servers.some(s => s.apiHost === map.apiHost && s.tools.some(t => t.name === 'search_places')) &&
+      plan.form.some(field => field.name === 'keyword' && field.required) &&
+      plan.form.every(field => field.type === 'text' && field.default == null &&
+        (field.name === 'keyword' || (field.name === 'language' && !field.required)))) {
+    const alternatives = plan.sites.filter(site => !selected.includes(site.apiHost));
+    if (alternatives.some(site => !site.unsupported && site.apiHost === 'api.italki.com' &&
+          site.tools.includes('list_recommended_teachers')) &&
+        alternatives.every(site => site.login === 'none' &&
+          (site.unsupported || ['api.italki.com', 'preply.com'].includes(site.apiHost)))) {
+      return {...plan, sites: chosen, form: []};
+    }
+  }
+  const fuel = plan.form[0];
+  if (intent.resultKind === 'place' && intent.location_needed &&
+      intent.labels.includes('fuel-stations') && intent.labels.includes('opening-hours') &&
+      !intent.labels.includes('fuel-prices') && intent.query?.trim() &&
+      plan.form.length === 1 && fuel.name === 'fuel' && fuel.required && fuel.default == null &&
+      supported.length === 1 && map.apiHost === 'nominatim.openstreetmap.org' &&
+      map.login === 'none' && map.tools.length === 1 && map.tools[0] === 'search_places' &&
+      servers.some(s => s.apiHost === map.apiHost && s.tools.some(t => t.name === 'search_places')) &&
+      plan.sites.some(site => !selected.includes(site.apiHost) && !site.unsupported &&
+        site.apiHost === 'pikk.fr' && site.tools.includes('list_fuel_stations')) &&
+      plan.sites.every(site => selected.includes(site.apiHost) || site.login === 'none')) {
+    return {...plan, sites: chosen, form: []};
+  }
+  // A guide can search by topic. Booking providers can still need a destination.
+  const active = plan.sites.filter(site => !site.unsupported);
+  if (active.length === 1 && active[0].login === 'none' && intent.query?.trim() &&
+      active[0].tools.includes('search_articles') && intent.who == null) {
+    const guide = discoverySetting({...intent, requestText: request,
+      intent: intent.intent ?? undefined, resultKind: intent.resultKind ?? undefined});
+    const collection = museumCollectionGuide({...intent, requestText: request,
+      intent: intent.intent ?? undefined, resultKind: intent.resultKind ?? undefined});
+    const source = guide?.setting === 'hotel spa inspiration' ? guide :
+      selected.length === 1 && selected[0] === active[0].apiHost &&
+      active[0].tools.every(tool => ['search_articles', 'get_article_text', 'get_article_summary'].includes(tool))
+        ? collection : undefined;
+    if (source && source.host === active[0].apiHost &&
+        servers.some(server => server.apiHost === source.host &&
+          server.tools.some(tool => tool.name === source.tool))) {
+      return {...plan, form: plan.form.map(field =>
+        field.type === 'text' && ['location', 'destination'].includes(field.name) &&
+        field.required && field.default == null ? {...field, required: false} : field)};
+    }
+  }
+  // Offer an editable table for two for venue discovery only.
+  const party = plan.form.find(field => field.name === 'party_size');
+  if (intent.intent === 'restaurant_search' && intent.resultKind === 'place' &&
+      intent.selection === 'all' && intent.labels.includes('restaurants') &&
+      intent.who === null && Array.isArray(intent.slots) &&
+      intent.slots.every(slot => slot?.name === 'amenity') &&
+      party?.required && party.type === 'number' && party.default == null &&
+      plan.form.every(field => field === party || field.type === 'date') &&
+      plan.sites.some(site => !site.unsupported && site.login === 'none' &&
+        site.tools.includes('search_3_venuesearch')) &&
+      plan.sites.every(site => site.unsupported || site.tools.every(tool =>
+        /^(search|list|get)_/.test(tool)))) {
+    return { ...plan, form: plan.form.map(field =>
+      field === party ? { ...field, default: 2 } : field) };
+  }
+  // Show an editable one-day comparison window for untimed parking rates.
+  // Leave partial windows and any requested duration to the user.
+  const transientParking = intent.resultKind === 'place' &&
+    (intent.intent === 'parking_search' || intent.intent === 'cruise_terminal_search' ||
+      (((intent.intent === 'place_search' && intent.labels.includes('pricing')) ||
+        (intent.intent === 'cruise_terminal_parking' && intent.labels.includes('cruises'))) &&
+        intent.labels.includes('maps') && intent.location_needed === true &&
+        (intent.where as {kind?: string} | null)?.kind === 'current' &&
+        Array.isArray(intent.slots) && intent.slots.length === 0)) &&
+    plan.sites.some(site => !site.unsupported && site.login === 'none' &&
+      site.tools.includes('search_transient_zones'));
+  // Different rate providers can expose the same window under two names.
+  const timeAliases = plan.form.filter(field => ['start_time', 'end_time'].includes(field.name));
+  const pairedTimes = timeAliases.length === 2 && new Set(timeAliases.map(field => field.name)).size === 2 &&
+    timeAliases.every(field => field.type === 'datetime' && !field.required && field.default == null);
+  if (intent.selection === 'all' && intent.labels.includes('parking') &&
+      (transientParking || (intent.intent === 'parking_search' && intent.labels.includes('pricing') &&
+        plan.sites.some(site => !site.unsupported && site.login === 'none' &&
+          site.tools.includes('list_search_transient')))) &&
+      intent.when === null && Array.isArray(intent.slots) &&
+      intent.slots.every(slot => slot?.name === 'parking_type') &&
+      plan.form.filter(field => field.name !== 'keyword' && !(pairedTimes && timeAliases.includes(field))).length === 2 &&
+      plan.form.every(field => field.name !== 'keyword' || (field.type === 'text' &&
+        !field.required && typeof field.default === 'string' && field.default.trim())) &&
+      ['start_date', 'end_date'].every(name =>
+        plan.form.some(field => field.name === name && field.type === 'datetime' &&
+          field.required && field.default == null)) &&
+      !plan.sites.some(site => !site.unsupported && site.tools.some(tool =>
+        /book|reserv|payment|purchase|checkout/i.test(tool)))) {
+    const today = new Date();
+    return { ...plan, form: plan.form.map(field => field.name === 'keyword' ? field : ({
+      ...field,
+      default: isoDate(daysAfter(today, field.name === 'start_date' || field.name === 'start_time' ? 1 : 2)) + 'T12:00',
+    })) };
+  }
+  // Quote a single adult for an unqualified hotel search. The occupancy
+  // stays editable and required, just like the proposed stay dates.
+  if (((intent.intent === 'hotel_booking' && intent.selection === 'all') ||
+       (intent.resultKind === 'place' && ['hotel_booking', 'hotel_search'].includes(intent.intent ?? '') &&
+        (intent.selection === 'all' || intent.selection === 'best'))) &&
+      intent.labels.includes('hotels') && intent.who == null &&
+      Array.isArray(intent.slots) && intent.slots.every(slot =>
+        ['price_level', 'budget', 'destination'].includes(slot?.name)) &&
+      plan.sites.some(site => !site.unsupported && site.login === 'none' &&
+        site.tools.some(tool => /^search_(?:city_)?hotels(?:_graphql)?$/.test(tool))) &&
+      !plan.sites.some(site => !site.unsupported && site.tools.some(tool =>
+        /(?:book|reserve|purchase|payment|checkout)/i.test(tool))) &&
+      !plan.form.some(field => /child|infant|guest|room|adult|party/.test(field.name) &&
+        (field.default != null || !['adults', 'party_size'].includes(field.name)))) {
+    const occupancy = plan.form.filter(field => field.required && field.type === 'number' &&
+      ['adults', 'party_size'].includes(field.name));
+    if (occupancy.length === 1) {
+      return { ...plan, form: plan.form.map(field =>
+        // Keep optional aliases consistent across providers with different defaults.
+        field.type === 'number' && ['adults', 'party_size'].includes(field.name)
+          ? { ...field, default: 1 } : field) };
+    }
+  }
   // A comparison of equipment types needs descriptions of both sports.
   // Keep retailer-only constraints and model comparisons out of this fallback.
   if (intent.intent === 'product_comparison' && intent.resultKind === 'product' &&
@@ -336,13 +548,12 @@ export function restorePreparedSearch(
   const topic = intent.query?.trim();
   const homework = intent.intent === 'homework_help' && intent.labels.includes('homework-help');
   // A how-to question supplies a research topic, never a proposed business name.
-  const namingAdvice = intent.intent === 'name_availability_check' &&
-    intent.labels.includes('domain-registration') &&
+  const namingAdvice = namingGuideRequest(intent, request) &&
     Array.isArray(intent.slots) && !intent.slots.length &&
-    /^(?:как выбрать название и проверить,? не занято ли оно|як вибрати назву і перевірити,? чи вона зайнята)[?.]?$/i.test(request.trim()) &&
     plan.sites.every(site => site.unsupported ||
-      (site.login === 'none' && /^(uk|ru|en)\.wikipedia\.org$/.test(site.apiHost) && site.tools.includes('search_articles')));
-  if ((homework || namingAdvice) && intent.resultKind === 'generic' && topic &&
+      (site.login === 'none' && /^[a-z-]+\.wikipedia\.org$/.test(site.apiHost) && site.tools.includes('search_articles')));
+  if (((homework || namingAdvice) && intent.resultKind === 'generic' ||
+      (namingAdvice && intent.resultKind === 'article')) && topic &&
       plan.sites.some(site => !site.unsupported && site.login === 'none' &&
         /^[a-z-]+\.wikipedia\.org$/.test(site.apiHost) && site.tools.includes('search_articles') &&
         servers.some(s => s.apiHost === site.apiHost && s.tools.some(t => t.name === 'search_articles')))) {
@@ -376,7 +587,10 @@ export function restorePreparedSearch(
       field.name === 'keyword' && field.type === 'text' && field.required && field.default == null &&
         topic && plan.form.some(other => other.name === 'destination' && !other.required)
         ? { ...field, default: topic } :
-      field.name === 'destination' && field.type === 'text' ? { ...field, required: false } : field) };
+      field.type === 'text' && (field.name === 'destination' ||
+        (field.name === 'location' && intent.location_needed === false && intent.where == null &&
+          intent.when == null && plan.form.length === 1 && topic && intent.labels.includes('passports')))
+        ? { ...field, required: false } : field) };
   }
   // A chain can contribute nearby stores to a general fashion directory.
   // Its pickup handling endpoint cannot establish opening hours.
@@ -500,4 +714,86 @@ export function restoreProductSearch(
       return { ...site, tools: ['search_products', ...site.tools.slice(0, -1)] };
     }),
   };
+}
+
+// A shipping region description cannot identify a destination for a quote.
+const unspecifiedDestinations = /^(?:overseas|abroad|international|à l['’]étranger|étranger|al extranjero|extranjero|all['’]estero|estero|para o exterior|exterior|utomlands|海外|해외|ต่างประเทศ|nước ngoài|за кордон|за границу|ins Ausland|Ausland)$/iu;
+
+// A nearby-stop search accepts a point. A destination alone does not
+// establish that the journey starts at the user's current position.
+export function preparedDraft(
+  plan: PrepareResponse,
+  intent: { intent?: string | null; where?: unknown; slots?: unknown; when?: unknown; location_needed?: boolean },
+  position?: { latitude: number; longitude: number } | null
+): FormDraft {
+  const draft = initialDraft(plan.form, position);
+  // Conversion providers use different names for the same source currency.
+  // Share only an unambiguous prepared code, never infer it from the destination.
+  if (intent.intent === 'currency_conversion') {
+    const names =
+      ['base', 'base_currency', 'from_currency', 'source_currency'];
+    const aliases = plan.form.filter(field => names.includes(field.name));
+    const codes = new Set(aliases.map(field => draft[field.name]).filter(Boolean));
+    const [code] = codes;
+    if (codes.size === 1 && typeof code === 'string' && /^[A-Z]{3}$/.test(code) &&
+        Array.isArray(intent.slots) &&
+        intent.slots.every(slot => !names.includes(slot?.name) ||
+          !/^[A-Z]{3}$/.test(slot.value) || slot.value === code)) {
+      for (const field of aliases) {
+        if (field.required && field.type === 'text' && field.default == null && draft[field.name] === '')
+          draft[field.name] = code;
+      }
+    }
+  }
+  if (/^(?:shipping|parcel_shipping|freight)(?:_|$)/.test(intent.intent ?? '') &&
+      typeof draft.destination === 'string' &&
+      unspecifiedDestinations.test(draft.destination.trim()) &&
+      plan.form.some(f => f.name === 'destination' && f.required && f.type === 'text')) {
+    draft.destination = '';
+  }
+  // Different quote providers can request the same pickup as a date and
+  // a datetime. Offer an editable noon pickup on the proposed rental day.
+  if (intent.intent === 'car_rental_comparison' && intent.when === null &&
+      Array.isArray(intent.slots) && intent.slots.every(slot =>
+        ['duration', 'rental_duration'].includes(slot?.name)) &&
+      draft.start_time === '' && typeof draft.start_date === 'string' &&
+      isIsoDate(draft.start_date) &&
+      plan.form.some(f => f.name === 'start_date' && f.type === 'date' && f.required && f.default == null) &&
+      plan.form.some(f => f.name === 'start_time' && f.type === 'datetime' && f.required && f.default == null) &&
+      plan.sites.some(s => !s.unsupported && s.login === 'none' &&
+        s.tools.includes('calculate_rental_car_amount')) &&
+      plan.sites.every(s => s.unsupported || !s.tools.some(tool =>
+        /book|reserv|purchase|payment|checkout/i.test(tool)))) {
+    draft.start_time = draft.start_date + 'T12:00';
+  }
+  // Some rental comparisons split pickup into a date and a local clock.
+  // Only suggest noon when the time phrase repeats the duration alone.
+  const duration = Array.isArray(intent.slots) && intent.slots.length === 1 &&
+    intent.slots[0]?.name === 'rental_duration' && intent.slots[0].value;
+  const when = intent.when;
+  if (intent.intent === 'car_rental' && typeof duration === 'string' && duration.trim() &&
+      when && typeof when === 'object' && Object.keys(when).length === 1 &&
+      'text' in when && when.text === duration && !/[:：]/.test(duration) &&
+      draft.start_time === '' && typeof draft.start_date === 'string' && isIsoDate(draft.start_date) &&
+      plan.form.some(f => f.name === 'start_date' && f.type === 'date' && f.required && f.default == null) &&
+      plan.form.some(f => f.name === 'start_time' && f.type === 'text' && f.required &&
+        f.default == null && /\bHH:MM\b/i.test(f.description ?? '')) &&
+      plan.sites.some(s => !s.unsupported && s.login === 'none' &&
+        s.tools.includes('calculate_rental_margin')) &&
+      plan.sites.every(s => s.unsupported || s.tools.every(tool =>
+        /^(?:search_|list_|get_|calculate_rental_margin$)/.test(tool)))) {
+    draft.start_time = '12:00';
+  }
+  const where = intent.where as { kind?: string; places?: unknown[] } | null;
+  if (position && intent.location_needed && intent.intent === 'transport_search' &&
+      where?.kind === 'current' && !where.places?.length &&
+      Array.isArray(intent.slots) && intent.slots.every(slot => slot?.name === 'destination') &&
+      plan.sites.some(site => !site.unsupported && site.tools.includes('find_transit_stops')) &&
+      plan.form.some(field => field.name === 'destination') &&
+      Math.abs(position.latitude) <= 90 && Math.abs(position.longitude) <= 180 &&
+      draft.origin === '' && plan.form.some(field => field.name === 'origin' &&
+        field.type === 'text' && field.required && !postalLocationLabel.test(field.label))) {
+    draft.origin = `${position.latitude}, ${position.longitude}`;
+  }
+  return draft;
 }

@@ -31,6 +31,7 @@
  * on `response.body?.getReader`.
  */
 
+import { canonicalResult } from './resultLinks';
 import { Platform } from 'react-native';
 // Streaming `fetch` whose `Response.body` is a ReadableStream (text streaming),
 // backed by RN's native networking. The ReadableStream/TextDecoder globals it
@@ -98,7 +99,7 @@ function toRunPart(chunk: RawChunk): RunStreamPart | null {
     case 'data-call':
       return { type: 'call', data: chunk.data as CallData };
     case 'data-result':
-      return { type: 'result', data: chunk.data as ResultItem };
+      return { type: 'result', data: canonicalResult(chunk.data as ResultItem) };
     case 'data-best':
       return { type: 'best', data: chunk.data as BestData };
     case 'data-groups':

@@ -32,3 +32,45 @@ test.each([
   expect(catalogHints([], {...r, intent: 'job_search', query: 'open vacancies'})).not.toContain(host);
   expect(catalogHints([], {...r, intent: 'exam_seat_search', query: 'online exam'})).not.toContain(host);
 });
+
+test.each([
+  'testing at exam centres', 'Prüfungszentrum', 'centre d’examen', 'centro de examen',
+  "sede d'esame", 'centro de provas', 'provcenter', '試験会場', '시험장', '考試中心',
+  '考试中心', 'ศูนย์สอบ', 'trung tâm thi', 'екзаменаційні центри', 'экзаменационные центры',
+])('supplements exam venue discovery for %s', query => {
+  const request = {intent: 'exam_seat_availability', labels: ['education'], resultKind: 'place',
+    location_needed: false, where: {kind: 'place'}, query};
+  const host = 'nominatim.openstreetmap.org';
+  expect(catalogHints(['named'], request)).toEqual(['named', host]);
+  expect(catalogHints([], {...request, query: 'online exam'})).not.toContain(host);
+  expect(catalogHints([], {...request, where: null})).not.toContain(host);
+  expect(catalogHints([], {...request, intent: 'exam_registration'})).not.toContain(host);
+});
+
+test('security company directories require an untimed named-area business search', () => {
+  const request = {intent: 'home_security_search', selection: 'all', resultKind: 'generic',
+    labels: ['business-directory', 'home-security', 'reviews'], where: {kind: 'place'}, location_needed: false};
+  const host = 'nominatim.openstreetmap.org';
+  expect(catalogHints([], request)).toContain(host);
+  expect(catalogHints([], {...request, intent: 'business_search', resultKind: 'place'})).toContain(host);
+  for (const change of [{where: null}, {when: {start: 'tomorrow'}}, {intent: 'product_search'},
+    {selection: 'single'}, {labels: ['home-security']}]) {
+    expect(catalogHints([], {...request, ...change})).not.toContain(host);
+  }
+});
+
+test('local community classes keep specialists and require the matching city feed', () => {
+  const city = (name: string) => ({kind: 'place', places: [{name, role: 'area'}]});
+  const r = {intent: 'event_search', selection: 'all', resultKind: 'generic',
+    location_needed: false, where: city('New York'), labels: ['community', 'classes', 'education']};
+  const host = 'www.eventbrite.com';
+  const sites = ['specialist', 'a', 'b', host].map(apiHost => ({apiHost, tools: [{name: 'list_new_york_events'}]}));
+  expect(catalogHints(['specialist'], r)).toEqual(['specialist', host]);
+  expect(preferReadTools(sites, r, ['specialist'])[2]).toEqual(sites[3]);
+  const absent = sites.map(s => ({...s, tools: []}));
+  expect(preferReadTools(absent, r, [])).toEqual(absent);
+  for (const change of [{where: city('York')}, {where: null}, {when: {text: 'today'}},
+    {intent: 'course_registration'}, {labels: [...r.labels, 'online-courses']}]) {
+    expect(catalogHints([], {...r, ...change})).not.toContain(host);
+  }
+});

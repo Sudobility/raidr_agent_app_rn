@@ -36,7 +36,7 @@ interface RunFlowState {
    * their tools and auth blocks. Drives sign-in (a server whose auth is not
    * `satisfied` surfaces its `loginDomain`). Null before the Ask step.
    */
-  routed: AgentRouteResult | null;
+  routed: (AgentRouteResult & { defaultMarket?: string }) | null;
   location: Coordinates | null;
   /** The Prepare step's per-site plans and merged form, or `null` before it. */
   plan: PrepareResponse | null;
@@ -47,7 +47,7 @@ interface RunFlowState {
     request: string,
     intent: AgentIntent,
     candidates: CandidateSite[],
-    routed: AgentRouteResult | null,
+    routed: (AgentRouteResult & { defaultMarket?: string }) | null,
     location: Coordinates | null
   ) => void;
   /** Record the device position (the location permission screen). */
@@ -64,7 +64,7 @@ const initialState = {
   request: '',
   intent: null as AgentIntent | null,
   candidates: [] as CandidateSite[],
-  routed: null as AgentRouteResult | null,
+  routed: null as (AgentRouteResult & { defaultMarket?: string }) | null,
   location: null as Coordinates | null,
   plan: null as PrepareResponse | null,
   inputs: {} as Record<string, FormValue>,
