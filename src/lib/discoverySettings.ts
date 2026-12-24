@@ -224,6 +224,18 @@ export function widgetMismatch(request: DiscoveryRequest, site: {
     // A vendor directory doesn't compare residential internet plans.
     {host: 'service-provider.zyxel.com', labels: ['internet-providers', 'broadband', 'internet-service'],
       tools: ['list_service_provider']},
+    // Transit stops and event calendars have no parking inventory or rates.
+    ...[
+      {host: 'ksrtc.in', tools: ['list_dropoffs_by_city', 'list_pickups_by_city']},
+      {host: 'www.palast.berlin', tools: ['list_shows_and_tickets', 'list_shows_and_tickets_russian',
+        'list_shows_and_tickets_french', 'list_shows_and_tickets_dutch', 'get_spooky_show_page',
+        'get_blinded_by_delight_show_page', 'list_shows_and_tickets_danish', 'list_shows_and_tickets_english']},
+      {host: 'dayt.events', tools: ['list_courses', 'list_berlin_comedy_events',
+        'list_berlin_theater_events', 'list_events', 'list_courses_english']},
+    ].map(site => ({...site, labels: ['parking', 'parking-reservations', 'find-parking']})),
+    {host: 'comparemylaundry.co.uk', labels: ['energy-comparison', 'energy-providers', 'energy-tariffs'],
+      tools: ['list_offers', 'list_offers_mine', 'list_offer_packages', 'list_cleaner_services',
+        'get_cleaner_quote_results', 'get_cleaner', 'set_collection_delivery_offering', 'list_cleaners']},
     // ISCorp's own appointment calendar has no municipal, clinic or parking inventory.
     {host: 'iscorp.com', labels: ['government-services', 'municipal-services', 'find-doctors',
       'healthcare-professionals', 'parking-reservations'],

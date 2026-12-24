@@ -4245,6 +4245,10 @@ test('unrelated inventory is filtered only for matching discovery operations', (
 test.each('en es de fr it pt sv zh zh-hant ja ko ru uk th vi'.split(' '))('unrelated directories respect capabilities and explicit hosts in %s', language => {
   for (const [label, apiHost, name] of [
     ['internet-providers', 'service-provider.zyxel.com', 'list_service_provider'],
+    ['parking-reservations', 'ksrtc.in', 'list_pickups_by_city'],
+    ['parking', 'www.palast.berlin', 'list_shows_and_tickets'],
+    ['find-parking', 'dayt.events', 'list_events'],
+    ['energy-comparison', 'comparemylaundry.co.uk', 'list_cleaners'],
     ...['government-services', 'find-doctors', 'parking-reservations']
       .map(label => [label, 'iscorp.com', 'list_appointment_types']),
   ]) {
