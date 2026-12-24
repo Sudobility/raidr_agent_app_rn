@@ -15,7 +15,8 @@ import type {
   RaidrAgentClient,
   TokenGetter,
 } from '@sudobility/raidr_agent_client';
-import { understandRequest, prepareRequest, startAgentRun } from './agentFlow';
+import { understandWithProviders } from './intentSources';
+import { prepareRequest, startAgentRun } from './agentFlow';
 import { getDeviceContext } from './deviceContext';
 import { buildRunSites, supportedSites } from './prepare';
 import { MAX_SELECTED_SITES } from './sites';
@@ -34,7 +35,7 @@ export async function runTurn(
   request: string,
   callbacks: RunCallbacks
 ): Promise<RunHandle> {
-  const understood = await understandRequest(client, getToken, {
+  const understood = await understandWithProviders(client, getToken, {
     request,
     ...getDeviceContext(),
   });
@@ -60,8 +61,8 @@ export async function runTurn(
       p.login === 'none'
         ? null
         : p.credentialType === 'api_key'
-        ? await getToolApiKey(p.apiHost)
-        : await getSiteToken(p.apiHost);
+          ? await getToolApiKey(p.apiHost)
+          : await getSiteToken(p.apiHost);
   }
 
   return startAgentRun(

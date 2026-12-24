@@ -38,13 +38,14 @@ export interface SiteToolset {
   slug: string;
   apiHost: string;
   manifest: ApiManifest;
+  readOnly?: boolean;
 }
 
 /** Combined toolset: engine pseudo-tools + every site's tools, site-namespaced. */
 export function buildMultiSiteToolset(sites: readonly SiteToolset[]): AgentTool[] {
   const tools: AgentTool[] = [...engineTools()];
   for (const site of sites) {
-    for (const tool of siteToolsToAgentTools(site.manifest)) {
+    for (const tool of siteToolsToAgentTools(site.manifest, site.readOnly)) {
       tools.push({
         ...tool,
         name: namespacedName(site.slug, tool.name),

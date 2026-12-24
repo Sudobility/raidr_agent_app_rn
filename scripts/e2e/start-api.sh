@@ -2,6 +2,9 @@
 set -euo pipefail
 
 workspace=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
+e2e_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+# All local campaign ports and restarts use the same provider budget and cache.
+export RAIDR_E2E_NOMINATIM_DB="$e2e_dir/results/provider-pacing/nominatim.sqlite"
 export PORT="${PORT:-8071}"
 export RAIDR_E2E_ENGINE="${RAIDR_E2E_ENGINE:-claude}"
 export AI_INTENT_SHORTLIST="${AI_INTENT_SHORTLIST:-1}"

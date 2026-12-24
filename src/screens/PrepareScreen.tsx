@@ -46,6 +46,7 @@ import {
   unsupportedSites,
   type DraftValue,
   type FormDraft,
+  restorePreparedSearch,
 } from '@/lib/prepare';
 import PreparedFormField from '@/components/PreparedFormField';
 import {
@@ -62,6 +63,7 @@ export default function PrepareScreen({ navigation }: PrepareScreenProps) {
   const request = useRunFlowStore(s => s.request);
   const intent = useRunFlowStore(s => s.intent);
   const candidates = useRunFlowStore(s => s.candidates);
+  const routed = useRunFlowStore(s => s.routed);
   const location = useRunFlowStore(s => s.location);
   const plan = useRunFlowStore(s => s.plan);
   // Sites go by their domain and icon here too, like the Sites step.
@@ -137,8 +139,13 @@ export default function PrepareScreen({ navigation }: PrepareScreenProps) {
         if (cancelled) {
           return;
         }
-        setPlan(response);
-        setDraft(initialDraft(response.form));
+        const prepared = restorePreparedSearch(response, intent, routed?.servers ?? [], request);
+        setPlan(prepared);
+        const currentLocation =
+          intent.location_needed && intent.where?.kind === 'current'
+            ? location
+            : undefined;
+        setDraft(initialDraft(prepared.form, currentLocation));
         setTouched(new Set());
         trackEvent('prepare_ready', {
           sites: response.sites.length,

@@ -15,6 +15,121 @@ from unittest.mock import patch
 
 
 class BatchTest(unittest.TestCase):
+    def test_deferred_attempts_survive_a_database_stop_and_retry_startup_failure(self):
+        from batch import fix_checkpoint, save
+        from subprocess import CompletedProcess
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            cases = {i: {"id": i, "request": i} for i in ("attempt", "investigation")}
+            for ident in cases:
+                (root / f"{ident}.result").write_text(f"{ident}\t1\tPREPARE\n")
+                (root / f"{ident}.log").write_text(f'━━ {ident}: "{ident}"\n')
+            calls = []
+
+            def execute(args, **kwargs):
+                calls.append(args[0])
+                if args[0] == "fixer":
+                    Path(kwargs["env"]["RAIDR_E2E_FIX_REPORT"]).write_text(json.dumps({
+                        "status": "deferred", "summary": "Focused check inconclusive",
+                        "attempted": ["attempt", "attempt"],
+                        "deferred": ["attempt needs live evidence", "investigation needs a crawl"],
+                    }))
+                    return CompletedProcess(args, 0)
+                self.assertIn("--id=attempt", args)
+                if len(calls) == 2:
+                    return CompletedProcess(args, 4)
+                if len(calls) == 3:
+                    kwargs["stdout"].write("Test sign-in unavailable")
+                    return CompletedProcess(args, 1)
+                report = Path(next(a[9:] for a in args if a.startswith("--report=")))
+                report.write_text('{"results":2}')
+                return CompletedProcess(args, 0)
+
+            with patch("batch.subprocess.run", side_effect=execute):
+                with self.assertRaises(SystemExit) as stopped:
+                    fix_checkpoint(root, cases, "fixer", 0, current_result, save, root)
+                self.assertEqual(stopped.exception.code, 4)
+                self.assertTrue((root / "fix-awaiting-retest.json").exists())
+                self.assertFalse((root / "fix-checkpoint.json").exists())
+                with patch("live_retest.EngineGate", return_value=EngineGate(root, 0.01, 0.02)):
+                    fix_checkpoint(root, cases, "fixer", 0, current_result, save, root)
+            self.assertEqual(calls, ["fixer", "bun", "bun", "bun"])
+            self.assertFalse((root / "fix-awaiting-retest.json").exists())
+            attempt = json.loads((root / "fix-last-attempt.json").read_text())
+            self.assertEqual(attempt["retest"], ["attempt"])
+            comparison, = json.loads(Path(attempt["liveComparison"]).read_text())
+            self.assertTrue(comparison["after"]["passed"])
+
+    def test_partial_fixer_report_keeps_unreviewed_failures_visible(self):
+        from live_retest import finish_fix
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            review = root / "fix-pending.json"
+            review.write_text(json.dumps({"groups": [{
+                "category": "travel", "reason": "unsupported",
+                "byLanguage": {"en": ["case-1", "case-10"], "es": ["case-2.es"]},
+            }]}))
+            report = root / "fix.json"
+            report.write_text(json.dumps({"status": "deferred", "summary": "Needs evidence",
+                                          "deferred": ["Awaiting a crawl for case-10, case-2.es."]}))
+            finish_fix(review, report)
+            saved = json.loads((root / "fix-last-attempt.json").read_text())
+            self.assertEqual(saved["deferred"][1:], ["Still needs review (travel, unsupported): case-1"])
+
+    def test_checkpoint_retests_all_affected_sites_and_matching_earlier_failures(self):
+        from batch import fix_checkpoint, save
+        from subprocess import CompletedProcess
+        with TemporaryDirectory() as d:
+            root = Path(d)
+            failures = [f"site-{i}" for i in range(8)]
+            controls = [f"pass-{i}" for i in range(6)]
+            older = ["earlier", "stale", "passing"]
+            cases = {}
+            for i, ident in enumerate(older + failures + controls):
+                lang = f"lang-{i % 6}"
+                cases[ident] = {"id": ident, "request": ident, "lang": lang}
+                outcome = "0\tDONE_ITEMS" if ident in controls + ["passing"] else "1\tPREPARE"
+                receipt = root / f"{ident}.result"
+                receipt.write_text(f"{ident}\t{outcome}\n")
+                if ident in older:
+                    os.utime(receipt, (1, 1))
+                request = "old" if ident == "stale" else ident
+                (root / f"{ident}.log").write_text(f'━━ {ident}: "{request}"\n')
+                (root / f"{ident}.json").write_text(json.dumps({
+                    "results": int(ident in controls), "siteBudget": 8 if ident == "earlier" else 3,
+                }))
+            source = root / "cases.json"
+            source.write_text(json.dumps(list(cases.values())))
+
+            def execute(args, **kwargs):
+                if args[0] == "fixer":
+                    review = json.loads(Path(args[1]).read_text())
+                    group, = review["groups"]
+                    self.assertCountEqual(sum(group["byLanguage"].values(), []), failures)
+                    self.assertCountEqual(review["controls"], controls)
+                    Path(kwargs["env"]["RAIDR_E2E_FIX_REPORT"]).write_text(json.dumps({
+                        "status": "verified", "summary": "Shared fix", "deferred": [],
+                        "attempted": failures[:5] + ["site-0"],
+                        "retest": failures[4:] + older + ["site-0", "pass-0", "unknown"],
+                    }))
+                else:
+                    ident = next(a[5:] for a in args if a.startswith("--id="))
+                    self.assertIn("--api=http://test", args)
+                    self.assertIn("--site-budget=8" if ident == "earlier" else "--site-budget=5", args)
+                    report = Path(next(a[9:] for a in args if a.startswith("--report=")))
+                    report.write_text("{" if ident == "site-2" else '{"results":1}')
+                return CompletedProcess(args, 0)
+
+            with patch.dict(os.environ, {"E2E_SCENARIOS": str(source)}), \
+                    patch("batch.subprocess.run", side_effect=execute):
+                fix_checkpoint(root, cases, "fixer", 1000000000, current_result, save, root, "http://test")
+            attempt = json.loads((root / "fix-last-attempt.json").read_text())
+            comparisons = json.loads(Path(attempt["liveComparison"]).read_text())
+            self.assertCountEqual([r["id"] for r in comparisons if r["control"]], controls)
+            self.assertCountEqual([r["id"] for r in comparisons if not r["control"]], failures + ["earlier"])
+            for ident in ("stale", "unknown", "site-2"):
+                self.assertTrue(any(ident in item for item in attempt["deferred"]))
+
     def test_live_retest_compares_the_same_case_without_replacing_the_baseline(self):
         from subprocess import CompletedProcess
         with TemporaryDirectory() as d:
@@ -25,7 +140,7 @@ class BatchTest(unittest.TestCase):
 
             def execute(args, **kwargs):
                 self.assertIn("--id=sample", args)
-                self.assertIn("--site-budget=3", args)
+                self.assertIn("--site-budget=5", args)
                 self.assertFalse(any(flag.startswith("--through=") for flag in args))
                 report = Path(next(arg[9:] for arg in args if arg.startswith("--report=")))
                 report.write_text(json.dumps({"results": 2, "failedChecks": []}))
@@ -198,6 +313,8 @@ class BatchTest(unittest.TestCase):
                 (directory / (ident + ".log")).write_text(f'━━ {ident}: "{prompt}"\n  ✗ required field\n')
             ids = select(cases, directory, "required field", "PREPARE", None, None, 2)
             self.assertEqual(list(ids), ["one", "three"])
+            self.assertEqual(list(select(cases, directory, "required field", "PREPARE", None, None)),
+                             ["one", "three", "two"])
 
     def test_replay_file_retries_startup_failure_and_skips_completed_ids_on_resume(self):
         from subprocess import CompletedProcess

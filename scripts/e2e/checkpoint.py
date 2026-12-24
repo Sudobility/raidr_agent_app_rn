@@ -3,7 +3,9 @@
 from collections import Counter, defaultdict
 import json
 import os
+from pathlib import Path
 import subprocess
+import tempfile
 
 
 def failure_kind(record):
@@ -56,18 +58,7 @@ def finish_checkpoint(directory, pending, state, manifest, result, save):
     pending.unlink(missing_ok=True)
 
 
-def fix_checkpoint(directory, cases, command, initial_cutoff, current_result, save, root,
-                   api="http://localhost:8071"):
-    state = directory / "fix-checkpoint.json"
-    pending = directory / "fix-pending.json"
-    last_attempt = directory / "fix-last-attempt.json"
-    cutoff = json.loads(state.read_text())["throughNs"] if state.exists() else initial_cutoff
-    if pending.exists():
-        previous = json.loads(pending.read_text())
-        result = read_attempt(last_attempt, pending)
-        if result and previous["throughNs"] > cutoff:
-            finish_checkpoint(directory, pending, state, previous, result, save)
-            cutoff = previous["throughNs"]
+def new_receipts(directory, cases, cutoff, current_result):
     reviewed = []
     groups = defaultdict(dict)
     counts = Counter()
@@ -93,28 +84,74 @@ def fix_checkpoint(directory, cases, command, initial_cutoff, current_result, sa
         groups[group].setdefault(lang, []).append(ident)
 
     if not reviewed:
-        pending.unlink(missing_ok=True)
         return
     clusters = [
         {"reason": reason, "category": category,
          "count": sum(map(len, languages.values())),
-         "sample": [ids[0] for ids in languages.values()][:4]}
+         "byLanguage": languages}
         for (reason, category), languages in groups.items()
     ]
-    manifest = {"fromNs": cutoff, "throughNs": through, "receipts": reviewed,
-                "outcomes": counts, "groups": sorted(clusters, key=lambda group: -group["count"]),
-                "controls": list(controls.values())[:4]}
+    return {"fromNs": cutoff, "throughNs": through, "receipts": reviewed,
+            "outcomes": counts, "groups": sorted(clusters, key=lambda group: -group["count"]),
+            "controls": list(controls.values())}
+
+
+def fix_checkpoint(directory, cases, command, initial_cutoff, current_result, save, root,
+                   api="http://localhost:8071", *, review=None, enqueue=None):
+    state = directory / "fix-checkpoint.json"
+    pending = directory / "fix-pending.json"
+    last_attempt = directory / "fix-last-attempt.json"
+    awaiting_retest = directory / "fix-awaiting-retest.json"
+    cutoff = json.loads(state.read_text())["throughNs"] if state.exists() else initial_cutoff
+    if pending.exists():
+        previous = json.loads(pending.read_text())
+        result = read_attempt(last_attempt, pending)
+        if not result and previous["throughNs"] > cutoff and awaiting_retest.exists():
+            saved = json.loads(awaiting_retest.read_text())
+            if saved["throughNs"] == previous["throughNs"]:
+                from live_retest import finish_fix
+                finish_fix(pending, awaiting_retest, api, cases, enqueue=enqueue)
+                result = read_attempt(last_attempt, pending)
+        if result and previous["throughNs"] > cutoff:
+            finish_checkpoint(directory, pending, state, previous, result, save)
+            awaiting_retest.unlink(missing_ok=True)
+            cutoff = previous["throughNs"]
+    if review is not None:
+        # A follow-up review reuses old evidence. Its own cursor is independent
+        # of the timestamps of the original campaign's receipts.
+        manifest = review if review["throughNs"] > cutoff else None
+    else:
+        manifest = new_receipts(directory, cases, cutoff, current_result)
+    if not manifest:
+        pending.unlink(missing_ok=True)
+        return
     save(pending, json.dumps(manifest, indent=2) + "\n")
     result = None
-    if clusters:
-        print(f"Checkpoint fix: {len(reviewed)} new receipts, {len(clusters)} failure groups", flush=True)
+    through = manifest["throughNs"]
+    if manifest["groups"]:
+        print(f"Checkpoint fix: {len(manifest['receipts'])} receipts, "
+              f"{len(manifest['groups'])} failure groups", flush=True)
         error = None
         try:
-            completed = subprocess.run([str(command), str(pending)], cwd=root, timeout=1800,
-                                       env={**os.environ, "RAIDR_E2E_RETEST_API": api})
-            if completed.returncode:
-                error = f"Checkpoint fixer exited with code {completed.returncode}"
-        except (OSError, subprocess.TimeoutExpired) as exc:
+            with tempfile.TemporaryDirectory(dir=directory) as scratch:
+                report = Path(scratch).resolve() / "fix.json"
+                completed = subprocess.run(
+                    [str(command), str(pending)], cwd=root, timeout=1800,
+                    env={**os.environ, "RAIDR_E2E_RETEST_API": api,
+                         "RAIDR_E2E_FIX_REPORT": str(report)})
+                if completed.returncode:
+                    error = f"Checkpoint fixer exited with code {completed.returncode}"
+                elif report.is_file():
+                    from live_retest import finish_fix
+                    # Persist targets before the first request so a restart can replay the
+                    # same attempted cases even if the next fixer would pick different ones.
+                    targets = {**json.loads(report.read_text()), "throughNs": through}
+                    save(awaiting_retest, json.dumps(targets, indent=2) + "\n")
+                    finish_fix(pending, awaiting_retest, api, cases, enqueue=enqueue)
+                    awaiting_retest.unlink(missing_ok=True)
+        except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+            if enqueue and awaiting_retest.exists():
+                raise  # Preserve the original targets until the job is durable.
             error = f"Checkpoint fixer could not finish: {exc}"
         result = read_attempt(last_attempt, pending)
         if error and (not result or result["status"] not in {"blocked", "deferred"}):

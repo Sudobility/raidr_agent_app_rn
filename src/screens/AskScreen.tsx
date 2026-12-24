@@ -3,8 +3,7 @@
  *
  * The user describes what they want done. Pressing "Go" understands the
  * request with the device context (country, locale, time zone, clock) —
- * through `POST /intent` in cloud mode, or on this device with the user's own
- * AI key in local mode ({@link understandRequest}) — stashes the intent and
+ * through `POST /intent` and `POST /route` — stashes the intent and
  * the ranked candidate sites in the run-flow store, opens the site selection
  * for the intent's selection mode, and moves on to the Sites step — through
  * the location permission screen first when the request is about "near me"
@@ -29,13 +28,15 @@ import { usePermissionGate } from '@/hooks/usePermissionGate';
 import { useAuth } from '@/context/AuthContext';
 import SignInModal from '@/components/SignInModal';
 import { useRunFlowStore } from '@/stores/runFlowStore';
+import { useKeyProviders } from '@/hooks/useKeyProviders';
+import { methodOf, understandWithProviders } from '@/lib/intentSources';
 import { useAgentClient } from '@/hooks/useAgentClient';
 import {
-  understandRequest,
   routeRequest,
   routedServersToCandidates,
 } from '@/lib/agentFlow';
-import { localStorageIntent, routeHosts } from '@/lib/routeHosts';
+import {defaultSites} from '@/lib/siteBudget.json';
+import { catalogHints, localStorageIntent, preferReadTools, rankLocalDirectory, routeHosts } from '@/lib/routeHosts';
 import { askErrorKey } from '@/lib/askErrors';
 import { getDeviceContext } from '@/lib/deviceContext';
 import { initialSelection } from '@/lib/sites';
@@ -55,7 +56,7 @@ import type { AskScreenProps } from '@/navigation/types';
  * e2e suite: enough to surface canonical providers (lu.ma/eventbrite/vividseats)
  * without a few weak picks crowding out a site that already works.
  */
-const KNOWN_HOSTS_SENT = 3;
+const KNOWN_HOSTS_SENT = defaultSites;
 
 export default function AskScreen({ navigation }: AskScreenProps) {
   const { t } = useTranslation();
@@ -68,6 +69,7 @@ export default function AskScreen({ navigation }: AskScreenProps) {
 
   const { user, getToken } = useAuth();
   const client = useAgentClient();
+  const { connected } = useKeyProviders();
   // The Ask step: understand the request (for the intent — location need,
   // selection mode, Prepare), then `/route` to pick the servers/tools. `/route`
   // replaces the old candidate-and-rank step; the intent still comes from
@@ -79,10 +81,10 @@ export default function AskScreen({ navigation }: AskScreenProps) {
   >({
     mutationFn: async text => {
       const ctx = getDeviceContext();
-      const understood = await understandRequest(client, getToken, {
+      const understood = await understandWithProviders(client, getToken, {
         request: text,
         ...ctx,
-      });
+      }, connected);
       const { intent } = understood;
       // The Sites screen feeds off `/route`, but hand `/route` everything
       // `/intent` already resolved: the catalog labels (recall + ranking), the
@@ -96,20 +98,31 @@ export default function AskScreen({ navigation }: AskScreenProps) {
       // and keeps them through its relevance floor), while the rest of the small
       // run set stays with `/route`'s proven recall — so a handful of weak picks
       // cannot crowd out a site that already works.
-      const knownHosts = routeHosts(
+      const sites = understood.candidates.filter(c => methodOf(c) === 'site_api');
+      const providers = understood.candidates.filter(c => methodOf(c) !== 'site_api');
+      const knownHosts = catalogHints(routeHosts(
         intent.intent,
-        understood.candidates.slice(0, KNOWN_HOSTS_SENT).map(c => c.apiHost),
+        sites.slice(0, KNOWN_HOSTS_SENT).map(c => c.apiHost),
         intent.labels,
-        intent.resultKind
-      ).slice(0, KNOWN_HOSTS_SENT);
+        intent.resultKind,
+        intent.what,
+        intent.language,
+        text
+      ), { ...intent, requestText: text }, ctx.country, KNOWN_HOSTS_SENT).slice(0, KNOWN_HOSTS_SENT);
+      const hints = [...new Set([...knownHosts, ...providers.map(p => p.apiHost)])].slice(0, 24);
       const routed = await routeRequest(client, getToken, {
+        ...understood.connections,
+        ...(understood.targetCountry ? { targetCountry: understood.targetCountry } : {}),
+        intent,
         request: text,
         ...(intent.labels.length > 0 ? { labels: intent.labels } : {}),
         ...(ctx.country ? { country: ctx.country } : {}),
         ...(intent.language ? { language: intent.language } : {}),
-        ...(knownHosts.length > 0 ? { knownHosts } : {}),
+        ...(hints.length > 0 ? { knownHosts: hints } : {}),
       });
-      return { intent: localStorageIntent(intent, routed.servers), routed };
+      const servers = preferReadTools(rankLocalDirectory(routed.servers, intent, ctx.country),
+        { ...intent, requestText: text }, understood.candidates.map(c => c.apiHost));
+      return { intent: localStorageIntent(intent, servers), routed: { ...routed, servers } };
     },
   });
   const setFlow = useRunFlowStore(s => s.setFlow);

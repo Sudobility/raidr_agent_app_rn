@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Round 1 regressions</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1160px;margin:2rem auto;padding:0 1rem;background:#f5f7fa;color:#172738;font:16px/1.5 system-ui,sans-serif}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+h1{font-size:1.65rem;margin:0}
+a,b{color:#006558}
+p{margin:.6rem 0}
+small,#count{color:#506276}
+nav{position:sticky;top:0;padding:.8rem 0;background:#f5f7fa}
+input,select{border:1px solid #bccbd5;border-radius:6px;padding:.55rem;background:white;color:inherit;font:inherit;max-width:100%}
+input{flex:1;min-width:180px}
+details{margin:.65rem 0;background:white;border-radius:8px;border:1px solid #d8e0e8;overflow-wrap:anywhere}
+summary{padding:.85rem 1rem;cursor:pointer}
+summary span{float:right;margin-left:1rem;font-size:.9rem;color:#795121}
+summary small{display:block;margin-left:1.1rem}
+section{padding:0 1rem 1rem;border-top:1px solid #e3e8ee}
+h2{font-size:.85rem;color:#496175;margin:1rem 0 .25rem}
+section p{margin:0}
+code{display:block;font-size:.8rem}
+@media(max-width:700px){nav{position:static}summary span{float:none;display:block;margin:0}select,input{width:100%}}
+</style>
+<header><h1>Round 1 regressions</h1><div><a href="regressions.csv" download>CSV</a> · <a href="regressions.json" download>JSON</a></div></header>
+<p id="overview"></p>
+<small id="updated"></small>
+<nav>
+<input id="search" type="search" aria-label="Search cases" placeholder="Case, request, site or tool">
+<select id="state" aria-label="Status"><option>Open</option><option>All episodes</option></select>
+<select id="cohort" aria-label="Passing group"><option>All passes</option><option>Initial pass</option><option>Later pass</option></select>
+<select id="category" aria-label="Failure type"><option>All failure types</option></select>
+</nav>
+<div id="count" aria-live="polite"></div><main></main>
+<script type="application/json" id="data">REPLACE_WITH_REPORT</script>
+<script>
+const el = id => document.getElementById(id)
+const {summary,records} = JSON.parse(el('data').textContent)
+const date = at => new Date(at).toLocaleString()
+el('overview').textContent = summary.open + ' open · ' + summary.initialLosses + ' lost from the initial passing set · ' +
+  summary.laterLosses + ' lost after a later pass · ' + (summary.episodes - summary.open) + ' recovered episodes'
+el('updated').textContent = 'Updated ' + date(summary.updated) + '. Reload for the latest report. Call errors alone do not establish a root cause.'
+for (const key of ['status','category']) {
+  const select = el(key === 'status' ? 'state' : key)
+  for (const name of [...new Set(records.map(r => r[key]))].sort()) select.add(new Option(name))
+}
+function append(parent,tag,text) {
+  const child = document.createElement(tag)
+  child.textContent = text
+  parent.append(child)
+  return child
+}
+function card(r) {
+  const detail = document.createElement('details')
+  const title = append(detail,'summary','')
+  append(title,'span',r.status)
+  append(title,'b',r.id + ' · ' + r.category)
+  append(title,'small',r.request).dir = 'auto'
+  const section = append(detail,'section','')
+  function field(label,text) {
+    if (!text) return
+    append(section,'h2',label)
+    append(section,'p',text)
+  }
+  field('Latest failure',r.reason)
+  if (r.firstReason !== r.reason) field('First failure',r.firstReason)
+  field('Earlier review · verify against this run',r.previousFinding)
+  field('Repair plan',r.nextAction)
+  field('When to retest',r.trigger)
+  field('Pass criteria',r.retest)
+  if (r.latestFailure.outcome === 'RUN_ZERO') field('Crawl candidates',r.candidateSites.join(', '))
+  for (const [label,run] of [['Last pass',r.lastPass],['First failure',r.firstFailure],['Latest failure',r.latestFailure]]) {
+    if (label === 'Latest failure' && run.report === r.firstFailure.report) continue
+    const sites = Object.entries(run.contributors).filter(([,n])=>n).map(([h,n])=>h+' ('+n+')')
+    field(label+' · '+run.role+' · '+date(run.at),[run.outcome, (run.results ?? 'Unknown')+' items', 'Budget '+(run.budget ?? 'unknown'),...sites].join(' · '))
+    if (run.selected.length) append(section,'p','Selected '+run.selected.join(', '))
+    if (run.calls.length) append(section,'small',run.calls.map(([h,t,c])=>h+'/'+t+' ('+c+')').join(', '))
+    append(section,'code',run.report)
+    if (run.plan) append(section,'code',run.plan)
+  }
+  if (r.recoveredAt) field('Recovered '+date(r.recoveredAt),r.recoveryReport)
+  return detail
+}
+const index = records.map(r => JSON.stringify(r).toLowerCase())
+function render() {
+  const state = el('state').value
+  const query = el('search').value.trim().toLowerCase()
+  const rows = records.filter((r,i) => (state === 'Open' ? !r.recoveredAt : state === 'All episodes' || r.status === state) &&
+    (!el('cohort').selectedIndex || r.cohort === el('cohort').value) &&
+    (!el('category').selectedIndex || r.category === el('category').value) && index[i].includes(query))
+  el('count').textContent = rows.length + ' matching episodes'
+  document.querySelector('main').replaceChildren(...rows.map(card))
+}
+document.querySelector('nav').addEventListener('input',render)
+render()
+</script>
+</html>

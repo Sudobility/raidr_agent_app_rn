@@ -15,14 +15,15 @@ interface CapturedPlan {
 }
 
 /** Local upstream inputs for a single short debugging session. */
-export function openPlanFixture(file: string, key: string, offline = false) {
+export function openPlanFixture(file: string, key: string, mode: 'record' | 'reuse' | 'replay') {
+  const offline = mode === 'replay';
   const fresh: CapturedPlan = {
     kind: 'raidr-e2e-plan-v1',
     key,
     now: new Date().toISOString(),
     steps: {},
   };
-  const saved: CapturedPlan | undefined = existsSync(file)
+  const saved: CapturedPlan | undefined = mode !== 'record' && existsSync(file)
     ? JSON.parse(readFileSync(file, 'utf8'))
     : undefined;
   if (saved !== undefined && saved?.kind !== fresh.kind)
@@ -34,7 +35,7 @@ export function openPlanFixture(file: string, key: string, offline = false) {
     saved?.key === key && (offline || (age >= 0 && age < 600_000))
       ? saved
       : fresh;
-  let changed = false;
+  let changed = mode === 'record';
   return {
     now: plan.now,
     recordedRequest<T>(path: string): T | undefined {
@@ -43,7 +44,7 @@ export function openPlanFixture(file: string, key: string, offline = false) {
     },
     read(path: string, body: unknown) {
       const step = plan.steps[path];
-      return step && step.request === JSON.stringify(body)
+      return mode !== 'record' && step && step.request === JSON.stringify(body)
         ? step.data
         : undefined;
     },

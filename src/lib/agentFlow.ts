@@ -9,11 +9,15 @@
  * client's API touches this file only.
  */
 
+import { craftIntent } from './craftIntent';
+import { historyRange } from './historyRange';
+import { requestLanguage } from './requestLanguage';
 import type {
   RaidrAgentClient,
   TokenGetter,
 } from '@sudobility/raidr_agent_client';
 import type {
+  AgentIntent,
   AgentRouteRequest,
   AgentRouteResult,
   CandidateSite,
@@ -71,13 +75,14 @@ async function requiredToken(getToken: TokenGetter): Promise<string> {
 export async function understandRequest(
   client: RaidrAgentClient,
   getToken: TokenGetter,
-  body: IntentRequest
-): Promise<IntentResponse> {
-  return unwrap(
+  body: IntentRequest & { connectedProviders?: string[] }
+): Promise<IntentResponse & { targetCountry?: string }> {
+  const response = unwrap(
     await client.understandIntent(body, await requiredToken(getToken)),
     'Understanding the request',
     'understand'
   );
+  return { ...response, intent: requestLanguage(historyRange(craftIntent(response.intent, body.request), body.request), body.request, body.locale) };
 }
 
 /**
@@ -89,7 +94,11 @@ export async function understandRequest(
 export async function routeRequest(
   client: RaidrAgentClient,
   getToken: TokenGetter,
-  body: AgentRouteRequest
+  body: AgentRouteRequest & {
+    connectedProviders?: string[];
+    intent?: AgentIntent;
+    targetCountry?: string;
+  }
 ): Promise<AgentRouteResult> {
   return unwrap(
     await client.route(body, await requiredToken(getToken)),
@@ -111,6 +120,9 @@ export function routedServersToCandidates(
     const top =
       server.tools.find(t => t.reason === 'ranked') ?? server.tools[0];
     const candidate: CandidateSite = {
+      ...('executionMethod' in server
+        ? { executionMethod: server.executionMethod }
+        : {}),
       apiHost: server.apiHost,
       title: server.title,
       description: server.description,

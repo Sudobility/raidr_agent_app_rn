@@ -15,13 +15,14 @@ and batch. ShapeShyft renders the prompts.
 Use `RAIDR_E2E_ENGINE=cloud bun run e2e:api` for an explicit hosted-model comparison.
 
 Use the saved campaign to find a shared failure before spending model calls. The selector skips
-outages and stale requests and spreads the sample across languages. Keep retest batches in a
+outages and stale requests and interleaves all matches across languages. Supply `--limit` only
+when you want a diagnostic sample. Keep retest batches in a
 separate results directory so they can be compared with the campaign receipts.
 
 ```bash
 python3 scripts/e2e/batch.py --status --results scripts/e2e/results/loop-10000/results.d
-python3 scripts/e2e/select_failures.py --check 'form needs nothing typed' --limit 6
-python3 scripts/e2e/select_failures.py --outcome RUN_ZERO --limit 6
+python3 scripts/e2e/select_failures.py --check 'form needs nothing typed'
+python3 scripts/e2e/select_failures.py --outcome RUN_ZERO
 ```
 
 Verify code changes with `scripts/e2e/harness.test.js` and the relevant app or backend tests first.
@@ -41,7 +42,12 @@ case IDs, checkpoints, and site budget. Leave it off for a targeted batch with a
 
 For the fix-and-retest campaign, add `--wave-size 120 --fix-command scripts/e2e/fix-checkpoint.sh`.
 At the end of each wave, the batch drains its workers and passes the fixer every current receipt
-since the last reviewed timestamp, with counts and multilingual examples. Use `--fix-since` with
+since the last reviewed timestamp, with all failed IDs grouped by reason, category and language.
+Attempt as many fixes as the evidence supports across all sites. Check every
+language variant of the use case and reuse the settings across other applicable
+intents, sites and categories. Follow [the settings and replay workflow](../../docs/fixing.md#reuse-each-fix-across-languages). Prioritize shared code paths,
+then continue through smaller groups and individual failures. Look for the same causes across
+languages and earlier waves. Use `--fix-since` with
 a Unix timestamp in nanoseconds when resuming an existing manually reviewed campaign. The
 default fixer uses local Codex for app and harness edits and checks. It moves on when a finding
 requires another checkout, a live retest, or additional evidence. The batch saves the deferred
@@ -50,11 +56,13 @@ the next wave. The review cutoff advances so deferred findings do not repeatedly
 Measure each fix on the same affected cases and previously passing controls. The primary metric
 is cases that return results and pass every check. Cases returning any results are the secondary
 metric. A stage-only retest can verify the defect but does not measure either campaign outcome.
-When the fixer verifies a change, the checkpoint runner repeats the original affected cases
-end to end with a passing control, up to four affected cases per round. `fix-retests/` holds the
-comparison and transcripts, preserving the original campaign receipts for comparison.
+List every case targeted by an attempted fix in `attempted`, including earlier waves and fixes
+that failed local checks or remain deferred. The checkpoint runner saves these targets in
+`fix-awaiting-retest.json` and repeats each distinct case end to end with a passing control per
+available checkpoint language. An interrupted batch resumes the saved attempts. `fix-retests/`
+holds the comparison and transcripts, preserving the original campaign receipts.
 
-Live E2E scenarios try up to three sites by default, with no automatic widening. Use
+Live E2E scenarios try up to five sites by default, with no automatic widening. Use
 `--site-budget=8` with the single runner, suite, or batch for a wider check. Use a separate
 results directory for a wider batch so existing receipts do not skip the retests.
 Given the same scenario file, API URL and scenario ID,
@@ -125,7 +133,7 @@ change). Watch whether good sites get dropped from candidates.
 
 ## Per-site failure map (from the 1,000-case run, interim @240 records) — the path to 100%
 
-One bad site fails many use cases, so fixes are per-site. "cand" = times a candidate; "produced" =
+Use the site counts to find shared defects across providers. "cand" = times a candidate; "produced" =
 results it yielded. High cand + 0 produced = top levers.
 
 ### Cluster A — public key not captured (Bug B too narrow) → broaden detector, then enqueue

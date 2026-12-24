@@ -9,7 +9,7 @@
  */
 
 import React from 'react';
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Image, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '@sudobility/components-rn';
 import { useTranslation } from 'react-i18next';
 import type { ResultItem } from '@sudobility/raidr_agent_types';
@@ -26,6 +26,16 @@ interface ResultCardProps {
 }
 
 const ICON = 22;
+const credits: Record<string, [string, string][]> = {
+  'api.geoapify.com': [
+    ['Powered by Geoapify', 'https://www.geoapify.com/'],
+    ['© OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright'],
+  ],
+  'api.tomtom.com': [['© TomTom', 'https://www.tomtom.com/']],
+  'api.nal.usda.gov': [['USDA FoodData Central', 'https://fdc.nal.usda.gov/']],
+  'world.openfoodfacts.org': [['Open Food Facts · ODbL', 'https://world.openfoodfacts.org/data']],
+  'www.hebcal.com': [['Hebcal · CC BY 4.0', 'https://www.hebcal.com/home/developer-apis']],
+};
 
 export default function ResultCard({ item, sites, onPress, locationRequest = false }: ResultCardProps) {
   const { t } = useTranslation();
@@ -58,6 +68,16 @@ export default function ResultCard({ item, sites, onPress, locationRequest = fal
             {item.summary}
           </Text>
         ) : null}
+        {[...new Set([item.apiHost, ...sites.map(site => site.apiHost)])].flatMap(host =>
+          (Object.hasOwn(credits, host) ? credits[host] : []).map(([label, url]) => (
+            <Pressable key={url} accessibilityRole='link' onPress={event => {
+              event.stopPropagation();
+              Linking.openURL(url).catch(() => {});
+            }}>
+              <Text size='xs' color='muted' className='mt-1 underline'>{label}</Text>
+            </Pressable>
+          ))
+        )}
         {locationRequest ? (
           <Text size='xs' color='muted' className='mt-2' numberOfLines={2}>
             {t('resultDetail.location')}: {resultLocationText(item) ?? t('resultDetail.locationUnavailable')}

@@ -9,8 +9,8 @@
  *   (Claude Code / Codex), picked by the `aiEngine` setting, via the native
  *   bridge (`createCliAgentStepCaller`). Desktop only; auth is the terminal's.
  *
- * Either way the loop itself and every site call stay on the device (they need
- * the Keychain tokens); only this single model decision may be delegated. The
+ * The loop runs on the device. Ordinary site calls run directly, while MCP
+ * and reviewed free APIs use the agent server adapters. The
  * `agent` endpoint owns the cloud prompt + output schema (authored on the
  * ShapeShyft service); the shared request shape + reply coercion live in
  * `agentEngine/caller.ts`.

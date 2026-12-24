@@ -1,0 +1,3125 @@
+{
+  "genealogy-13.vi-vn-hochim": {
+    "request": "Hội nghị về gia phả ở Hà Nội vào năm sau",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "blog.ticketbox.vn",
+        "tool": "list_posts",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.eventbrite.com",
+        "tool": "search_help_suggestions",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.eventbrite.com",
+        "tool": "search_events",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "blog.ticketbox.vn",
+        "tool": "list_categories",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "blog.ticketbox.vn",
+        "tool": "list_featured_posts",
+        "httpStatus": 404
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.eventbrite.com": 147,
+      "blog.ticketbox.vn": 0
+    },
+    "prior": [
+      "genealogy-13.vi-vn-hochim — Ticketbox and Eventbrite operations returned 404. Need relevant Vietnamese genealogy discovery."
+    ],
+    "alternatives": {
+      "www.eventbrite.com": 1
+    }
+  },
+  "camping-10.es-es-madrid": {
+    "request": "Alquiler de autocaravana camper más barato en Madrid",
+    "replay": [
+      "✗ the form needs nothing typed before Run — [\"start_date\",\"end_date\"]",
+      "⚠ outcome: partial — through prepare: the form needs nothing typed before Run"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "kayak.es": 0,
+      "www.kayak.es": 0
+    },
+    "prior": [
+      "camping-10.es-es-madrid — Camper rental requires a start and end date. Obtain the rental interval."
+    ],
+    "alternatives": {}
+  },
+  "vision-12.ru-kz-almaty": {
+    "request": null,
+    "replay": "No saved plan",
+    "calls": [
+      {
+        "apiHost": "www.revolve.com",
+        "tool": "suggest_search_terms",
+        "status": "error"
+      },
+      {
+        "apiHost": "www.revolve.com",
+        "tool": "search_products_visually",
+        "status": "error"
+      },
+      {
+        "apiHost": "www.revolve.com",
+        "tool": "suggest_search_terms",
+        "status": "error"
+      }
+    ],
+    "hostsWithCampaignHits": {},
+    "prior": [
+      "vision-12.ru-kz-almaty — Revolve suggestions and visual search failed without recorded HTTP status or a matching plan. Obtain transport evidence and a Kazakhstan prescription-sunglasses search operation."
+    ],
+    "alternatives": {}
+  },
+  "vision-13.en-au-sydney": {
+    "request": "Compare progressive lens brands for glasses",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.rtings.com",
+        "tool": "query_data",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "api.relewise.com",
+        "tool": "search_products",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.rtings.com",
+        "tool": "get_safe_data",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.rtings.com",
+        "tool": "get_safe_data",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.rtings.com",
+        "tool": "get_safe_data",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "api.relewise.com",
+        "tool": "list_product_categories",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "api.relewise.com",
+        "tool": "run_batch_search",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.rtings.com",
+        "tool": "get_safe_data",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.rtings.com",
+        "tool": "get_safe_data",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.rtings.com",
+        "tool": "get_app_data",
+        "httpStatus": 404
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "api.relewise.com": 0,
+      "www.rtings.com": 0
+    },
+    "prior": [
+      "vision-13.en-au-sydney — Relewise dataset searches returned 404 and RTINGS returned 401/404. Verify dataset paths and accessible progressive-lens brand coverage before retrying."
+    ],
+    "alternatives": {}
+  },
+  "shoes-03.en-au-sydney": {
+    "request": "Compare sneakers under 100",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "goat.com",
+        "tool": "list_sneakers_under_retail",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "goat.com": 0
+    },
+    "prior": [
+      "shoes-03.en-au-sydney — GOAT returned 403. Verify accessible footwear inventory."
+    ],
+    "alternatives": {
+      "www.amazon.de": 1,
+      "www.nike.com": 1
+    }
+  },
+  "shoes-13.fr-fr-paris": {
+    "request": "Meilleures chaussures d'école pour enfants livrées demain",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.decathlon.fr",
+        "tool": "list_listing_suggestions",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.decathlon.fr",
+        "tool": "get_product_listing",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.decathlon.fr": 0
+    },
+    "prior": [
+      "cycling-04.es-es-madrid, energy_solar-12.es-es-madrid, shoes-13.fr-fr-paris — Decathlon searches returned 403. Verify public inventory access and category relevance separately."
+    ],
+    "alternatives": {
+      "www.firstcry.com": 1
+    }
+  },
+  "takeout-07.zh-sg-singap": {
+    "request": "最健康的外卖菜系",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.burpple.com",
+        "tool": "list_products_page_sg",
+        "status": "error",
+        "httpStatus": 403,
+        "durationMs": 88,
+        "argumentNames": []
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.burpple.com": 0
+    },
+    "prior": [
+      "takeout-07.zh-sg-singap, takeout-10.it-it-rome — Burpple and Uber Eats respectively returned 403. Verify accessible restaurant lookup for each market."
+    ],
+    "alternatives": {
+      "ifoodie.tw": 1
+    }
+  },
+  "takeout-10.it-it-rome": {
+    "request": "Offerte più economiche per il pranzo a domicilio oggi",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.ubereats.com",
+        "tool": "list_seo_stores_nearby_fragment",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.ubereats.com": 0
+    },
+    "prior": [
+      "takeout-07.zh-sg-singap, takeout-10.it-it-rome — Burpple and Uber Eats respectively returned 403. Verify accessible restaurant lookup for each market."
+    ],
+    "alternatives": {}
+  },
+  "ride_hailing-12.en-us-chicag": {
+    "request": "How to book a taxi in advance for early morning",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.uber.com",
+        "tool": "get_product_suggestions",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.uber.com",
+        "tool": "search_pickup_dropoff_locations",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "m.uber.com",
+        "tool": "run_graphql_query",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.uber.com",
+        "tool": "get_current_user",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.uber.com",
+        "tool": "get_product_suggestions",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "m.uber.com": 0,
+      "www.uber.com": 0
+    },
+    "prior": [
+      "ride_hailing-12.en-us-chicag, ride_hailing-12.fr-fr-paris, ride_hailing-12.es-es-madrid — Uber operations returned 403 across locales. Require supported access to fare or ride discovery."
+    ],
+    "alternatives": {}
+  },
+  "ride_hailing-12.fr-fr-paris": {
+    "request": "Comment réserver un taxi à l'avance pour tôt le matin",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.uber.com",
+        "tool": "get_product_suggestions",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.uber.com",
+        "tool": "search_pickup_dropoff_locations",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.uber.com",
+        "tool": "get_current_user",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "m.uber.com",
+        "tool": "run_graphql_query",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.uber.com": 0,
+      "m.uber.com": 0
+    },
+    "prior": [
+      "ride_hailing-12.en-us-chicag, ride_hailing-12.fr-fr-paris, ride_hailing-12.es-es-madrid — Uber operations returned 403 across locales. Require supported access to fare or ride discovery."
+    ],
+    "alternatives": {}
+  },
+  "ride_hailing-12.es-es-madrid": {
+    "request": "Cómo reservar un taxi con antelación para primera hora de la mañana",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.uber.com",
+        "tool": "get_product_suggestions",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.uber.com",
+        "tool": "search_pickup_dropoff_locations",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "m.uber.com",
+        "tool": "run_graphql_query",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "m.uber.com": 0,
+      "www.uber.com": 0
+    },
+    "prior": [
+      "ride_hailing-12.en-us-chicag, ride_hailing-12.fr-fr-paris, ride_hailing-12.es-es-madrid — Uber operations returned 403 across locales. Require supported access to fare or ride discovery."
+    ],
+    "alternatives": {}
+  },
+  "cycling-04.es-es-madrid": {
+    "request": "Comparar bicicletas eléctricas por menos de 1500",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.decathlon.es",
+        "tool": "list_listing_suggestions",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.decathlon.es",
+        "tool": "get_listing",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.decathlon.es": 0
+    },
+    "prior": [
+      "cycling-04.es-es-madrid, energy_solar-12.es-es-madrid, shoes-13.fr-fr-paris — Decathlon searches returned 403. Verify public inventory access and category relevance separately."
+    ],
+    "alternatives": {
+      "www.lesnumeriques.com": 1
+    }
+  },
+  "energy_solar-12.es-es-madrid": {
+    "request": "Mejores paneles solares portátiles para acampar",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.decathlon.es",
+        "tool": "list_listing_suggestions",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.decathlon.es",
+        "tool": "get_listing",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.decathlon.es": 0
+    },
+    "prior": [
+      "cycling-04.es-es-madrid, energy_solar-12.es-es-madrid, shoes-13.fr-fr-paris — Decathlon searches returned 403. Verify public inventory access and category relevance separately."
+    ],
+    "alternatives": {
+      "www.testberichte.de": 1
+    }
+  },
+  "food_delivery-04.ru-kz-almaty": {
+    "request": "Лучшие сервисы доставки здоровой еды",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.ubereats.com",
+        "tool": "list_seo_stores_nearby_fragment",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.ubereats.com": 0
+    },
+    "prior": [
+      "food_delivery-04.ru-kz-almaty — Uber Eats returned 403. Need supported local delivery inventory."
+    ],
+    "alternatives": {}
+  },
+  "sewing_knitting-03.es-es-madrid": {
+    "request": "Mejor máquina de coser para principiantes por menos de 200",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "precioreal.com",
+        "tool": "list_catalog_popular",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "precioreal.com",
+        "tool": "get_catalog_overview",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "precioreal.com",
+        "tool": "get_home_highlight",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "precioreal.com": 0
+    },
+    "prior": [
+      "sewing_knitting-03.es-es-madrid, sleep-01.es-es-madrid — Precioreal returned three 403 responses per case. Need verified accessible catalog alternatives or provider recovery."
+    ],
+    "alternatives": {
+      "www.testberichte.de": 1,
+      "slickdeals.net": 1,
+      "biggo.com": 1
+    }
+  },
+  "sleep-01.es-es-madrid": {
+    "request": "Comparativa del mejor colchón para el dolor de espalda",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "precioreal.com",
+        "tool": "get_catalog_overview",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "precioreal.com",
+        "tool": "list_catalog_popular",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "precioreal.com",
+        "tool": "get_home_highlight",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "precioreal.com": 0
+    },
+    "prior": [
+      "sewing_knitting-03.es-es-madrid, sleep-01.es-es-madrid — Precioreal returned three 403 responses per case. Need verified accessible catalog alternatives or provider recovery."
+    ],
+    "alternatives": {
+      "www.testberichte.de": 1
+    }
+  },
+  "food_delivery-04.en-us-austin": {
+    "request": "Best healthy meal delivery options",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.everyplate.com",
+        "tool": "list_gw_recipes_recipes_search",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "www.factor75.com",
+        "tool": "list_products",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.factor75.com",
+        "tool": "list_gw_menus_service_menus",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "www.everyplate.com",
+        "tool": "list_gw_menus_service_menus",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "www.everyplate.com",
+        "tool": "list_products",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.factor75.com",
+        "tool": "list_gw_menus_service_menus",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "www.everyplate.com",
+        "tool": "list_gw_products_er_cbu_3_4_0",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "www.factor75.com",
+        "tool": "list_regions",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.factor75.com",
+        "tool": "list_gw_configurations",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "www.factor75.com",
+        "tool": "list_presets",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.everyplate.com",
+        "tool": "list_presets",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.everyplate.com",
+        "tool": "list_regions",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.everyplate.com",
+        "tool": "list_gw_configurations",
+        "httpStatus": 401
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.everyplate.com": 0,
+      "www.factor75.com": 0
+    },
+    "prior": [
+      "food_delivery-04.en-us-austin — Factor75 and EveryPlate returned 401 and 404. Verify published request paths and accessible meal inventory."
+    ],
+    "alternatives": {}
+  },
+  "food_delivery-09.en-us-sanfra": {
+    "request": "Food delivery with no minimum order",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "services.chipotle.com",
+        "tool": "get_online_ordering_status",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "services.chipotle.com",
+        "tool": "get_menu_ordering_rules",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "services.chipotle.com",
+        "tool": "get_menu_metadata",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "services.chipotle.com",
+        "tool": "get_universal_online_menu",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "services.chipotle.com",
+        "tool": "get_catering_menu",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "services.chipotle.com",
+        "tool": "list_universal_meals",
+        "httpStatus": 401
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "services.chipotle.com": 0
+    },
+    "prior": [
+      "food_delivery-09.en-us-sanfra — Chipotle ordering operations returned 401. Require authorized or public ordering-status access."
+    ],
+    "alternatives": {
+      "cooky.vn": 1
+    }
+  },
+  "food_delivery-05.fr-fr-paris": {
+    "request": "Courses livrées en moins d'une heure près de chez moi",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.auchan.fr",
+        "tool": "search_stores",
+        "httpStatus": 404
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.auchan.fr": 0
+    },
+    "prior": [
+      "food_delivery-05.fr-fr-paris — Auchan store lookup returned 404. Verify current location and delivery lookup."
+    ],
+    "alternatives": {
+      "api.glovoapp.com": 1,
+      "tienda.mercadona.es": 1,
+      "nominatim.openstreetmap.org": 1
+    }
+  },
+  "office_supplies-04.en-in-bengal": {
+    "request": "Compare ink cartridges and refill options",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.reliancedigital.in",
+        "tool": "list_catalog_products",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.reliancedigital.in",
+        "tool": "list_resource_frames",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.reliancedigital.in",
+        "tool": "get_product_recommendations",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.reliancedigital.in": 0
+    },
+    "prior": [
+      "office_supplies-04.en-in-bengal, office_supplies-08.it-it-rome — Reliance Digital and MediaWorld respectively returned 403. Verify public inventory search."
+    ],
+    "alternatives": {
+      "www.prisjakt.nu": 1,
+      "price.enuri.com": 1,
+      "biggo.jp": 1
+    }
+  },
+  "office_supplies-08.it-it-rome": {
+    "request": "Confronta i modelli di scrivania regolabile in altezza",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.mediaworld.it",
+        "tool": "list_graphql",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.mediaworld.it": 0
+    },
+    "prior": [
+      "office_supplies-04.en-in-bengal, office_supplies-08.it-it-rome — Reliance Digital and MediaWorld respectively returned 403. Verify public inventory search."
+    ],
+    "alternatives": {
+      "www.raymourflanigan.com": 1,
+      "biggo.com": 1,
+      "www.americanas.com.br": 1,
+      "www.liverpool.com.mx": 1
+    }
+  },
+  "used_goods-02.es-mx-mexico": {
+    "request": "Dónde vender mi móvil usado al mejor precio",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "backmarket.com",
+        "tool": "get_trade_in_next_question",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "backmarket.com": 0
+    },
+    "prior": [
+      "used_goods-02.es-mx-mexico, used_goods-10.en-au-sydney — Back Market, JD Sports and Vestiaire searches returned 403. Verify accessible secondhand inventory."
+    ],
+    "alternatives": {
+      "enjusearch.enjoei.com.br": 1,
+      "hades.subito.it": 1
+    }
+  },
+  "used_goods-10.en-au-sydney": {
+    "request": "Pre-owned designer bags in Sydney",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.jd-sports.com.au",
+        "tool": "search_products",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "search.vestiairecollective.com",
+        "tool": "search_products",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "search.vestiairecollective.com": 0,
+      "www.jd-sports.com.au": 0
+    },
+    "prior": [
+      "used_goods-02.es-mx-mexico, used_goods-10.en-au-sydney — Back Market, JD Sports and Vestiaire searches returned 403. Verify accessible secondhand inventory."
+    ],
+    "alternatives": {
+      "websosanh.vn": 1
+    }
+  },
+  "finance-05.en-in-bengal": {
+    "request": "Current exchange rate for converting between major currencies",
+    "replay": [
+      "✗ the form needs nothing typed before Run — [\"base\",\"quotes\"]",
+      "⚠ outcome: partial — through prepare: the form needs nothing typed before Run"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "api.frankfurter.dev": 0,
+      "www.okx.ac": 0
+    },
+    "prior": [
+      "finance-05.en-in-bengal — Frankfurter requires base and quote currencies that were not specified. Need verified general rates-table operation or explicit currencies."
+    ],
+    "alternatives": {}
+  },
+  "finance-10.en-gb-london": {
+    "request": "Cheapest way to send money to Edinburgh",
+    "replay": [
+      "✗ the form needs nothing typed before Run — [\"send_amount\"]",
+      "⚠ outcome: partial — through prepare: the form needs nothing typed before Run"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "api.remitly.com": 1,
+      "www.westernunion.com": 1,
+      "wise.com": 10
+    },
+    "prior": [
+      "finance-10.en-gb-london — Remittance comparison requires a send amount absent from the request. Need explicit amount or verified amount-independent fee comparison."
+    ],
+    "alternatives": {}
+  },
+  "interior_design-05.fr-fr-paris": {
+    "request": "Canapés pas chers à moins de 500 €",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "api.leboncoin.fr",
+        "tool": "get_discovery_category_ads",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "api.leboncoin.fr",
+        "tool": "list_discovery_feed",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "api.leboncoin.fr",
+        "tool": "list_recent_ads",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "api.leboncoin.fr": 0
+    },
+    "prior": [
+      "interior_design-05.fr-fr-paris, parties-08.fr-fr-paris, storage-13.fr-fr-paris — Leboncoin calls returned 403. Need accessible listing search for each requested service."
+    ],
+    "alternatives": {
+      "slickdeals.net": 1,
+      "biggo.com": 1
+    }
+  },
+  "parties-08.fr-fr-paris": {
+    "request": "Tarifs pour louer un DJ pour une fête à la maison",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "api.leboncoin.fr",
+        "tool": "list_discovery_feed",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "api.leboncoin.fr",
+        "tool": "list_recent_ads",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "api.leboncoin.fr": 0
+    },
+    "prior": [
+      "interior_design-05.fr-fr-paris, parties-08.fr-fr-paris, storage-13.fr-fr-paris — Leboncoin calls returned 403. Need accessible listing search for each requested service."
+    ],
+    "alternatives": {}
+  },
+  "storage-13.fr-fr-paris": {
+    "request": "Stockage pour étudiants pendant l'été",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "api.leboncoin.fr",
+        "tool": "list_discovery_feed",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "api.leboncoin.fr",
+        "tool": "list_recent_ads",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "api.leboncoin.fr": 0
+    },
+    "prior": [
+      "interior_design-05.fr-fr-paris, parties-08.fr-fr-paris, storage-13.fr-fr-paris — Leboncoin calls returned 403. Need accessible listing search for each requested service."
+    ],
+    "alternatives": {
+      "www.hostelworld.com": 1
+    }
+  },
+  "fashion-11.fr-fr-paris": {
+    "request": "Robes d'invitée de mariage à Lyon",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.revolve.com",
+        "tool": "suggest_search_terms",
+        "status": "error"
+      },
+      {
+        "apiHost": "www.asos.com",
+        "tool": "suggest_products",
+        "status": "error"
+      },
+      {
+        "apiHost": "www.revolve.com",
+        "tool": "search_products_visually",
+        "status": "error"
+      },
+      {
+        "apiHost": "www.asos.com",
+        "tool": "suggest_products",
+        "status": "error"
+      },
+      {
+        "apiHost": "www.asos.com",
+        "tool": "list_content_components",
+        "status": "error"
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.revolve.com": 0,
+      "www.asos.com": 0
+    },
+    "prior": [
+      "fashion-11.fr-fr-paris — Revolve and ASOS recorded five transport errors. Need response or network diagnostics before attributing the failure to decoding."
+    ],
+    "alternatives": {
+      "biggo.com": 1,
+      "slickdeals.net": 1,
+      "www.otto.de": 1,
+      "global.ethnc.com": 1
+    }
+  },
+  "pets_adoption-02.pt-br-sopaul": {
+    "request": "Taxas de adoção de gatos e o que está incluso",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "app.meetami.ai": 0,
+      "main--petplace--hlxsites.aem.live": 0
+    },
+    "prior": [
+      "pets_adoption-02.pt-br-sopaul — Same three-site budget. Earlier Wikipedia results duplicated a generic adoption article without links or fees. Latest Meetami and PetPlace candidates lack usable operations. Retest after verifying Brazilian shelter fee and inclusion data."
+    ],
+    "alternatives": {}
+  },
+  "pets_adoption-06.fr-fr-paris": {
+    "request": "Adopter un lapin près de chez moi ce week-end",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "leboncoin.fr": 0,
+      "nominatim.openstreetmap.org": 994,
+      "api.privacy-center.org": 0,
+      "en.wikipedia.org": 1550
+    },
+    "prior": [
+      "pets_adoption-06.fr-fr-paris — Saved place and encyclopedia searches lack current rabbit adoption availability. Verify shelter inventory and weekend availability."
+    ],
+    "alternatives": {}
+  },
+  "religion_community-03.en-in-bengal": {
+    "request": "Religious holiday dates this year",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.india.gov.in",
+        "tool": "get_calendar_data",
+        "httpStatus": 405
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.india.gov.in": 0
+    },
+    "prior": [
+      "religion_community-03.en-in-bengal — India.gov.in calendar returned 405. Verify the supported HTTP method and calendar operation."
+    ],
+    "alternatives": {}
+  },
+  "religion_community-08.zh-hant-tw-taipei": {
+    "request": "現在正在直播的線上宗教儀式",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "api.sermonaudio.com",
+        "tool": "list_webcasts",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "www.tango.me",
+        "tool": "list_stream_tag_tabs",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "www.tango.me",
+        "tool": "list_live_stream_catalog",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "www.tango.me",
+        "tool": "get_visitor_stream_token",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "www.tango.me",
+        "tool": "get_country_access",
+        "httpStatus": 415
+      },
+      {
+        "apiHost": "api.sermonaudio.com",
+        "tool": "list_radio_streams",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "api.sermonaudio.com",
+        "tool": "list_sermons",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "api.sermonaudio.com",
+        "tool": "discover_series",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "api.sermonaudio.com",
+        "tool": "list_collections",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "api.sermonaudio.com",
+        "tool": "list_news_sermons",
+        "httpStatus": 401
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "api.sermonaudio.com": 0,
+      "www.tango.me": 0
+    },
+    "prior": [
+      "religion_community-08.zh-hant-tw-taipei, religion_community-08.th-th-bangko — Tango stream calls returned 401. Taiwan also has SermonAudio failures including 415. Verify relevant public community search and accepted request content types."
+    ],
+    "alternatives": {}
+  },
+  "religion_community-08.th-th-bangko": {
+    "request": "พิธีทางศาสนาออนไลน์ที่สตรีมสดอยู่ตอนนี้",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.tango.me",
+        "tool": "list_live_stream_catalog",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "www.tango.me",
+        "tool": "list_stream_tag_tabs",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "www.tango.me",
+        "tool": "get_visitor_stream_token",
+        "httpStatus": 401
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.tango.me": 0
+    },
+    "prior": [
+      "religion_community-08.zh-hant-tw-taipei, religion_community-08.th-th-bangko — Tango stream calls returned 401. Taiwan also has SermonAudio failures including 415. Verify relevant public community search and accepted request content types."
+    ],
+    "alternatives": {}
+  },
+  "libraries-06.zh-hant-tw-taipei": {
+    "request": null,
+    "replay": "No saved plan",
+    "calls": [
+      {
+        "apiHost": "search.worldcat.org",
+        "tool": "get_libraries_by_registry_id",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {},
+    "prior": [
+      "libraries-06.zh-hant-tw-taipei — WorldCat returned 403. Verify accessible relevant library discovery."
+    ],
+    "alternatives": {}
+  },
+  "libraries-11.en-ca-toront": {
+    "request": "Library late fees and how to renew books",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.library.mun.ca",
+        "tool": "search_guides",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.library.mun.ca",
+        "tool": "search_guides",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.library.mun.ca",
+        "tool": "search_guides",
+        "httpStatus": 404
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.library.mun.ca": 0
+    },
+    "prior": [
+      "libraries-11.en-ca-toront — Memorial University guide search returned 404. Verify Toronto library renewal and fine information."
+    ],
+    "alternatives": {}
+  },
+  "real_estate_buying-10.en-au-sydney": {
+    "request": "Cheapest places to buy land",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.domain.com.au",
+        "tool": "create_graphql",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.domain.com.au": 0
+    },
+    "prior": [
+      "real_estate_buying-10.en-au-sydney, real_estate_buying-12.it-it-rome — Domain and Segugio respectively returned 403. Verify public property or financing discovery appropriate to each request."
+    ],
+    "alternatives": {
+      "dom.ria.com": 1,
+      "krisha.kz": 1
+    }
+  },
+  "real_estate_buying-12.it-it-rome": {
+    "request": "Calcolatore del mutuo per la rata mensile",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "prestiti.segugio.it",
+        "tool": "list_ajax_calcolo_rata_massima_cq",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "prestiti.segugio.it": 0
+    },
+    "prior": [
+      "real_estate_buying-10.en-au-sydney, real_estate_buying-12.it-it-rome — Domain and Segugio respectively returned 403. Verify public property or financing discovery appropriate to each request."
+    ],
+    "alternatives": {
+      "www.idinheiro.com.br": 1
+    }
+  },
+  "pet_care-06.en-au-sydney": {
+    "request": "Cheapest pet food delivery subscription",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "woolworths.com.au",
+        "tool": "list_plans",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "woolworths.com.au",
+        "tool": "list_discounts",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.amazon.com.au",
+        "tool": "list_recommended_products",
+        "httpStatus": 503
+      },
+      {
+        "apiHost": "www.woolworths.com.au",
+        "tool": "list_plans",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.woolworths.com.au",
+        "tool": "list_discounts",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "woolworths.com.au",
+        "tool": "get_subscription",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "woolworths.com.au",
+        "tool": "list_savings",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "woolworths.com.au",
+        "tool": "list_payments",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.woolworths.com.au",
+        "tool": "query_graphql",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.woolworths.com.au",
+        "tool": "get_subscription",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.woolworths.com.au",
+        "tool": "list_offer_group_products",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.amazon.com.au",
+        "tool": "list_recommended_products",
+        "httpStatus": 503
+      },
+      {
+        "apiHost": "www.amazon.com.au",
+        "tool": "list_recommended_products",
+        "httpStatus": 503
+      },
+      {
+        "apiHost": "www.amazon.com.au",
+        "tool": "list_wishlist_items",
+        "httpStatus": 503
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.amazon.com.au": 0,
+      "www.woolworths.com.au": 0,
+      "woolworths.com.au": 0
+    },
+    "prior": [
+      "pet_care-06.en-au-sydney — Amazon returned 503 and Woolworths returned 403. Verify availability and pet inventory before retry."
+    ],
+    "alternatives": {}
+  },
+  "pet_care-13.en-gb-london": {
+    "request": "Best dog harness under 30 for large dogs",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "places.googleapis.com",
+        "tool": "list_categories",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "places.googleapis.com",
+        "tool": "list_productos_mias",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "places.googleapis.com",
+        "tool": "get_catalog",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "places.googleapis.com",
+        "tool": "list_public_presale_gps",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "places.googleapis.com",
+        "tool": "get_my_products_summary",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "places.googleapis.com",
+        "tool": "list_brands_admin",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "places.googleapis.com",
+        "tool": "list_cart_items",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "places.googleapis.com",
+        "tool": "list_sales",
+        "httpStatus": 404
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "places.googleapis.com": 0
+    },
+    "prior": [
+      "pet_care-13.en-gb-london — Google Places candidate exposed unrelated catalogue operations returning 404. Verify an actual authorized Places search operation."
+    ],
+    "alternatives": {
+      "biggo.com.tw": 1,
+      "biggo.co.th": 1,
+      "biggo.sg": 1
+    }
+  },
+  "finance-02.en-gb-london": {
+    "request": "Compare credit cards with no annual fee",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.moneysupermarket.com",
+        "tool": "get",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.moneysupermarket.com",
+        "tool": "list_general_chat",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "search-api.dev.au-se1.gcp.finder.com",
+        "tool": "get_search_suggestions",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.moneysupermarket.com": 0,
+      "search-api.dev.au-se1.gcp.finder.com": 0
+    },
+    "prior": [
+      "finance-02.en-gb-london, personal_loans-13.ja-jp-tokyo — MoneySuperMarket and Finder calls returned 403. Verify public comparison operations for the respective markets."
+    ],
+    "alternatives": {}
+  },
+  "plumbing_electrical-04.fr-fr-paris": {
+    "request": "Coût du remplacement d'un chauffe-eau",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "haishipumps.en.made-in-china.com": 0,
+      "youmayladder.en.made-in-china.com": 0,
+      "kingsmartplumbing.en.made-in-china.com": 0,
+      "www.thermofisher.com": 0
+    },
+    "prior": [
+      "plumbing_electrical-04.fr-fr-paris, plumbing_electrical-09.de-de-berlin, plumbing_electrical-09.es-es-madrid — No verified installation pricing. French Afficheservices search is category/city autocomplete and earlier calls errored. Need local installation cost sources."
+    ],
+    "alternatives": {}
+  },
+  "plumbing_electrical-09.de-de-berlin": {
+    "request": "Kosten für den Einbau einer Wallbox für das E-Auto zu Hause",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "api-drive.mypikpak.com": 0,
+      "energystorage.en.alibaba.com": 0,
+      "ring.com": 0,
+      "ecoflow-europe.myshopify.com": 0
+    },
+    "prior": [
+      "plumbing_electrical-04.fr-fr-paris, plumbing_electrical-09.de-de-berlin, plumbing_electrical-09.es-es-madrid — No verified installation pricing. French Afficheservices search is category/city autocomplete and earlier calls errored. Need local installation cost sources."
+    ],
+    "alternatives": {
+      "slickdeals.net": 1
+    }
+  },
+  "plumbing_electrical-09.es-es-madrid": {
+    "request": "Coste de instalar un cargador de coche eléctrico en casa",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "nominatim.openstreetmap.org": 994,
+      "www.spaceship.com": 0,
+      "youmayladder.en.made-in-china.com": 0,
+      "cgegroup.en.made-in-china.com": 0
+    },
+    "prior": [
+      "plumbing_electrical-04.fr-fr-paris, plumbing_electrical-09.de-de-berlin, plumbing_electrical-09.es-es-madrid — No verified installation pricing. French Afficheservices search is category/city autocomplete and earlier calls errored. Need local installation cost sources."
+    ],
+    "alternatives": {
+      "slickdeals.net": 1
+    }
+  },
+  "taxes-10.fr-fr-paris": {
+    "request": "Comment suivre l'état de mon remboursement d'impôts",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "fr.wikipedia.org": 75,
+      "en.wikipedia.org": 1550,
+      "wabi-west-us-api.analysis.windows.net": 0,
+      "api.frp2.ovp.kaltura.com": 0
+    },
+    "prior": [
+      "taxes-10.fr-fr-paris, taxes-10.es-es-madrid, taxes-13.th-th-bangko — No supported refund-status guidance or filing-price search. Verify official public guidance and local filing offers without bypassing authentication."
+    ],
+    "alternatives": {
+      "www.nerdwallet.com": 1,
+      "www.usa.gov": 1,
+      "www.irs.gov": 1
+    }
+  },
+  "taxes-10.es-es-madrid": {
+    "request": "Cómo consultar el estado de mi devolución de impuestos",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "es.wikipedia.org": 137,
+      "en.wikipedia.org": 1550,
+      "wabi-west-us-api.analysis.windows.net": 0,
+      "api.frp2.ovp.kaltura.com": 0
+    },
+    "prior": [
+      "taxes-10.fr-fr-paris, taxes-10.es-es-madrid, taxes-13.th-th-bangko — No supported refund-status guidance or filing-price search. Verify official public guidance and local filing offers without bypassing authentication."
+    ],
+    "alternatives": {
+      "www.nerdwallet.com": 1,
+      "www.usa.gov": 1,
+      "www.irs.gov": 1
+    }
+  },
+  "taxes-13.th-th-bangko": {
+    "request": "บริการยื่นภาษีที่ถูกที่สุดไม่เกิน 100",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "th.wikipedia.org": 51,
+      "en.wikipedia.org": 1550,
+      "consent-eu.cookiefirst.com": 0
+    },
+    "prior": [
+      "taxes-10.fr-fr-paris, taxes-10.es-es-madrid, taxes-13.th-th-bangko — No supported refund-status guidance or filing-price search. Verify official public guidance and local filing offers without bypassing authentication."
+    ],
+    "alternatives": {
+      "schema.milestoneinternet.com": 1,
+      "www.nerdwallet.com": 1
+    }
+  },
+  "veterinary-09.en-ca-toront": {
+    "request": "Pet insurance plans compared for cats",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "en.wikipedia.org": 1550,
+      "api.bowltobowl.com": 0,
+      "main--petplace--hlxsites.aem.live": 0
+    },
+    "prior": [
+      "veterinary-09.en-ca-toront, veterinary-09.vi-vn-hochim, veterinary-09.ru-kz-almaty — No supported cat insurance comparison in the saved candidates. Verify local plan and premium inventories."
+    ],
+    "alternatives": {}
+  },
+  "veterinary-09.vi-vn-hochim": {
+    "request": "So sánh các gói bảo hiểm thú cưng cho mèo",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "en.wikipedia.org": 1550,
+      "vi.wikipedia.org": 68,
+      "pickstock.ai": 0,
+      "main--petplace--hlxsites.aem.live": 0
+    },
+    "prior": [
+      "veterinary-09.en-ca-toront, veterinary-09.vi-vn-hochim, veterinary-09.ru-kz-almaty — No supported cat insurance comparison in the saved candidates. Verify local plan and premium inventories."
+    ],
+    "alternatives": {}
+  },
+  "veterinary-09.ru-kz-almaty": {
+    "request": "Сравнение страховых планов для кошек",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "en.wikipedia.org": 1550,
+      "ru.wikipedia.org": 69,
+      "api.bowltobowl.com": 0,
+      "pickstock.ai": 0
+    },
+    "prior": [
+      "veterinary-09.en-ca-toront, veterinary-09.vi-vn-hochim, veterinary-09.ru-kz-almaty — No supported cat insurance comparison in the saved candidates. Verify local plan and premium inventories."
+    ],
+    "alternatives": {}
+  },
+  "kids_activities-03.es-mx-mexico": {
+    "request": "Campamentos de verano para niños de 8 años",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.mercadolibre.com.mx": 0,
+      "content-ause1-up-2.uplynk.com": 0,
+      "www.raffles.com": 0,
+      "www.chapultepec.org.mx": 0
+    },
+    "prior": [
+      "kids_activities-03.es-mx-mexico — Need age-filtered summer camp listings. Selected sites lack supported discovery."
+    ],
+    "alternatives": {
+      "www.eventbrite.com": 1
+    }
+  },
+  "kids_activities-12.es-es-madrid": {
+    "request": "Juguetes educativos para niños de 5 años por menos de 30",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "en.wikipedia.org": 1550,
+      "es.wikipedia.org": 137,
+      "legoeducation.23video.com": 0,
+      "www.elcorteingles.es": 0
+    },
+    "prior": [
+      "kids_activities-12.es-es-madrid, kids_activities-12.fr-fr-paris — Need age- and price-filtered educational toy inventory. Spanish Educactivos searches education centers and earlier calls returned 403."
+    ],
+    "alternatives": {}
+  },
+  "kids_activities-12.fr-fr-paris": {
+    "request": "Jouets éducatifs pour enfants de 5 ans à moins de 30 €",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.cdiscount.com": 0,
+      "www.amazon.fr": 0,
+      "api-web.getepic.com": 0,
+      "kids.playgama.com": 0
+    },
+    "prior": [
+      "kids_activities-12.es-es-madrid, kids_activities-12.fr-fr-paris — Need age- and price-filtered educational toy inventory. Spanish Educactivos searches education centers and earlier calls returned 403."
+    ],
+    "alternatives": {}
+  },
+  "moving-02.pt-br-sopaul": {
+    "request": "Quanto custa uma mudança de apartamento de dois quartos?",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "nominatim.openstreetmap.org": 994,
+      "pt.wikipedia.org": 75,
+      "en.wikipedia.org": 1550,
+      "flex-api.sharetribe.com": 0
+    },
+    "prior": [
+      "moving-02.pt-br-sopaul, moving-12.pt-br-sopaul — Cybo address autocomplete and general travel search cannot quote apartment moves or truck freight. Need local moving-rate search."
+    ],
+    "alternatives": {}
+  },
+  "moving-12.pt-br-sopaul": {
+    "request": "Frete com caminhonete em São Paulo por menos de 80",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "loja.correios.com.br": 0,
+      "www.samsclub.com.br": 0,
+      "truckcranecn.en.made-in-china.com": 0,
+      "rastreamento.cielo.com.br": 0
+    },
+    "prior": [
+      "moving-02.pt-br-sopaul, moving-12.pt-br-sopaul — Cybo address autocomplete and general travel search cannot quote apartment moves or truck freight. Need local moving-rate search."
+    ],
+    "alternatives": {
+      "photon.komoot.io": 1
+    }
+  },
+  "moving-09.zh-sg-singap": {
+    "request": "怎么一次更改所有服务的地址",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "zh.wikipedia.org": 119,
+      "en.wikipedia.org": 1550,
+      "api.upflex.com": 0
+    },
+    "prior": [
+      "moving-09.zh-sg-singap, moving-09.zh-hant-tw-taipei — Account-specific operations cannot perform general address changes. Taiwan requires a new email for an unrelated operation. Need public address-change guidance."
+    ],
+    "alternatives": {
+      "en.wikipedia.org": 1
+    }
+  },
+  "telecom-02.ru-kz-almaty": {
+    "request": "Сравнить провайдеров оптоволоконного интернета в Алматы",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "socket.idoctor.kz": 0,
+      "shop.kz": 0,
+      "livechat-02.chat2desk.kz": 0,
+      "alfa.kz": 0
+    },
+    "prior": [
+      "telecom-02.ru-kz-almaty, telecom-12.ru-kz-almaty, telecom-06.zh-hant-tw-taipei — Retail inventory and authenticated news search cannot establish fiber comparisons, senior plans or neighborhood 5G coverage. Verify local carrier search and coverage operations."
+    ],
+    "alternatives": {
+      "www.allconnect.com": 1,
+      "slickdeals.net": 1
+    }
+  },
+  "telecom-12.ru-kz-almaty": {
+    "request": "Лучшие тарифы мобильной связи для пожилых людей",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.airalo.com": 0,
+      "twgholidays.com": 0
+    },
+    "prior": [
+      "telecom-02.ru-kz-almaty, telecom-12.ru-kz-almaty, telecom-06.zh-hant-tw-taipei — Retail inventory and authenticated news search cannot establish fiber comparisons, senior plans or neighborhood 5G coverage. Verify local carrier search and coverage operations."
+    ],
+    "alternatives": {}
+  },
+  "telecom-06.zh-hant-tw-taipei": {
+    "request": "我這區的 5G 涵蓋範圍",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "default534253fcdfb6462fb5cacbe81939f5.ee.environment.api.powerplatform.com": 0,
+      "area-codes.cybo.com": 0,
+      "outage.report": 0
+    },
+    "prior": [
+      "telecom-02.ru-kz-almaty, telecom-12.ru-kz-almaty, telecom-06.zh-hant-tw-taipei — Retail inventory and authenticated news search cannot establish fiber comparisons, senior plans or neighborhood 5G coverage. Verify local carrier search and coverage operations."
+    ],
+    "alternatives": {}
+  },
+  "mortgages-02.ja-jp-tokyo": {
+    "request": "初めての購入者向けの今一番いい住宅ローン金利",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "get_recommended_loans",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "list_loans",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "get_division_overview",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "get_top_topics",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "get_loan_comparison",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "get_topic_loan_rankings",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.eloan.co.jp": 0
+    },
+    "prior": [
+      "mortgages-02.ja-jp-tokyo, small_business-09.ja-jp-tokyo — Eloan calls returned 403. Verify accessible lending search."
+    ],
+    "alternatives": {
+      "www.nerdwallet.com": 1,
+      "www.bankrate.com": 1
+    }
+  },
+  "mortgages-13.th-th-bangko": {
+    "request": "ตัวเลือกสินเชื่อบ้านสำหรับซื้อทรัพย์สินเพื่อการลงทุน",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.kasikornbank.com",
+        "tool": "get_home_loan_page",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.kasikornbank.com",
+        "tool": "list_homepage_announcements",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.kasikornbank.com",
+        "tool": "list_homepage_main_announcements",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.kasikornbank.com": 0
+    },
+    "prior": [
+      "mortgages-13.th-th-bangko — Kasikornbank returned 403. Verify public mortgage comparison access."
+    ],
+    "alternatives": {
+      "www.ocbc.com": 1
+    }
+  },
+  "small_business-09.ja-jp-tokyo": {
+    "request": "新規開業者向けの事業融資の選択肢",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "get_top_topics",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "get_division_overview",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "get_division_overview",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "get_division_overview",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "get_recommended_loans",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "list_loans",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "get_loan_comparison",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.eloan.co.jp",
+        "tool": "get_topic_loan_rankings",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.eloan.co.jp": 0
+    },
+    "prior": [
+      "mortgages-02.ja-jp-tokyo, small_business-09.ja-jp-tokyo — Eloan calls returned 403. Verify accessible lending search."
+    ],
+    "alternatives": {}
+  },
+  "small_business-12.fr-fr-paris": {
+    "request": "Créateurs de site web les moins chers pour une petite boutique",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.spaceship.com",
+        "tool": "list_suggestions",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.spaceship.com",
+        "tool": "get_product_prices",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.spaceship.com": 0
+    },
+    "prior": [
+      "small_business-12.fr-fr-paris — Spaceship returned 403. Verify accessible relevant business-service inventory."
+    ],
+    "alternatives": {
+      "slickdeals.net": 1,
+      "biggo.com": 1
+    }
+  },
+  "renovation-11.vi-vn-hochim": {
+    "request": "So sánh khoản vay và lãi suất cải tạo nhà",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "helplending.misa.vn",
+        "tool": "list_ajax_search",
+        "httpStatus": 404
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "helplending.misa.vn": 0
+    },
+    "prior": [
+      "renovation-11.vi-vn-hochim — MISA lending support returned 404. Need relevant renovation discovery or corrected public lookup."
+    ],
+    "alternatives": {
+      "minfin.com.ua": 1,
+      "www.ing.com.au": 1
+    }
+  },
+  "renovation-13.pt-br-sopaul": {
+    "request": "Preço de troca de janelas por menos de 5000",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "hbnpvsxzzvkbvfapqfrf.supabase.co",
+        "tool": "list_service_areas",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "hbnpvsxzzvkbvfapqfrf.supabase.co",
+        "tool": "list_profiles",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "hbnpvsxzzvkbvfapqfrf.supabase.co",
+        "tool": "list_posts",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "hbnpvsxzzvkbvfapqfrf.supabase.co",
+        "tool": "list_service_deals",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "hbnpvsxzzvkbvfapqfrf.supabase.co",
+        "tool": "list_portfolio_items",
+        "httpStatus": 401
+      },
+      {
+        "apiHost": "hbnpvsxzzvkbvfapqfrf.supabase.co",
+        "tool": "list_reviews",
+        "httpStatus": 401
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "hbnpvsxzzvkbvfapqfrf.supabase.co": 0
+    },
+    "prior": [
+      "renovation-13.pt-br-sopaul — Supabase calls returned 401. Require authorized access or public renovation listings."
+    ],
+    "alternatives": {}
+  },
+  "phones-04.it-it-rome": {
+    "request": "I migliori piani telefonici per chi usa molti dati",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "www.sostariffe.it",
+        "tool": "list_mobile_plans",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.sostariffe.it",
+        "tool": "list_mobile_plans_with_phone",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "www.sostariffe.it",
+        "tool": "list_latest_news",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "www.sostariffe.it": 0
+    },
+    "prior": [
+      "phones-04.it-it-rome, phones-04.pt-br-sopaul — Sostariffe and Vivo respectively returned 403. Verify accessible plan comparison."
+    ],
+    "alternatives": {
+      "www.nerdwallet.com": 1,
+      "slickdeals.net": 1,
+      "att.com.mx": 1
+    }
+  },
+  "phones-04.pt-br-sopaul": {
+    "request": "Melhores planos de celular para quem usa muitos dados",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "easy.vivo.com.br",
+        "tool": "list_plans",
+        "httpStatus": 403
+      },
+      {
+        "apiHost": "easy.vivo.com.br",
+        "tool": "list_business_plans",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "easy.vivo.com.br": 0
+    },
+    "prior": [
+      "phones-04.it-it-rome, phones-04.pt-br-sopaul — Sostariffe and Vivo respectively returned 403. Verify accessible plan comparison."
+    ],
+    "alternatives": {
+      "www.nerdwallet.com": 1,
+      "slickdeals.net": 1,
+      "att.com.mx": 1
+    }
+  },
+  "insurance-01.ja-jp-tokyo": {
+    "request": null,
+    "replay": "No saved plan",
+    "calls": [
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_premiums",
+        "httpStatus": 400
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_companies",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_categories",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_column_categories",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_columns",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_plan_statuses",
+        "httpStatus": 400
+      }
+    ],
+    "hostsWithCampaignHits": {},
+    "prior": [
+      "insurance-01.ja-jp-tokyo, insurance-06.ja-jp-tokyo, travel-05.ja-jp-tokyo — Kurabel premium operations returned 400 and category or company operations returned 404. Need current premium schema and published paths."
+    ],
+    "alternatives": {}
+  },
+  "insurance-06.ja-jp-tokyo": {
+    "request": null,
+    "replay": "No saved plan",
+    "calls": [
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_premiums",
+        "httpStatus": 400
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_companies",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_column_categories",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_columns",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_categories",
+        "httpStatus": 404
+      }
+    ],
+    "hostsWithCampaignHits": {},
+    "prior": [
+      "insurance-01.ja-jp-tokyo, insurance-06.ja-jp-tokyo, travel-05.ja-jp-tokyo — Kurabel premium operations returned 400 and category or company operations returned 404. Need current premium schema and published paths."
+    ],
+    "alternatives": {
+      "www.nerdwallet.com": 1,
+      "consumerreports.org": 1
+    }
+  },
+  "volunteering-02.pt-br-sopaul": {
+    "request": null,
+    "replay": "No saved plan",
+    "calls": [
+      {
+        "apiHost": "inter.api.atados.com.br",
+        "tool": "list_catalogue_home",
+        "httpStatus": 404
+      }
+    ],
+    "hostsWithCampaignHits": {},
+    "prior": [
+      "volunteering-02.pt-br-sopaul, volunteering-07.pt-br-sopaul — Atados catalogue home returned 404. The latter also encountered Supabase 401. Need current public vacancy search."
+    ],
+    "alternatives": {}
+  },
+  "volunteering-07.pt-br-sopaul": {
+    "request": null,
+    "replay": "No saved plan",
+    "calls": [
+      {
+        "apiHost": "inter.api.atados.com.br",
+        "tool": "list_catalogue_home",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "tbcfrkmvexsjabzrbfow.supabase.co",
+        "tool": "create_buscar_vagas",
+        "httpStatus": 401
+      }
+    ],
+    "hostsWithCampaignHits": {},
+    "prior": [
+      "volunteering-02.pt-br-sopaul, volunteering-07.pt-br-sopaul — Atados catalogue home returned 404. The latter also encountered Supabase 401. Need current public vacancy search."
+    ],
+    "alternatives": {}
+  },
+  "travel-05.ja-jp-tokyo": {
+    "request": null,
+    "replay": "No saved plan",
+    "calls": [
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_premiums",
+        "httpStatus": 400
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_companies",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_column_categories",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_columns",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_categories",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "kurabel-hoken.jp",
+        "tool": "list_plan_statuses",
+        "httpStatus": 400
+      }
+    ],
+    "hostsWithCampaignHits": {},
+    "prior": [
+      "insurance-01.ja-jp-tokyo, insurance-06.ja-jp-tokyo, travel-05.ja-jp-tokyo — Kurabel premium operations returned 400 and category or company operations returned 404. Need current premium schema and published paths."
+    ],
+    "alternatives": {}
+  },
+  "personal_loans-13.ja-jp-tokyo": {
+    "request": "保証人なしでお金を借りられる？",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "search-api.dev.au-se1.gcp.finder.com",
+        "tool": "get_search_suggestions",
+        "httpStatus": 403
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "search-api.dev.au-se1.gcp.finder.com": 0
+    },
+    "prior": [
+      "finance-02.en-gb-london, personal_loans-13.ja-jp-tokyo — MoneySuperMarket and Finder calls returned 403. Verify public comparison operations for the respective markets."
+    ],
+    "alternatives": {
+      "sv.wikipedia.org": 1,
+      "www.banksalad.com": 1,
+      "www.discover.com": 1,
+      "www.nerdwallet.com": 1,
+      "www.bankrate.com": 1
+    }
+  },
+  "baby_parenting-05.zh-sg-singap": {
+    "request": "新加坡的婴儿游泳课",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.thesportsdb.com": 8,
+      "zh.wikipedia.org": 119,
+      "en.wikipedia.org": 1550,
+      "nominatim.openstreetmap.org": 994
+    },
+    "prior": [
+      "baby_parenting-05.zh-sg-singap — SportsDB and encyclopedia candidates were unsupported. Saved Eventbrite and studio candidates need verified infant swimming listings before promotion."
+    ],
+    "alternatives": {
+      "nominatim.openstreetmap.org": 1
+    }
+  },
+  "baby_parenting-12.en-gb-london": {
+    "request": "Daycare centres with openings in London",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.thesportsdb.com": 8,
+      "www.spareroom.co.uk": 0,
+      "www.onthemarket.com": 0,
+      "data.london.gov.uk": 0
+    },
+    "prior": [
+      "baby_parenting-12.en-gb-london — London dataset search is available but lacks verified current daycare openings. Need vacancy inventory."
+    ],
+    "alternatives": {
+      "nominatim.openstreetmap.org": 3
+    }
+  },
+  "currency_exchange-09.vi-vn-hochim": {
+    "request": "Thẻ du lịch tốt nhất không tính phí giao dịch nước ngoài",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "vnpay.vn": 0,
+      "gw.vnexpress.net": 1,
+      "api.happybooktravel.com": 0,
+      "accomapi.assistcard.com": 0
+    },
+    "prior": [
+      "currency_exchange-09.vi-vn-hochim, currency_exchange-09.ru-kz-almaty — Travel booking searches cannot compare card foreign-transaction fees. Need relevant local card terms."
+    ],
+    "alternatives": {
+      "www.nerdwallet.com": 1,
+      "thepointsguy.com": 1,
+      "minfin.com.ua": 1
+    }
+  },
+  "currency_exchange-09.ru-kz-almaty": {
+    "request": "Лучшая карта для путешествий без комиссии за зарубежные операции",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "cardsrelay.com": 0,
+      "api.gocardless.com": 0,
+      "cruises.united.com": 0,
+      "esim.gmobile.biz": 0
+    },
+    "prior": [
+      "currency_exchange-09.vi-vn-hochim, currency_exchange-09.ru-kz-almaty — Travel booking searches cannot compare card foreign-transaction fees. Need relevant local card terms."
+    ],
+    "alternatives": {
+      "www.nerdwallet.com": 1,
+      "thepointsguy.com": 1,
+      "minfin.com.ua": 1
+    }
+  },
+  "dating-12.th-th-bangko": {
+    "request": "บริการจับคู่ในพื้นที่ของฉัน",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "api.mapbox.com": 0,
+      "chat.babel.com": 0,
+      "plugshare-geo.adventive.com": 0,
+      "geo.idonate.com": 0
+    },
+    "prior": [
+      "dating-12.th-th-bangko, dating-13.ru-kz-almaty — No supported matchmaking directory or relevant first-date guidance search. Verify appropriate location and article sources respectively."
+    ],
+    "alternatives": {}
+  },
+  "dating-13.ru-kz-almaty": {
+    "request": "Лучшие темы для разговора на первом свидании",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "polyspeak.ai": 0,
+      "hello.vrchat.com": 0,
+      "appcast.io": 0,
+      "noibu.com": 0
+    },
+    "prior": [
+      "dating-12.th-th-bangko, dating-13.ru-kz-almaty — No supported matchmaking directory or relevant first-date guidance search. Verify appropriate location and article sources respectively."
+    ],
+    "alternatives": {
+      "vi.wikipedia.org": 1,
+      "en.wikipedia.org": 3,
+      "uk.wikipedia.org": 1
+    }
+  },
+  "freelancing-03.es-mx-mexico": {
+    "request": "Plantilla de contrato para autónomos gratis",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "nominatim.openstreetmap.org": 994,
+      "es.wikipedia.org": 137,
+      "en.wikipedia.org": 1550,
+      "business.ranker.com": 0
+    },
+    "prior": [
+      "freelancing-03.es-mx-mexico, freelancing-11.en-us-chicag — No supported contract template or developer-rate lookup. Need searchable public templates and rate benchmarks."
+    ],
+    "alternatives": {
+      "it.wikipedia.org": 1,
+      "pandadoc.com": 1,
+      "pt.wikipedia.org": 1
+    }
+  },
+  "freelancing-11.en-us-chicag": {
+    "request": "Average freelance developer rate per hour",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "creativebloq.com": 0,
+      "livecomments.viafoura.co": 0,
+      "hawk.creativebloq.com": 0
+    },
+    "prior": [
+      "freelancing-03.es-mx-mexico, freelancing-11.en-us-chicag — No supported contract template or developer-rate lookup. Need searchable public templates and rate benchmarks."
+    ],
+    "alternatives": {
+      "www.fi.freelancer.com": 1
+    }
+  },
+  "groceries-07.fr-fr-paris": {
+    "request": "Où acheter du pain sans gluten en ligne",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.amazon.fr": 0,
+      "beoecomapi.bang-olufsen.com": 0,
+      "www.quechoisir.org": 0,
+      "api.miam.tech": 0
+    },
+    "prior": [
+      "groceries-07.fr-fr-paris, groceries-11.ru-kz-almaty — No supported gluten-free inventory or next-day grocery delivery discovery. Verify current regional storefront tools."
+    ],
+    "alternatives": {}
+  },
+  "groceries-11.ru-kz-almaty": {
+    "request": "Интернет-магазины продуктов с доставкой на следующий день",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.beachgrovecafeandboutique.com": 0,
+      "fatbabesto.com": 0
+    },
+    "prior": [
+      "groceries-07.fr-fr-paris, groceries-11.ru-kz-almaty — No supported gluten-free inventory or next-day grocery delivery discovery. Verify current regional storefront tools."
+    ],
+    "alternatives": {}
+  },
+  "hiking-04.fr-fr-paris": {
+    "request": "Comparer les bâtons de randonnée par poids et par prix",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.amazon.fr": 0,
+      "owp.klarna.com": 0,
+      "kingsprice.com": 1,
+      "www.abebooks.fr": 0
+    },
+    "prior": [
+      "hiking-04.fr-fr-paris — Decathlon alternative requires authentication and has prior 403 evidence. Other searches cannot compare pole weights and prices. Need verified equipment inventory."
+    ],
+    "alternatives": {
+      "slickdeals.net": 1,
+      "biggo.com": 1
+    }
+  },
+  "hiking-12.zh-sg-singap": {
+    "request": "新加坡适合新手的健行俱乐部",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "pro.ixl.com": 0,
+      "www.amazon.sg": 0,
+      "nz.ixl.com": 0,
+      "www.sagepub.com": 0
+    },
+    "prior": [
+      "hiking-12.zh-sg-singap — Saved alternatives include unrelated social-team searches. Verify actual beginner hiking club listings in Singapore."
+    ],
+    "alternatives": {}
+  },
+  "landscaping-04.de-de-berlin": {
+    "request": "Baumfällung in Berlin",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "iobit.com": 0,
+      "bot.webpushr.com": 0,
+      "api.pushwoosh.com": 0,
+      "boredpanda.com": 0
+    },
+    "prior": [
+      "landscaping-04.de-de-berlin, landscaping-12.en-gb-london — Tree-felling candidates were unrelated software/content providers and irrigation candidates lacked price comparison. Verify local service and equipment sources."
+    ],
+    "alternatives": {}
+  },
+  "landscaping-12.en-gb-london": {
+    "request": "Garden irrigation systems compared by price",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.amazon.co.uk": 0,
+      "en.wikipedia.org": 1550,
+      "ads.servebom.com": 0,
+      "cache.pythia.futureplc.com": 0
+    },
+    "prior": [
+      "landscaping-04.de-de-berlin, landscaping-12.en-gb-london — Tree-felling candidates were unrelated software/content providers and irrigation candidates lacked price comparison. Verify local service and equipment sources."
+    ],
+    "alternatives": {
+      "biggo.sg": 1,
+      "biggo.com.tw": 1,
+      "biggo.co.th": 1
+    }
+  },
+  "mental_health-02.en-us-chicag": {
+    "request": "Free helplines for anxiety and depression",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "en.wikipedia.org": 1550,
+      "www.betterhelp.com": 0,
+      "pin.brightside.com": 0,
+      "americanlungassociation.my.salesforce-scrt.com": 0
+    },
+    "prior": [
+      "mental_health-02.en-us-chicag, mental_health-02.ru-kz-almaty — Therapy provider directories and generic health indexes do not establish free local helplines. Require verified public helpline sources for both locales."
+    ],
+    "alternatives": {
+      "uk.wikipedia.org": 1,
+      "healthcentral.com": 1,
+      "www.vinmec.com": 1
+    }
+  },
+  "mental_health-02.ru-kz-almaty": {
+    "request": "Бесплатные телефоны доверия при тревоге и депрессии",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.betterhelp.com": 0,
+      "api.prod.headspace.com": 0,
+      "api.helloclue.com": 0,
+      "location.prod.headspace.com": 0
+    },
+    "prior": [
+      "mental_health-02.en-us-chicag, mental_health-02.ru-kz-almaty — Therapy provider directories and generic health indexes do not establish free local helplines. Require verified public helpline sources for both locales."
+    ],
+    "alternatives": {
+      "uk.wikipedia.org": 1,
+      "healthcentral.com": 1,
+      "www.vinmec.com": 1
+    }
+  },
+  "phones-08.en-ca-toront": {
+    "request": "Trade in my old phone for the best price",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.cargurus.com": 0,
+      "api.dmarket.com": 0,
+      "www.pricecharting.com": 0,
+      "dmarket.com": 0
+    },
+    "prior": [
+      "phones-08.en-ca-toront, phones-08.de-de-berlin — Product price search does not establish device trade-in offers. Need supported valuation operations."
+    ],
+    "alternatives": {
+      "compramostumovil.orange.es": 1
+    }
+  },
+  "phones-08.de-de-berlin": {
+    "request": "Mein altes Handy zum besten Preis eintauschen",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.check24.de": 0,
+      "idealo.de": 0,
+      "handytarife.check24.de": 1,
+      "pub-api.handyvertrag.check24.de": 0
+    },
+    "prior": [
+      "phones-08.en-ca-toront, phones-08.de-de-berlin — Product price search does not establish device trade-in offers. Need supported valuation operations."
+    ],
+    "alternatives": {
+      "compramostumovil.orange.es": 1
+    }
+  },
+  "physiotherapy-06.zh-sg-singap": {
+    "request": "没有保险的话一次物理治疗要多少钱",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "photon.komoot.io": 547,
+      "nominatim.openstreetmap.org": 994,
+      "langs.physio-pedia.com": 0,
+      "nck52700.jscrambler.com": 0
+    },
+    "prior": [
+      "physiotherapy-06.zh-sg-singap, physiotherapy-10.en-us-austin — Need self-pay rates and video physiotherapy availability respectively. Sesame candidate searches medical terms and Healthgrades requires access."
+    ],
+    "alternatives": {
+      "nominatim.openstreetmap.org": 1
+    }
+  },
+  "physiotherapy-10.en-us-austin": {
+    "request": "Online physiotherapy sessions by video",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "en.wikipedia.org": 1550,
+      "ucmscdn.healthgrades.com": 0,
+      "www.aaos.org": 0,
+      "www.physiology.org": 0
+    },
+    "prior": [
+      "physiotherapy-06.zh-sg-singap, physiotherapy-10.en-us-austin — Need self-pay rates and video physiotherapy availability respectively. Sesame candidate searches medical terms and Healthgrades requires access."
+    ],
+    "alternatives": {
+      "en.wikipedia.org": 1,
+      "sv.wikipedia.org": 1
+    }
+  },
+  "schools-05.en-au-sydney": {
+    "request": "International schools near me",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.teamkids.com.au": 0,
+      "www.deakin.edu.au": 0,
+      "en.wikipedia.org": 1550,
+      "nominatim.openstreetmap.org": 994
+    },
+    "prior": [
+      "schools-05.en-au-sydney — Existing routing code already promotes Photon and Nominatim on replay. Full retest must verify relevant international school results before further routing changes."
+    ],
+    "alternatives": {}
+  },
+  "schools-06.ja-jp-tokyo": {
+    "request": "今月の中学校の学校説明会",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "en.wikipedia.org": 1550,
+      "ja.wikipedia.org": 72,
+      "as.khanacademy.org": 0,
+      "api.engoo.com": 0
+    },
+    "prior": [
+      "schools-06.ja-jp-tokyo — Scheduling candidate lacks verified public school information-session discovery. Need dated Tokyo school events."
+    ],
+    "alternatives": {
+      "photon.komoot.io": 1
+    }
+  },
+  "sewing_knitting-09.it-it-rome": {
+    "request": "Schemi gratuiti all'uncinetto per una coperta semplice",
+    "replay": [
+      "✗ sewing_knitting-09.it-it-rome threw — No matching recorded response for /route",
+      "⚠ outcome: partial — through prepare: sewing_knitting-09.it-it-rome threw"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "smittenkitchen.substack.com": 0,
+      "www.copymethat.com": 0,
+      "www.hellofresh.com": 0,
+      "www.wellplated.com": 0
+    },
+    "prior": [
+      "sewing_knitting-09.it-it-rome, sewing_knitting-13.fr-fr-paris — Need accessible crochet pattern and Lyon fabric-market search. French Eventbrite candidate requires access and shopping suggestions target different markets."
+    ],
+    "alternatives": {
+      "en.wikipedia.org": 2
+    }
+  },
+  "sewing_knitting-13.fr-fr-paris": {
+    "request": "Marchés de laine et de tissus à Lyon",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.faire.com": 0,
+      "search.vestiairecollective.com": 0,
+      "apiv2.vestiairecollective.com": 0,
+      "expo.tuya.com": 0
+    },
+    "prior": [
+      "sewing_knitting-09.it-it-rome, sewing_knitting-13.fr-fr-paris — Need accessible crochet pattern and Lyon fabric-market search. French Eventbrite candidate requires access and shopping suggestions target different markets."
+    ],
+    "alternatives": {
+      "photon.komoot.io": 1
+    }
+  },
+  "tailoring_alterations-02.en-in-bengal": {
+    "request": "How much does suit alteration cost",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "nominatim.openstreetmap.org": 994,
+      "pricing-context-service.personalization.vpsvc.com": 0,
+      "ultahost.com": 1,
+      "currency.conversionbear.com": 0
+    },
+    "prior": [
+      "tailoring_alterations-02.en-in-bengal, tailoring_alterations-02.fr-fr-paris — Nearby search cannot establish suit alteration prices. Verify local published service rates."
+    ],
+    "alternatives": {
+      "nominatim.openstreetmap.org": 1
+    }
+  },
+  "tailoring_alterations-02.fr-fr-paris": {
+    "request": "Combien coûte la retouche d'un costume",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "nominatim.openstreetmap.org": 994,
+      "fr.wikipedia.org": 75,
+      "en.wikipedia.org": 1550,
+      "leboncoin.fr": 0
+    },
+    "prior": [
+      "tailoring_alterations-02.en-in-bengal, tailoring_alterations-02.fr-fr-paris — Nearby search cannot establish suit alteration prices. Verify local published service rates."
+    ],
+    "alternatives": {
+      "nominatim.openstreetmap.org": 1
+    }
+  },
+  "tennis_racket-04.pt-br-sopaul": {
+    "request": "Aulas de tênis para adultos em São Paulo",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.thesportsdb.com": 8,
+      "esporte.unb.br": 0,
+      "www.specialized.com": 0,
+      "www.basketball-reference.com": 0
+    },
+    "prior": [
+      "tennis_racket-04.pt-br-sopaul — ClassPass map search requires bearer sign-in. Sports and university sources lack verified adult tennis listings. Need public São Paulo class discovery."
+    ],
+    "alternatives": {
+      "nominatim.openstreetmap.org": 1
+    }
+  },
+  "tennis_racket-07.en-gb-london": {
+    "request": "Cheapest tennis string and restringing service",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.amazon.co.uk": 0,
+      "www.ebay.co.uk": 0,
+      "greengeeks.com": 2,
+      "www.namecheap.com": 0
+    },
+    "prior": [
+      "tennis_racket-07.en-gb-london — Need searchable racket restringing service prices. Selected providers unsupported."
+    ],
+    "alternatives": {
+      "www.flip.kz": 1
+    }
+  },
+  "water_sports-13.it-it-rome": {
+    "request": "Quanto costano le lezioni di kitesurf al giorno?",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.thesportsdb.com": 8,
+      "en.wikipedia.org": 1550,
+      "it.wikipedia.org": 73,
+      "pro.ixl.com": 0
+    },
+    "prior": [
+      "water_sports-13.it-it-rome, water_sports-13.pt-br-sopaul — Training and language-course tools cannot establish daily kitesurf lesson prices. Need local school tariffs."
+    ],
+    "alternatives": {}
+  },
+  "water_sports-13.pt-br-sopaul": {
+    "request": "Quanto custa aula de kitesurf por dia",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.thesportsdb.com": 8,
+      "pro.ixl.com": 0,
+      "dvc-lightcycle-api.wdprapps.disney.com": 1,
+      "riverside.com": 0
+    },
+    "prior": [
+      "water_sports-13.it-it-rome, water_sports-13.pt-br-sopaul — Training and language-course tools cannot establish daily kitesurf lesson prices. Need local school tariffs."
+    ],
+    "alternatives": {}
+  },
+  "car_rental-09.ru-kz-almaty": {
+    "request": "Арендованная машина или такси на неделю поездки",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "hirex.gigm.com",
+        "tool": "list_vehicle_brands",
+        "httpStatus": 404
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "hirex.gigm.com": 0
+    },
+    "prior": [
+      "car_rental-09.ru-kz-almaty — GIGM vehicle-brand listing returned 404 and lacks verified Almaty coverage. Need local rental inventory."
+    ],
+    "alternatives": {
+      "uk.wikivoyage.org": 1,
+      "en.wikivoyage.org": 1
+    }
+  },
+  "car_rental-13.th-th-bangko": {
+    "request": "กฎการเช่าคาร์ซีทสำหรับเด็ก",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [
+      {
+        "apiHost": "cars.airarabia.com",
+        "tool": "get_policy_content",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "cars.airarabia.com",
+        "tool": "list_location_sitemap",
+        "httpStatus": 404
+      }
+    ],
+    "hostsWithCampaignHits": {
+      "cars.airarabia.com": 0
+    },
+    "prior": [
+      "car_rental-13.th-th-bangko — Air Arabia location sitemap and policy content returned 404. Need a current Bangkok rental-search operation."
+    ],
+    "alternatives": {
+      "en.wikipedia.org": 3,
+      "zh.wikipedia.org": 1
+    }
+  },
+  "recycling-06.de-de-berlin": {
+    "request": null,
+    "replay": "No saved plan",
+    "calls": [
+      {
+        "apiHost": "www.stwb.de",
+        "tool": "list_calendars",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.stwb.de",
+        "tool": "list_service_group_services",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.stwb.de",
+        "tool": "list_descriptions",
+        "httpStatus": 404
+      },
+      {
+        "apiHost": "www.stwb.de",
+        "tool": "list_time_slots",
+        "httpStatus": 404
+      }
+    ],
+    "hostsWithCampaignHits": {},
+    "prior": [
+      "recycling-06.de-de-berlin — STWB calendar/service paths returned 404. Verify Berlin municipal coverage and current collection-calendar paths."
+    ],
+    "alternatives": {
+      "wastespot.com": 1
+    }
+  },
+  "recycling-08.en-au-sydney": {
+    "request": "How to recycle old mattresses",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "en.wikipedia.org": 1550
+    },
+    "prior": [
+      "recycling-08.en-au-sydney — Wikipedia failed before any recorded provider call. Prior evidence identifies manual retrieval failure. Verify manual-service recovery and Sydney recycling relevance before retry."
+    ],
+    "alternatives": {}
+  },
+  "festivals-02.th-th-bangko": {
+    "request": "เทศกาลท้องถิ่นใกล้ฉันสุดสัปดาห์นี้",
+    "replay": [
+      "✗ the form needs nothing typed before Run — [\"kind\"]",
+      "⚠ outcome: partial — through prepare: the form needs nothing typed before Run"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "eveduler.com": 0,
+      "allthaievent.com": 0,
+      "www.thaiticketmajor.com": 2
+    },
+    "prior": [
+      "festivals-02.th-th-bangko — Previously addressed route still has historical required kind evidence. Verify fresh Prepare and relevant weekend events before making another change."
+    ],
+    "alternatives": {
+      "www.eventbrite.com": 2
+    }
+  },
+  "festivals-03.ru-kz-almaty": {
+    "request": "Самые дешёвые билеты на фестивали, которые ещё остались",
+    "replay": [
+      "✗ the form needs nothing typed before Run — [\"city\"]",
+      "⚠ outcome: partial — through prepare: the form needs nothing typed before Run"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "sxodim.com": 4,
+      "www.eventbrite.com": 147,
+      "www.ticketon.kz": 0
+    },
+    "prior": [
+      "festivals-03.ru-kz-almaty — Sxodim requires city and earlier Ticketon searches redirected. Need verified nationwide ticket search or explicit city input."
+    ],
+    "alternatives": {
+      "www.stubhub.com": 1,
+      "biggo.com": 1,
+      "www.eventbrite.com": 1,
+      "kyiv.karabas.com": 1
+    }
+  },
+  "arts_crafts-09.fr-fr-paris": {
+    "request": "Meilleur carnet de croquis pour le dessin au crayon",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "makerworld.com": 1,
+      "placeit.net": 0,
+      "www.typography.com": 0,
+      "sketchfab.com": 0
+    },
+    "prior": [
+      "arts_crafts-09.fr-fr-paris — MakerWorld and Placeit lack pencil sketchbook recommendations. Need searchable French art-supply inventory."
+    ],
+    "alternatives": {
+      "www.testberichte.de": 1
+    }
+  },
+  "books-05.uk-ua-kyiv": {
+    "request": "Де купити дешеві підручники онлайн",
+    "replay": [
+      "⚠ outcome: partial — through prepare: checks passed"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "en.wikipedia.org": 1550,
+      "uk.wikipedia.org": 86,
+      "common-api.rozetka.com.ua": 0,
+      "clubs.scholastic.com": 0
+    },
+    "prior": [
+      "books-05.uk-ua-kyiv — Encyclopedia candidates lack textbook prices. Need Ukrainian bookseller inventory."
+    ],
+    "alternatives": {
+      "store-svc.pw.live": 1,
+      "books.testbook.com": 1,
+      "www.thriftbooks.com": 2,
+      "shop.pw.live": 1,
+      "websosanh.vn": 1,
+      "www.flip.kz": 1
+    }
+  },
+  "finance-07.es-mx-mexico": {
+    "request": "Comparar préstamos personales con interés inferior al 5 por ciento",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "api.hyperlend.finance": 0,
+      "www.citi.com": 0,
+      "eu-data.kameleoon.io": 0,
+      "api-v2.spark.finance": 0
+    },
+    "prior": [
+      "finance-07.es-mx-mexico — Hyperlend and Citi candidates lack supported Mexican loan comparison under the requested rate."
+    ],
+    "alternatives": {
+      "www.bankrate.com": 1
+    }
+  },
+  "flights-02.zh-sg-singap": {
+    "request": "这个周末飞往吉隆坡的直飞航班",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "api.cathaypacific.com": 0,
+      "klconcert.com": 0,
+      "www.cathaypacific.com": 0,
+      "www.kiwi.com": 0
+    },
+    "prior": [
+      "flights-02.zh-sg-singap — Cathay Pacific and unrelated event candidates lack supported direct-flight inventory for the requested weekend."
+    ],
+    "alternatives": {}
+  },
+  "gifts-10.ru-kz-almaty": {
+    "request": "Сравнить службы доставки подарочных корзин",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "cardsrelay.com": 0,
+      "obseu.netgreencolumn.com": 0,
+      "i7jheihn7p8iewwjm.ay.delivery": 0,
+      "www.tinagift.com": 2
+    },
+    "prior": [
+      "gifts-10.ru-kz-almaty — Selected candidates lack local gift-basket delivery comparisons. Need verified Almaty delivery listings."
+    ],
+    "alternatives": {
+      "www.hallmark.com": 1,
+      "onlinegifts.us": 1,
+      "biggo.com": 1,
+      "slickdeals.net": 1,
+      "gifting.regmovies.com": 1
+    }
+  },
+  "government-02.zh-sg-singap": {
+    "request": "办理出生登记需要哪些文件",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "ev.hellomagazine.com": 0,
+      "profile.broadcom.com": 0,
+      "accounts.evernote.com": 0,
+      "myaccount.nejm.org": 0
+    },
+    "prior": [
+      "government-02.zh-sg-singap — Selected candidates lack birth-registration requirements. Need an official Singapore public information source."
+    ],
+    "alternatives": {
+      "en.wikipedia.org": 1,
+      "www.nsw.gov.au": 1
+    }
+  },
+  "investing-13.it-it-rome": {
+    "request": "Conto di intermediazione più economico senza deposito minimo",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "api-core.deriv.com": 0,
+      "limitless.exchange": 0,
+      "home.deriv.com": 0
+    },
+    "prior": [
+      "investing-13.it-it-rome — Selected trading-platform tools lack brokerage minimum-deposit comparisons. Need accessible Italian fee schedules."
+    ],
+    "alternatives": {
+      "www.tradingview.com": 1,
+      "www.nerdwallet.com": 1,
+      "www.infomoney.com.br": 1
+    }
+  },
+  "jewelry-05.es-es-madrid": {
+    "request": "Buscar un anillo de compromiso por menos de 2000",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.amazon.es": 0,
+      "www.elcorteingles.es": 0
+    },
+    "prior": [
+      "jewelry-05.es-es-madrid, pet_care-10.es-es-madrid, printers_office-05.it-it-rome — Selected Amazon and comparison candidates were unsupported. Need compatible public product searches preserving category and price constraints."
+    ],
+    "alternatives": {
+      "s9f4bl.a.searchspring.io": 1
+    }
+  },
+  "mens_health-11.ru-kz-almaty": {
+    "request": "Самая низкая цена на вазэктомию и сроки восстановления",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "photon.komoot.io": 547,
+      "nominatim.openstreetmap.org": 994,
+      "lavely-backend.onrender.com": 0,
+      "apteka.103.kz": 1
+    },
+    "prior": [
+      "mens_health-11.ru-kz-almaty — Map searches cannot establish procedure pricing and recovery information. Need supported clinical references and local pricing."
+    ],
+    "alternatives": {
+      "uk.wikipedia.org": 1,
+      "www.vinmec.com": 1
+    }
+  },
+  "office_supplies-03.en-ca-toront": {
+    "request": "Cheap printer paper in bulk",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.office.fedex.com": 0,
+      "makerworld.com": 1,
+      "www.printful.com": 0,
+      "pricing-context-service.personalization.vpsvc.com": 0
+    },
+    "prior": [
+      "office_supplies-03.en-ca-toront — FedEx Office and MakerWorld lack supported bulk printer-paper search. Need Canadian office-supply inventory."
+    ],
+    "alternatives": {
+      "www.americanas.com.br": 1,
+      "www.liverpool.com.mx": 1
+    }
+  },
+  "pet_care-10.es-es-madrid": {
+    "request": "Comparar areneros automáticos para gatos",
+    "replay": [
+      "✗ a selected site supports the request",
+      "⚠ outcome: partial — through prepare: a selected site supports the request"
+    ],
+    "calls": [],
+    "hostsWithCampaignHits": {
+      "www.amazon.es": 0,
+      "www.comparitech.com": 0,
+      "www.expansion.com": 0,
+      "userpersonalareaapi.rastreator.com": 0
+    },
+    "prior": [
+      "jewelry-05.es-es-madrid, pet_care-10.es-es-madrid, printers_office-05.it-it-rome — Selected Amazon and comparison candidates were unsupported. Need compatible public product searches preserving category and price constraints."
+    ],
+    "alternatives": {
+      "slickdeals.net": 1,
+      "biggo.com": 1
+    }
+  }
+}

@@ -15,22 +15,15 @@ import type {
   TokenGetter,
 } from '@sudobility/raidr_agent_client';
 import type { SavedAgent } from '@sudobility/raidr_agent_types';
-import {
-  DirectSiteConnector,
-  type FetchLike,
-} from '@sudobility/raidr_agent_lib/runner';
+import { methodOf } from './intentSources';
+import { intentConnector } from './intentConnector';
 import { createSiteSource } from './siteCatalog';
-import { getSiteToken } from './secureStorage';
-import { getToolApiKey } from './toolApiKeys';
 import { createAgentMemory } from './agentMemory';
 import { resolveAgentStepCaller } from './agentCaller';
 import { createSiteExecutor } from './agentEngine/executor';
 import { buildToolset } from './agentEngine/tools';
 import { runAgentTask } from './agentEngine/loop';
-import type {
-  AgentEvent,
-  RunAgentTaskResult,
-} from './agentEngine/types';
+import type { AgentEvent, RunAgentTaskResult } from './agentEngine/types';
 
 export interface AutonomousRunOptions {
   onEvent?: (event: AgentEvent) => void;
@@ -60,17 +53,14 @@ export async function runAutonomousAgent(
   }
 
   const catalog = createSiteSource(client, getToken);
-  const manifest = await catalog.manifest(apiHost);
-  const tools = buildToolset(manifest);
+  const context = await catalog.context(apiHost);
+  const tools = buildToolset(
+    context.manifest,
+    methodOf(context) !== 'site_api'
+  );
 
-  const token =
-    (await getSiteToken(apiHost)) ?? (await getToolApiKey(apiHost)) ?? undefined;
-
-  const connector = new DirectSiteConnector({
-    catalog,
-    fetch: globalThis.fetch as unknown as FetchLike,
-  });
-  const session = await connector.open(apiHost, token);
+  const connector = intentConnector(client, getToken, catalog, options.signal);
+  const session = await connector.open(apiHost);
   try {
     const caller = resolveAgentStepCaller(client, getToken, {
       ...(options.signal ? { signal: options.signal } : {}),

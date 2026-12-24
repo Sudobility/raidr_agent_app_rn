@@ -1,4 +1,4 @@
-"""Print representative failing campaign IDs for a fix, using only local receipts."""
+"""Print matching failing campaign IDs for a fix, using only local receipts."""
 import argparse
 import json
 from collections import defaultdict, deque
@@ -7,7 +7,7 @@ from pathlib import Path
 from batch import ROOT, current_result
 
 
-def select(cases, directory, check, outcome, category, language, limit):
+def select(cases, directory, check, outcome, category, language, limit=None):
     by_language = defaultdict(deque)
     for case in cases:
         lang = case.get("lang", "en")
@@ -31,12 +31,13 @@ def select(cases, directory, check, outcome, category, language, limit):
 
     # Interleave locales so one language cannot fill every slot in a small sample.
     groups = deque(by_language.values())
-    while groups and limit:
+    while groups and limit != 0:
         group = groups.popleft()
         yield group.popleft()
         if group:
             groups.append(group)
-        limit -= 1
+        if limit is not None:
+            limit -= 1
 
 
 if __name__ == "__main__":
@@ -48,10 +49,10 @@ if __name__ == "__main__":
     cli.add_argument("--outcome", help="Receipt outcome, for example RUN_ZERO")
     cli.add_argument("--category")
     cli.add_argument("--lang")
-    cli.add_argument("--limit", type=int, default=3)
+    cli.add_argument("--limit", type=int, help="Optional sample size. Defaults to all matches.")
     args = cli.parse_args()
-    if not (args.check or args.outcome) or args.limit < 1:
-        cli.error("supply --check or --outcome and a positive --limit")
+    if not (args.check or args.outcome) or (args.limit is not None and args.limit < 1):
+        cli.error("supply --check or --outcome and use a positive --limit if specified")
     ids = select(json.loads(args.scenarios.read_text()), args.results, args.check,
                  args.outcome, args.category, args.lang, args.limit)
     for ident in ids:

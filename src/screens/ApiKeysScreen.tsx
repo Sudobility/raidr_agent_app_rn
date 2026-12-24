@@ -10,7 +10,7 @@
  *
  * Tool API keys are unrelated to the engine: they are per-site credentials
  * (a site's own API key) kept in the Keychain, used when a site's tools need
- * one. That section is unchanged.
+ * one.
  */
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -37,6 +37,7 @@ import {
   saveToolApiKey,
 } from '@/lib/toolApiKeys';
 import { useKeyProviders } from '@/hooks/useKeyProviders';
+import { visibleProviders, type GuidedProvider } from '@/lib/keyProviders';
 import type { KeyProvider } from '@sudobility/raidr_agent_types';
 import { trackScreenView, trackButtonClick } from '@/analytics';
 import type { ApiKeysScreenProps } from '@/navigation/types';
@@ -64,8 +65,24 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
   const aiEngine = useSettingsStore(s => s.aiEngine);
   const setAiEngine = useSettingsStore(s => s.setAiEngine);
   const plan = useRunFlowStore(s => s.plan);
-  const { providers, byHost, isLoading: providersLoading } = useKeyProviders();
+  const {
+    providers,
+    byHost,
+    isLoading: providersLoading,
+    isError,
+  } = useKeyProviders();
 
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('free');
+  const [editing, setEditing] = useState('');
+  const [draft, setDraft] = useState('');
+  const guided: GuidedProvider[] = providers;
+  const choices = [
+    'free',
+    ...new Set(guided.flatMap(p => (p.freePlan ? (p.categories ?? []) : []))),
+    'other',
+  ];
+  const visible = visibleProviders(guided, filter, search);
   const [toolHosts, setToolHosts] = useState<string[]>([]);
   const [toolHost, setToolHost] = useState('');
   const [toolKey, setToolKey] = useState('');
@@ -99,7 +116,10 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
     useCallback(() => {
       let active = true;
       listToolApiKeyHosts().then(hosts => {
-        if (active && hosts.length > 0) setToolHosts(hosts);
+        if (active)
+          setToolHosts(current =>
+            current.length === 0 && hosts.length === 0 ? current : hosts
+          );
       });
       return () => {
         active = false;
@@ -130,10 +150,13 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
   }, [t]);
 
   const openKeyUrl = useCallback(
-    (provider: KeyProvider) => {
-      if (!provider.keyUrl) return;
+    (provider: KeyProvider, url = provider.keyUrl) => {
+      if (!url || !/^https:\/\/[a-z0-9.-]+(?:\/|$)/i.test(url)) {
+        Alert.alert(provider.title, t('apiKeys.linkUnavailable'));
+        return;
+      }
       trackButtonClick('get_api_key', { host: provider.apiHost });
-      Linking.openURL(provider.keyUrl).catch(() => {
+      Linking.openURL(url).catch(() => {
         Alert.alert(provider.title, t('apiKeys.linkUnavailable'));
       });
     },
@@ -142,25 +165,33 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
 
   // ---- tool keys ----------------------------------------------------------
 
-  const saveToolKeyFn = useCallback(async () => {
-    const host = normalizeApiHost(toolHost);
-    if (!host || !toolKey.trim()) {
-      setToolError(t('apiKeys.toolMissing'));
-      return;
-    }
-    setSavingToolKey(true);
-    setToolError('');
-    try {
-      await saveToolApiKey(host, toolKey);
-      setToolHosts(await listToolApiKeyHosts());
-      setToolHost('');
-      setToolKey('');
-    } catch (error) {
-      setToolError(error instanceof Error ? error.message : String(error));
-    } finally {
-      setSavingToolKey(false);
-    }
-  }, [toolHost, toolKey, t]);
+  const saveToolKeyFn = useCallback(
+    async (target: string, secret: string, inline = false) => {
+      const host = normalizeApiHost(target);
+      if (!host || !secret.trim()) {
+        setToolError(t('apiKeys.toolMissing'));
+        return;
+      }
+      setSavingToolKey(true);
+      setToolError('');
+      try {
+        await saveToolApiKey(host, secret);
+        setToolHosts(await listToolApiKeyHosts());
+        if (inline) {
+          setEditing('');
+          setDraft('');
+        } else {
+          setToolHost('');
+          setToolKey('');
+        }
+      } catch (error) {
+        setToolError(error instanceof Error ? error.message : String(error));
+      } finally {
+        setSavingToolKey(false);
+      }
+    },
+    [t]
+  );
 
   const removeToolKey = useCallback(
     (host: string) => {
@@ -262,14 +293,44 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
         <Text size='sm' color='muted' className='mb-3 px-1'>
           {t('apiKeys.providerDescription')}
         </Text>
-        {providers.length === 0 ? (
+        <Input
+          value={search}
+          onChangeText={setSearch}
+          testID='provider-search'
+          placeholder={t('apiKeys.search')}
+          autoCapitalize='none'
+          autoCorrect={false}
+        />
+        <View className='my-2 flex-row flex-wrap gap-2'>
+          {choices.map(choice => (
+            <Button
+              key={choice}
+              size='sm'
+              variant={filter === choice ? 'primary' : 'outline'}
+              testID={`provider-filter-${choice}`}
+              onPress={() => {
+                setFilter(choice);
+                setEditing('');
+                setDraft('');
+              }}
+            >
+              {t(`apiKeys.filters.${choice}`, { defaultValue: choice })}
+            </Button>
+          ))}
+        </View>
+        <Text size='sm' color='muted' className='mb-3'>
+          {filter === 'other' ? t('apiKeys.unverified') : t('apiKeys.noKey')}
+        </Text>
+        {visible.length === 0 ? (
           <Text size='sm' color='muted' className='px-1'>
             {providersLoading
               ? t('apiKeys.providerLoading')
-              : t('apiKeys.providerEmpty')}
+              : isError
+                ? t('apiKeys.providerError')
+                : t('apiKeys.providerEmpty')}
           </Text>
         ) : null}
-        {providers.map(provider => {
+        {visible.map(provider => {
           const saved = toolHosts.includes(provider.apiHost);
           const needed = neededToolHosts.includes(provider.apiHost);
           return (
@@ -314,12 +375,56 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
                   <Button
                     variant={needed ? 'primary' : 'outline'}
                     size='sm'
-                    onPress={() => setToolHost(provider.apiHost)}
+                    testID={`add-key-${provider.apiHost}`}
+                    onPress={() => {
+                      setDraft('');
+                      setToolError('');
+                      setEditing(
+                        editing === provider.apiHost ? '' : provider.apiHost
+                      );
+                    }}
                   >
-                    {t('apiKeys.addKey')}
+                    {editing === provider.apiHost
+                      ? t('common.cancel')
+                      : t('apiKeys.addKey')}
                   </Button>
                 )}
               </View>
+              {provider.freePlan && provider.pricingUrl ? (
+                <Button
+                  variant='ghost'
+                  size='sm'
+                  testID={`limits-${provider.apiHost}`}
+                  onPress={() => openKeyUrl(provider, provider.pricingUrl)}
+                >
+                  {t('apiKeys.limits')}
+                </Button>
+              ) : null}
+              {!saved && editing === provider.apiHost ? (
+                <View className='mt-2 gap-2'>
+                  <Input
+                    value={draft}
+                    onChangeText={setDraft}
+                    secureTextEntry
+                    autoCapitalize='none'
+                    autoCorrect={false}
+                    placeholder={t('apiKeys.toolKeyPlaceholder')}
+                    testID={`key-${provider.apiHost}`}
+                  />
+                  {toolError ? (
+                    <Text size='sm' color='danger'>
+                      {toolError}
+                    </Text>
+                  ) : null}
+                  <Button
+                    disabled={savingToolKey || !draft.trim()}
+                    testID={`save-${provider.apiHost}`}
+                    onPress={() => saveToolKeyFn(provider.apiHost, draft, true)}
+                  >
+                    {t('apiKeys.toolSave')}
+                  </Button>
+                </View>
+              ) : null}
               {!saved && provider.keyUrl ? (
                 <View className='mt-2'>
                   <Button
@@ -366,7 +471,7 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
         </View>
       ) : null}
 
-      {/* Add a key (a provider picked above, or any other API host) */}
+      {/* Add a key (manual API host) */}
       <View className='mb-7'>
         <SectionTitle>{t('apiKeys.addSection')}</SectionTitle>
         <Text size='sm' color='muted' className='mb-3 px-1'>
@@ -400,7 +505,7 @@ export default function ApiKeysScreen(_props: ApiKeysScreenProps) {
           <Button
             variant='primary'
             disabled={savingToolKey}
-            onPress={saveToolKeyFn}
+            onPress={() => saveToolKeyFn(toolHost, toolKey)}
             testID='tool-api-key-save'
           >
             {t('apiKeys.toolSave')}

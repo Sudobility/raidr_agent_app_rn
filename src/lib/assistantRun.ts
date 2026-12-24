@@ -14,15 +14,10 @@ import type {
   RaidrAgentClient,
   TokenGetter,
 } from '@sudobility/raidr_agent_client';
-import {
-  DirectSiteConnector,
-  type FetchLike,
-} from '@sudobility/raidr_agent_lib/runner';
+import { intentConnector } from './intentConnector';
 import { createSiteSource } from './siteCatalog';
-import { understandRequest } from './agentFlow';
+import { understandWithProviders, methodOf } from './intentSources';
 import { getDeviceContext } from './deviceContext';
-import { getSiteToken } from './secureStorage';
-import { getToolApiKey } from './toolApiKeys';
 import { createAgentMemory } from './agentMemory';
 import { resolveAgentStepCaller } from './agentCaller';
 import { runAgentTask } from './agentEngine/loop';
@@ -59,37 +54,36 @@ export async function runAssistantTurn(
   options: AssistantTurnOptions
 ): Promise<AssistantTurnResult> {
   // Pick candidate sites for this message.
-  const understood = await understandRequest(client, getToken, {
+  const understood = await understandWithProviders(client, getToken, {
     request: message,
     ...getDeviceContext(),
   });
   const apiHosts = Array.from(
     new Set(understood.candidates.map(c => c.apiHost))
-  ).slice(0, MAX_ASSISTANT_SITES);
+  );
 
   const catalog = createSiteSource(client, getToken);
   const sites: SiteToolset[] = [];
   const auth: SiteAuth[] = [];
   for (const apiHost of apiHosts) {
+    if (sites.length === MAX_ASSISTANT_SITES) break;
     try {
-      const manifest = await catalog.manifest(apiHost);
+      const context = await catalog.context(apiHost);
       const slug = siteSlug(apiHost);
-      sites.push({ slug, apiHost, manifest });
-      const token =
-        (await getSiteToken(apiHost)) ??
-        (await getToolApiKey(apiHost)) ??
-        undefined;
-      auth.push({ slug, apiHost, ...(token ? { token } : {}) });
+      sites.push({
+        slug,
+        apiHost,
+        manifest: context.manifest,
+        readOnly: methodOf(context) !== 'site_api',
+      });
+      auth.push({ slug, apiHost });
     } catch {
       // A site whose manifest can't load is simply left out of this turn.
     }
   }
 
   const tools = buildMultiSiteToolset(sites);
-  const connector = new DirectSiteConnector({
-    catalog,
-    fetch: globalThis.fetch as unknown as FetchLike,
-  });
+  const connector = intentConnector(client, getToken, catalog, options.signal);
   const executor = createMultiSiteExecutor(connector, auth);
 
   try {

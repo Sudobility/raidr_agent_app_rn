@@ -12,6 +12,7 @@
  * sites need it.
  */
 
+import { methodOf } from '@/lib/intentSources';
 import React, { useCallback, useEffect } from 'react';
 import { View, Pressable } from 'react-native';
 import { Text, Button, Switch } from '@sudobility/components-rn';
@@ -109,7 +110,7 @@ export default function SitesScreen({ navigation }: SitesScreenProps) {
             </Text>
           ) : null}
           <Text size='xs' color='muted' className='mt-1'>
-            {t('sites.tools', { count: site.toolCount })}
+            {t(`sites.methods.${methodOf(site)}`)} · {t('sites.tools', { count: site.toolCount })}
           </Text>
         </View>
         <Switch

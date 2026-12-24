@@ -7,13 +7,13 @@
 import type { ApiManifest } from '@sudobility/raidr_types';
 import { ENGINE_TOOLS, type AgentTool } from './types';
 
-/** Map a site manifest's tools to agent tools; non-GET methods are writes. */
-export function siteToolsToAgentTools(manifest: ApiManifest): AgentTool[] {
+/** Only the reviewed server adapters can classify MCP transport POSTs as reads. */
+export function siteToolsToAgentTools(manifest: ApiManifest, readOnly = false): AgentTool[] {
   return manifest.tools.map(tool => ({
     name: tool.name,
     description: tool.description,
     inputSchema: tool.inputSchema as unknown as Record<string, unknown>,
-    kind: tool.request.method === 'GET' ? 'read' : 'write',
+    kind: readOnly || tool.request.method === 'GET' ? 'read' : 'write',
   }));
 }
 
@@ -56,6 +56,6 @@ export function engineTools(): AgentTool[] {
 }
 
 /** The full toolset for a single-site agent: engine tools first, then site tools. */
-export function buildToolset(manifest: ApiManifest): AgentTool[] {
-  return [...engineTools(), ...siteToolsToAgentTools(manifest)];
+export function buildToolset(manifest: ApiManifest, readOnly = false): AgentTool[] {
+  return [...engineTools(), ...siteToolsToAgentTools(manifest, readOnly)];
 }

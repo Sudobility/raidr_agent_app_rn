@@ -22,6 +22,11 @@ beforeEach(() => {
     fs.copyFileSync(path.join(scripts, file), path.join(root, 'scripts', file));
   }
   fs.mkdirSync(path.join(root, 'src/lib'), { recursive: true });
+  fs.copyFileSync(path.resolve(scripts, '../src/lib/craftIntent.ts'), path.join(root, 'src/lib/craftIntent.ts'));
+  fs.copyFileSync(path.resolve(scripts, '../src/lib/siteBudget.json'), path.join(root, 'src/lib/siteBudget.json'));
+  fs.copyFileSync(path.resolve(scripts, '../src/lib/discoverySettings.ts'), path.join(root, 'src/lib/discoverySettings.ts'));
+  fs.copyFileSync(path.resolve(scripts, '../src/lib/historyRange.ts'), path.join(root, 'src/lib/historyRange.ts'));
+  fs.copyFileSync(path.resolve(scripts, '../src/lib/requestLanguage.ts'), path.join(root, 'src/lib/requestLanguage.ts'));
   fs.copyFileSync(
     path.resolve(scripts, '../src/lib/prepare.ts'),
     path.join(root, 'src/lib/prepare.ts')
@@ -89,14 +94,16 @@ function suite(...args) {
 }
 
 it.each([
-  [[], 3, 'events', 1],
-  [[], 3, 'charity', 1, 'charity_verification'],
-  [[], 3, 'mortgage-calculator', 1],
-  [[], 3, 'health', 17, 'app_search'],
-  [[], 3, 'meditation', 17, 'meditation_app_search'],
-  [[], 3, 'meditation', 17, 'app_recommendation'],
-  [[], 3, 'meditation', 1, 'meditation_search'],
-  [[], 3, 'software-downloads', 17],
+  [[], 5, 'events', 1],
+  [[], 5, 'self-publishing', 1, 'platform_comparison'],
+  [[], 5, 'charity', 1, 'charity_verification'],
+  [[], 5, 'mortgage-calculator', 1],
+  [[], 5, 'health', 17, 'app_search'],
+  [[], 5, 'meditation', 17, 'meditation_app_search'],
+  [[], 5, 'meditation', 17, 'app_recommendation'],
+  [[], 5, 'meditation', 1, 'meditation_search'],
+  [[], 5, 'software-downloads', 17],
+  [['--site-budget=3'], 3, 'events', 1],
   [['--site-budget=1'], 1, 'software-downloads', 1],
   [['--site-budget=8'], 8, 'events', 1],
 ])('selects sites within budget for %j (%i, %s)', (flags, budget, label, second, intent = '') => {
@@ -106,7 +113,7 @@ it.each([
     [{ id: 'events', request: 'Events near me' }],
     `
     if (path.endsWith('/intent')) return ok({intent: {intent: '${intent}', labels: ['${label}'], language: 'en', resultKind: 'article'}});
-    if (path.endsWith('/route') && '${label}' === 'charity' &&
+    if (path.endsWith('/route') && ['charity', 'self-publishing'].includes('${label}') &&
         body.knownHosts?.[0] !== 'en.wikipedia.org') return ok({servers: []});
     if (path.endsWith('/route') && '${label}' === 'mortgage-calculator' &&
         body.knownHosts?.[0] !== 'www.bankrate.com') return ok({servers: []});
@@ -123,7 +130,9 @@ it.each([
   const result = run('e2e.ts', '--id=events', '--through=prepare', '--report=' + report, ...flags);
   expect(result.status).toBe(0);
   const body = JSON.parse(fs.readFileSync(bodyFile));
-  expect(body.sites).toEqual(Array.from({ length: budget }, (_, i) => `site${i === 1 ? second : i}.test`));
+  const expected = Array.from({length: 20}, (_, i) => i);
+  if (second === 17) expected[1] = 17;
+  expect(body.sites).toEqual(expected.slice(0, budget).map(i => `site${i}.test`));
   expect(body).not.toHaveProperty('alternates');
   expect(JSON.parse(fs.readFileSync(report)).siteBudget).toBe(budget);
 });
@@ -149,7 +158,7 @@ it.each([
       return ok({sites: body.sites.map(apiHost => ({apiHost, tools: ['search']})), form: []});
     }
   `);
-  expect(run('e2e.ts', '--id=career', '--through=prepare').status).toBe(0);
+  expect(run('e2e.ts', '--id=career', '--site-budget=3', '--through=prepare').status).toBe(0);
   expect(JSON.parse(fs.readFileSync(file))).toEqual(['courses.test', 'education.test', last]);
 });
 
@@ -165,7 +174,7 @@ it.each([false, true])('selects medical articles over duplicate maps only withou
       return ok({sites: body.sites.map(apiHost => ({apiHost, tools: ['search']})), form: []});
     }
   `);
-  expect(run('e2e.ts', '--id=health', '--through=prepare').status).toBe(0);
+  expect(run('e2e.ts', '--id=health', '--site-budget=3', '--through=prepare').status).toBe(0);
   expect(JSON.parse(fs.readFileSync(bodyFile))).toEqual([
     'health.test', 'photon.komoot.io', location ? 'nominatim.openstreetmap.org' : 'articles.test',
   ]);
@@ -404,6 +413,32 @@ it.each([
   expect(JSON.parse(fs.readFileSync(report)).stage).toBe(stage);
 });
 
+it('retries an interrupted API stream without scoring it as a site failure', () => {
+  const report = path.join(root, 'report.json');
+  fixtures(
+    [{ id: 'events', request: 'Events near me' }],
+    `
+    if (path.endsWith('/intent')) return ok({intent: {labels: ['events'], language: 'en'}});
+    if (path.endsWith('/route')) return ok({servers: [{apiHost: 'example.test', tools: []}]});
+    if (path.endsWith('/prepare')) return ok({sites: [{apiHost: 'example.test', tools: ['events']}], form: []});
+    if (path.endsWith('/runs')) return new Response(new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('data: {"type":"data-call","data":{"apiHost":"example.test","tool":"events","status":"running","arguments":{"q":"private query"}}}\\n\\n'));
+        setTimeout(() => controller.error(new Error('The socket connection was closed unexpectedly.')), 30);
+      }
+    }));
+    `
+  );
+  const result = run('e2e.ts', '--id=events', '--batch-retry', '--report=' + report);
+  expect(result.status).toBe(3);
+  expect(result.stdout).toContain('"tool":"events","status":"running","argumentNames":["q"]');
+  expect(result.stdout).not.toContain('private query');
+  expect(JSON.parse(fs.readFileSync(report))).toMatchObject({
+    stage: 'infrastructure',
+    infrastructure: expect.stringContaining('/runs: The socket connection was closed'),
+  });
+});
+
 it('names failed sites alongside successful empty calls without changing the run outcome', () => {
   const report = path.join(root, 'report.json');
   fixtures(
@@ -415,7 +450,9 @@ it('names failed sites alongside successful empty calls without changing the run
     if (path.endsWith('/runs')) return new Response([
       {type: 'data-site-status', data: {apiHost: 'example.test', status: 'failed', message: 'Denied'}},
       {type: 'data-site-status', data: {apiHost: 'good.test', status: 'done'}},
-      {type: 'data-call', data: {apiHost: 'good.test', tool: 'events', httpStatus: 200}},
+      {type: 'data-call', id: 'call:1', data: {apiHost: 'good.test', tool: 'events', status: 'running'}},
+      {type: 'data-call', id: 'call:1', data: {apiHost: 'good.test', tool: 'events', httpStatus: 200,
+        status: 'ok', arguments: {q: 'private query', limit: 2}, durationMs: 23}},
       {type: 'data-run', data: {status: 'done'}},
     ].map(part => 'data: ' + JSON.stringify(part) + '\\n\\n').join(''));
     `
@@ -426,7 +463,10 @@ it('names failed sites alongside successful empty calls without changing the run
     stage: 'run',
     results: 0,
     stageDetail: 'sites ran but returned 0 items (calls 200×1) — failed sites: example.test',
+    callDetails: [{ apiHost: 'good.test', tool: 'events', status: 'ok', httpStatus: 200,
+                    argumentNames: ['limit', 'q'], durationMs: 23 }],
   });
+  expect(fs.readFileSync(report, 'utf8')).not.toContain('private query');
 });
 
 it('preserves answered baselines through upstream outages and still reports product regressions', () => {
@@ -583,6 +623,24 @@ it.each([
   expect(result.stdout).toContain(`${matches ? '✓' : '✗'} results are in ${lang}`);
 });
 
+it('captures live comparisons for offline analysis without reusing earlier responses', () => {
+  const report = path.join(root, 'case.json');
+  const plan = path.join(root, 'case.plan.json');
+  fixtures([{ id: 'records', request: 'Records' }], `
+    if (path.endsWith('/intent')) return ok({intent:{labels:['records'], language:'en'}});
+    if (path.endsWith('/route')) return ok({servers:[]});
+  `);
+  const live = ['--id=records', '--batch-retry', '--report=' + report];
+  for (let i = 0; i < 2; i++) {
+    const result = run('e2e.ts', ...live);
+    expect(result.stdout).toContain('POST /intent');
+    expect(result.stdout).not.toContain('replaying captured');
+    expect(JSON.parse(fs.readFileSync(plan)).steps['/route'].data.servers).toEqual([]);
+  }
+  const replay = run('e2e.ts', '--id=records', '--through=route', '--replay-plan=' + plan);
+  expect(replay.stdout).toContain('replaying captured /route');
+});
+
 it('replays empty routes offline and retries them live', () => {
   const capture = path.join(root, 'empty.json');
   fixtures([{ id: 'records', request: 'Records' }], `
@@ -644,7 +702,7 @@ it.each([
       return ok({sites: body.sites.map(apiHost => ({apiHost, tools: ['search']})), form: []});
     }
   `);
-  expect(run('e2e.ts', '--id=nearby', '--through=prepare').status).toBe(0);
+  expect(run('e2e.ts', '--id=nearby', '--site-budget=3', '--through=prepare').status).toBe(0);
   expect(JSON.parse(fs.readFileSync(file))).toEqual(['workspace.test', 'nominatim.openstreetmap.org', last]);
 });
 
@@ -666,7 +724,7 @@ it.each([
       return ok({sites: body.sites.map(apiHost => ({apiHost, tools: ['search']})), form: []});
     }
   `);
-  expect(run('e2e.ts', '--id=local', '--through=prepare').status).toBe(0);
+  expect(run('e2e.ts', '--id=local', '--site-budget=3', '--through=prepare').status).toBe(0);
   expect(JSON.parse(fs.readFileSync(file))).toEqual(['provider.test', 'nominatim.openstreetmap.org', expected]);
 });
 
@@ -752,7 +810,7 @@ it.each(['search_articles', 'list_events'])('Vietnamese article alternative with
       return ok({sites: body.sites.map(apiHost => ({apiHost, tools: ['search']})), form: []});
     }
   `);
-  expect(run('e2e.ts', '--id=news', '--through=prepare').status).toBe(0);
+  expect(run('e2e.ts', '--id=news', '--site-budget=3', '--through=prepare').status).toBe(0);
   expect(JSON.parse(fs.readFileSync(file))).toEqual(['thanhnien.vn',
     tool === 'search_articles' ? 'vietnamnet.vn' : 'en.wikipedia.org', 'vi.wikipedia.org']);
 });
@@ -825,4 +883,86 @@ test('sports products use a named catalog when the shortlist missed every hint',
     servers[0].tools.pop();
     expect(select([apiHost])).toEqual(picked);
   }
+});
+
+test('named product autocomplete replaces an article-only deals widget', () => {
+  const { preferProductSearch } = require('../../src/lib/routeHosts');
+  const widget = 'hawk.digitalcameraworld.com';
+  const picked = [widget, 'second', 'third'];
+  const servers = [
+    { apiHost: widget, tools: [{ name: 'get_product_deals_widget' }] },
+    { apiHost: 'allo.ua', tools: [{ name: 'list_ua_catalogsearch_ajax_suggest' }] },
+  ];
+  const select = named => preferProductSearch(picked, named, servers);
+  expect(select(['allo.ua'])).toEqual(['allo.ua', 'second', 'third']);
+  expect(select([])).toEqual(picked);
+  expect(select([widget, 'allo.ua'])).toEqual(picked);
+  servers[0].tools.push({ name: 'search_products' });
+  expect(select(['allo.ua'])).toEqual(picked);
+});
+
+test('photo app discovery includes app search within the three route hints', () => {
+  const { routeHosts } = require('../../src/lib/routeHosts');
+  const store = 'itunes.apple.com';
+  const hints = (intent, hosts, what) =>
+    routeHosts(intent, hosts, ['photo-editing'], 'product', what).slice(0, 3);
+  const editors = ['www.photopea.com', 'www.iloveimg.com', 'pictorx.com'];
+  expect(hints('photo_editing', editors, 'trovare le migliori app per modificare foto'))
+    .toEqual([store, ...editors.slice(0, 2)]);
+  expect(hints('app_search', ['www.tecmundo.com.br'], 'encontrar aplicativos'))
+    .toEqual([store, 'www.tecmundo.com.br']);
+  expect(hints('photo_editing', editors, 'modificare foto')).toEqual(editors);
+  expect(hints('app_search', [store, 'pixlr.com'])).toEqual([store, 'pixlr.com']);
+});
+
+test('place search replaces LibraryThing activity tools only with routed nearby search', () => {
+  const { preferNamedPlaceSearch } = require('../../src/lib/routeHosts');
+  const catalog = 'www.librarything.com';
+  const nearby = 'photon.komoot.io';
+  const picked = ['map', catalog, 'portal'];
+  const activity = { apiHost: catalog, tools: [{ name: 'create_ajax_index_recent_activity' }] };
+  const servers = [activity, { apiHost: nearby, tools: [{ name: 'search_places_near' }] }];
+  expect(preferNamedPlaceSearch(picked, ['portal'], servers)).toEqual(['map', nearby, 'portal']);
+  expect(preferNamedPlaceSearch(picked, [catalog], servers)).toEqual(picked);
+  expect(preferNamedPlaceSearch(picked, [], [activity])).toEqual(picked);
+  activity.tools.push({ name: 'search_places' });
+  expect(preferNamedPlaceSearch(picked, [], servers)).toEqual(picked);
+});
+
+it('preserves marketplace discovery and supplied publishing providers', () => {
+  const { routeHosts } = require('../../src/lib/routeHosts');
+  const hints = (hosts, labels, kind = 'article') =>
+    routeHosts('platform_comparison', hosts, labels, kind);
+  const labels = ['self-publishing', 'ebooks', 'publishing', 'books'];
+  expect(hints([], [...labels, 'audiobooks', 'marketplace'])).toEqual([]);
+  expect(hints(['example.org'], labels)).toEqual(['example.org']);
+  expect(hints([], labels, 'product')).toEqual([]);
+  expect(hints([], ['trading-cards', 'articles', 'knowledge-base', 'card-games', 'shopping', 'product-catalog'])).toEqual([]);
+});
+
+it('carries structured intent and all three source methods into planning', () => {
+  const file = path.join(root, 'mixed.json');
+  fixtures([{ id: 'mixed', request: 'Compare data sources' }], `
+    if (path.endsWith('/intent')) return ok({
+      intent: {intent:'compare', labels:['economic-indicators'], language:'en', query:'GDP'},
+      targetCountry:'GB',
+      candidates:[
+        {apiHost:'learn.microsoft.com',executionMethod:'site_mcp'},
+        {apiHost:'api.worldbank.org',executionMethod:'free_api'},
+        {apiHost:'one.example',executionMethod:'site_api'},
+        {apiHost:'two.example',executionMethod:'site_api'}
+      ]
+    });
+    if (path.endsWith('/route')) {
+      require('node:fs').writeFileSync(${JSON.stringify(file)},JSON.stringify(body));
+      return ok({servers:body.knownHosts.map(apiHost=>({apiHost,tools:[{name:'lookup'}]}))});
+    }
+    if (path.endsWith('/prepare')) return ok({sites:body.sites.map(apiHost=>({apiHost,tools:['lookup']})),form:[]});
+  `);
+  const res=run('e2e.ts','--id=mixed','--through=prepare');
+  expect(res.status).toBe(0);
+  expect(JSON.parse(fs.readFileSync(file,'utf8'))).toMatchObject({
+    intent:{query:'GDP'},targetCountry:'GB',
+    knownHosts:['one.example','two.example','learn.microsoft.com','api.worldbank.org'],
+  });
 });

@@ -1,0 +1,100 @@
+import {localStorageIntent, routeHosts} from './routeHosts';
+
+const apiHost = 'nominatim.openstreetmap.org';
+const directory = [{apiHost, tools: [{name: 'search_places'}]}];
+
+test('add optician discovery only for unassigned repair places', () => {
+  const hints = (hosts: string[], kind = 'place') =>
+    routeHosts('eyeglass_repair', hosts, ['eyecare'], kind);
+  expect(hints([])).toEqual([apiHost]);
+  expect(hints(['shop.example'])).toEqual(['shop.example']);
+  expect(hints([], 'article')).toEqual([]);
+});
+
+test.each(['eyeglass_repair', 'coworking_trial_search', 'restaurant_search'])('%s uses the permission gate only for local discovery', intent => {
+  const input = {intent, resultKind: 'place', labels: ['restaurants', 'business-directory'],
+    slots: [{name: 'rating', value: 'Michelin starred'}]};
+  expect(localStorageIntent(input, directory)).toMatchObject({location_needed: true, where: {kind: 'current'}});
+  expect(localStorageIntent(input, [])).toBe(input);
+  const city = {...input, slots: [...input.slots, {name: 'city', value: 'Paris'}]};
+  expect(localStorageIntent(city, directory)).toBe(city);
+  const article = {...input, resultKind: 'article'};
+  expect(localStorageIntent(article, directory)).toBe(article);
+});
+
+test.each([['event_type', '宗教婚禮儀式'], ['ceremony_type', '宗教婚礼仪式']])(
+  'wedding venue discovery respects location consent for %s', (name, value) => {
+    const input = {intent: 'venue_search', resultKind: 'place', labels: ['business-directory'],
+      slots: [{name, value}]};
+    expect(localStorageIntent(input, directory)).toMatchObject({location_needed: true, where: {kind: 'current'}});
+    expect(localStorageIntent(input, [])).toBe(input);
+    const destination = {...input, where: {kind: 'named', places: ['Rome']}};
+    expect(localStorageIntent(destination, directory)).toBe(destination);
+    const concert = {...input, slots: [{name, value: 'concert'}]};
+    expect(localStorageIntent(concert, directory)).toBe(concert);
+  }
+);
+
+test.each(['eyeglass_repair', 'eyewear_repair'])('%s keeps support hints alongside local search', intent => {
+  const route = (hosts: string[]) => routeHosts(intent, hosts, ['eyewear', 'customer-support'], 'place');
+  expect(route(['support', 'shop'])).toEqual(['support', 'shop', apiHost]);
+  expect(route([apiHost])).toEqual([apiHost]);
+  expect(route(['a', 'b', 'c'])).toEqual(['a', 'b', 'c']);
+});
+
+test('Portuguese repair discovery uses the location gate even for generic results', () => {
+  const input = {intent: 'eyeglass_repair', resultKind: 'generic', labels: ['eyeglasses', 'eyecare'],
+    what: 'encontrar conserto de óculos'};
+  const hints = (what: string) => routeHosts(input.intent, [], input.labels, input.resultKind, what);
+  expect(hints(input.what)).toEqual([apiHost]);
+  expect(hints('como consertar óculos')).toEqual([]);
+  expect(localStorageIntent(input, directory)).toMatchObject({location_needed: true});
+  expect(localStorageIntent(input, [])).toBe(input);
+});
+
+test.each([
+  ['service_pricing', 'beauty', ''],
+  ['pest_control_cost', 'local-services', ''],
+  ['window_replacement_price', 'business-directory', ''],
+  ['price_lookup', 'business-directory', 'tattoo price'],
+  ['product_search', 'ev-charging', 'home charger installation'],
+  ['catering_search', 'business-directory', ''],
+  ['tutor_search', 'teacher-directory', ''],
+])('%s asks for permission only with directory coverage and no supplied area', (intent, label, what) => {
+  const input = {intent, labels: [label, 'education'], resultKind: intent === 'window_replacement_price' ? 'product' : 'place', what};
+  expect(localStorageIntent(input, directory)).toMatchObject({location_needed: true, where: {kind: 'current'}});
+  expect(localStorageIntent(input, [])).toBe(input);
+  const named = {...input, slots: [{name: 'region', value: 'Tokyo'}]};
+  expect(localStorageIntent(named, directory)).toBe(named);
+});
+
+test('online tutors do not need a device position', () => {
+  const input = {intent: 'tutor_search', labels: ['education', 'teacher-directory'], what: 'clases en línea'};
+  expect(localStorageIntent(input, directory)).toBe(input);
+});
+
+test.each([
+  ['venue_search', ['business-directory'], 'event', '宗教婚礼仪式', 'place'],
+  ['restaurant_search', ['restaurants'], 'guide', 'Michelin', 'place'],
+  ['class_search', ['martial-arts', 'local-services'], 'offer', "cours d'essai gratuits", 'generic'],
+  ['therapist_search', ['provider-lookup', 'find-doctors'], 'provider_type', 'psychologue', 'generic'],
+] as const)('%s requests consent only with an available directory and no destination', (intent, labels, name, value, resultKind) => {
+  const input = {intent, labels, resultKind, slots: [{name, value}]};
+  expect(localStorageIntent(input, directory)).toMatchObject({location_needed: true, where: {kind: 'current'}});
+  expect(localStorageIntent(input, [])).toBe(input);
+  const named = {...input, where: {kind: 'named', places: ['Paris']}};
+  expect(localStorageIntent(named, directory)).toBe(named);
+  if (resultKind === 'generic') {
+    const remote = {...input, what: 'en ligne'};
+    expect(localStorageIntent(remote, directory)).toBe(remote);
+  }
+});
+
+test('boxing trials with fitness labels retain location safeguards', () => {
+  const input = {intent: 'class_search', labels: ['fitness', 'events'],
+    slots: [{name: 'activity', value: 'boxe'}, {name: 'offer', value: "cours d'essai"}]};
+  expect(localStorageIntent(input, directory)).toMatchObject({location_needed: true});
+  expect(localStorageIntent(input, [])).toBe(input);
+  const online = {...input, what: 'boxe en ligne'};
+  expect(localStorageIntent(online, directory)).toBe(online);
+});

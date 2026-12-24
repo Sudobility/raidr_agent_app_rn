@@ -1,0 +1,196 @@
+# Market, category, candidate origins. Match only pending jobs for this market.
+KZ electronics technodom.kz dns-shop.kz sulpak.kz
+KZ banking bcc.kz homebank.kz
+KZ telecom kcell.kz altel.kz tele2.kz
+KZ trains railways.kz
+KZ events ticketon.kz
+KZ local 2gis.kz
+KZ pharmacies i-teka.kz
+KZ shopping flip.kz wildberries.kz
+KZ taxes kgd.gov.kz
+KZ legal zan.kz
+KZ universities kaznu.kz enu.kz
+KZ news informburo.kz inbusiness.kz
+UA shipping ukrposhta.ua
+UA trains uz.gov.ua
+UA telecom vodafone.ua lifecell.ua
+UA groceries silpo.ua maudau.com.ua
+UA home_repair kabanchik.ua rabotniki.ua
+UA housing rieltor.ua lun.ua
+UA electronics moyo.ua itbox.ua elmir.ua brain.com.ua
+UA banking oschadbank.ua
+UA coupons_deals gotoshop.ua
+UA retirement pfu.gov.ua
+UA currency_exchange kurs.com.ua
+UA gardening florium.ua
+UA tech itc.ua
+TH trains railway.co.th
+TH telecom ais.co.th dtac.co.th truecorp.co.th
+TH taxes rd.go.th
+TH utilities pea.co.th
+TH shipping thailandpost.co.th jtexpress.co.th
+TH shopping central.co.th
+TH home_repair homepro.co.th
+TH electronics advice.co.th jib.co.th
+TH sports siamsport.co.th
+TH renting propertyhub.in.th
+TH banking scb.co.th
+TH flights skyscanner.co.th
+TH news thaipbs.or.th khaosod.co.th
+VN banking techcombank.com.vn mbbank.com.vn vietinbank.vn
+VN investing vietstock.vn fireant.vn
+VN shipping vnpost.vn
+VN telecom mobifone.vn
+VN housing guland.vn
+VN news vtcnews.vn voh.com.vn sggp.org.vn
+VN legal moj.gov.vn
+VN shopping meta.vn
+VN baby_parenting afamily.vn
+VN universities hcmut.edu.vn ueh.edu.vn fpt.edu.vn
+TW trains thsrc.com.tw railway.gov.tw
+TW books sanmin.com.tw
+TW housing rakuya.com.tw
+TW price_tracking feebee.com.tw
+TW shopping rakuten.com.tw etmall.com.tw
+TW travel taiwan.net.tw
+TW travel_documents immigration.gov.tw
+TW banking cathaybk.com.tw bot.com.tw
+TW utilities taipower.com.tw
+TW health nhi.gov.tw cdc.gov.tw
+TW tech ithome.com.tw bnext.com.tw
+TW news pts.org.tw ftvnews.com.tw
+SG banking hsbc.com.sg citibank.com.sg
+SG jobs glassdoor.sg mycareersfuture.gov.sg
+SG schools moe.gov.sg
+SG housing hdb.gov.sg
+SG taxes iras.gov.sg
+SG retirement cpf.gov.sg
+SG health moh.gov.sg
+SG outdoor nparks.gov.sg
+SG groceries fairprice.com.sg
+SG travel tripadvisor.com.sg
+SG flights skyscanner.com.sg
+SG travel_documents mfa.gov.sg
+SG transit sbstransit.com.sg
+SG movies gv.com.sg
+SG weather nea.gov.sg
+SG sports espn.com.sg
+SE weather vackertvader.se
+SE jobs arbetsformedlingen.se
+SE groceries mathem.se
+SE housing booli.se
+SE finance avanza.se compricer.se
+SE banking swedbank.se nordea.se
+SE returns_warranty konsumentverket.se
+SE local eniro.se
+SE cars biluppgifter.se
+SE tv_streaming tv4play.se
+SE health folkhalsomyndigheten.se
+SE travel_documents swedenabroad.se
+SE telecom tre.se
+SE shopping fyndiq.se
+SE sports fotbollskanalen.se
+SE religion_community svenskakyrkan.se
+KR telecom kt.co.kr lguplus.co.kr
+KR flights airport.kr
+KR jobs alba.co.kr
+KR banking ibk.co.kr
+KR music genie.co.kr
+KR learning ebs.co.kr
+KR universities inha.ac.kr khu.ac.kr knu.ac.kr sejong.ac.kr
+KR news jtbc.co.kr yonhapnewstv.co.kr nocutnews.co.kr
+JP local ekiten.jp
+JP doctors doctorsfile.jp
+JP sports jfa.jp jleague.jp
+JP events pia.co.jp
+JP entertainment ozmall.co.jp
+JP shipping yamato-hd.co.jp
+JP music sonymusic.co.jp mora.jp
+JP medications pmda.go.jp
+JP printers_office epson.jp
+JP video_games gamespark.jp
+BR dental odontoprev.com.br
+BR health datasus.gov.br
+BR insurance bradescoseguros.com.br zurich.com.br
+BR utilities sabesp.com.br
+BR shoes zattini.com.br
+BR books estantevirtual.com.br
+BR music vagalume.com.br
+BR pharmacies araujo.com.br
+BR charity_donations vakinha.com.br
+BR coupons_deals pelando.com.br
+BR banking c6bank.com.br
+BR pet_care petlove.com.br
+MX pharmacies benavides.com.mx
+MX cosmetics sephora.com.mx
+MX books buscalibre.com.mx gandhi.com.mx
+MX groceries chedraui.com.mx costco.com.mx
+MX restaurants opentable.com.mx
+MX vacation_rentals airbnb.mx
+MX used_goods gotrendier.mx
+MX travel despegar.com.mx expedia.mx
+MX museums inah.gob.mx
+MX schools sep.gob.mx
+ES volunteering cruzroja.es
+ES price_tracking idealo.es
+ES groceries mercadona.es
+ES weather foreca.es
+ES hotels trivago.es
+ES insurance mapfre.es
+ES jobs randstad.es
+ES medications aemps.gob.es
+ES tv_streaming filmin.es
+ES vehicle_service autodoc.es
+IT road_trips autostrade.it
+IT trains rfi.it
+IT groceries esselunga.it
+IT events vivaticket.it
+IT books mondadoristore.it
+IT recipes lacucinaitaliana.it
+IT price_tracking idealo.it
+IT cosmetics douglas.it
+IT cars alvolante.it
+IT telecom windtre.it
+IT video_games multiplayer.it
+IT hotels trivago.it
+IT investing teleborsa.it
+FR used_goods paruvendu.fr backmarket.fr
+FR movies pathe.fr
+FR groceries monoprix.fr
+FR insurance axa.fr maif.fr
+FR museums cite-sciences.fr
+FR travel_documents diplomatie.gouv.fr
+FR flights parisaeroport.fr
+FR small_business infogreffe.fr
+FR health santemagazine.fr
+FR news lci.fr
+DE price_tracking testsieger.de testberichte.de
+DE telecom congstar.de
+DE outdoor globetrotter.de
+DE diy_tools hagebau.de
+DE computers mindfactory.de
+DE furniture hoeffner.de
+DE music musicstore.de
+DE vehicle_service atu.de
+DE genealogy ancestry.de
+DE banking hypovereinsbank.de
+DE electronics voelkner.de
+GB weddings hitched.co.uk
+GB groceries aldi.co.uk
+GB appliances espares.co.uk
+GB shoes office.co.uk
+GB charity_donations easyfundraising.org.uk
+GB mental_health rcpsych.ac.uk
+IN banking axisbank.co.in
+IN universities iisc.ac.in christuniversity.in
+IN test_prep edurev.in
+IN telecom bsnl.co.in
+CA mental_health camh.ca
+CA diy_tools homehardware.ca
+CA real_estate_buying remax.ca
+CA insurance manulife.ca
+CA furniture leons.ca
+AU doctors hotdoc.com.au
+AU tv_streaming stan.com.au foxtel.com.au
+AU vehicle_service supercheapauto.com.au
+AU jobs fairwork.gov.au

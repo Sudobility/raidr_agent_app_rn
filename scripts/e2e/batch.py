@@ -14,6 +14,7 @@ from threading import Event
 import time
 
 from checkpoint import fix_checkpoint
+from site_budget import BUDGET
 
 ROOT = Path(__file__).resolve().parents[2]
 NETWORK_FAILURE = re.compile(
@@ -97,19 +98,42 @@ def current_result(directory, case):
     return False
 
 
+def run_outcome(data):
+    if data.get("results", 0) > 0:
+        return "DONE_ITEMS"
+    if data.get("stage") == "prepare":
+        return "PREPARE"
+    if data.get("stage") == "run":
+        detail = data.get("stageDetail") or ""
+        if detail.startswith("every site failed"):
+            return "RUN_ALLFAIL"
+        if detail.startswith("sites ran but returned 0 items"):
+            return "RUN_ZERO"
+    return "OTHER"
+
+
 def campaign_status(directory, cases):
+    def lookup(case):
+        if current_result(directory, case):
+            receipt = directory / (case["id"] + ".result")
+            _, exit_code, outcome = receipt.read_text().strip().split("\t")
+            return outcome, exit_code == "0" and outcome == "DONE_ITEMS"
+    return summarize_cases(cases, lookup)
+
+
+def summarize_cases(cases, lookup):
     by_language = defaultdict(Counter)
     for case in cases:
         counts = by_language[case.get("lang", "en")]
         counts["total"] += 1
-        if not current_result(directory, case):
+        result = lookup(case)
+        if result is None:
             counts["pending"] += 1
             continue
         counts["recorded"] += 1
-        receipt = directory / (case["id"] + ".result")
-        _, exit_code, outcome = receipt.read_text().strip().split("\t")
+        outcome, passed = result
         counts[outcome] += 1
-        if exit_code == "0" and outcome == "DONE_ITEMS":
+        if passed:
             counts["answeredWithPassingChecks"] += 1
     total = Counter()
     for counts in by_language.values():
@@ -129,7 +153,7 @@ def interleave_categories(ids, cases):
             categories.append(category)
 
 
-def run_case(directory, case, api, force, gate, through="run", site_budget=3):
+def run_case(directory, case, api, force, gate, through="run", site_budget=BUDGET):
     if gate.database_unavailable.is_set():
         return
     ident = case["id"]
@@ -170,21 +194,12 @@ def run_case(directory, case, api, force, gate, through="run", site_budget=3):
                 if rc == 3 or (not data and (not timed_out_in_case or NETWORK_FAILURE.search(transcript))):
                     save(directory / (ident + ".infra.log"), transcript)
                     return True
-                stage = data.get("stage")
                 if rc == 124:
                     outcome = "TIMEOUT"
                 elif through != "run":
                     outcome = "STAGE_PASS" if rc == 0 else "STAGE_FAIL"
-                elif data.get("results", 0) > 0:
-                    outcome = "DONE_ITEMS"
-                elif stage == "prepare":
-                    outcome = "PREPARE"
-                elif stage == "run" and data.get("stageDetail", "").startswith("every site failed"):
-                    outcome = "RUN_ALLFAIL"
-                elif stage == "run" and data.get("stageDetail", "").startswith("sites ran but returned 0 items"):
-                    outcome = "RUN_ZERO"
                 else:
-                    outcome = "OTHER"
+                    outcome = run_outcome(data)
                 os.replace(log, directory / (ident + ".log"))
                 if through == "run" and plan.exists() and (rc != 0 or outcome != "DONE_ITEMS"):
                     os.replace(plan, directory / (ident + ".plan.json"))
@@ -202,8 +217,8 @@ def main():
     parser.add_argument("ids", nargs="*")
     parser.add_argument("--ids-file", type=Path, help="Run only the scenario IDs listed in this file, one per line.")
     parser.add_argument("--api", default="http://localhost:8071")
-    parser.add_argument("--site-budget", type=int, choices=range(1, 9), default=3,
-                        help="Maximum sites tried per scenario (default: 3).")
+    parser.add_argument("--site-budget", type=int, choices=range(1, 9), default=BUDGET,
+                        help="Maximum sites tried per scenario (default: %(default)s).")
     parser.add_argument("--results", required=True, type=Path)
     parser.add_argument("--through", choices=("intent", "route", "prepare", "run"), default="run",
                         help="Stop after a stage and track partial results separately.")

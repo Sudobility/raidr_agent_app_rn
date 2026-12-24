@@ -10,12 +10,14 @@ import { useQuery } from '@tanstack/react-query';
 import type { KeyProvider } from '@sudobility/raidr_agent_types';
 import { useAgentClient } from '@/hooks/useAgentClient';
 import { useAuth } from '@/context/AuthContext';
-import { indexByHost } from '@/lib/keyProviders';
+import { connectedHosts, indexByHost } from '@/lib/keyProviders';
 
 export interface KeyProviders {
   providers: KeyProvider[];
   /** The provider for an API host, or undefined if it is not a known key API. */
   byHost: (apiHost: string) => KeyProvider | undefined;
+  /** Wait for any in-flight catalog load on the first request after launch. */
+  connected: (hosts: string[]) => Promise<string[]>;
   isLoading: boolean;
   isError: boolean;
 }
@@ -37,5 +39,17 @@ export function useKeyProviders(): KeyProviders {
   });
   const providers = useMemo(() => result.data ?? [], [result.data]);
   const byHost = useMemo(() => indexByHost(providers), [providers]);
-  return { providers, byHost, isLoading: result.isLoading, isError: result.isError };
+  const connected = async (hosts: string[]) => {
+    if (!hosts.length) return [];
+    const catalog =
+      result.data ?? (await result.refetch({ cancelRefetch: false })).data;
+    return connectedHosts(catalog ?? [], hosts);
+  };
+  return {
+    providers,
+    byHost,
+    connected,
+    isLoading: result.isLoading,
+    isError: result.isError,
+  };
 }
