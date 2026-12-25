@@ -1,5 +1,5 @@
 import {defaultSites, legacySites} from './siteBudget.json';
-import { namingGuideRequest, preferParcelServices, omitTransitHints, widgetMismatch, supplierFreightMismatch, nearbyPerformerDirectory, scheduledAuctionHosts, marketEventHosts, rankedDiningHosts, nearbyDishDirectory, regionalPowerTools, groceryPromotionBrowse, unrelatedVideoSource, localizedExplanation, currentMortgageFeeds, communityListings, localTransitRequirements, localServiceDirectory, fareLookupReplacement, nearbyAmenityDirectory, cameraClassComparison, storageDirectory, breachGuide, worldwideFestivalGuides, practiceAppSearch, backgroundGuideEdition, travelAdviceEdition, alternateArticleEdition, museumCollectionGuide, discoverySetting, supplementalSearch, type DiscoveryRequest } from './discoverySettings';
+import { occasionProductHost, preferTutorClasses, namingGuideRequest, preferParcelServices, omitTransitHints, widgetMismatch, supplierFreightMismatch, nearbyPerformerDirectory, scheduledAuctionHosts, marketEventHosts, rankedDiningHosts, nearbyDishDirectory, regionalPowerTools, groceryPromotionBrowse, unrelatedVideoSource, localizedExplanation, currentMortgageFeeds, communityListings, localTransitRequirements, localServiceDirectory, fareLookupReplacement, nearbyAmenityDirectory, cameraClassComparison, storageDirectory, breachGuide, worldwideFestivalGuides, practiceAppSearch, backgroundGuideEdition, travelAdviceEdition, alternateArticleEdition, museumCollectionGuide, discoverySetting, supplementalSearch, type DiscoveryRequest } from './discoverySettings';
 
 const lensSchedules = /^comparar lentillas (?:diarias y (?:lentillas )?mensuales|mensuales y (?:lentillas )?diarias)[?.]?$/i;
 const spanishCoinGuide = /^¿?cómo (?:saber|determinar) si una moneda (?:tiene valor|es valiosa)[?.]?$/i;
@@ -937,6 +937,7 @@ export function preferReadTools<T extends { apiHost: string; satisfied?: boolean
   if (freight.length < servers.length) servers = freight;
   const alternatives = servers.filter(site => named.includes(site.apiHost) || !widgetMismatch(request, site));
   if (alternatives.length && alternatives.length < servers.length) servers = alternatives;
+  servers = preferTutorClasses(servers, request, named);
   servers = preferParcelServices(servers, request, named);
   // Industrial product catalogs cannot locate retail branches. Keep dealer
   // directories ahead of a geographic fallback, which cannot certify dealers.
@@ -1530,10 +1531,13 @@ export function preferReadTools<T extends { apiHost: string; satisfied?: boolean
     }
   }
   if (supplement && 'replaceUnavailable' in supplement && supplement.replaceUnavailable) {
-    const slot = defaultSites - 1;
+    let slot = defaultSites - 1;
+    if ('anyUnavailableSlot' in supplement && supplement.anyUnavailableSlot) {
+      while (slot >= 0 && (servers[slot]?.satisfied !== false || named.includes(servers[slot].apiHost))) slot--;
+    }
     const from = servers.findIndex(site => site.apiHost === supplement.host &&
       site.satisfied === true && site.tools.some(tool => tool.name === supplement.tool));
-    if (from > slot && servers[slot].satisfied === false && !named.includes(servers[slot].apiHost)) {
+    if (slot >= 0 && from >= defaultSites && servers[slot].satisfied === false && !named.includes(servers[slot].apiHost)) {
       const ranked = servers.slice();
       [ranked[slot], ranked[from]] = [ranked[from], ranked[slot]];
       return ranked;
@@ -3104,6 +3108,8 @@ export function catalogHints(
   hosts = omitTransitHints(hosts, request);
   const hints = primaryHints(hosts, request, country, capacity);
   if (hints.length >= capacity) return hints;
+  const products = occasionProductHost(request, country);
+  if (products) return [...new Set([...hints, ...hosts, products])].slice(0, capacity);
   const auctions = scheduledAuctionHosts(request);
   if (auctions.length) return [...new Set([...hints, ...hosts, ...auctions])].slice(0, capacity);
   const markets = !hosts.length && marketEventHosts(request);
@@ -3129,6 +3135,9 @@ export function catalogHints(
     if (feeds.length) return [...new Set([...hints, ...feeds.map(feed => feed.host)])].slice(0, capacity);
   }
   const extra = supplementalSearch(request);
+  if (extra && 'additionalHosts' in extra && extra.additionalHosts) {
+    return [...new Set([...hints, extra.host, ...extra.additionalHosts])].slice(0, capacity);
+  }
   return extra && !hints.includes(extra.host) ? [...hints, extra.host] : hints;
 }
 

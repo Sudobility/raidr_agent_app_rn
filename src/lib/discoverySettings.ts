@@ -136,7 +136,7 @@ export function widgetMismatch(request: DiscoveryRequest, site: {
       {host: 'www.ringcentral.com', tools: ['get_account', 'get_account_business_address']},
       {host: 'lending.api.sui-prod.bluefin.io', tools: ['get_springsui_historical_rates', 'get_strategy_historical_tvl', 'get_springsui_lst_info', 'get_markets_state', 'list_unclaimed_rewards']},
       {host: 'app.usual.money', tools: ['get_protocol_stats', 'list_tokens', 'get_fungible_price', 'get_deposit_sync_chart', 'get_convert_gas_price', 'get_token_price', 'get_account_balance', 'get_about_info', 'get_profile_account']},
-      {host: 'api.hyperlend.finance', tools: ['list_protocol_transactions', 'get_native_staking_apy', 'get_interest_rate_history', 'get_user_points', 'list_referrals', 'set_leaderboard_name', 'set_referred_by', 'register_referral_code']},
+      {host: 'api.hyperlend.finance', tools: ['list_protocol_transactions', 'get_native_staking_apy', 'get_interest_rate_history', 'get_user_points', 'get_user_value_change', 'list_referrals', 'set_leaderboard_name', 'set_referred_by', 'register_referral_code']},
       {host: 'app.hyperlend.finance', tools: ['get_staking_rewards', 'get_account_balances', 'get_swap_quotes', 'list_account_transactions', 'get_swap_gas_price', 'get_token_allowance', 'get_deposit_status']},
       {host: 'entry-gateway.backend-prod.api.uniswap.org', tools: ['get_token_prices']},
       {host: 'prices.curve.finance', tools: ['get_crvusd_savings_statistics', 'list_dao_fee_settlements', 'get_crvusd_yield_basis_supply', 'list_lending_chains', 'get_token_usd_price']},
@@ -202,6 +202,22 @@ export function widgetMismatch(request: DiscoveryRequest, site: {
       tools: ['create_events_handler_future_ecomtech_hawk_widgets_v1', 'create_events_handler_future_ecomtech_hawk_widgets_v1_2']},
     {host: 'artistalley.org', intents: ['birthday_wishes'],
       labels: ['articles', 'community', 'recommendations'], tools: ['get_search_suggestions', 'get_inbox_pulse', 'get_organize_link']},
+    // Card offers are distinct from payment methods, store rewards and vehicle financing.
+    ...[
+      {host: 'www.pricecharting.com', tools: ['search_products_autocomplete']},
+      {host: 'cashback.opera.com', tools: ['update_cashback_user', 'get_cashback_balances', 'get_cashback_program_join_info', 'get_cashback_balance_limit', 'get_cashback_program_user', 'list_purchasable_items', 'list_payout_requests', 'get_cashback_user_status', 'get_payout_settings']},
+      {host: 'cardsrelay.com', tools: ['get_quote', 'list_catalogue_countries', 'list_catalogue', 'list_coins']},
+      {host: 'stats.cardsrelay.com', tools: ['create_checkout', 'get_coin_rate']},
+      {host: 'coupert.com', tools: ['list_cashback_clicks', 'list_cashback_activity_stores', 'list_store_coupons', 'get_member_gift_card_stats', 'list_price_drop_products', 'list_price_drop_percentages', 'list_all_products']},
+      {host: 'creditapplication.harley-davidson.com', tools: ['get_dealer', 'search_address_post', 'search_address_get', 'search_dealers', 'schedule_appointment', 'submit_application', 'send_protection_products_list', 'check_duplicate_application']},
+      {host: 'www.cardbenefits.citi.com', tools: ['list_delivery']},
+      {host: 'checkout.com', tools: ['get_phone_validation_settings', 'get_payment_method_merchant_token', 'get_shipping_address', 'list_authentication_hints', 'get_payment_method_billing_address', 'respond_to_authentication_challenge', 'list_authentication_challenges', 'list_shipping_addresses']},
+      {host: 'uptodate.com', tools: ['evaluate_cme_redemption']},
+      {host: 'api.gocardless.com', tools: ['list_supported_countries']},
+      {host: 'producer.opus.pro', tools: ['get_credits', 'redeem_promo_code', 'create_credit_pack_checkout']},
+      {host: 'gocardless.com', tools: ['get_available_slots', 'get_recover_failed_payments_info', 'get_international_payments_info', 'get_distribution_draft', 'get_credentials', 'list_credentials', 'list_tenant_distribution']},
+    ].map(site => ({...site, intents: ['credit_card_search', 'credit_card_comparison'],
+      labels: ['credit-cards', 'finance', 'banking']})),
     {host: 'cruises.united.com', intents: ['credit_card_search', 'credit_card_comparison'],
       labels: ['credit-cards', 'banking', 'finance'], tools: ['get_site_config', 'list_cruise_lines', 'search_cruise_filter_options', 'make_payment', 'get_booking', 'list_redeemable_bonus_offers', 'get_invoice', 'list_states']},
     {host: 'cruise-with-points.marriott.com', intents: ['credit_card_search', 'credit_card_comparison'],
@@ -221,6 +237,34 @@ export function widgetMismatch(request: DiscoveryRequest, site: {
     // Chat sockets and feature flags provide no network plans.
     {...broadband, host: 'socket.idoctor.kz', tools: ['list_socket', 'create_socket']},
     {...broadband, host: 'livechat-02.chat2desk.kz', tools: ['create_start', 'list_packs_manifest']},
+    // Activity previews lack rail fares. Parking zones lack housing inventory.
+    {host: 'fareharbor.com', labels: ['rail', 'train-tickets', 'train-travel'], intents: ['train_booking', 'train_ticket_search'],
+      tools: ['get_next_available_date', 'list_bookability', 'list_price_preview_per_availability', 'list_price_preview_per_date_range', 'list_price_preview_per_day', 'list_price_preview_per_item']},
+    {host: 'app.parkmobile.io', labels: ['property-listings', 'housing-listings', 'rental-listings', 'apartment-rentals'],
+      tools: ['end_parking', 'get_zone_details', 'list_nearby_venue_pois', 'list_parking_sessions', 'list_venues', 'search_transient_zones', 'search_zones']},
+    {host: 'tires.costco.com', labels: ['property-listings', 'housing-listings', 'rental-listings', 'apartment-rentals'],
+      tools: ['search_warehouses_by_location']},
+    {host: 'parkmobile.io', labels: ['property-listings', 'housing-listings', 'rental-listings', 'apartment-rentals'],
+      tools: ['list_parking_zones_map']},
+    {host: 'spothero.com', labels: ['property-listings', 'housing-listings', 'rental-listings', 'apartment-rentals'],
+      tools: ['list_airports', 'search_guest_recent_facilities', 'list_favorite_facilities', 'list_user_recent_facilities', 'get_destination_parking_rates', 'get_city_parking_rates', 'list_category_parking', 'list_guest_recent_facilities']},
+    // Product and subscription prices lack desk rates. Calendar meetings lack physical rooms.
+    {host: 'voip.ms', labels: ['price-comparison', 'pricing-comparison', 'subscriptions'], intents: ['coworking_pricing_comparison', 'coworking_price_comparison', 'coworking_pricing'],
+      tools: ['get_smarter_spending_fax_pricing', 'get_smarter_spending_pricing', 'get_smarter_spending_sip_trunk_pricing', 'get_smarter_spending_tollfree_fax_pricing']},
+    {host: 'it.squarespace.com', labels: ['price-comparison', 'pricing-comparison', 'subscriptions'], intents: ['coworking_pricing_comparison', 'coworking_price_comparison', 'coworking_pricing'],
+      tools: ['get_pricing_plan', 'get_subscription_price', 'list_billing_subscriptions', 'list_domain_plans', 'list_financing_offers_2', 'list_pricing_rates', 'list_quota', 'list_series']},
+    {host: 'kingsprice.com', labels: ['price-comparison', 'pricing-comparison', 'subscriptions'], intents: ['coworking_pricing_comparison', 'coworking_price_comparison', 'coworking_pricing'],
+      tools: ['get_push_subscription_status']},
+    {host: 'biggo.com.tw', labels: ['price-comparison', 'pricing-comparison', 'subscriptions'], intents: ['coworking_pricing_comparison', 'coworking_price_comparison', 'coworking_pricing'],
+      tools: ['search_products']},
+    {host: 'biggo.co.th', labels: ['price-comparison', 'pricing-comparison', 'subscriptions'], intents: ['coworking_pricing_comparison', 'coworking_price_comparison', 'coworking_pricing'],
+      tools: ['search_products']},
+    {host: 'formstack.com', labels: ['booking', 'reservations', 'appointments'], intents: ['meeting_room_booking', 'meeting_room_search'],
+      tools: ['get_guest_meeting_config', 'get_meeting_attempt', 'get_meeting_config', 'get_ownership_scheduling_link', 'get_workspace', 'list_meeting_attempts']},
+    {host: 'go.openvpn.net', labels: ['booking', 'reservations', 'appointments'], intents: ['meeting_room_booking', 'meeting_room_search'],
+      tools: ['get_group_scheduling_links', 'get_meeting', 'get_meeting_attempt', 'get_meeting_type', 'get_scheduling_draft', 'get_tenant', 'get_tenant_workspace_meeting_type', 'list_custom_drafts', 'list_suggested_slots', 'list_users', 'list_workspace_meeting_types', 'list_workspaces']},
+    {host: 'fareharbor.com', labels: ['booking', 'reservations', 'appointments'], intents: ['meeting_room_booking', 'meeting_room_search'],
+      tools: ['list_price_preview_per_day']},
     // A vendor directory doesn't compare residential internet plans.
     {host: 'service-provider.zyxel.com', labels: ['internet-providers', 'broadband', 'internet-service'],
       tools: ['list_service_provider']},
@@ -423,7 +467,7 @@ export function widgetMismatch(request: DiscoveryRequest, site: {
         'list_comedy_events', 'get_event_tip_status']},
     {host: 'api.hyperlend.finance', labels: ['personal-loans', 'mortgages', 'home-loans'],
       tools: ['get_interest_rate_history', 'get_native_staking_apy', 'get_whlp_market_apy',
-        'list_protocol_transactions', 'get_user_points', 'list_referrals', 'get_user_value_change',
+        'list_protocol_transactions', 'get_user_points', 'get_user_value_change', 'list_referrals', 'get_user_value_change',
         'get_user_transaction_history', 'set_referred_by', 'set_leaderboard_name', 'register_referral_code']},
     {host: 'pricing-context-service.personalization.vpsvc.com', labels: ['clothing-shopping', 'suits', 'dresses'],
       tools: ['get_pricingcontext_vistaprint_us', 'get_pricingcontext_vistaprint_us_2']},
@@ -579,6 +623,26 @@ export function widgetMismatch(request: DiscoveryRequest, site: {
     (!rule.intents || rule.intents.includes(request.intent ?? '')) &&
     request.labels.some(label => rule.labels.includes(label)) &&
     site.tools.every(tool => rule.tools.includes(tool.name)));
+}
+
+// A class listing can filter by audience. Media and app searches cannot find tutors.
+export function preferTutorClasses<T extends {apiHost: string; tools: readonly {name: string}[]}>(
+  sites: T[], request: DiscoveryRequest, named: readonly string[],
+): T[] {
+  if (!['tutor_search', 'tutoring_search'].includes(request.intent ?? '') ||
+      request.selection !== 'all' || !request.labels.includes('tutoring') ||
+      request.location_needed || request.where || request.when || !Array.isArray(request.slots) ||
+      !request.slots.some(slot => slot?.name === 'subject' && slot.value) ||
+      !request.slots.some(slot => ['audience', 'student_age_group', 'student_age'].includes(slot?.name) && slot.value) ||
+      request.slots.some(slot => !['subject', 'audience', 'student_age_group', 'student_age'].includes(slot?.name))) return sites;
+  const media = sites.findIndex(site => !named.includes(site.apiHost) && site.tools.length > 0 &&
+    site.tools.every(tool => ['search_podcasts', 'search_books_films_music', 'search_apps'].includes(tool.name)));
+  if (media < 0) return sites;
+  const classes = sites.findIndex(site => site.tools.some(tool => tool.name === 'search_class_listings'));
+  if (classes <= media) return sites;
+  const ordered = sites.slice();
+  [ordered[media], ordered[classes]] = [ordered[classes], ordered[media]];
+  return ordered;
 }
 
 // Keep the existing order except where a parcel service can replace telemetry.
@@ -1511,6 +1575,26 @@ export function supplementalSearch(request: DiscoveryRequest) {
     return {...sources.applications, setting: 'roommate platform verification', supplemental: true};
   }
   const area = request.where as {kind?: string; places?: {role?: unknown; name?: unknown}[]} | null;
+  // Place search supplies leads only. Preserve service and subject constraints in Prepare.
+  if (request.resultKind === 'place' && request.selection === 'all' && !request.when &&
+      !request.who && Array.isArray(request.slots) && request.slots.length &&
+      !/https?:|www[.]|[a-z0-9-]+[.][a-z]{2,}/iu.test(request.requestText ?? '')) {
+    const gameShop = ['business_search', 'store_search', 'board_game_shop_search'].includes(request.intent ?? '') &&
+      request.labels.includes('business-directory') &&
+      request.labels.some(label => ['board-games', 'gaming', 'games'].includes(label)) &&
+      area?.kind === 'place' && area.places?.length === 1 && area.places[0]?.role === 'area' &&
+      typeof area.places[0].name === 'string' && area.places[0].name.trim() &&
+      request.slots.some(s => s?.name === 'service' || s?.name === 'rental_library') &&
+      request.slots.every(s => ['service', 'rental_library', 'city', 'product'].includes(s?.name ?? ''));
+    const tutor = ['tutor_search', 'tutoring_search', 'teacher_search'].includes(request.intent ?? '') &&
+      request.location_needed && area?.kind === 'current' && !area.places?.length &&
+      request.labels.some(label => ['tutoring', 'tutors'].includes(label)) &&
+      request.slots.every(s => s?.name === 'subject' && typeof s.value === 'string' && s.value.trim());
+    if (gameShop || tutor) {
+      return {host: 'photon.komoot.io', tool: 'search_places_near', setting: 'local service contacts',
+        supplemental: true, replaceUnavailable: true, anyUnavailableSlot: true};
+    }
+  }
   // Find lending locations only. Inventory and reservations require a catalogue.
   if (request.intent === 'tool_library_search' && request.resultKind === 'place' &&
       request.selection === 'all' && !request.when && !request.who && !request.how &&
@@ -1520,6 +1604,19 @@ export function supplementalSearch(request: DiscoveryRequest) {
       typeof area.places[0].name === 'string' && area.places[0].name.trim() &&
       !/https?:|www[.]|[a-z0-9-]+[.][a-z]{2,}/iu.test(request.requestText ?? '')) {
     return {host: 'photon.komoot.io', tool: 'search_places_near', setting: 'tool lending locations', supplemental: true, replaceUnavailable: true};
+  }
+  const performerSlots = request.slots;
+  // Ticket listings cannot locate entertainers for private events.
+  if (['entertainer_booking', 'entertainer_search', 'performer_search'].includes(request.intent ?? '') &&
+      request.selection === 'all' && request.location_needed && area?.kind === 'current' &&
+      !area.places?.length && !request.when && !request.who && !request.how &&
+      ['local-services', 'business-directory'].every(label => request.labels.includes(label)) &&
+      Array.isArray(performerSlots) && performerSlots.length === 2 &&
+      ['entertainer_type', 'event_type'].every(name => performerSlots.some(slot =>
+        slot?.name === name && typeof slot.value === 'string' && slot.value.trim())) &&
+      request.requestText && !/https?:|www\.|\p{L}\.\p{L}|[\p{N}\p{Sc}]/iu.test(request.requestText)) {
+    return {host: 'photon.komoot.io', tool: 'search_places_near', setting: 'local entertainer contacts',
+      supplemental: true, replaceOnlyTools: ['list_events']};
   }
   // Nearby performers are contacts only. Keep price and booking checks in Prepare.
   if (['dj_hire', 'dj_rental', 'dj_booking'].includes(request.intent ?? '') &&
@@ -1569,7 +1666,8 @@ export function supplementalSearch(request: DiscoveryRequest) {
       Array.isArray(request.slots) && request.slots.length &&
       request.slots.every(s => s?.name === 'equipment' && typeof s.value === 'string' && s.value.trim()) &&
       !/https?:|www\.|\p{L}\.\p{L}/iu.test(request.requestText ?? '')) {
-    return {host: 'nominatim.openstreetmap.org', tool: 'search_places', setting: 'equipment rental contacts', supplemental: true};
+    return {host: 'nominatim.openstreetmap.org', tool: 'search_places', setting: 'equipment rental contacts', supplemental: true,
+      additionalHosts: ['photon.komoot.io']};
   }
   // Directory contacts can supplement venue discovery. Availability and
   // suitability for the occasion still require provider evidence.
@@ -3044,4 +3142,19 @@ export function scheduledAuctionHosts(r: DiscoveryRequest) {
       !Array.isArray(r.slots) || !r.slots.some(s => ['item', 'item_type'].includes(s?.name) && s.value) ||
       !r.slots.every(s => ['item', 'item_type', 'condition'].includes(s?.name))) return [];
   return ['www.eventbrite.com'];
+}
+
+// Supplement inspiration sources with purchasable examples in covered markets.
+export function occasionProductHost(r: DiscoveryRequest, country?: string | null) {
+  if (!['decoration_ideas', 'party_decoration_ideas'].includes(r.intent ?? '') ||
+      r.selection !== 'all' || r.location_needed !== false || r.who || r.how ||
+      r.where || r.when || !r.labels.includes('design-inspiration') || !Array.isArray(r.slots)) return;
+  const slots = r.slots;
+  if (!['occasion', 'decoration'].every(name => slots.some(s => s?.name === name && s.value)) ||
+      slots.some(s => !['occasion', 'decoration'].includes(s?.name))) return;
+  const markets: Record<string, string> = {
+    TH: 'biggo.co.th', TW: 'biggo.com.tw', SG: 'biggo.sg', JP: 'biggo.jp',
+    HK: 'biggo.hk', ID: 'biggo.id',
+  };
+  return markets[country?.toUpperCase() ?? ''];
 }

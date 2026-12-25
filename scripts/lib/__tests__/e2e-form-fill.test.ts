@@ -1,4 +1,4 @@
-import { answerForm, fillPrompt, parseAnswers } from '../e2e-form-fill';
+import { answerForm, exampleAnswers, fillPrompt, parseAnswers } from '../e2e-form-fill';
 
 const user = {
   request: 'ロールインシャワー付きの車いす対応ホテル',
@@ -117,4 +117,20 @@ test('currency aliases share a source only on rate forms', () => {
   const fields = ['base_currency', 'from_currency'].map(name => field(name, 'text'));
   expect(fillPrompt({ ...user, intent: 'currency_conversion' }, fields)).toContain('same source');
   expect(fillPrompt({ ...user, intent: 'money_transfer' }, fields)).not.toContain('same source');
+});
+
+test('gives an example for a personal detail, never for a yes/no field', async () => {
+  const asked: string[] = [];
+  const answers = await exampleAnswers(
+    user,
+    [field('model_code', 'text'), field('agree', 'boolean')],
+    async prompt => {
+      asked.push(prompt);
+      return '{"model_code":"iPhone 15","agree":true}';
+    }
+  );
+  expect(answers).toEqual({ model_code: 'iPhone 15' });
+  expect(asked[0]).toContain('"model_code" (text)');
+  expect(asked[0]).not.toContain('"agree"');
+  expect(await exampleAnswers(user, [field('agree', 'boolean')], async () => '{"agree":true}')).toEqual({});
 });

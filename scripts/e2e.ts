@@ -48,7 +48,7 @@ import { dirname } from 'node:path';
 import { getEnv } from './lib/env-helper';
 import { openPlanFixture } from './lib/e2e-plan-fixture';
 import { scenarioCity } from './lib/e2e-city';
-import { answerForm } from './lib/e2e-form-fill';
+import { answerForm, exampleAnswers } from './lib/e2e-form-fill';
 import { judgeRelevance, type Relevance } from './lib/e2e-judge';
 import {defaultSites, legacySites} from '../src/lib/siteBudget.json';
 import { craftIntent } from '../src/lib/craftIntent';
@@ -504,6 +504,8 @@ interface ScenarioRecord {
   formAsks: string[];
   /** Required fields E2E answered as the user would; the app asks for them on Prepare. */
   formFilled?: string[];
+  /** Fields answered with a typical example because only the person could know them. */
+  formExamples?: string[];
   siteStatus: Record<string, string>;
   callStatuses: Record<string, number>;
   callDetails: Array<{
@@ -1259,20 +1261,30 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
       const city = scenarioCity({ ...s, lang }, intent, field);
       if (city) cities.set(field.name, city);
     }
-    const answers = await answerForm(
-      {
-        intent: intent.intent,
-        request: s.request,
-        lang,
-        country: s.country,
-        timeZone: s.timeZone,
-        location: s.location,
-        today: now.slice(0, 10),
-      },
-      open.filter(field => !cities.has(field.name))
-    );
+    const user = {
+      intent: intent.intent,
+      request: s.request,
+      lang,
+      country: s.country,
+      timeZone: s.timeZone,
+      location: s.location,
+      today: now.slice(0, 10),
+    };
+    const answers = await answerForm(user, open.filter(field => !cities.has(field.name)));
     draft = { ...draft, ...answers, ...Object.fromEntries(cities) };
     form = checkForm(prepared.form, draft);
+    // What only the person could know (their phone model, their street) is
+    // still open. The app would wait for them; here the stand-in gives a
+    // typical example so the run can go ahead.
+    const personal = open.filter(f => form.errors[f.name] === 'required');
+    if (personal.length > 0) {
+      const examples = await exampleAnswers(user, personal);
+      if (Object.keys(examples).length > 0) {
+        draft = { ...draft, ...examples };
+        form = checkForm(prepared.form, draft);
+        rec.formExamples = personal.map(f => f.name).filter(name => !form.errors[name]);
+      }
+    }
     rec.formFilled = open.map(f => f.name).filter(name => !form.errors[name]);
     if (rec.formFilled.length > 0)
       console.log(`    answered for the user: ${rec.formFilled.map(name => `${name}=${JSON.stringify(draft[name])}`).join(' ')}`);

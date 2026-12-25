@@ -3547,11 +3547,15 @@ test.each('en de fr es it pt sv ja ko zh zh-hant th vi uk ru'.split(' '))('equip
     location_needed: false, resultKind: 'product', slots: [{name: 'equipment', value: 'wakeboard'}],
     where: {kind: 'place', places: [{name: 'Hà Nội', role: 'area'}]}};
   const hints = (change = {}) => catalogHints(['example.org'], {...request, ...change}, 'VN', defaultSites);
-  expect(hints()).toEqual(['example.org', 'nominatim.openstreetmap.org']);
+  expect(hints()).toEqual(['example.org', 'nominatim.openstreetmap.org', 'photon.komoot.io']);
+  const existing = ['nominatim.openstreetmap.org', 'a.org', 'b.org', 'c.org'];
+  expect(catalogHints(existing, {...request, intent: 'equipment_rental', labels: ['local-services'],
+    requestText: 'Rent water sports gear in Hanoi'}, 'VN', 5)).toEqual([...existing, 'photon.komoot.io']);
+  expect(catalogHints(existing, request, 'VN', 4)).toEqual(existing);
   expect(hints({intent: 'equipment_rental', resultKind: 'place'})).toEqual(hints());
   for (const change of [{when: {}}, {selection: 'single'}, {where: null}, {intent: 'boat_booking'},
     {requestText: 'example.org'}, {slots: [{name: 'price'}]}, {who: {partySize: 2}}])
-    expect(hints(change)).not.toContain('nominatim.openstreetmap.org');
+    expect(hints(change)).toEqual(['example.org']);
 });
 
 test.each(['camper van','Wohnmobil','camping-car','autocaravana camper','camper','van de camping',
@@ -4645,5 +4649,134 @@ test.each([
     expect(preferReadTools([site, alternative], request, [apiHost])).toContain(site);
     expect(widgetMismatch(request, {...site, tools: [...site.tools, ...alternative.tools]})).toBe(false);
     expect(widgetMismatch({...request, labels: ['auctions']}, site)).toBe(false);
+  }
+});
+
+test.each('en es de fr it pt sv zh zh-hant ja ko ru uk th vi'.split(' '))('inventory mismatches preserve explicit and capable providers in %s', language => {
+  for (const [intent, label, apiHost, name] of [
+    ['train_booking', 'rail', 'fareharbor.com', 'get_next_available_date'],
+    ['condo_sale', 'property-listings', 'app.parkmobile.io', 'end_parking'],
+    ['coworking_pricing_comparison', 'price-comparison', 'voip.ms', 'get_smarter_spending_fax_pricing'],
+    ['coworking_pricing_comparison', 'price-comparison', 'it.squarespace.com', 'get_pricing_plan'],
+    ['coworking_pricing_comparison', 'price-comparison', 'kingsprice.com', 'get_push_subscription_status'],
+    ['coworking_pricing_comparison', 'price-comparison', 'biggo.com.tw', 'search_products'],
+    ['coworking_pricing_comparison', 'price-comparison', 'biggo.co.th', 'search_products'],
+    ['meeting_room_booking', 'booking', 'formstack.com', 'get_guest_meeting_config'],
+    ['meeting_room_booking', 'booking', 'go.openvpn.net', 'get_group_scheduling_links'],
+    ['meeting_room_booking', 'booking', 'fareharbor.com', 'list_price_preview_per_day'],
+  ]) {
+    const request = {intent, labels: [label], language};
+    const site = {apiHost, tools: [{name}]};
+    const other = {apiHost: 'example.org', tools: [{name: 'search_inventory'}]};
+    expect(preferReadTools([site, other], request, [])).toEqual([other]);
+    expect(preferReadTools([site, other], request, [apiHost])).toContain(site);
+    expect(preferReadTools([site, other], {language, labels: ['parking']}, [])).toContain(site);
+    const capable = {...site, tools: [...site.tools, ...other.tools]};
+    expect(preferReadTools([capable, other], request, [])).toContain(capable);
+  }
+});
+
+test('subject tutors with an audience prefer class listings over media only', () => {
+  const media = {apiHost: 'itunes.apple.com', tools: [{name: 'search_apps'}]};
+  const classes = {apiHost: 'outschool.com', tools: [{name: 'search_class_listings'}]};
+  const sites = [media, classes];
+  const input = {intent: 'tutor_search', selection: 'all', labels: ['tutoring'],
+    slots: [{name: 'subject', value: 'programming'}, {name: 'audience', value: 'teens'}]};
+  for (const language of ['en','de','fr','es','it','pt','sv','ja','ko','zh','zh-Hant','th','vi','uk','ru']) {
+    expect(preferReadTools(sites, {...input, language}, [])).toEqual([classes, media]);
+  }
+  for (const change of [{where: {kind: 'current'}}, {when: {text: 'Friday'}}, {slots: []},
+    {intent: 'app_search'}, {selection: 'single'}, {location_needed: true}]) {
+    expect(preferReadTools(sites, {...input, ...change}, [])).toEqual(sites);
+  }
+  expect(preferReadTools(sites, input, [media.apiHost])).toEqual(sites);
+});
+
+test.each(['en','de','fr','es','it','pt','sv','ja','ko','zh-Hant','zh','th','vi','uk','ru'])(
+  'local game shops and tutors use only spare directory capacity in %s', language => {
+    const photon = {apiHost: 'photon.komoot.io', satisfied: true, tools: [{name: 'search_places_near'}]};
+    const sites = Array.from({length: defaultSites}, (_, i) => ({
+      apiHost: 'provider' + i, satisfied: i !== 2, tools: [{name: 'search'}],
+    }));
+    const all = [...sites, photon];
+    for (const shape of [
+      {intent: 'store_search', labels: ['gaming', 'business-directory'],
+        slots: [{name: 'service', value: 'rental'}], where: {kind: 'place', places: [{role: 'area', name: 'Madrid'}]}},
+      {intent: 'business_search', labels: ['board-games', 'business-directory'],
+        slots: [{name: 'rental_library', value: 'lending'}], where: {kind: 'place', places: [{role: 'area', name: 'Chicago'}]}},
+      {intent: 'tutor_search', labels: ['tutoring'], location_needed: true,
+        slots: [{name: 'subject', value: 'math'}], where: {kind: 'current', places: []}},
+    ]) {
+      const request = {...shape, language, selection: 'all', resultKind: 'place'};
+      expect(preferReadTools(all, request, [sites[0].apiHost])[2]).toBe(photon);
+      expect(preferReadTools(all, request, [sites[2].apiHost])).toEqual(all);
+      for (const change of [{when: {}}, {where: null}, {slots: [{name: 'price'}]},
+        {selection: 'single'}, {requestText: 'example.org'}, {intent: 'booking'}]) {
+        expect(supplementalSearch({...request, ...change})).toBeUndefined();
+      }
+    }
+  });
+
+test('card discovery skips payment and rewards widgets only when all operations mismatch', () => {
+  for (const intent of ['credit_card_search', 'credit_card_comparison']) {
+    for (const [apiHost, name] of [
+      ['cardsrelay.com', 'list_coins'], ['api.gocardless.com', 'list_supported_countries'],
+      ['cashback.opera.com', 'get_cashback_balances'], ['checkout.com', 'list_shipping_addresses'],
+      ['api.hyperlend.finance', 'get_user_value_change'],
+    ]) {
+      const request = {intent, labels: ['finance', 'banking']};
+      const site = {apiHost, tools: [{name}]};
+      expect(widgetMismatch(request, site)).toBe(true);
+      expect(widgetMismatch({...request, intent: 'payment_method_lookup'}, site)).toBe(false);
+      expect(widgetMismatch(request, {...site, tools: [{name}, {name: 'list_credit_cards'}]})).toBe(false);
+    }
+  }
+});
+
+it.each([
+  "Entertainers for kids birthday parties in my area",
+  "Entertainer für Kindergeburtstage in meiner Nähe",
+  "Animateurs pour anniversaires d'enfants près de chez moi",
+  "Animadores para fiestas de cumpleaños infantiles cerca de mí",
+  "Animatori per feste di compleanno dei bambini nella mia zona",
+  "Animadores para festas infantis na minha região",
+  "Underhållare till barnkalas i mitt område",
+  "子どもの誕生日パーティー 出張エンターテイナー 近く",
+  "우리 지역 어린이 생일파티 공연자",
+  "我這區兒童生日派對的表演人員",
+  "我这一带可办儿童生日派对的表演者",
+  "นักแสดงสร้างความบันเทิงสำหรับงานวันเกิดเด็กในพื้นที่ของฉัน",
+  "Người biểu diễn cho tiệc sinh nhật trẻ em gần tôi",
+  "Аніматори на дитячі дні народження неподалік",
+  "Аниматоры на детские дни рождения рядом со мной",
+  "Find local clowns for a party"
+])('supplements local entertainer contacts for %s', requestText => {
+  const input = {intent: 'entertainer_booking', labels: ['local-services', 'business-directory'],
+    location_needed: true, selection: 'all', where: {kind: 'current'}, requestText,
+    slots: [{name: 'entertainer_type', value: 'clown'}, {name: 'event_type', value: 'party'}]};
+  const host = 'photon.komoot.io';
+  expect(catalogHints([], input, 'TH', defaultSites)).toContain(host);
+  const tickets = {apiHost: 'tickets.example', tools: [{name: 'list_events'}]};
+  const directory = {apiHost: host, tools: [{name: 'search_places_near'}]};
+  const sites = [...Array(defaultSites).fill(tickets), directory];
+  expect(preferReadTools(sites, input, [tickets.apiHost])).toEqual(sites);
+  expect(preferReadTools(sites, input, [])[0]).toBe(directory);
+  for (const change of [{when: {}}, {who: 'Alex'}, {where: {kind: 'place'}}, {slots: []},
+    {selection: 'single'}, {intent: 'ticket_search'}, {requestText: 'tickets.example'}])
+    expect(catalogHints([], {...input, ...change}, 'TH', defaultSites)).not.toContain(host);
+});
+
+test('occasion decor supplements preserve sources, constraints and market', () => {
+  const request = {intent: 'decoration_ideas', selection: 'all', location_needed: false, labels: ['design-inspiration'],
+    slots: [{name: 'occasion', value: 'wedding'}, {name: 'decoration', value: 'flowers'}]};
+  for (const language of 'en de fr es it pt sv ja ko th vi uk ru zh zh-Hant'.split(' ')) {
+    const input = {...request, language};
+    expect(catalogHints(['example.org'], input, 'TH', 5)).toContain('biggo.co.th');
+    expect(catalogHints(['example.org'], input, 'TH', 1)).toEqual(['example.org']);
+    expect(catalogHints([], input, 'US', 5)).not.toContain('biggo.co.th');
+  }
+  for (const change of [{selection: 'single'}, {where: 'Bangkok'}, {when: 'today'},
+    {intent: 'book_decorator'}, {slots: []}, {slots: [...request.slots, {name: 'site', value: 'example.org'}]}]) {
+    expect(catalogHints([], {...request, ...change}, 'TH', 5)).not.toContain('biggo.co.th');
   }
 });

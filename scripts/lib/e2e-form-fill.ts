@@ -140,3 +140,51 @@ export async function answerForm(
     return {};
   }
 }
+
+/**
+ * The second question for fields the first answer left open because only the
+ * person could know them (their phone model, their street, a parcel number).
+ * The app would wait for the user here; E2E has none, so the stand-in gives
+ * what a typical person in that place would have, which lets the run go ahead.
+ * A yes/no field is a consent or a choice and is never answered this way.
+ */
+export function examplePrompt(user: FormUser, fields: FormField[]): string {
+  return [
+    'You are standing in for a person using an assistant app in a test. They asked the request below.',
+    'The app needs the fields listed to run the search, and each is a personal detail the request did',
+    'not give. Give a realistic example for each, the value a typical person in their place would have:',
+    'a widely sold phone or car model in their country, a real street address or station near their',
+    'position, a popular destination from their city, a correctly formatted reference number for a',
+    'carrier or office that serves their country. Keep everything the request does state.',
+    '',
+    `Request: ${user.request}`,
+    `Their language: ${user.lang}. Their country: ${user.country}. Their time zone: ${user.timeZone}.`,
+    `They are at latitude ${user.location.latitude}, longitude ${user.location.longitude}. Today is ${user.today} for them.`,
+    '',
+    'Fields:',
+    ...fields.map(describe),
+    '',
+    'Rules:',
+    '- Places are written in their language. date is YYYY-MM-DD in the near future; number is digits only.',
+    '- select takes one option value, multiselect a list of option values.',
+    '',
+    'Reply with one JSON object and nothing else, keyed by field name:',
+    '{"<field name>": <value>, ...}',
+  ].join('\n');
+}
+
+/** Example values for the personal fields the first answer left open; never a yes/no field. */
+export async function exampleAnswers(
+  user: FormUser,
+  fields: FormField[],
+  ask: (prompt: string, timeoutMs: number) => Promise<string> = askClaude,
+  timeoutMs = 60_000
+): Promise<FormAnswers> {
+  const open = fields.filter(field => field.type !== 'boolean');
+  if (open.length === 0) return {};
+  try {
+    return parseAnswers(await ask(examplePrompt(user, open), timeoutMs), open);
+  } catch {
+    return {};
+  }
+}
