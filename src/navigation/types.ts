@@ -10,6 +10,7 @@ import type {
   ResultItem,
 } from '@sudobility/raidr_agent_types';
 import type { ResultCopy } from '@/lib/results';
+import type { Coordinates } from '@/stores/runFlowStore';
 import type { PermissionKind } from '@/lib/permissionKinds';
 
 /** Result detail: the item, and why it was picked when it is the best one. */
@@ -31,6 +32,7 @@ export type AllResultsParams = {
   groups?: ResultGroup[];
   best?: BestData | null;
   locationRequest?: boolean;
+  userLocation?: Coordinates | null;
 };
 
 /** The screen to continue to after a permission screen (same stack). */

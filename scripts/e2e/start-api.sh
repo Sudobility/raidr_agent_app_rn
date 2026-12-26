@@ -6,6 +6,7 @@ e2e_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 # All local campaign ports and restarts use the same provider budget and cache.
 export RAIDR_E2E_NOMINATIM_DB="$e2e_dir/results/provider-pacing/nominatim.sqlite"
 export PORT="${PORT:-8071}"
+export PHOTON_URL="${PHOTON_URL:-https://photon.sudobility.com}"
 export RAIDR_E2E_ENGINE="${RAIDR_E2E_ENGINE:-claude}"
 export AI_INTENT_SHORTLIST="${AI_INTENT_SHORTLIST:-1}"
 # The last-resort web search runs on the Claude Code CLI, not a paid search API.

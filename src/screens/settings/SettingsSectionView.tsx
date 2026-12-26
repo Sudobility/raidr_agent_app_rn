@@ -7,6 +7,7 @@ import AppearanceSection from './AppearanceSection';
 import CredentialsSection from './CredentialsSection';
 import AgentEmailSection from './AgentEmailSection';
 import PasswordsSection from './PasswordsSection';
+import ClaudeSection from './ClaudeSection';
 import AppSettingsSection from './AppSettingsSection';
 
 export default function SettingsSectionView({
@@ -25,6 +26,8 @@ export default function SettingsSectionView({
       return <AgentEmailSection />;
     case 'passwords':
       return <PasswordsSection />;
+    case 'claude':
+      return <ClaudeSection />;
     case 'app':
       return <AppSettingsSection />;
   }

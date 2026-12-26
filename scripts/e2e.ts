@@ -47,12 +47,19 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { getEnv } from './lib/env-helper';
 import { openPlanFixture } from './lib/e2e-plan-fixture';
-import { scenarioCity } from './lib/e2e-city';
+import { isPlaceField, scenarioPlace } from './lib/e2e-city';
+import { createPhotonLookup, reversePhoton, withCurrentSearchCity, type PhotonLookup } from '../src/lib/photon';
+import {
+  groundEventIntent, isEventSearch, isNearbyEventSearch, locateVenue,
+  nearbyEventRadiusKm, nearbyEventResults, venueLookup,
+} from '../src/lib/eventLocation';
+import { hasResultCoordinates } from '../src/lib/resultLocation';
 import { answerForm, exampleAnswers } from './lib/e2e-form-fill';
 import { judgeRelevance, type Relevance } from './lib/e2e-judge';
 import {defaultSites, legacySites} from '../src/lib/siteBudget.json';
 import { craftIntent } from '../src/lib/craftIntent';
 import { historyRange } from '../src/lib/historyRange';
+import { withinLabelLimit } from '../src/lib/intentLimits';
 import { requestLanguage } from '../src/lib/requestLanguage';
 import { preferGermanDivingGuide, catalogHints, isBeautyAppointment, preferNamedPlaceSearch, preferStudyGroupSearch, preferLocalVendors, preferNearbySearch, preferProductSearch, preferReadTools, localStorageIntent, rankLocalDirectory, routeHosts } from '../src/lib/routeHosts';
 import { checkForm, preparedDraft, restorePreparedSearch } from '../src/lib/prepare';
@@ -517,6 +524,7 @@ interface ScenarioRecord {
     argumentNames: string[];
   }>;
   results: number;
+  mapPins?: number;
   /** Results whose text is in the request's language (a quality signal: a
    * non-empty result in Croatian for an English request is not a useful
    * answer). `usefulResults >= ceil(results/2)` is the bar the suite scores. */
@@ -952,7 +960,11 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     )
   )
     return;
-  let intent = requestLanguage(historyRange(instructionIntent(craftIntent(intentRes.data!.intent, s.request), s.request), s.request), s.request, `${language.tag}-${s.country}`);
+  // As the app does (agentFlow.understandRequest), label limit included.
+  let intent = withinLabelLimit(
+    requestLanguage(historyRange(instructionIntent(craftIntent(intentRes.data!.intent, s.request), s.request), s.request), s.request, `${language.tag}-${s.country}`),
+    intentRes.data!.intent.labels
+  );
   rec.labels = intent.labels;
   // `/intent`'s own candidate hosts — the model's best-known providers for the
   // request (plan-search + knownSites), e.g. lu.ma / eventbrite for tech events.
@@ -1198,6 +1210,29 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     picked = [...new Set([...picked, ...rankedHosts.slice(legacySites)])].slice(0, siteBudget);
   }
   const location = intent.location_needed ? s.location : undefined;
+  const livePhoton = createPhotonLookup(API, async () => token);
+  const placeLookups = new Map<string, ReturnType<PhotonLookup>>();
+  const photon: PhotonLookup = (path, parameters, signal) => {
+    const key = '/photon/' + path;
+    const lookupKey = JSON.stringify([key, parameters]);
+    const pending = placeLookups.get(lookupKey);
+    if (pending) return pending;
+    const lookup = async () => {
+      const captured = refreshIndex < 0 || replayFile ? planFixture?.read(key, parameters) : undefined;
+      if (captured !== undefined) return captured as Awaited<ReturnType<PhotonLookup>>;
+      if (replayFile) return null;
+      const places = await livePhoton(path, parameters, signal).catch(() => null);
+      if (places) planFixture?.capture(key, parameters, places);
+      return places;
+    };
+    const result = lookup();
+    placeLookups.set(lookupKey, result);
+    return result;
+  };
+  const grounded = await groundEventIntent(photon, intent, location);
+  if (grounded.where?.kind === 'current' && grounded !== intent && !grounded.where.places.length)
+    console.log('    Photon did not resolve the current locality');
+  intent = grounded;
   // As the app does: the candidates ranked below the chosen sites, which the
   // server prepares when too few of the chosen ones can serve the request.
   // An explicit site list is exact. `--no-alternates` restores the old runs.
@@ -1225,6 +1260,7 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   )
     return;
   const prepared = restorePreparedSearch(prepRes.data!, intent, routeRes.data?.servers ?? [], s.request, picked, targetCountry || has('no-country') ? undefined : s.country);
+  prepared.form = await withCurrentSearchCity(prepared.form, intent, photon, location);
   planFixture?.commit();
   for (const p of prepared.sites)
     console.log(
@@ -1256,24 +1292,30 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
   // scenario's user would (lib/e2e-form-fill); `--no-form-fill` leaves it open.
   const open = prepared.form.filter(f => form.errors[f.name] === 'required');
   if (open.length > 0 && !has('no-form-fill')) {
-    const cities = new Map<string, string>();
-    for (const field of open) {
-      const city = scenarioCity({ ...s, lang }, intent, field);
-      if (city) cities.set(field.name, city);
-    }
+    const placeFields = open.filter(field =>
+      ['text', 'select', 'multiselect', 'number'].includes(field.type) && isPlaceField(field)
+    );
+    const named = placeFields.map(field => [field, scenarioPlace([], intent, field)] as const);
+    const needsPlace = named.some(([, value]) => !value);
+    const places = needsPlace ? await reversePhoton(photon, s.location) : null;
+    const geographic = Object.fromEntries(named.flatMap(([field, provided]) => {
+      const value = provided ?? scenarioPlace(places ?? [], intent, field);
+      return value ? [[field.name, value]] : [];
+    }));
+    if (needsPlace && !places?.length) console.log('    Photon returned no place for the simulated position');
+    planFixture?.commit();
     const user = {
       intent: intent.intent,
       request: s.request,
       lang,
       country: s.country,
       timeZone: s.timeZone,
-      location: s.location,
       today: now.slice(0, 10),
     };
-    const answers = await answerForm(user, open.filter(field => !cities.has(field.name)));
-    draft = { ...draft, ...answers, ...Object.fromEntries(cities) };
+    const answers = await answerForm(user, open);
+    draft = { ...draft, ...answers, ...geographic };
     form = checkForm(prepared.form, draft);
-    // What only the person could know (their phone model, their street) is
+    // What only the person could know (such as their phone model) is
     // still open. The app would wait for them; here the stand-in gives a
     // typical example so the run can go ahead.
     const personal = open.filter(f => form.errors[f.name] === 'required');
@@ -1399,6 +1441,25 @@ async function runScenario(token: string, base: Scenario): Promise<void> {
     rec.callStatuses[key] = (rec.callStatuses[key] ?? 0) + 1;
   }
   const results = byType('data-result').map(p => canonicalResult(p.data as ResultItem));
+  if (isEventSearch(intent)) {
+    const area = intent.where?.places.find(place => place.role === 'area')?.name ??
+      (intent.where?.kind === 'place' ? intent.where.places[0]?.name : undefined);
+    const venues = new Map<string, Awaited<ReturnType<typeof locateVenue>>>();
+    for (const result of results) {
+      if (hasResultCoordinates(result)) continue;
+      const venue = venueLookup(result, area);
+      if (!venue) continue;
+      const key = JSON.stringify(venue);
+      if (!venues.has(key))
+        venues.set(key, await locateVenue(livePhoton, venue, undefined, location).catch(() => null));
+      const point = venues.get(key);
+      if (point) result.location = point;
+    }
+    rec.mapPins = location && isNearbyEventSearch(intent)
+      ? nearbyEventResults(results, location, nearbyEventRadiusKm(intent)).length
+      : results.filter(hasResultCoordinates).length;
+    console.log(`    map pins: ${rec.mapPins}/${results.length}`);
+  }
   console.log(`    results: ${results.length}`);
   rec.results = results.length;
   if (results.length === 0) {

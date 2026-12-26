@@ -4780,3 +4780,26 @@ test('occasion decor supplements preserve sources, constraints and market', () =
     expect(catalogHints([], {...request, ...change}, 'TH', 5)).not.toContain('biggo.co.th');
   }
 });
+
+test('article editions and vehicle inventory respect language and tool capabilities', () => {
+  const blog = {apiHost: 'capywedding.com', tools: [{name: 'list_entries_page_blog'}, {name: 'create_order'}]};
+  const app = {apiHost: 'indoor.flycomm.co', tools: [{name: 'get_invite_link'}, {name: 'list_blog_posts'}]};
+  const map = {apiHost: 'nominatim.openstreetmap.org', tools: [{name: 'search_places'}]};
+  const nearby = {apiHost: 'photon.komoot.io', tools: [{name: 'search_places_near'}, {name: 'list_places_of_kind_near'}]};
+  const other = {apiHost: 'example.org', tools: [{name: 'search'}]};
+  const article = {requestText: 'Ideas para redactar una invitación', selection: 'all',
+    language: 'es-MX', resultKind: 'article', labels: ['wedding-invitations']};
+  const car = {intent: 'used_vehicle_search', selection: 'all', resultKind: 'product',
+    labels: ['vehicle-listings'], location_needed: true};
+  for (const language of ['de','fr','es','it','pt','sv','ja','ko','zh-hant','zh','th','vi','uk','ru','en']) {
+    expect(preferReadTools([blog, app, other], {...article, language}, [blog.apiHost]))
+      .toEqual(language === 'th' ? [blog, other] : [other]);
+    expect(preferReadTools([map, nearby, other], {...car, language}, [])).toEqual([other]);
+  }
+  expect(preferReadTools([blog, other], {...article, requestText: 'Ver Capy Wedding'}, [])).toContain(blog);
+  expect(preferReadTools([blog, other], {...article, selection: 'single'}, [])).toContain(blog);
+  expect(preferReadTools([map, other], car, [map.apiHost])).toContain(map);
+  expect(widgetMismatch({...car, resultKind: 'place'}, map)).toBe(false);
+  expect(widgetMismatch(car, {...map, tools: [...map.tools, {name: 'search_vehicles'}]})).toBe(false);
+  expect(widgetMismatch({...article, labels: ['app-access']}, app)).toBe(false);
+});

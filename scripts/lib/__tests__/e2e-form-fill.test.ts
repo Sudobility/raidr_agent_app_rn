@@ -48,13 +48,14 @@ describe('e2e form fill', () => {
 
   it('asks once, and answers nothing when the CLI fails', async () => {
     const asked: string[] = [];
-    const answers = await answerForm(user, [field('location', 'text')], async prompt => {
+    const answers = await answerForm(user, [field('location', 'text'), field('keyword', 'text')], async prompt => {
       asked.push(prompt);
-      return '{"location":"東京"}';
+      return '{"location":"東京","keyword":"ホテル"}';
     });
-    expect(answers).toEqual({ location: '東京' });
+    expect(answers).toEqual({ keyword: 'ホテル' });
     expect(asked).toHaveLength(1);
-    expect(await answerForm(user, [field('location', 'text')], async () => {
+    expect(asked[0]).not.toContain('"location" (text)');
+    expect(await answerForm(user, [field('keyword', 'text')], async () => {
       throw new Error('not logged in');
     })).toEqual({});
     expect(await answerForm(user, [], async () => {
@@ -91,26 +92,12 @@ describe('single search dates', () => {
   });
 });
 
-describe('paired search endpoints', () => {
-  it('replaces the single-place default only for a complete pair', () => {
-    const pair = [field('destination', 'text'), field('origin', 'text')];
-    const prompt = fillPrompt({...user, request: '東京から大阪までの最安運賃'}, pair);
-    expect(prompt).toContain('東京から大阪');
-    expect(prompt).toContain('distinct destination');
-    expect(prompt).toContain('Never invent an existing itinerary');
-    expect(prompt).not.toContain('A place they did not name');
-    for (const single of pair) {
-      expect(fillPrompt(user, [single])).not.toContain('distinct destination');
-    }
-  });
-});
-
-test('open ticket destinations exclude transfers and rides home', () => {
-  const fields = [field('destination', 'text')];
-  for (const intent of ['bus_ticket_search', 'flight_booking', 'train_ticket_search'])
-    expect(fillPrompt({ ...user, intent }, fields)).toContain('open-ended ticket');
-  for (const intent of ['money_transfer', 'safe_night_transport', 'visa_requirements'])
-    expect(fillPrompt({ ...user, intent }, fields)).not.toContain('open-ended ticket');
+test('does not ask AI to fill an origin, destination, postal code or address', async () => {
+  const fields = ['origin', 'destination', 'postal_code', 'property_address'].map(name => field(name, 'text'));
+  const ask = jest.fn(async () => '{"origin":"Tokyo","destination":"Osaka"}');
+  expect(await answerForm(user, fields, ask)).toEqual({});
+  expect(await exampleAnswers(user, fields, ask)).toEqual({});
+  expect(ask).not.toHaveBeenCalled();
 });
 
 test('currency aliases share a source only on rate forms', () => {

@@ -27,11 +27,15 @@ beforeEach(() => {
     fs.copyFileSync(path.join(scripts, file), path.join(root, 'scripts', file));
   }
   fs.mkdirSync(path.join(root, 'src/lib'), { recursive: true });
+  for (const file of ['photon.ts', 'eventLocation.ts', 'resultLocation.ts']) {
+    fs.copyFileSync(path.resolve(scripts, '../src/lib', file), path.join(root, 'src/lib', file));
+  }
   fs.copyFileSync(path.resolve(scripts, '../src/lib/craftIntent.ts'), path.join(root, 'src/lib/craftIntent.ts'));
   fs.copyFileSync(path.resolve(scripts, '../src/lib/resultLinks.ts'), path.join(root, 'src/lib/resultLinks.ts'));
   fs.copyFileSync(path.resolve(scripts, '../src/lib/siteBudget.json'), path.join(root, 'src/lib/siteBudget.json'));
   fs.copyFileSync(path.resolve(scripts, '../src/lib/discoverySettings.ts'), path.join(root, 'src/lib/discoverySettings.ts'));
   fs.copyFileSync(path.resolve(scripts, '../src/lib/historyRange.ts'), path.join(root, 'src/lib/historyRange.ts'));
+  fs.copyFileSync(path.resolve(scripts, '../src/lib/intentLimits.ts'), path.join(root, 'src/lib/intentLimits.ts'));
   fs.copyFileSync(path.resolve(scripts, '../src/lib/requestLanguage.ts'), path.join(root, 'src/lib/requestLanguage.ts'));
   fs.copyFileSync(
     path.resolve(scripts, '../src/lib/prepare.ts'),
@@ -70,7 +74,7 @@ function fixtures(scenarios, handler) {
       const path = new URL(url).pathname;
       if (path === '/health') return new Response('ok');
       calls++;
-      const body = JSON.parse(init.body);
+      const body = init?.body ? JSON.parse(init.body) : undefined;
       ${handler}
       throw new Error('Unexpected fixture request: ' + path);
     };
@@ -1000,4 +1004,50 @@ test.each(['de', 'fr', 'es', 'it', 'pt', 'ko', 'zh-hant', 'zh', 'th', 'vi', 'uk'
   expect(result.stdout).toContain('✗ page URLs are https');
   expect(result.stdout).toContain('"resultIndex":5,"origin":"http://example.test","sourceTool":"search"');
   expect(result.stdout).not.toContain('token=secret');
+});
+
+it.each([true, false])('uses Photon for concert locality and venue pins (available: %s)', available => {
+  const report = path.join(root, 'report.json');
+  fixtures([{ id: 'concert', request: 'Find concerts near me', location: { latitude: 37.78, longitude: -122.42 } }], `
+    const feature = properties => ({geometry: {type: 'Point', coordinates: [-122.43, 37.78]}, properties});
+    if (path.endsWith('/intent')) return ok({intent: {
+      intent: 'concert_search', labels: ['concerts'], slots: [], resultKind: 'generic', selection: 'all',
+      query: 'concerts nearby', what: 'Find concerts', how: null, when: null, who: null, why: null,
+      where: {kind: 'current', places: []}, location_needed: true, language: 'en'
+    }});
+    if (path.endsWith('/route')) return ok({servers: [{apiHost: 'example.test', tools: []}]});
+    if (path.endsWith('/photon/reverse')) {
+      const query = new URL(url).searchParams;
+      if (query.get('lat') !== '37.78' || query.get('lon') !== '-122.42' ||
+          new Headers(init.headers).get('Authorization') !== 'Bearer offline-test')
+        throw new Error('Invalid Photon reverse lookup');
+      return ${available} ? Response.json({features: [feature({city: 'San Francisco'})]}) : fail(503, 'Photon unavailable');
+    }
+    if (path.endsWith('/prepare')) {
+      if (${available} && body.intent.where.places[0]?.name !== 'San Francisco')
+        throw new Error('Prepare did not receive the Photon locality');
+      return ok({sites: [{apiHost: 'example.test', tools: ['concerts']}], form: [
+        {name: 'city', type: 'text', label: 'City', required: true, default: 'New York'}
+      ]});
+    }
+    if (path.endsWith('/runs')) {
+      if (body.inputs.city !== 'San Francisco') throw new Error('Run did not receive the Photon city');
+      return new Response([
+        {type: 'data-result', data: {id: '1', apiHost: 'example.test', title: 'A live concert in San Francisco',
+          summary: 'A local music event', fields: [{label: 'Venue', value: 'The Fillmore'}], pageUrl: ''}},
+        {type: 'data-run', data: {status: 'done'}},
+      ].map(part => 'data: ' + JSON.stringify(part) + '\\n\\n').join(''));
+    }
+    if (path.endsWith('/photon/api')) {
+      if (new URL(url).searchParams.get('q') !== 'The Fillmore, San Francisco')
+        throw new Error('Unexpected venue lookup');
+      return Response.json({features: [feature({name: 'The Fillmore', city: 'San Francisco', type: 'house'})]});
+    }
+    if (path.endsWith('/context')) return ok({manifest: {siteOrigins: []}});
+  `);
+  const result = run('e2e.ts', '--id=concert', '--report=' + report);
+  if (result.status !== (available ? 0 : 1)) throw new Error(result.stdout + result.stderr);
+  const outcome = JSON.parse(fs.readFileSync(report));
+  if (available) expect(outcome.mapPins).toBe(1);
+  else expect(outcome.formAsks).toEqual(['city']);
 });

@@ -19,7 +19,9 @@
  * moves to Results.
  */
 
+import { agentPhoton, withCurrentSearchCity } from '@/lib/photon';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { groundEventIntent } from '@/lib/eventLocation';
 import { View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { Text, Button, Badge, Spinner, Input } from '@sudobility/components-rn';
@@ -111,6 +113,7 @@ export default function PrepareScreen({ navigation }: PrepareScreenProps) {
       return;
     }
     let cancelled = false;
+    const controller = new AbortController();
     const sites = selectedInOrder(
       candidates,
       useSelectionStore.getState().selected
@@ -128,34 +131,42 @@ export default function PrepareScreen({ navigation }: PrepareScreenProps) {
     setLoading(true);
     setError(null);
     setPlan(null);
-    prepareRequest(client, getToken, {
-      request,
-      intent,
-      sites,
-      ...(alternates.length > 0 ? { alternates } : {}),
-      ...(location ? { location } : {}),
-    })
-      .then((response: PrepareResponse) => {
-        if (cancelled) {
-          return;
-        }
-        const prepared = restorePreparedSearch(response, intent, routed?.servers ?? [], request, sites, routed?.defaultMarket);
-        setPlan(prepared);
-        const currentLocation =
-          // Any request that needs a position and names no place of its own.
-          intent.location_needed && intent.where?.kind !== 'place'
-            ? location
-            : undefined;
-        setDraft(preparedDraft(prepared, intent, currentLocation));
-        setTouched(new Set());
-        trackEvent('prepare_ready', {
-          sites: response.sites.length,
-          unsupported: unsupportedSites(response).length,
-          required: sitesRequiringSignIn(response).length,
-          fallback: fallbackSites(response).length,
-          fields: response.form.length,
-        });
-      })
+    const prepare = async () => {
+      const photon = agentPhoton(client, getToken);
+      const position = location ?? undefined;
+      const preparedIntent = await groundEventIntent(photon, intent, position, controller.signal);
+      if (cancelled) return;
+      const response: PrepareResponse = await prepareRequest(client, getToken, {
+        request,
+        intent: preparedIntent,
+        sites,
+        ...(alternates.length > 0 ? { alternates } : {}),
+        ...(location ? { location } : {}),
+      });
+      if (cancelled) return;
+      const prepared = restorePreparedSearch(response, intent, routed?.servers ?? [], request, sites, routed?.defaultMarket);
+      const form = await withCurrentSearchCity(
+        prepared.form, preparedIntent, photon, position, controller.signal
+      );
+      if (cancelled) return;
+      const withCity = { ...prepared, form };
+      setPlan(withCity, preparedIntent);
+      const currentLocation =
+        // Any request that needs a position and names no place of its own.
+        intent.location_needed && intent.where?.kind !== 'place'
+          ? location
+          : undefined;
+      setDraft(preparedDraft(withCity, preparedIntent, currentLocation));
+      setTouched(new Set());
+      trackEvent('prepare_ready', {
+        sites: response.sites.length,
+        unsupported: unsupportedSites(response).length,
+        required: sitesRequiringSignIn(response).length,
+        fallback: fallbackSites(response).length,
+        fields: response.form.length,
+      });
+    };
+    prepare()
       .catch((err: unknown) => {
         if (cancelled) {
           return;
@@ -171,6 +182,7 @@ export default function PrepareScreen({ navigation }: PrepareScreenProps) {
       });
     return () => {
       cancelled = true;
+      controller.abort();
     };
     // Only on open and on Retry; the inputs come from the store.
     // eslint-disable-next-line react-hooks/exhaustive-deps

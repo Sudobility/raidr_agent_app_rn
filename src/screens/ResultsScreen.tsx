@@ -63,6 +63,13 @@ import TileGrid from '@/components/layout/TileGrid';
 import SiteIcon from '@/components/SiteIcon';
 import LocationResultsMap from '@/components/LocationResultsMap';
 import { isLocationIntent } from '@/lib/resultLocation';
+import {
+  isEventSearch,
+  isNearbyEventSearch,
+  nearbyEventRadiusKm,
+  nearbyEventResults,
+} from '@/lib/eventLocation';
+import { useEventLocations } from '@/hooks/useEventLocations';
 import BestResult from '@/components/BestResult';
 import { trackScreenView, trackButtonClick, trackEvent } from '@/analytics';
 import type { ResultsScreenProps } from '@/navigation/types';
@@ -85,7 +92,7 @@ export default function ResultsScreen({ navigation }: ResultsScreenProps) {
 
   const [statuses, setStatuses] = useState<Record<string, SiteStatusData>>({});
   const [calls, setCalls] = useState<Record<string, CallData>>({});
-  const [results, setResults] = useState<ResultItem[]>([]);
+  const [rawResults, setResults] = useState<ResultItem[]>([]);
   const [best, setBest] = useState<BestData | null>(null);
   const [groups, setGroups] = useState<ResultGroup[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -294,12 +301,26 @@ export default function ResultsScreen({ navigation }: ResultsScreenProps) {
   );
 
   const running = !started || activeRuns > 0;
-  const locationRequest = isLocationIntent(intent);
+  const eventSearch = isEventSearch(intent);
+  const locationRequest = isLocationIntent(intent) || eventSearch;
+  const nearby = isNearbyEventSearch(intent) ? location : null;
+  const radius = nearbyEventRadiusKm(intent);
+  const area = intent?.where?.places.find(place => place.role === 'area')?.name ??
+    (intent?.where?.kind === 'place' ? intent.where.places[0]?.name : undefined);
+  const { items: locatedResults, locating } = useEventLocations(
+    rawResults, eventSearch && !running, area, nearby
+  );
+  const results = useMemo(
+    () => nearby ? nearbyEventResults(locatedResults, nearby, radius) : locatedResults,
+    [locatedResults, nearby, radius]
+  );
   const retryable = running
     ? []
     : sitesToRetryWithSignIn(sites, Object.values(calls));
   const top =
-    showsBest(mode) && (!running || best) ? bestResult(results, best) : null;
+    showsBest(mode) && (!running || best) && !(nearby && locating)
+      ? bestResult(results, best)
+      : null;
   // The run's sites, for their domain and icon in the progress tiles.
   const siteHosts = useMemo(
     () => sites.map(s => s.apiHost),
@@ -311,7 +332,7 @@ export default function ResultsScreen({ navigation }: ResultsScreenProps) {
 
   const seeAll = () => {
     trackButtonClick('results_see_all', { count: results.length });
-    navigation.navigate('AllResults', { results, groups, best, locationRequest });
+    navigation.navigate('AllResults', { results, groups, best, locationRequest, userLocation: location });
   };
 
   const canSave = !!intent && !!plan && supportedSites(plan).length > 0;
@@ -442,6 +463,7 @@ export default function ResultsScreen({ navigation }: ResultsScreenProps) {
         <LocationResultsMap
           items={results}
           userLocation={location}
+          locating={locating || (running && eventSearch)}
           onSelect={item => navigation.navigate('ResultDetail', { item, locationRequest })}
         />
       ) : null}
@@ -488,9 +510,16 @@ export default function ResultsScreen({ navigation }: ResultsScreenProps) {
             {t('results.running')}
           </Text>
         </View>
+      ) : locating ? (
+        <View className='flex-row items-center mt-2'>
+          <Spinner size='small' />
+          <Text size='sm' color='muted' className='ml-2'>
+            {t('results.locatingVenues')}
+          </Text>
+        </View>
       ) : results.length === 0 ? (
         <Text size='sm' color='muted' className='mt-2'>
-          {t('results.empty')}
+          {nearby ? t('results.noNearbyEvents', { distance: +radius.toFixed(2) }) : t('results.empty')}
         </Text>
       ) : null}
 

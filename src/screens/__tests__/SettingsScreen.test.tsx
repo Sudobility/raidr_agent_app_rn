@@ -11,6 +11,7 @@ import { LoginPage } from '@sudobility/building_blocks_rn';
 import SettingsScreen from '../SettingsScreen';
 import AccountSection from '../settings/AccountSection';
 import AppearanceSection from '../settings/AppearanceSection';
+import { McpConnectPage } from '@sudobility/mcp_pages_rn';
 import type { SettingsScreenProps } from '@/navigation/types';
 import { trackError, trackEvent } from '@/analytics';
 
@@ -34,6 +35,11 @@ jest.mock('@/context/AuthContext', () => ({
 // props the app gives it.
 jest.mock('@sudobility/building_blocks_rn', () => ({
   LoginPage: () => null,
+}));
+// The real screen fetches `<API>/mcp/info`; the tests read the props the app
+// gives it.
+jest.mock('@sudobility/mcp_pages_rn', () => ({
+  McpConnectPage: () => null,
 }));
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock')
@@ -134,7 +140,7 @@ describe('SettingsScreen layout', () => {
     mockAuth.user = null;
   });
 
-  it('lists the four sections, then API Keys', () => {
+  it('lists the sections, then API Keys', () => {
     const tree = renderScreen();
     const ids = tree.root
       .findAll(
@@ -150,6 +156,7 @@ describe('SettingsScreen layout', () => {
       'split-entry-credentials',
       'split-entry-agentEmail',
       'split-entry-passwords',
+      'split-entry-claude',
       'split-entry-app',
       'split-entry-apiKeys',
     ]);
@@ -177,6 +184,24 @@ describe('SettingsScreen layout', () => {
     expect(navigate).not.toHaveBeenCalled();
     expect(tree.root.findAllByType(AccountSection)).toHaveLength(0);
     expect(tree.root.findAllByType(AppearanceSection)).toHaveLength(1);
+  });
+
+  it('shows the Claude plugin link for this API, scrolling itself', () => {
+    const tree = renderScreen();
+    layOut(tree, 1024);
+    press(tree, 'claude');
+    expect(navigate).not.toHaveBeenCalled();
+    const [connect] = tree.root.findAllByType(McpConnectPage);
+    expect(connect.props.apiUrl).toBe('http://localhost:8038');
+    expect(connect.props.productName).toBe('raidr agent');
+    // The section brings its own scroll view: the pane adds none around it.
+    const pane = tree.root.find(
+      n => n.props.testID === 'split-detail' && typeof n.type === 'string'
+    );
+    expect(pane.findAllByType(ScrollView)).toHaveLength(0);
+    // ...and its content ends clear of the bottom edge.
+    const [, padding] = connect.props.contentContainerStyle;
+    expect(padding.paddingBottom).toBeGreaterThanOrEqual(24);
   });
 
   it('opens API Keys as its own screen in either layout', () => {

@@ -53,6 +53,7 @@
     "@sudobility/design": "^1.1.72",
     "@sudobility/di": "^1.5.92",
     "@sudobility/di_rn": "^0.1.201",
+    "@sudobility/mcp_pages_rn": "^0.3.1",
     "@sudobility/raidr_agent_client": "^0.0.43",
     "@sudobility/raidr_agent_lib": "^0.0.50",
     "@sudobility/raidr_agent_types": "^0.0.41",

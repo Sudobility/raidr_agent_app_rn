@@ -1,7 +1,7 @@
 /**
  * Settings, as master and detail ({@link SplitView}): Account, Appearance,
- * Credentials (the sites the user is signed in to) and App settings, then
- * API Keys. Wide, the chosen section shows beside the list; narrow (a phone),
+ * Credentials (the sites the user is signed in to), Claude (the plugin link
+ * for this account's API) and App settings, then API Keys. Wide, the chosen section shows beside the list; narrow (a phone),
  * choosing a section drills into it on the split view's own stack, with a back
  * control to the list — the family's one master/detail, so `detailFocused`
  * keeps the reader on the section across a rotation.
@@ -76,7 +76,10 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
         )}
         detailTitle={t(SECTION_LABEL[chosen])}
         detail={<SettingsSectionView section={chosen} />}
-        detailScrolls={chosen === 'account' && accountScrolls}
+        // The sign-in page and the Claude section scroll themselves.
+        detailScrolls={
+          (chosen === 'account' && accountScrolls) || chosen === 'claude'
+        }
       />
     </Screen>
   );

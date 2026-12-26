@@ -1,4 +1,5 @@
 import { namingGuideRequest, discoverySetting, museumCollectionGuide } from './discoverySettings';
+import { acceptsCity } from './photon';
 /**
  * Pure rules for the Prepare step and the run it starts: the form the model
  * asked for (initial values, validation, coercion to {@link FormValue}s), which
@@ -177,6 +178,7 @@ export function initialDraft(
     draft[field.name] =
       currentLocation &&
       field.name === 'location' &&
+      !acceptsCity(field) &&
       !postalLocationLabel.test(field.label) &&
       field.type === 'text' &&
       field.required &&

@@ -14,6 +14,7 @@ import { StyleSheet, View } from 'react-native';
 import { Text, Badge, Spinner } from '@sudobility/components-rn';
 import { useTranslation } from 'react-i18next';
 import { useRun } from '@sudobility/raidr_agent_client';
+import type { ResultItem } from '@sudobility/raidr_agent_types';
 import Screen, { READABLE_WIDTH } from '@/components/layout/Screen';
 import TileGrid from '@/components/layout/TileGrid';
 import ResultList from '@/components/ResultList';
@@ -21,12 +22,16 @@ import SiteIcon from '@/components/SiteIcon';
 import BestResult from '@/components/BestResult';
 import LocationResultsMap from '@/components/LocationResultsMap';
 import { isLocationIntent } from '@/lib/resultLocation';
+import { isEventSearch } from '@/lib/eventLocation';
+import { useEventLocations } from '@/hooks/useEventLocations';
 import { useApi } from '@/context/ApiContext';
 import { useAuth } from '@/context/AuthContext';
 import { useSiteBadges } from '@/hooks/useSiteBadges';
 import { bestResult, showsBest } from '@/lib/results';
 import { trackScreenView, trackButtonClick } from '@/analytics';
 import type { HistoryRunScreenProps } from '@/navigation/types';
+
+const EMPTY_RESULTS: ResultItem[] = [];
 
 export default function HistoryRunScreen({
   route,
@@ -44,10 +49,17 @@ export default function HistoryRunScreen({
   }, []);
 
   const detail = runQuery.data;
-  const locationRequest = isLocationIntent(detail?.intent);
+  const eventSearch = isEventSearch(detail?.intent);
+  const locationRequest = isLocationIntent(detail?.intent) || eventSearch;
+  const where = detail?.intent?.where;
+  const area = where?.places.find(place => place.role === 'area')?.name ??
+    (where?.kind === 'place' ? where.places[0]?.name : undefined);
+  const { items: results, locating } = useEventLocations(
+    detail?.results ?? EMPTY_RESULTS, eventSearch, area
+  );
   const top =
     detail && showsBest(detail.intent?.selection)
-      ? bestResult(detail.results, detail.best)
+      ? bestResult(results, detail.best)
       : null;
   const hosts = useMemo(
     () => (detail?.sites ?? []).map(s => s.apiHost),
@@ -113,10 +125,11 @@ export default function HistoryRunScreen({
             </View>
           ) : null}
 
-          {locationRequest && detail.results.length > 0 ? (
+          {locationRequest && results.length > 0 ? (
             <LocationResultsMap
-              items={detail.results}
+              items={results}
               userLocation={null}
+              locating={locating}
               onSelect={item => navigation.navigate('ResultDetail', { item, locationRequest })}
             />
           ) : null}
@@ -127,13 +140,13 @@ export default function HistoryRunScreen({
                   item={top.item}
                   locationRequest={locationRequest}
                   reason={top.reason}
-                  total={detail.results.length}
+                  total={results.length}
                   onSeeAll={() => {
                     trackButtonClick('history_see_all', {
-                      count: detail.results.length,
+                      count: results.length,
                     });
                     navigation.navigate('AllResults', {
-                      results: detail.results,
+                      results,
                       groups: detail.groups ?? [],
                       best: detail.best ?? null,
                       locationRequest,
@@ -142,7 +155,7 @@ export default function HistoryRunScreen({
                 />
               </View>
             </View>
-          ) : detail.results.length > 0 ? (
+          ) : results.length > 0 ? (
             <>
               <Text
                 size='sm'
@@ -154,7 +167,7 @@ export default function HistoryRunScreen({
                 {t('results.answers')}
               </Text>
               <ResultList
-                results={detail.results}
+                results={results}
                 groups={detail.groups ?? null}
                 best={detail.best ?? null}
                 locationRequest={locationRequest}

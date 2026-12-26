@@ -29,6 +29,7 @@
         "@sudobility/design": "^1.1.72",
         "@sudobility/di": "^1.5.92",
         "@sudobility/di_rn": "^0.1.201",
+        "@sudobility/mcp_pages_rn": "^0.3.1",
         "@sudobility/raidr_agent_client": "^0.0.43",
         "@sudobility/raidr_agent_lib": "^0.0.50",
         "@sudobility/raidr_agent_types": "^0.0.41",
@@ -766,6 +767,8 @@
     "@sudobility/di": ["@sudobility/di@1.5.92", "https://npm.pkg.github.com/download/@sudobility/di/1.5.92/1823a97dff47af21df45b7d1a89c22894605ba49", { "peerDependencies": { "@notifee/react-native": ">=7.0.0", "@react-native-async-storage/async-storage": ">=1.19.0", "@react-native-community/netinfo": ">=9.0.0", "@react-native-firebase/analytics": ">=18.0.0", "@react-native-firebase/app": ">=18.0.0", "@react-native-firebase/messaging": ">=18.0.0", "@sudobility/types": "^1.11.3", "firebase": ">=11.0.0", "react": ">=18.0.0", "react-native": ">=0.70.0" } }, "sha512-k/vW6Ih1ZXfy7hTk2o1SDl7B5uM/AK9ITrDwpazc9ioV5VK62zfUwXUCSUuYnSUTHUlv73lcrBzEe2vn5KIwSw=="],
 
     "@sudobility/di_rn": ["@sudobility/di_rn@0.1.201", "https://npm.pkg.github.com/download/@sudobility/di_rn/0.1.201/37a50fff68f2911d57c31f826b74c5a920ba1012", { "peerDependencies": { "@sudobility/components-rn": "^1.0.163", "@sudobility/di": "^1.5.92", "@sudobility/types": "^1.11.3", "react": "^18.0.0 || ^19.0.0", "react-native": ">=0.72.0" } }, "sha512-IbkVnVlbxVyr86MFUHIuAJz86ORM5IbkvzlBl+D9UXnqp4goU96fhOGIk0kPHWsAa5dPQRjF6yOdJVO/7IRkdw=="],
+
+    "@sudobility/mcp_pages_rn": ["@sudobility/mcp_pages_rn@0.3.1", "https://npm.pkg.github.com/download/@sudobility/mcp_pages_rn/0.3.1/e68c196abda1e9c9a8df0fe83aef3c8c1d708127", { "peerDependencies": { "@sudobility/components-rn": "^1.0.163", "@sudobility/design": "^1.1.72", "nativewind": ">=4", "react": ">=18", "react-native": ">=0.74" } }, "sha512-HDmfaMmJapV44r6HBN6yxvd/TGXvK7hThKwcwOIJ//o2l26eo1UIdAnDQTV19GLNvkBAdsJcej0YeI4/gVkhqQ=="],
 
     "@sudobility/navigation": ["@sudobility/navigation@0.0.1", "https://npm.pkg.github.com/download/@sudobility/navigation/0.0.1/96499b5c4b08d7aefa04c5e5c7a9c5575ce677a7", { "peerDependencies": { "zustand": ">=5.0.0" } }, "sha512-/t05Ej1ih/d8gDh7CeZov+gM+JjvrdF5Vsme9F7bJPvMbs2agoE/A/JCI5x6w7/nVQ1igbbAdkP23ccH6Q2goA=="],
 

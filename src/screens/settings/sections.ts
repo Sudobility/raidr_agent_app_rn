@@ -1,6 +1,7 @@
 /**
  * Settings' sections, in the order they are listed: the person, how the app
- * looks, the sites they are signed in to, and the app's own settings.
+ * looks, the sites they are signed in to, the Claude plugin, and the app's own
+ * settings.
  */
 
 export const SETTINGS_SECTIONS = [
@@ -9,6 +10,7 @@ export const SETTINGS_SECTIONS = [
   'credentials',
   'agentEmail',
   'passwords',
+  'claude',
   'app',
 ] as const;
 export type SettingsSectionId = (typeof SETTINGS_SECTIONS)[number];
@@ -20,6 +22,7 @@ export const SECTION_LABEL: Record<SettingsSectionId, string> = {
   credentials: 'settings.sections.credentials',
   agentEmail: 'settings.sections.agentEmail',
   passwords: 'settings.sections.passwords',
+  claude: 'settings.sections.claude',
   app: 'settings.sections.app',
 };
 

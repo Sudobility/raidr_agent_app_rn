@@ -32,7 +32,7 @@
       "navTitle": "Location",
       "title": "Find what is near you",
       "body": "This request is about places around you. raidr agent uses your current location to search nearby.",
-      "privacy": "Your location is sent to ShapeShyft and the sites you pick, only for this request.",
+      "privacy": "Your location is used only for this request by the map service, ShapeShyft, and the sites you pick.",
       "allow": "Allow location access",
       "working": "Getting your location…",
       "refused": "raidr agent could not get your location. Turn on location access for raidr agent in Settings, then try again."
@@ -107,7 +107,9 @@
     "answers": "Answers",
     "list": "List",
     "map": "Map",
-    "noMapResults": "This site did not provide map coordinates for this place.",
+    "noMapResults": "No locations could be verified for the map.",
+    "locatingVenues": "Looking up venue locations…",
+    "noNearbyEvents": "No event venues could be verified within {{distance}} km of your location.",
     "calls_one": "{{count}} call",
     "calls_other": "{{count}} calls",
     "running": "Running...",
@@ -275,7 +277,8 @@
       "credentials": "Credentials",
       "app": "App Settings",
       "agentEmail": "Agent Email",
-      "passwords": "Passwords"
+      "passwords": "Passwords",
+      "claude": "Claude"
     },
     "accountEmail": "Email",
     "accountName": "Name",

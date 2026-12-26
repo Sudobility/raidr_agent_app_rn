@@ -14,7 +14,6 @@ import { useTranslation } from 'react-i18next';
 import Screen from '@/components/layout/Screen';
 import ResultList from '@/components/ResultList';
 import LocationResultsMap from '@/components/LocationResultsMap';
-import { useRunFlowStore } from '@/stores/runFlowStore';
 import { trackScreenView } from '@/analytics';
 import type { AllResultsParams, ResultDetailParams } from '@/navigation/types';
 
@@ -25,9 +24,8 @@ interface AllResultsScreenProps {
 }
 
 export default function AllResultsScreen({ route }: AllResultsScreenProps) {
-  const { results, groups, best, locationRequest } = route.params;
+  const { results, groups, best, locationRequest, userLocation = null } = route.params;
   const navigation = useNavigation<ResultNavigation>();
-  const userLocation = useRunFlowStore(s => s.location);
   const { t } = useTranslation();
 
   useEffect(() => {

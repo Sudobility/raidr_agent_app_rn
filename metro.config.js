@@ -19,6 +19,12 @@ const blockList = [
   // Prevent Windows build artifacts from crashing Metro
   new RegExp(`${path.resolve(__dirname, 'windows').replace(/[/\\]/g, '/')}.*`),
   /.*\.ProjectImports\.zip/,
+  // The e2e harness rewrites files here many times a minute. Metro watches the
+  // whole project, so every write started an (empty) Fast Refresh, and the
+  // app flashed its "Refreshing..." banner each time.
+  new RegExp(
+    `${path.resolve(__dirname, 'scripts/e2e/results').replace(/[/\\]/g, '/')}/.*`
+  ),
 ];
 if (rnwPath) {
   blockList.push(new RegExp(`${rnwPath}/build/.*`));

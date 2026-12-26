@@ -1,5 +1,5 @@
 import {defaultSites, legacySites} from './siteBudget.json';
-import { occasionProductHost, preferTutorClasses, namingGuideRequest, preferParcelServices, omitTransitHints, widgetMismatch, supplierFreightMismatch, nearbyPerformerDirectory, scheduledAuctionHosts, marketEventHosts, rankedDiningHosts, nearbyDishDirectory, regionalPowerTools, groceryPromotionBrowse, unrelatedVideoSource, localizedExplanation, currentMortgageFeeds, communityListings, localTransitRequirements, localServiceDirectory, fareLookupReplacement, nearbyAmenityDirectory, cameraClassComparison, storageDirectory, breachGuide, worldwideFestivalGuides, practiceAppSearch, backgroundGuideEdition, travelAdviceEdition, alternateArticleEdition, museumCollectionGuide, discoverySetting, supplementalSearch, type DiscoveryRequest } from './discoverySettings';
+import { occasionProductHost, preferTutorClasses, namingGuideRequest, preferParcelServices, omitTransitHints, mismatchedArticleFeed, widgetMismatch, supplierFreightMismatch, nearbyPerformerDirectory, scheduledAuctionHosts, marketEventHosts, rankedDiningHosts, nearbyDishDirectory, regionalPowerTools, groceryPromotionBrowse, unrelatedVideoSource, localizedExplanation, currentMortgageFeeds, communityListings, localTransitRequirements, localServiceDirectory, fareLookupReplacement, nearbyAmenityDirectory, cameraClassComparison, storageDirectory, breachGuide, worldwideFestivalGuides, practiceAppSearch, backgroundGuideEdition, travelAdviceEdition, alternateArticleEdition, museumCollectionGuide, discoverySetting, supplementalSearch, type DiscoveryRequest } from './discoverySettings';
 
 const lensSchedules = /^comparar lentillas (?:diarias y (?:lentillas )?mensuales|mensuales y (?:lentillas )?diarias)[?.]?$/i;
 const spanishCoinGuide = /^¿?cómo (?:saber|determinar) si una moneda (?:tiene valor|es valiosa)[?.]?$/i;
@@ -935,7 +935,8 @@ export function preferReadTools<T extends { apiHost: string; satisfied?: boolean
   // it only when a site was actually dropped.
   const freight = servers.filter(site => named.includes(site.apiHost) || !supplierFreightMismatch(request, site));
   if (freight.length < servers.length) servers = freight;
-  const alternatives = servers.filter(site => named.includes(site.apiHost) || !widgetMismatch(request, site));
+  const alternatives = servers.filter(site => !mismatchedArticleFeed(request, site) &&
+    (named.includes(site.apiHost) || !widgetMismatch(request, site)));
   if (alternatives.length && alternatives.length < servers.length) servers = alternatives;
   servers = preferTutorClasses(servers, request, named);
   servers = preferParcelServices(servers, request, named);

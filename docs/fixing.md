@@ -4,6 +4,51 @@ The primary measure is the share of checked scenarios that return results **and 
 
 Review every failure in each fix phase. Attempt as many independent fixes as the evidence supports, without a quota on sites, cases, languages, or code changes. Start with shared causes that affect many requests. After each fix or blocker, continue through the remaining groups and isolated failures. Check earlier waves for the same defect and include all affected cases in verification. Keep the main campaign and crawl queue moving while individual findings await evidence, publication, or deployment.
 
+## December 25, 2026 failure review
+
+Round 1 stood at 9,446 of 9,880 passing (95.6%). Of the 434 failures, 379 were last run before the December 24 fixes went live and had not been tried since, because the fixer treats a case with no code change of its own as reviewed. The other 55 ran on the new code and showed what is still broken.
+
+**Stale failures are retested in bulk.** A change that is not tied to one case (the web search, form answers, the Nominatim wait) never reaches the cases the fixer already closed. After such a change, list every failing case from the latest comparable results and run them as one batch under `fix-retests/`, the same way as the [zero-result retests](#zero-result-retests). Round 2 needs the same step: its runner never repeats a case that has a receipt, so 946 of its 965 failures were stale.
+
+**The web search found the pages and the result step threw them away.** In 35 runs the search ran two or three times and the run still ended empty. The result step is written for one site's own records, where "an item must be the kind of thing asked for": read that way, a page listing this month's book signings is not a book signing. The step is now told that web results are pages, and that a page about the thing, or one that lists it, is a match.
+
+**Photon was unreachable for long stretches.** Every Photon call failed for 14 hours on December 23 and again from 19:00 UTC on December 24 to 01:13 UTC on December 25, each after three attempts and six seconds. Calls before and after those windows succeeded at the same rate of use, so no limit of ours explains it. Eleven of the 55 failures were "near me" requests in that second window. A retest outside the window was the fix then. Photon now runs on [our own server](#photon-at-photonsudobilitycom), which the agent APIs use from their next restart. Check for a window like this before reading a rise in map failures as a regression:
+
+```sql
+select date_trunc('hour', created_at) as hour, count(*) as calls,
+       count(*) filter (where status = 'ok') as answered
+from raidr_agent.run_calls
+where api_host = 'photon.komoot.io' and created_at > now() - interval '3 days'
+group by 1 order by 1;
+```
+
+**Requests ended where nothing could run.** Three small groups stopped before Run with no way forward:
+
+- Route returned no site at all (8 cases, such as "how much food to buy for 30 guests").
+- Every site that could serve the request asked for a sign-in (22 cases, such as library fines).
+- Route turned the request down as invalid (1 case). The device's own rules had added a seventh label to the intent, and the API takes six. The error said "request must be 2-500 characters".
+
+The first two now get the web search (see [Web search fallback](#web-search-fallback-brave)). The label list is cut to six on the device, keeping the labels the rules added, and the error names the field.
+
+**A failed log write failed the site.** The API records each call in `run_calls`. When that insert failed, the error surfaced as the site's own failure ("Failed query: insert into ..."). The record is bookkeeping, so the error is now logged and the site carries on.
+
+**One pass in eight rests on the web search alone.** Of the passes that list their result sites, 6,881 came from catalog sites and 1,041 from `search.raidr.app` only. The share is 4-7% for the United States locales and 11-18% elsewhere. Production has no search key yet, so these are the requests a user there would see fail. Each time a search returned a page, the site it came from was sorted into one of four groups:
+
+| The answering site | Share of 10,543 |
+| --- | ---: |
+| Is not in the catalog | 58.5% |
+| Is in the catalog and was not run for the request | 39.3% |
+| Ran and returned nothing | 1.4% |
+| Ran and failed | 0.7% |
+
+Three actions followed, all through the crawl queue at priority 989 with `requested_by` set to `agent-web-answers`:
+
+- **Missing sites.** The 1,307 sites that answered at least two requests and have no catalog entry were sent to the queue: 899 were added, 281 were already waiting and moved up, 122 had been crawled in the meantime and 5 are blocked after a failed headed crawl. The API now queues each answering site as it happens (see [Web search fallback](#web-search-fallback-brave)).
+- **Old captures.** Of the catalog sites that answered at least two requests without being run, 376 hold an entry made by a crawler older than 0.1.60, the version that added listing-page and feed tools. Their entries hold sign-up, consent and comment-count calls and nothing that lists content, so Route had no reason to pick them. They were queued for a forced re-crawl.
+- **Current captures.** Another 220 were captured by 0.1.60 or later and were still not run. These are mostly publications whose tools list the latest articles and cannot search, so a request for "the best stand mixer" has no tool to call. A search tool for such sites is crawler work that is still open.
+
+To repeat the count, export the web results per run from `raidr_agent.results` (`api_host = 'search.raidr.app'`), the sites of each run from `raidr_agent.run_sites`, and the hosts and `source->>'crawlerVersion'` of `api_manifests` from the catalog database, then join them outside the database: the two are separate.
+
 ## December 24, 2026 failure review
 
 Round 1 stood at 7,397 of 9,880 passing (74.9%). Of the 2,483 failures, 1,868 ended during Run, 402 stopped at Prepare and 205 had no report. Four causes each covered many cases and none depends on a single site.
@@ -222,10 +267,23 @@ The Round 1 improvement runner and background Round 2 runner use [provider_queue
 
 ### Web search fallback (Brave)
 
-The agent API has a built-in web search that runs only when the sites return nothing. It appears as `search.raidr.app` with one tool, `search_web`, and returns page titles, links and short excerpts from the [Brave Search API](https://brave.com/search/api/). Route never lists it, so it does not take a site's place. It steps in at two points:
+The agent API has a built-in web search that runs only when the sites return nothing. It appears as `search.raidr.app` with one tool, `search_web`, and returns page titles, links and short excerpts from the [Brave Search API](https://brave.com/search/api/). It never takes a site's place. It steps in at three points:
 
-- **Prepare.** When no selected site or alternate can serve the request, Prepare adds `search.raidr.app` as the one site to run.
-- **Run.** When every site has run and none returned a result, the run searches the web before it ends.
+- **Sites.** When Intent or Route finds no site at all, `search.raidr.app` is the one site offered. The request would otherwise end at an empty list.
+- **Prepare.** When no selected site or alternate can serve the request, Prepare adds `search.raidr.app` as the one site to run. When sites can serve it but every one of them needs a sign-in, Prepare adds `search.raidr.app` beside them and keeps their form fields, so a person who does not sign in still gets an answer.
+- **Run.** When every site has run and none returned a result, the run searches the web before it ends. A run that is given `search.raidr.app` together with other sites holds it back the same way, so signing in to a site that then answers costs no search.
+
+Two things follow a search:
+
+- **Results are pages.** The result step is told that each web result is a page on another site and that a page about the thing asked for, or one that lists it, is a match. Without that note it dropped every page in about 3% of searches.
+- **Answering sites are queued for crawling.** The sites whose pages a search returned as results go to the crawl queue at priority 989 with `requested_by` set to `agent-web-answers`: ahead of the bulk fill, behind a re-crawl. A site already crawled is left alone and one already waiting moves up. This needs `RAIDR_CRAWL_KEY`, as in [Tools left out of a site](#tools-left-out-of-a-site). To see what the searches have asked for:
+
+  ```sql
+  select status, count(*) from crawl_jobs
+  where requested_by = 'agent-web-answers' group by 1;
+  ```
+
+  A site that was already waiting keeps its first requester and only moves up, so this count leaves it out.
 
 Settings:
 
@@ -242,8 +300,9 @@ The implementation is in the sibling `raidr_agent_api` under `src/services/webFa
 When a request leaves a required field open, such as a city for "hotels with a roll-in shower", the app asks for it on the Prepare screen and keeps Run disabled until the user answers. E2E has no user, so it answers in the user's place and then runs. Earlier such a case failed at Prepare with "the form needs nothing typed before Run".
 
 - **How it answers.** `scripts/e2e.ts` passes the open required fields to the local Claude Code CLI with the scenario's request, language, country, time zone, position and date. The reply is what that person would type: their city for an unnamed place, words from the request for a keyword, an option value for a choice. The implementation is in `scripts/lib/e2e-form-fill.ts`.
-- **Checks still apply.** Each answer goes through the app's own form rules. A field the stand-in cannot answer, such as an order number, stays open and the case fails as before.
-- **In the report.** `formFilled` lists the fields E2E answered, which are the ones the app would ask a user for. `formAsks` lists only the fields still open.
+- **Personal details get an example.** The first answer leaves out what only the person could know: their phone model, their street, a parcel number. The app would wait for the user there. E2E asks once more for a typical example (a widely sold model, a real address near the scenario's position, a correctly formatted number) so the run can go ahead. A yes/no field is a consent or a choice and is never answered this way.
+- **Checks still apply.** Each answer goes through the app's own form rules. A field that fails them stays open and the case fails as before.
+- **In the report.** `formFilled` lists the fields E2E answered, which are the ones the app would ask a user for. `formExamples` lists those answered with an example. `formAsks` lists only the fields still open.
 - **Turn it off.** `E2E_FLAGS="--no-form-fill"` restores the old behavior for a comparison with earlier receipts.
 
 ### Tools left out of a site
@@ -270,27 +329,57 @@ The implementation is in `src/services/toolTrackRecord.ts` and `src/services/cra
 
 ### Self-hosted maps
 
-The public Nominatim and Photon servers cannot carry campaign or production traffic. Nominatim's limit forces the pacing above, and Photon often fails to answer. `RAIDR_HOST_OVERRIDES` sends calls for a public API host to an instance you run. The catalog and tools stay unchanged, path and query are kept, and Nominatim pacing is skipped for an overridden host.
+The public Nominatim and Photon servers cannot carry campaign or production traffic. Nominatim's limit forces the pacing above, and Photon often fails to answer. Photon now runs on our own server. Nominatim is still the public one.
+
+#### Photon at photon.sudobility.com
+
+A planet index runs at `https://photon.sudobility.com` (50.118.250.189, SSH alias `photon`), set up on December 25, 2026. It replaces `photon.komoot.io` for every agent API that has these two settings in its environment:
 
 ```sh
-RAIDR_HOST_OVERRIDES={"photon.komoot.io":"http://MAPS_HOST:2322","nominatim.openstreetmap.org":"http://MAPS_HOST:8080"}
+PHOTON_URL=https://photon.sudobility.com
+PHOTON_KEY=<PHOTON_KEY from /etc/caddy/photon.env on the server>
 ```
 
-Set it in the environment of each agent API and restart. Override one host or both. A host without an entry keeps using the public server.
+Both are in `raidr_agent_api/.env` on the campaign machine. **An API reads them at start, so one that was already running keeps calling the public server until it is restarted.** The catalog and tools stay unchanged, and path and query are kept.
 
-**Start with Photon.** It needs no import and its two tools cover the same questions as Nominatim's one.
+- **Who can reach it.** The server answers only a request that comes from a listed address and carries the key in `X-Photon-Key`. Everything else gets 403, and port 443 is closed to other addresses at the firewall. The listed addresses are 50.118.250.188 (the `api.raidr.dev` server) and 142.254.89.97 (the campaign machine).
+- **When an address changes.** The campaign machine is on a home connection. If its calls start to time out, compare `curl https://api.ipify.org` with the list, then change the address in both places on the server: the `remote_ip` line of `/etc/caddy/Caddyfile` (`sudo systemctl reload caddy`) and the firewall (`sudo ufw status numbered`, `sudo ufw delete N`, `sudo ufw allow from NEW_IP to any port 443 proto tcp`). A new agent API host is added the same way.
+- **Devices and other clients.** They cannot reach the server, so the agent API serves place search to signed-in users: `GET /api/v1/photon/api` and `GET /api/v1/photon/reverse` take Photon's own query string and return its GeoJSON unchanged. Each user gets 60 calls a minute (`PHOTON_RATE_LIMIT_PER_MINUTE`). Without `PHOTON_URL` the two routes answer 503. The app's local mode does not use them yet and still calls the public server.
+- **Nominatim is no longer added by default.** With Photon on our own server, `localPlaceSources` in `src/services/generalSources.ts` adds only Photon to a local request. Nominatim stays in the catalog for Route to rank. Expect fewer Nominatim calls, and fewer waits on its allowance, after the restart.
+- **Reading the call log.** `run_calls.api_host` still says `photon.komoot.io` after the switch. Use the restart time to tell the two servers apart in the [outage query](#december-25-2026-failure-review).
+- **Check it.** On the server, `curl "http://127.0.0.1:2322/status"` shows the index date. From a listed address:
 
-1. Use a separate Linux machine or VM with SSD storage. For the whole planet allow about 200 GB of disk, plus the same again while unpacking, and 32 to 64 GB of memory. A set of country extracts needs far less. Check the current index size before sizing the disk.
-2. Install Java 17 or newer and download the Photon jar from the [komoot/photon releases](https://github.com/komoot/photon/releases).
-3. Download a prebuilt index, planet or per country, from the location linked in the Photon README. Extract it beside the jar as `photon_data`.
-4. Run `java -jar photon-*.jar -listen-port 2322` and test with `curl "http://localhost:2322/api?q=berlin"`.
+  ```sh
+  curl -H "X-Photon-Key: $PHOTON_KEY" "https://photon.sudobility.com/api?q=berlin&limit=1"
+  ```
 
-**Nominatim is optional.** The planet needs about 1 TB of SSD, at least 64 GB of memory and several days of import. Hosting it removes rate-limit refusals and pacing delays. It does not change searches that already answer with no matches, because the data is the same. The [mediagis/nominatim](https://github.com/mediagis/nominatim-docker) Docker image runs the import from a `PBF_URL`. Copy the image tag and volume path from its README. Test with `curl "http://localhost:8080/search?q=berlin&format=json"`.
+  A 403 means the address or the key is wrong. A 502 means Photon itself is down: `sudo systemctl status photon`, `sudo journalctl -u photon -n 50`.
+- **Verified.** A search near Stockholm, a reverse lookup in New York and a Japanese name search each answered through the agent API route in under a second, and a call without the key got 403. No E2E case has run against it yet. Run one local-search case after the restart before relying on it for a round.
 
-- Keep the import and the servers off the machine running the campaigns. The load produces the same false regressions as heavy crawls.
-- Neither server has authentication. Restrict the ports to the agent API hosts.
+How the server is built, for a rebuild or a second one:
+
+1. Ubuntu 24.04 with 4 cores, 35 GB of memory and a 502 GB disk. The index takes 92 GB unpacked and the download is 64 GB, streamed straight into `tar` so the archive is never stored.
+2. Java 21 and `photon-1.3.0.jar` from the [komoot/photon releases](https://github.com/komoot/photon/releases), in `/opt/photon`, owned by the `photon` user.
+3. The index is `photon-db-planet-1.0-latest.tar.bz2` from the [Photon download service](https://download1.graphhopper.com/public/), unpacked to `/opt/photon/photon_data`. It took 1 hour 50 minutes. The data was imported on December 19, 2026. It holds local names plus English, German and French, so `lang` takes `default`, `en`, `de` or `fr` and any other value gets a 400.
+4. `photon.service` runs `java -Xms8g -Xmx8g -jar photon-1.3.0.jar serve -data-dir /opt/photon -listen-ip 127.0.0.1 -listen-port 2322 -j 4`. Photon listens on the machine only.
+5. Caddy holds the certificate and checks address and key before passing a request on (`/etc/caddy/Caddyfile`, key in `/etc/caddy/photon.env`). Port 80 stays open to everyone because the certificate renewal needs it. It serves nothing else.
+6. All three services start on boot.
+
+**The index does not update itself.** To refresh it, stop `photon`, move `photon_data` aside, download the current archive the same way and start the service again. The server is down for the length of the download unless the new index is unpacked in another directory first, which the disk has room for.
+
+#### Other hosts
+
+`RAIDR_HOST_OVERRIDES` sends calls for any other public API host to an instance you run. Nominatim pacing is skipped for an overridden host. An entry for `photon.komoot.io` here wins over `PHOTON_URL`, and no key is sent to it.
+
+```sh
+RAIDR_HOST_OVERRIDES={"nominatim.openstreetmap.org":"http://MAPS_HOST:8080"}
+```
+
+**Nominatim is optional.** The planet needs about 1 TB of SSD, at least 64 GB of memory and several days of import, so it does not fit on the Photon server. Hosting it removes rate-limit refusals and pacing delays. It does not change searches that already answer with no matches, because the data is the same. The [mediagis/nominatim](https://github.com/mediagis/nominatim-docker) Docker image runs the import from a `PBF_URL`. Copy the image tag and volume path from its README. Test with `curl "http://localhost:8080/search?q=berlin&format=json"`.
+
+- Keep an import and the servers off the machine running the campaigns. The load produces the same false regressions as heavy crawls.
+- Nominatim has no authentication. Restrict its port to the agent API hosts.
 - Show “© OpenStreetMap contributors” wherever these results reach users.
-- The override has unit tests only. Verify one local-search case against the real instance before relying on it for a round.
 
 ### Zero-result retests
 

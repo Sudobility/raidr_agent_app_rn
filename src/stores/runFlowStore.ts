@@ -53,7 +53,7 @@ interface RunFlowState {
   /** Record the device position (the location permission screen). */
   setLocation: (location: Coordinates | null) => void;
   /** Record the Prepare step's plan (clears earlier inputs). */
-  setPlan: (plan: PrepareResponse | null) => void;
+  setPlan: (plan: PrepareResponse | null, preparedIntent?: AgentIntent) => void;
   /** Record the form answers for the run. */
   setInputs: (inputs: Record<string, FormValue>) => void;
   /** Clear the flow back to its empty defaults. */
@@ -84,7 +84,8 @@ export const useRunFlowStore = create<RunFlowState>(set => ({
       inputs: {},
     }),
   setLocation: location => set({ location }),
-  setPlan: plan => set({ plan, inputs: {} }),
+  setPlan: (plan, preparedIntent) =>
+    set({ plan, inputs: {}, ...(preparedIntent ? { intent: preparedIntent } : {}) }),
   setInputs: inputs => set({ inputs }),
   clear: () => set(initialState),
 }));

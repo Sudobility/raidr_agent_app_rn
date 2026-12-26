@@ -13,6 +13,9 @@ import { instructionIntent } from './discoverySettings';
 import { craftIntent } from './craftIntent';
 import { historyRange } from './historyRange';
 import { requestLanguage } from './requestLanguage';
+import { withinLabelLimit } from './intentLimits';
+import { groundEventIntent } from './eventLocation';
+import { agentPhoton } from './photon';
 import type {
   RaidrAgentClient,
   TokenGetter,
@@ -83,7 +86,9 @@ export async function understandRequest(
     'Understanding the request',
     'understand'
   );
-  return { ...response, intent: requestLanguage(historyRange(instructionIntent(craftIntent(response.intent, body.request), body.request), body.request), body.request, body.locale) };
+  const intent = requestLanguage(historyRange(instructionIntent(craftIntent(response.intent, body.request), body.request), body.request), body.request, body.locale);
+  // The rules above add labels; the server takes six (lib/intentLimits).
+  return { ...response, intent: withinLabelLimit(intent, response.intent?.labels) };
 }
 
 /**
@@ -157,5 +162,6 @@ export async function startAgentRun(
   runRequest: RunRequest,
   callbacks: RunCallbacks
 ): Promise<RunHandle> {
-  return startRun(client, getToken, runRequest, callbacks);
+  const intent = await groundEventIntent(agentPhoton(client, getToken), runRequest.intent, runRequest.location);
+  return startRun(client, getToken, { ...runRequest, intent }, callbacks);
 }

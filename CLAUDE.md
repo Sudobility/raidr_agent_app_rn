@@ -97,6 +97,14 @@ The JS component registers as `RaidrAgent` (`app.json` `name`); each native host
   never a hand-built form. A screen whose job is signing in → `SignInPage`;
   sign-in mid-flow → `SignInModal`. `src/screens/LoginScreen.tsx` is **not**
   this — it is the agent's third-party *site* sign-in web view.
+- **Settings → Claude** (`src/screens/settings/ClaudeSection.tsx`) renders
+  `McpConnectPage` (`@sudobility/mcp_pages_rn`): the share/download link for
+  the Claude plugin served by raidr_agent_api (`GET <VITE_API_URL>/mcp/info`,
+  `/mcp/plugin.zip`). It needs no login and scrolls itself (`detailScrolls`).
+  Approving Claude's connection happens in a browser, on the page the API
+  serves at `/oauth/consent`, which offers the same sign-in methods as this
+  app (email/password and Google): keep the API's `consentPage.providers` in
+  step if `GOOGLE_SIGN_IN_OFFERED` / `APPLE_SIGN_IN_OFFERED` ever change.
 
 ## AI SDK on React Native (no Expo)
 

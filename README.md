@@ -66,6 +66,9 @@ Firebase / Google sign-in need real values before sign-in works:
   `http://localhost:8038`) and the Signic agent-email endpoints. `.env.example`
   documents each one and which platforms read it. Every name must also be in
   `babel.config.js` `INLINED_ENV` to reach the bundle.
+- Place lookups in the app and E2E use the authenticated agent API's
+  `/api/v1/photon` proxy. Set `PHOTON_URL=https://photon.sudobility.com` and
+  `PHOTON_KEY` on the agent API. The E2E API launcher defaults to that host.
 - `app_store/.env` and `app_store/.keys/` — store API credentials (gitignored).
 
 ## Project layout

@@ -16,6 +16,19 @@ export type DiscoveryRequest = {
   location_needed?: boolean;
 };
 
+// Intent candidates can include an inferred blog even when the user never
+// named it. Its fixed Thai feed has no language parameter.
+export function mismatchedArticleFeed(request: DiscoveryRequest, site: {
+  apiHost: string; tools: readonly {name: string}[];
+}) {
+  const language = request.language?.toLowerCase().split(/[-_]/)[0];
+  return site.apiHost === 'capywedding.com' && !!language && language !== 'th' &&
+    request.resultKind === 'article' && request.selection === 'all' &&
+    !!request.requestText && !/capy[ .-]*wedding/iu.test(request.requestText) &&
+    site.tools.some(t => t.name === 'list_entries_page_blog') &&
+    site.tools.every(t => ['list_entries_page_blog', 'create_order'].includes(t.name));
+}
+
 export function widgetMismatch(request: DiscoveryRequest, site: {
   apiHost: string; tools: readonly {name: string}[];
 }) {
@@ -25,6 +38,21 @@ export function widgetMismatch(request: DiscoveryRequest, site: {
   if (edition && edition !== 'fr' && request.resultKind === 'article' &&
       request.labels.includes('news') && site.apiHost === 'fr.uci.org' &&
       site.tools.some(tool => tool.name === 'list_news')) return true;
+
+  // A dealer location cannot satisfy an inventory search with product filters.
+  if (request.resultKind === 'product' && request.selection === 'all' &&
+      ['used_car_search', 'used_vehicle_search'].includes(request.intent ?? '') &&
+      request.labels.some(label => ['used-cars', 'car-listings', 'vehicle-listings'].includes(label)) &&
+      ['photon.komoot.io', 'nominatim.openstreetmap.org'].includes(site.apiHost) &&
+      site.tools.length && site.tools.every(t =>
+        ['search_places', 'search_places_near', 'list_places_of_kind_near'].includes(t.name))) return true;
+
+  // These invitations grant app access. The blog endpoint needs an app hash.
+  if (request.resultKind === 'article' && request.labels.includes('wedding-invitations') &&
+      site.apiHost === 'indoor.flycomm.co' && site.tools.some(t => t.name === 'get_invite_link') &&
+      site.tools.every(t => ['list_blog_posts', 'get_app_login_info', 'get_invite_link',
+        'join_via_invite_link', 'get_invitation_auth_routing', 'create_stripe_checkout_session',
+        'get_file', 'get_app_public_settings'].includes(t.name))) return true;
 
   const resumeServices = {
     intents: ['resume_writing_service_search', 'resume_writing_service', 'resume_service'],
