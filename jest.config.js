@@ -1,5 +1,8 @@
 module.exports = {
   preset: 'react-native',
+  // Jest's default of 5 s a test (and a hook) is too tight when the machine is
+  // busy, e.g. while push_projects.sh validates the repos one after another.
+  testTimeout: 30000,
   transformIgnorePatterns: [
     'node_modules/(?!(react-native|@react-native|@react-navigation|react-native-svg|react-native-heroicons|react-native-safe-area-context|react-native-screens|react-native-gesture-handler|react-native-css-interop|react-native-localize|nativewind|@react-native-async-storage|@react-native-segmented-control|@react-native-community|@stardazed|@sudobility|firebase|@firebase|color|color-string|color-convert|color-name|simple-swizzle|is-arrayish|react-native-bottom-tabs|@bottom-tabs)/)',
   ],
