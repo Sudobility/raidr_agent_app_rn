@@ -18,8 +18,8 @@
     <ReactNativeWindowsDir Condition="'$(ReactNativeWindowsDir)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove($(MSBuildThisFileDirectory), 'node_modules\react-native-windows\package.json'))\node_modules\react-native-windows\</ReactNativeWindowsDir>
   </PropertyGroup>
   <PropertyGroup>
-    <BuildingBlocksRNWindowsDir Condition="Exists('$(MSBuildThisFileDirectory)..\..\..\building_blocks_rn\windows\WebAuthModule.cpp')">$(MSBuildThisFileDirectory)..\..\..\building_blocks_rn\windows\</BuildingBlocksRNWindowsDir>
-    <BuildingBlocksRNWindowsDir Condition="'$(BuildingBlocksRNWindowsDir)' == ''">$(MSBuildThisFileDirectory)..\..\node_modules\@sudobility\building_blocks_rn\windows\</BuildingBlocksRNWindowsDir>
+    <NativeModulesRNWindowsDir Condition="Exists('$(MSBuildThisFileDirectory)..\..\..\native_modules_rn\windows\WebAuthModule.cpp')">$(MSBuildThisFileDirectory)..\..\..\native_modules_rn\windows\</NativeModulesRNWindowsDir>
+    <NativeModulesRNWindowsDir Condition="'$(NativeModulesRNWindowsDir)' == ''">$(MSBuildThisFileDirectory)..\..\node_modules\@sudobility\native_modules_rn\windows\</NativeModulesRNWindowsDir>
   </PropertyGroup>
   <Import Project="$(ReactNativeWindowsDir)\PropertySheets\External\Microsoft.ReactNative.WindowsSdk.Default.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -81,7 +81,7 @@
       <DisableSpecificWarnings>4453;28204</DisableSpecificWarnings>
       <AdditionalIncludeDirectories>
         $(MSBuildThisFileDirectory);
-        $(BuildingBlocksRNWindowsDir);
+        $(NativeModulesRNWindowsDir);
         %(AdditionalIncludeDirectories)
       </AdditionalIncludeDirectories>
     </ClCompile>
@@ -110,7 +110,7 @@
     <ClInclude Include="CliAgentModule.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="targetver.h" />
-    <ClInclude Include="$(BuildingBlocksRNWindowsDir)WebAuthModule.h" />
+    <ClInclude Include="$(NativeModulesRNWindowsDir)WebAuthModule.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="RaidrAgent.cpp" />
@@ -121,7 +121,7 @@
     <ClCompile Include="CliAgentModule.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="$(BuildingBlocksRNWindowsDir)WebAuthModule.cpp">
+    <ClCompile Include="$(NativeModulesRNWindowsDir)WebAuthModule.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="pch.cpp">

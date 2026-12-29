@@ -11,14 +11,14 @@
 
 import React, { useEffect, useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Text, Badge, Spinner } from '@sudobility/components-rn';
+import { Text, Spinner } from '@sudobility/components-rn';
+import { SectionLabel, SiteStatusCard } from '@sudobility/raidr_agent_ui';
 import { useTranslation } from 'react-i18next';
 import { useRun } from '@sudobility/raidr_agent_client';
 import type { ResultItem } from '@sudobility/raidr_agent_types';
 import Screen, { READABLE_WIDTH } from '@/components/layout/Screen';
 import TileGrid from '@/components/layout/TileGrid';
 import ResultList from '@/components/ResultList';
-import SiteIcon from '@/components/SiteIcon';
 import BestResult from '@/components/BestResult';
 import LocationResultsMap from '@/components/LocationResultsMap';
 import { isLocationIntent } from '@/lib/resultLocation';
@@ -88,37 +88,14 @@ export default function HistoryRunScreen({
               <TileGrid minTileWidth={260}>
                 {detail.sites.map(site => {
                   const badge = badges[site.apiHost];
-                  const name = badge?.domain ?? site.apiHost;
                   return (
-                    <View
+                    <SiteStatusCard
                       key={site.apiHost}
-                      className='grow flex-row items-center p-4 rounded-lg bg-card border border-foreground/10'
-                    >
-                      <View className='mr-3'>
-                        <SiteIcon
-                          {...(badge?.iconUrl
-                            ? { iconUrl: badge.iconUrl }
-                            : {})}
-                          domain={name}
-                          size={28}
-                        />
-                      </View>
-                      <Text size='base' className='flex-1 mr-3'>
-                        {name}
-                      </Text>
-                      <Badge
-                        variant={
-                          site.status === 'failed'
-                            ? 'danger'
-                            : site.status === 'done'
-                            ? 'success'
-                            : 'info'
-                        }
-                        size='sm'
-                      >
-                        {t(`results.status.${site.status}`, site.status)}
-                      </Badge>
-                    </View>
+                      compact
+                      name={badge?.domain ?? site.apiHost}
+                      {...(badge?.iconUrl ? { iconUrl: badge.iconUrl } : {})}
+                      status={site.status}
+                    />
                   );
                 })}
               </TileGrid>
@@ -157,15 +134,7 @@ export default function HistoryRunScreen({
             </View>
           ) : results.length > 0 ? (
             <>
-              <Text
-                size='sm'
-                weight='semibold'
-                color='muted'
-                transform='uppercase'
-                className='mb-2 tracking-wide'
-              >
-                {t('results.answers')}
-              </Text>
+              <SectionLabel>{t('results.answers')}</SectionLabel>
               <ResultList
                 results={results}
                 groups={detail.groups ?? null}

@@ -32,6 +32,7 @@ import Screen from '@/components/layout/Screen';
 import { useAgentClient } from '@/hooks/useAgentClient';
 import { useAuth } from '@/context/AuthContext';
 import SiteIcon from '@/components/SiteIcon';
+import type { SiteIconSize } from '@sudobility/raidr_agent_ui';
 import { useSiteBadges } from '@/hooks/useSiteBadges';
 import { useRunFlowStore } from '@/stores/runFlowStore';
 import { getSiteToken } from '@/lib/secureStorage';
@@ -75,7 +76,7 @@ export default function PrepareScreen({ navigation }: PrepareScreenProps) {
   );
   const badges = useSiteBadges(planHosts);
   const nameOf = (site: SitePlan) => badges[site.apiHost]?.domain ?? site.title;
-  const iconOf = (site: SitePlan, size: number) => (
+  const iconOf = (site: SitePlan, size: SiteIconSize) => (
     <SiteIcon
       {...(badges[site.apiHost]?.iconUrl
         ? { iconUrl: badges[site.apiHost]!.iconUrl }

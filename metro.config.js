@@ -40,5 +40,7 @@ const config = {
 };
 
 module.exports = withNativeWind(mergeConfig(defaultConfig, config), {
+  // rem-based classes (p-4, text-base) at 16pt, as on the web; NativeWind's default is 14.
+  inlineRem: 16,
   input: './global.css',
 });

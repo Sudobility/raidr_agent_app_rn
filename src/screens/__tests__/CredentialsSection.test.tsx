@@ -1,6 +1,7 @@
 /**
  * Credentials lists the sites the user is signed in to; Sign out and Sign
- * out of all ask first, then sign out through `siteSessions`.
+ * out of all ask first, then sign out through `siteSessions`. Add Credential
+ * hands off to its host (which pushes Find site).
  */
 import React from 'react';
 import { Alert } from 'react-native';
@@ -22,15 +23,6 @@ jest.mock('@/hooks/useSiteBadges', () => ({
       hosts.map(h => [h, { apiHost: h, domain: h.replace(/^api\./, '') }])
     ),
 }));
-jest.mock('../settings/AddCredentialModal', () => {
-  const { View } = require('react-native');
-  return {
-    __esModule: true,
-    default: (props: { visible: boolean }) => (
-      <View testID='add-credential-modal' visible={props.visible} />
-    ),
-  };
-});
 jest.mock('@/analytics', () => ({
   trackButtonClick: jest.fn(),
   trackEvent: jest.fn(),
@@ -47,10 +39,12 @@ const sites = [
   { apiHost: 'api.a.com', loginUrl: 'https://a.com/login', signedInAt: 1 },
 ];
 
+const onAdd = jest.fn();
+
 function render(): ReactTestRenderer {
   let tree: ReactTestRenderer | undefined;
   act(() => {
-    tree = create(<CredentialsSection />);
+    tree = create(<CredentialsSection onAdd={onAdd} />);
   });
   return tree!;
 }
@@ -112,17 +106,16 @@ describe('CredentialsSection', () => {
 
   it('opens Add Credential, with or without sites listed', () => {
     for (const listed of [sites, []]) {
+      onAdd.mockClear();
       act(() => {
         useCredentialsStore.setState({ sites: listed });
       });
       const tree = render();
-      const modal = () =>
-        tree.root.find(n => n.props.testID === 'add-credential-modal');
-      expect(modal().props.visible).toBe(false);
+      expect(onAdd).not.toHaveBeenCalled();
       act(() => {
         byTestId(tree, 'credentials-add').props.onPress();
       });
-      expect(modal().props.visible).toBe(true);
+      expect(onAdd).toHaveBeenCalledTimes(1);
     }
   });
 });

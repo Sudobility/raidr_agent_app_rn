@@ -12,10 +12,10 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { Text, Input, Button, Spinner } from '@sudobility/components-rn';
+import { Text, Input, Button } from '@sudobility/components-rn';
+import { SessionTurn as TurnView } from '@sudobility/raidr_agent_ui';
 import { useTranslation } from 'react-i18next';
 import Screen from '@/components/layout/Screen';
-import AgentTranscript from '@/components/AgentTranscript';
 import { useAgentClient } from '@/hooks/useAgentClient';
 import { useAuth } from '@/context/AuthContext';
 import { useSettingsStore } from '@/stores/settingsStore';
@@ -44,52 +44,6 @@ interface ActiveTurn {
   response: string;
   status: TurnStatus;
   error?: string;
-}
-
-function TurnView({
-  request,
-  transcript,
-  response,
-  status,
-  error,
-}: {
-  request: string;
-  transcript: AgentEvent[];
-  response: string;
-  status: TurnStatus;
-  error?: string;
-}) {
-  const { t } = useTranslation();
-  return (
-    <View className='mb-6'>
-      <View className='items-end mb-3'>
-        <View className='px-4 py-2 rounded-2xl bg-primary/10 max-w-[85%]'>
-          <Text size='base'>{request}</Text>
-        </View>
-      </View>
-      {transcript.length > 0 ? (
-        <View className='mb-2'>
-          <AgentTranscript events={transcript} />
-        </View>
-      ) : null}
-      {status === 'running' && !response ? (
-        <View className='flex-row items-center'>
-          <Spinner size='small' />
-          <Text size='sm' color='muted' className='ml-2'>
-            {t('session.working')}
-          </Text>
-        </View>
-      ) : status === 'failed' ? (
-        <Text size='sm' color='danger'>
-          {error ?? t('session.failed')}
-        </Text>
-      ) : response ? (
-        <View className='px-4 py-2 rounded-2xl bg-card border border-foreground/10 self-start max-w-[90%]'>
-          <Text size='base'>{response}</Text>
-        </View>
-      ) : null}
-    </View>
-  );
 }
 
 export default function SessionScreen({ route }: SessionScreenProps) {

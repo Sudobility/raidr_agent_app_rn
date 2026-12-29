@@ -28,7 +28,13 @@ import React, {
 } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { Text, Badge, Button, Spinner } from '@sudobility/components-rn';
+import { Text, Button } from '@sudobility/components-rn';
+import {
+  AgentNameModal,
+  SectionLabel,
+  SiteStatusCard,
+  WorkingLine,
+} from '@sudobility/raidr_agent_ui';
 import { useTranslation } from 'react-i18next';
 import type {
   BestData,
@@ -45,7 +51,6 @@ import { useAuth } from '@/context/AuthContext';
 import { useRunFlowStore } from '@/stores/runFlowStore';
 import { useSavedAgentsStore } from '@/stores/savedAgentsStore';
 import { buildSavedAgentFromRun } from '@/lib/savedAgent';
-import AgentNameModal from '@/components/AgentNameModal';
 import { getSiteToken } from '@/lib/secureStorage';
 import { getToolApiKey } from '@/lib/toolApiKeys';
 import type { RunCallbacks, RunHandle } from '@/lib/runTransport';
@@ -60,7 +65,6 @@ import { useSiteBadges } from '@/hooks/useSiteBadges';
 import ResultList from '@/components/ResultList';
 import Screen, { READABLE_WIDTH } from '@/components/layout/Screen';
 import TileGrid from '@/components/layout/TileGrid';
-import SiteIcon from '@/components/SiteIcon';
 import LocationResultsMap from '@/components/LocationResultsMap';
 import { isLocationIntent } from '@/lib/resultLocation';
 import {
@@ -376,83 +380,33 @@ export default function ResultsScreen({ navigation }: ResultsScreenProps) {
       }
     >
       {/* Progress */}
-      <Text
-        size='sm'
-        weight='semibold'
-        color='muted'
-        transform='uppercase'
-        className='mb-2 tracking-wide'
-      >
-        {t('results.progress')}
-      </Text>
+      <SectionLabel>{t('results.progress')}</SectionLabel>
       <View className='mb-6'>
         <TileGrid minTileWidth={260}>
           {sites.map(site => {
             const status = statuses[site.apiHost];
-            const statusKey = status?.status ?? 'queued';
-            const count = callCountFor(site.apiHost);
             const canRetry = retryable.some(r => r.apiHost === site.apiHost);
             const badge = badges[site.apiHost];
-            const name = badge?.domain ?? site.title;
             return (
-              <View
+              <SiteStatusCard
                 key={site.apiHost}
-                className='grow p-4 rounded-lg bg-card border border-foreground/10'
-              >
-                <View className='flex-row items-center'>
-                  <View className='mr-3'>
-                    <SiteIcon
-                      {...(badge?.iconUrl ? { iconUrl: badge.iconUrl } : {})}
-                      domain={name}
-                      size={28}
-                    />
-                  </View>
-                  <View className='flex-1 mr-3'>
-                    <Text size='base'>{name}</Text>
-                    {count > 0 ? (
-                      <Text size='xs' color='muted' className='mt-0.5'>
-                        {t('results.calls', { count })}
-                      </Text>
-                    ) : null}
-                  </View>
-                  <Badge
-                    variant={
-                      statusKey === 'failed'
-                        ? 'danger'
-                        : statusKey === 'done'
-                        ? 'success'
-                        : 'info'
+                name={badge?.domain ?? site.title}
+                {...(badge?.iconUrl ? { iconUrl: badge.iconUrl } : {})}
+                status={status?.status ?? 'queued'}
+                callCount={callCountFor(site.apiHost)}
+                {...(status?.message ? { message: status.message } : {})}
+                {...(canRetry
+                  ? {
+                      retry: {
+                        credential:
+                          site.credentialType === 'api_key'
+                            ? ('api_key' as const)
+                            : ('sign_in' as const),
+                        onRetry: () => retryWithSignIn(site),
+                      },
                     }
-                    size='sm'
-                  >
-                    {t(`results.status.${statusKey}`, statusKey)}
-                  </Badge>
-                </View>
-                {status?.message ? (
-                  <Text size='xs' color='muted' className='mt-2'>
-                    {status.message}
-                  </Text>
-                ) : null}
-                {canRetry ? (
-                  <View className='mt-2'>
-                    <Text size='xs' color='muted' className='mb-2'>
-                      {t(site.credentialType === 'api_key' ? 'results.apiKeyNeeded' : 'results.signInNeeded')}
-                    </Text>
-                    <View className='flex-row'>
-                      <Button
-                        variant='outline'
-                        size='sm'
-                        onPress={() => retryWithSignIn(site)}
-                        accessibilityLabel={t(site.credentialType === 'api_key' ? 'results.apiKeyRetry' : 'results.signInRetry', {
-                          site: name,
-                        })}
-                      >
-                        {t(site.credentialType === 'api_key' ? 'results.apiKeyRetry' : 'results.signInRetry', { site: name })}
-                      </Button>
-                    </View>
-                  </View>
-                ) : null}
-              </View>
+                  : {})}
+              />
             );
           })}
         </TileGrid>
@@ -481,15 +435,7 @@ export default function ResultsScreen({ navigation }: ResultsScreenProps) {
         </View>
       ) : results.length > 0 && !showsBest(mode) ? (
         <>
-          <Text
-            size='sm'
-            weight='semibold'
-            color='muted'
-            transform='uppercase'
-            className='mb-2 tracking-wide'
-          >
-            {t('results.answers')}
-          </Text>
+          <SectionLabel>{t('results.answers')}</SectionLabel>
           <ResultList results={results} groups={groups} best={best} locationRequest={locationRequest} />
         </>
       ) : results.length > 0 ? (
@@ -504,19 +450,9 @@ export default function ResultsScreen({ navigation }: ResultsScreenProps) {
           {error}
         </Text>
       ) : running ? (
-        <View className='flex-row items-center mt-2'>
-          <Spinner size='small' />
-          <Text size='sm' color='muted' className='ml-2'>
-            {t('results.running')}
-          </Text>
-        </View>
+        <WorkingLine label={t('results.running')} className='mt-2' />
       ) : locating ? (
-        <View className='flex-row items-center mt-2'>
-          <Spinner size='small' />
-          <Text size='sm' color='muted' className='ml-2'>
-            {t('results.locatingVenues')}
-          </Text>
-        </View>
+        <WorkingLine label={t('results.locatingVenues')} className='mt-2' />
       ) : results.length === 0 ? (
         <Text size='sm' color='muted' className='mt-2'>
           {nearby ? t('results.noNearbyEvents', { distance: +radius.toFixed(2) }) : t('results.empty')}

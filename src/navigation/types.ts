@@ -74,21 +74,35 @@ export type AgentsStackParamList = {
   Session: { sessionId: string };
 };
 
-/** Settings → Credentials → Add credential: find a site, then sign in. */
-export type AddCredentialStackParamList = {
+/**
+ * Settings, as master and detail (`SettingsStack`): the section list is the
+ * master; each section, and each page a section opens, is a detail screen.
+ */
+export type SettingsStackParamList = {
+  Settings: undefined;
+  Account: undefined;
+  Appearance: undefined;
+  Credentials: undefined;
+  AgentEmail: undefined;
+  Passwords: undefined;
+  Claude: undefined;
+  AppSettings: undefined;
+  ApiKeys: undefined;
+  /** Credentials → Add credential, step one: find the site. */
   FindSite: undefined;
+  /** Credentials → Add credential, step two: sign in (`purpose: 'credential'`). */
   Login: LoginParams;
 };
 
 export type FindSiteScreenProps = NativeStackScreenProps<
-  AddCredentialStackParamList,
+  SettingsStackParamList,
   'FindSite'
 >;
 
-export type SettingsStackParamList = {
-  Settings: undefined;
-  ApiKeys: undefined;
-};
+export type CredentialsScreenProps = NativeStackScreenProps<
+  SettingsStackParamList,
+  'Credentials'
+>;
 
 // Root tab param list
 export type RootTabParamList = {
@@ -113,7 +127,7 @@ export type PermissionScreenProps = NativeStackScreenProps<
   'Permission'
 >;
 /**
- * The Login screen runs in the Ask stack and in Add credential's stack, so
+ * The Login screen runs in the Ask stack and in Settings' detail stack, so
  * its props are only what it uses.
  */
 export type LoginScreenProps = {

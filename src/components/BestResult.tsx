@@ -1,15 +1,12 @@
 /**
- * The top of a `single` / `best` run's results: the one best result in full
- * (with why it was picked) and "See all N results" to switch to the list.
- * Shared by the live Results screen and a past run in History.
+ * The top of a `single` / `best` run's results: `@sudobility/raidr_agent_ui`'s
+ * `BestResult` with the app's site name, location map and analytics.
  */
 
 import React from 'react';
-import { View } from 'react-native';
-import { Text, Button } from '@sudobility/components-rn';
-import { useTranslation } from 'react-i18next';
+import { BestResult as UiBestResult } from '@sudobility/raidr_agent_ui';
 import type { ResultItem } from '@sudobility/raidr_agent_types';
-import ResultDetailView from './ResultDetailView';
+import { useResultDetailProps } from './ResultDetailView';
 
 interface BestResultProps {
   item: ResultItem;
@@ -27,30 +24,14 @@ export default function BestResult({
   onSeeAll,
   locationRequest = false,
 }: BestResultProps) {
-  const { t } = useTranslation();
+  const detail = useResultDetailProps(item, locationRequest);
   return (
-    <View>
-      <Text
-        size='sm'
-        weight='semibold'
-        color='muted'
-        transform='uppercase'
-        className='mb-2 px-1 tracking-wide'
-      >
-        {t('results.best')}
-      </Text>
-      <ResultDetailView item={item} reason={reason} locationRequest={locationRequest} />
-      {total > 1 ? (
-        <Button
-          variant='outline'
-          className='mt-4'
-          onPress={onSeeAll}
-          accessibilityLabel={t('results.seeAll', { count: total })}
-          testID='results-see-all'
-        >
-          {t('results.seeAll', { count: total })}
-        </Button>
-      ) : null}
-    </View>
+    <UiBestResult
+      item={item}
+      reason={reason}
+      total={total}
+      onSeeAll={onSeeAll}
+      {...detail}
+    />
   );
 }

@@ -3,24 +3,27 @@
  * contains what was typed. Choosing one pushes the same `Login` screen the
  * agent flow uses (web view, popups, Google's user agent), with
  * `purpose: 'credential'`.
+ *
+ * Both are pages of Settings' detail stack, pushed from Credentials. Once a
+ * sign-in made since this page opened is recorded in `credentialsStore`, the
+ * Login page has gone back here, and this page goes back to Credentials.
  */
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { Button, Input, Spinner, Text } from '@sudobility/components-rn';
+import { useIsFocused } from '@react-navigation/native';
+import { Input, Spinner, Text } from '@sudobility/components-rn';
 import { useTranslation } from 'react-i18next';
 import Screen from '@/components/layout/Screen';
 import SiteIcon from '@/components/SiteIcon';
 import { useSiteSearch } from '@/hooks/useSiteSearch';
 import { useSiteBadges } from '@/hooks/useSiteBadges';
 import { useCredentialsStore } from '@/stores/credentialsStore';
-import { useAddCredential } from '@/screens/settings/addCredentialContext';
 import type { FindSiteScreenProps } from '@/navigation/types';
 import { trackButtonClick } from '@/analytics';
 
 export default function FindSiteScreen({ navigation }: FindSiteScreenProps) {
   const { t } = useTranslation();
-  const { close } = useAddCredential();
   const [text, setText] = useState('');
   const search = useSiteSearch(text);
   const signedIn = useCredentialsStore(s => s.sites);
@@ -33,6 +36,15 @@ export default function FindSiteScreen({ navigation }: FindSiteScreenProps) {
     [search.hits]
   );
   const badges = useSiteBadges(apiHosts);
+
+  // A sign-in since this page opened is what it was for: back to Credentials
+  // once Login has returned here.
+  const openedAt = useRef(Date.now());
+  const signedInHere = signedIn.some(s => s.signedInAt >= openedAt.current);
+  const focused = useIsFocused();
+  useEffect(() => {
+    if (focused && signedInHere) navigation.goBack();
+  }, [focused, signedInHere, navigation]);
 
   let body: React.ReactNode;
   if (!search.enabled) {
@@ -102,21 +114,7 @@ export default function FindSiteScreen({ navigation }: FindSiteScreenProps) {
   }
 
   return (
-    <Screen
-      title={t('settings.addCredential.title')}
-      hideBack
-      headerRight={
-        <Button
-          variant='ghost'
-          size='sm'
-          onPress={close}
-          accessibilityLabel={t('common.cancel')}
-          testID='add-credential-cancel'
-        >
-          {t('common.cancel')}
-        </Button>
-      }
-    >
+    <Screen title={t('settings.addCredential.title')}>
       <View className='mb-4'>
         <Input
           value={text}

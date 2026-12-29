@@ -7,29 +7,17 @@
  */
 
 import React, { useEffect } from 'react';
-import { View, Pressable } from 'react-native';
-import { Text, Badge, Spinner } from '@sudobility/components-rn';
+import { View } from 'react-native';
+import { Text, Spinner } from '@sudobility/components-rn';
+import { RunSummaryCard } from '@sudobility/raidr_agent_ui';
 import { useTranslation } from 'react-i18next';
 import { useRuns } from '@sudobility/raidr_agent_client';
-import type { RunSummary } from '@sudobility/raidr_agent_types';
 import Screen from '@/components/layout/Screen';
 import TileGrid from '@/components/layout/TileGrid';
 import { useApi } from '@/context/ApiContext';
 import { useAuth } from '@/context/AuthContext';
 import { trackScreenView } from '@/analytics';
 import type { HistoryScreenProps } from '@/navigation/types';
-
-function statusVariant(
-  status: RunSummary['status']
-): 'success' | 'danger' | 'info' {
-  if (status === 'done') {
-    return 'success';
-  }
-  if (status === 'failed') {
-    return 'danger';
-  }
-  return 'info';
-}
 
 export default function HistoryScreen({ navigation }: HistoryScreenProps) {
   const { t } = useTranslation();
@@ -61,35 +49,20 @@ export default function HistoryScreen({ navigation }: HistoryScreenProps) {
       ) : (
         <TileGrid>
           {runs.map(runItem => (
-            <Pressable
+            <RunSummaryCard
               key={runItem.id}
-              className='grow p-4 rounded-lg bg-card border border-foreground/10'
-              onPress={() =>
+              request={runItem.request}
+              status={runItem.status}
+              siteCount={runItem.siteCount}
+              resultCount={runItem.resultCount}
+              createdAt={runItem.createdAt}
+              onClick={() =>
                 navigation.navigate('HistoryRun', {
                   runId: runItem.id,
                   request: runItem.request,
                 })
               }
-              accessibilityRole='button'
-              accessibilityLabel={runItem.request}
-            >
-              <View className='flex-row items-start justify-between'>
-                <Text size='base' className='flex-1 mr-2' numberOfLines={2}>
-                  {runItem.request}
-                </Text>
-                <Badge variant={statusVariant(runItem.status)} size='sm'>
-                  {t(`history.status.${runItem.status}`, runItem.status)}
-                </Badge>
-              </View>
-              <Text size='xs' color='muted' className='mt-1'>
-                {t('history.counts', {
-                  sites: runItem.siteCount,
-                  results: runItem.resultCount,
-                })}
-                {'  ·  '}
-                {new Date(runItem.createdAt).toLocaleDateString()}
-              </Text>
-            </Pressable>
+            />
           ))}
         </TileGrid>
       )}

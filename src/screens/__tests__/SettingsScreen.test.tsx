@@ -1,18 +1,23 @@
 /**
- * Settings is master/detail: wide, the chosen section shows beside the list;
- * narrow, a section is its own screen. Signed out, the Account section is the
- * way in: building_blocks_rn's `LoginPage`, filling the pane without the
- * pane's own scroll view (the page scrolls itself).
+ * Settings is master/detail (`SettingsStack`, `MasterDetailLayout`'s
+ * navigator form): wide, the chosen section's screen shows in the detail stack
+ * beside the list; narrow, it is pushed over the list. Signed out, the Account
+ * section is the way in: building_blocks_rn's `LoginPage`, filling its screen
+ * without a scroll view of the screen's own (the page scrolls itself).
  */
 import React from 'react';
 import { ScrollView } from 'react-native';
-import { act, create, type ReactTestRenderer } from 'react-test-renderer';
+import {
+  act,
+  create,
+  type ReactTestInstance,
+  type ReactTestRenderer,
+} from 'react-test-renderer';
 import { LoginPage } from '@sudobility/building_blocks_rn';
-import SettingsScreen from '../SettingsScreen';
+import { SettingsStack } from '@/navigation/SettingsStack';
 import AccountSection from '../settings/AccountSection';
 import AppearanceSection from '../settings/AppearanceSection';
-import { McpConnectPage } from '@sudobility/mcp_pages_rn';
-import type { SettingsScreenProps } from '@/navigation/types';
+import { McpConnectPage } from '@sudobility/mcp_pages';
 import { trackError, trackEvent } from '@/analytics';
 
 const mockAuth = {
@@ -38,16 +43,34 @@ jest.mock('@sudobility/building_blocks_rn', () => ({
 }));
 // The real screen fetches `<API>/mcp/info`; the tests read the props the app
 // gives it.
-jest.mock('@sudobility/mcp_pages_rn', () => ({
+jest.mock('@sudobility/mcp_pages', () => ({
   McpConnectPage: () => null,
 }));
 jest.mock('@react-native-async-storage/async-storage', () =>
   require('@react-native-async-storage/async-storage/jest/async-storage-mock')
 );
-// The login web view behind it needs native modules.
-jest.mock('../settings/AddCredentialModal', () => ({
+// The detail screens that need native modules (the login web view, the
+// Keychain-backed API keys) stand in as markers.
+jest.mock('../LoginScreen', () => ({ __esModule: true, default: () => null }));
+jest.mock('../FindSiteScreen', () => {
+  const { View } = require('react-native');
+  return {
+    __esModule: true,
+    default: () => <View testID='find-site-screen' />,
+  };
+});
+jest.mock('../ApiKeysScreen', () => {
+  const { View } = require('react-native');
+  return {
+    __esModule: true,
+    default: () => <View testID='api-keys-screen' />,
+  };
+});
+// The window the layout first sizes itself by (before its own layout pass).
+const mockWindow = { width: 1024, height: 800, scale: 2, fontScale: 1 };
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
   __esModule: true,
-  default: () => null,
+  default: () => mockWindow,
 }));
 // Agent Email pulls viem/@scure (ESM the jest transform does not cover).
 jest.mock('../settings/AgentEmailSection', () => ({
@@ -101,18 +124,18 @@ jest.mock('@react-navigation/native', () => {
   };
 });
 
-const navigate = jest.fn();
-const props = { navigation: { navigate } } as unknown as SettingsScreenProps;
-
-function renderScreen(): ReactTestRenderer {
+/** Settings in a window `width` wide (laid out to it, as natively). */
+function renderScreen(width = 1024): ReactTestRenderer {
+  mockWindow.width = width;
   let tree: ReactTestRenderer | undefined;
   act(() => {
-    tree = create(<SettingsScreen {...props} />);
+    tree = create(<SettingsStack />);
   });
+  layOut(tree!, width);
   return tree!;
 }
 
-/** Lay the split view out at `width`, as the native layout pass would. */
+/** Lay the layout out at `width`, as the native layout pass would. */
 function layOut(tree: ReactTestRenderer, width: number): void {
   const view = tree.root.find(n => n.props.testID === 'master-detail');
   act(() => {
@@ -131,12 +154,27 @@ function press(tree: ReactTestRenderer, id: string): void {
   });
 }
 
+const sectionScreen = (tree: ReactTestRenderer, id: string) =>
+  tree.root.find(
+    n =>
+      n.props.testID === `settings-section-${id}` && typeof n.type === 'string'
+  );
+
+const isApiKeys = (n: ReactTestInstance) =>
+  n.props.testID === 'api-keys-screen' && typeof n.type === 'string';
+
+const isFindSite = (n: ReactTestInstance) =>
+  n.props.testID === 'find-site-screen' && typeof n.type === 'string';
+
 const hasDetail = (tree: ReactTestRenderer) =>
-  tree.root.findAll(n => n.props.testID === 'split-detail').length > 0;
+  tree.root.findAll(
+    n =>
+      typeof n.props.testID === 'string' &&
+      n.props.testID.startsWith('settings-section-')
+  ).length > 0;
 
 describe('SettingsScreen layout', () => {
   beforeEach(() => {
-    navigate.mockClear();
     mockAuth.user = null;
   });
 
@@ -162,53 +200,113 @@ describe('SettingsScreen layout', () => {
     ]);
   });
 
-  it('drills into the section when narrow, on the split view’s own stack', () => {
-    const tree = renderScreen();
-    layOut(tree, 390);
+  it('pushes the section over the list when narrow', () => {
+    const tree = renderScreen(390);
     // One column: the list, no detail beside it.
     expect(hasDetail(tree)).toBe(false);
     press(tree, 'credentials');
-    // The detail is pushed over the list by the layout itself — not a separate
-    // app route — so it is now on screen and nothing was navigated to.
-    expect(hasDetail(tree)).toBe(true);
-    expect(navigate).not.toHaveBeenCalled();
+    expect(sectionScreen(tree, 'credentials')).toBeTruthy();
+  });
+
+  it('keeps the chosen section across the breakpoint', () => {
+    const tree = renderScreen(390);
+    press(tree, 'appearance');
+    // Rotated wide: the detail beside the list is the same section, marked.
+    layOut(tree, 1024);
+    expect(tree.root.findAllByType(AppearanceSection)).toHaveLength(1);
+    expect(tree.root.findAllByType(AccountSection)).toHaveLength(0);
+    const entry = tree.root.find(
+      n =>
+        n.props.testID === 'split-entry-appearance' &&
+        typeof n.props.onPress === 'function'
+    );
+    expect(entry.props.accessibilityState).toEqual({ selected: true });
+    // ...and back narrow, it is pushed over the list again.
+    layOut(tree, 390);
+    expect(tree.root.findAllByType(AppearanceSection)).toHaveLength(1);
   });
 
   it('shows the chosen section beside the list when wide', () => {
     const tree = renderScreen();
-    layOut(tree, 1024);
     expect(hasDetail(tree)).toBe(true);
     expect(tree.root.findAllByType(AccountSection)).toHaveLength(1);
 
     press(tree, 'appearance');
-    expect(navigate).not.toHaveBeenCalled();
     expect(tree.root.findAllByType(AccountSection)).toHaveLength(0);
     expect(tree.root.findAllByType(AppearanceSection)).toHaveLength(1);
   });
 
   it('shows the Claude plugin link for this API, scrolling itself', () => {
     const tree = renderScreen();
-    layOut(tree, 1024);
     press(tree, 'claude');
-    expect(navigate).not.toHaveBeenCalled();
     const [connect] = tree.root.findAllByType(McpConnectPage);
     expect(connect.props.apiUrl).toBe('http://localhost:8038');
     expect(connect.props.productName).toBe('raidr agent');
-    // The section brings its own scroll view: the pane adds none around it.
-    const pane = tree.root.find(
-      n => n.props.testID === 'split-detail' && typeof n.type === 'string'
-    );
-    expect(pane.findAllByType(ScrollView)).toHaveLength(0);
+    // The section brings its own scroll view: the screen adds none around it.
+    const pane = sectionScreen(tree, 'claude');
+    const scrolls = pane.findAllByType(ScrollView);
+    expect(scrolls).toHaveLength(1);
     // ...and its content ends clear of the bottom edge.
-    const [, padding] = connect.props.contentContainerStyle;
+    const [, padding] = scrolls[0].props.contentContainerStyle;
     expect(padding.paddingBottom).toBeGreaterThanOrEqual(24);
   });
 
-  it('opens API Keys as its own screen in either layout', () => {
-    const tree = renderScreen();
+  it('shows API Keys in the detail stack in either layout', () => {
+    for (const width of [1024, 390]) {
+      const tree = renderScreen(width);
+      press(tree, 'apiKeys');
+      expect(tree.root.findAll(isApiKeys).length).toBe(1);
+    }
+  });
+
+  it('opens a section’s page in the detail stack, and keeps it when rotated wide', async () => {
+    const tree = renderScreen(390);
+    press(tree, 'credentials');
+    const add = tree.root.find(
+      n =>
+        n.props.testID === 'credentials-add' &&
+        typeof n.props.onPress === 'function'
+    );
+    act(() => {
+      add.props.onPress();
+    });
+    expect(tree.root.findAll(isFindSite)).toHaveLength(1);
+    await act(async () => {});
+    // Wide, the detail column is the same stack: the section, the page on it.
+    mockWindow.width = 1024;
+    act(() => {
+      tree.update(<SettingsStack />); // the window's new size re-renders it
+    });
     layOut(tree, 1024);
-    press(tree, 'apiKeys');
-    expect(navigate).toHaveBeenCalledWith('ApiKeys');
+    await act(async () => {});
+    expect(tree.root.findAll(isFindSite)).toHaveLength(1);
+  });
+
+  it('shows the section a later navigation to the tab names, when wide', async () => {
+    mockWindow.width = 1024;
+    let tree: ReactTestRenderer | undefined;
+    act(() => {
+      tree = create(<SettingsStack />);
+    });
+    press(tree!, 'appearance');
+    await act(async () => {});
+    act(() => {
+      tree!.update(<SettingsStack route={{ params: { screen: 'ApiKeys' } }} />);
+    });
+    await act(async () => {});
+    expect(tree!.root.findAll(isApiKeys).length).toBe(1);
+    expect(tree!.root.findAllByType(AppearanceSection)).toHaveLength(0);
+  });
+
+  it('opens the section a navigation to the tab names, when wide', () => {
+    mockWindow.width = 1024;
+    let tree: ReactTestRenderer | undefined;
+    act(() => {
+      tree = create(
+        <SettingsStack route={{ params: { screen: 'ApiKeys' } }} />
+      );
+    });
+    expect(tree!.root.findAll(isApiKeys).length).toBe(1);
   });
 });
 
@@ -289,16 +387,10 @@ describe('Account section sign-in', () => {
     ).toBeGreaterThan(0);
   });
 
-  it('fills the wide detail pane without its scroll view and title', () => {
+  it('fills the wide detail without a scroll view of its own', () => {
     const tree = renderScreen();
-    layOut(tree, 1024);
-    const pane = tree.root.find(
-      n => n.props.testID === 'split-detail' && n.props.children
-    );
+    const pane = sectionScreen(tree, 'account');
     expect(pane.findAllByType(LoginPage)).toHaveLength(1);
     expect(pane.findAllByType(ScrollView)).toHaveLength(0);
-    expect(
-      pane.findAll(n => n.props.children === 'settings.sections.account')
-    ).toHaveLength(0);
   });
 });

@@ -29,3 +29,14 @@ export const SECTION_LABEL: Record<SettingsSectionId, string> = {
 export function isSettingsSection(id: string): id is SettingsSectionId {
   return (SETTINGS_SECTIONS as readonly string[]).includes(id);
 }
+
+/** Each section's detail screen in Settings' master/detail (`SettingsStack`). */
+export const SECTION_ROUTE = {
+  account: 'Account',
+  appearance: 'Appearance',
+  credentials: 'Credentials',
+  agentEmail: 'AgentEmail',
+  passwords: 'Passwords',
+  claude: 'Claude',
+  app: 'AppSettings',
+} as const satisfies Record<SettingsSectionId, string>;

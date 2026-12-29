@@ -14,8 +14,9 @@
 
 import { methodOf } from '@/lib/intentSources';
 import React, { useCallback, useEffect } from 'react';
-import { View, Pressable } from 'react-native';
-import { Text, Button, Switch } from '@sudobility/components-rn';
+import { View } from 'react-native';
+import { Text, Button } from '@sudobility/components-rn';
+import { SectionLabel, SiteToggleCard } from '@sudobility/raidr_agent_ui';
 import { useTranslation } from 'react-i18next';
 import { useSelectionStore } from '@sudobility/raidr_agent_lib';
 import type { CandidateSite } from '@sudobility/raidr_agent_types';
@@ -30,7 +31,6 @@ import {
   nextSelection,
   siteDomain,
 } from '@/lib/sites';
-import SiteIcon from '@/components/SiteIcon';
 import { trackScreenView, trackButtonClick } from '@/analytics';
 import type { SitesScreenProps } from '@/navigation/types';
 
@@ -78,49 +78,18 @@ export default function SitesScreen({ navigation }: SitesScreenProps) {
     const disabled = !checked && !roomForMore;
     const domain = siteDomain(site);
     return (
-      <Pressable
+      <SiteToggleCard
         key={site.apiHost}
-        onPress={() => choose(site.apiHost)}
+        domain={domain}
+        {...(site.iconUrl ? { iconUrl: site.iconUrl } : {})}
+        {...(site.reason ? { reason: site.reason } : {})}
+        {...(site.description ? { description: site.description } : {})}
+        meta={`${t(`sites.methods.${methodOf(site)}`)} · ${t('sites.tools', { count: site.toolCount })}`}
+        checked={checked}
         disabled={disabled}
-        accessibilityRole='switch'
-        accessibilityState={{ checked, disabled }}
-        accessibilityLabel={domain}
-        className={`grow flex-row items-start p-4 rounded-lg bg-card border ${
-          checked ? 'border-primary' : 'border-foreground/10'
-        } ${disabled ? 'opacity-50' : ''}`}
-      >
-        <View className='mr-3'>
-          <SiteIcon
-            {...(site.iconUrl ? { iconUrl: site.iconUrl } : {})}
-            domain={domain}
-          />
-        </View>
-        <View className='flex-1 mr-3'>
-          <Text size='base' weight='semibold'>
-            {domain}
-          </Text>
-          {site.reason ? (
-            <Text size='sm' className='mt-0.5'>
-              {site.reason}
-            </Text>
-          ) : null}
-          {site.description ? (
-            <Text size='sm' color='muted' numberOfLines={2} className='mt-0.5'>
-              {site.description}
-            </Text>
-          ) : null}
-          <Text size='xs' color='muted' className='mt-1'>
-            {t(`sites.methods.${methodOf(site)}`)} · {t('sites.tools', { count: site.toolCount })}
-          </Text>
-        </View>
-        <Switch
-          checked={checked}
-          disabled={disabled}
-          onCheckedChange={() => choose(site.apiHost)}
-          accessibilityLabel={domain}
-          testID={`site-toggle-${site.apiHost}`}
-        />
-      </Pressable>
+        onToggle={() => choose(site.apiHost)}
+        testID={`site-toggle-${site.apiHost}`}
+      />
     );
   };
 
@@ -151,15 +120,7 @@ export default function SitesScreen({ navigation }: SitesScreenProps) {
           </Text>
           {groups.map(group => (
             <View key={group.label || 'other'} className='mb-6'>
-              <Text
-                size='sm'
-                weight='semibold'
-                color='muted'
-                transform='uppercase'
-                className='mb-2 tracking-wide'
-              >
-                {group.label || t('sites.otherLabel')}
-              </Text>
+              <SectionLabel>{group.label || t('sites.otherLabel')}</SectionLabel>
               <TileGrid>{group.sites.map(renderRow)}</TileGrid>
             </View>
           ))}

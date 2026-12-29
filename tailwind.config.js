@@ -28,7 +28,10 @@ module.exports = {
     './App.{js,jsx,ts,tsx}',
     './src/**/*.{js,jsx,ts,tsx}',
     './node_modules/@sudobility/components-rn/{src,dist}/**/*.{js,jsx,ts,tsx}',
-    './node_modules/@sudobility/mcp_pages_rn/{src,dist}/**/*.{js,jsx,ts,tsx}',
+    // building_blocks_rn is read from src and styled with classes.
+    './node_modules/@sudobility/building_blocks_rn/src/**/*.{ts,tsx}',
+    './node_modules/@sudobility/mcp_pages/{src,dist}/**/*.{js,ts,tsx}',
+    './node_modules/@sudobility/raidr_agent_ui/src/**/*.{ts,tsx}',
     './node_modules/@sudobility/design/dist/**/*.{js,jsx}',
   ],
   presets: [require('nativewind/preset'), createTailwindPreset()],

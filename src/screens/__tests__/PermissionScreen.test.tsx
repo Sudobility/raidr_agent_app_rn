@@ -7,6 +7,7 @@ import React from 'react';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { Button } from '@sudobility/components-rn';
 import PermissionScreen from '../PermissionScreen';
+import { RaidrAgentUiHost } from '@/config/raidrAgentUi';
 import type { PermissionScreenProps } from '@/navigation/types';
 import { useSettingsStore } from '@/stores/settingsStore';
 
@@ -39,7 +40,11 @@ const props = {
 function render(): ReactTestRenderer {
   let tree: ReactTestRenderer | undefined;
   act(() => {
-    tree = create(<PermissionScreen {...props} />);
+    tree = create(
+      <RaidrAgentUiHost>
+        <PermissionScreen {...props} />
+      </RaidrAgentUiHost>
+    );
   });
   return tree!;
 }
@@ -47,10 +52,10 @@ function render(): ReactTestRenderer {
 function press(tree: ReactTestRenderer, label: string) {
   const button = tree.root
     .findAllByType(Button)
-    .find(b => b.props.accessibilityLabel === label);
+    .find(b => b.props['aria-label'] === label);
   if (!button) throw new Error(`no ${label} button`);
   return act(async () => {
-    await button.props.onPress();
+    await button.props.onClick();
   });
 }
 
@@ -81,7 +86,7 @@ it('explains a refusal and offers Settings and another try', async () => {
   expect(navigation.replace).not.toHaveBeenCalled();
   const labels = tree.root
     .findAllByType(Button)
-    .map(b => b.props.accessibilityLabel);
+    .map(b => b.props['aria-label']);
   expect(labels).toContain('permission.openSettings');
   expect(JSON.stringify(tree.toJSON())).toContain(
     'permission.location.refused'

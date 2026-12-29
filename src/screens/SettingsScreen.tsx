@@ -1,45 +1,53 @@
 /**
- * Settings, as master and detail ({@link SplitView}): Account, Appearance,
- * Credentials (the sites the user is signed in to), Claude (the plugin link
- * for this account's API) and App settings, then API Keys. Wide, the chosen section shows beside the list; narrow (a phone),
- * choosing a section drills into it on the split view's own stack, with a back
- * control to the list — the family's one master/detail, so `detailFocused`
- * keeps the reader on the section across a rotation.
+ * Settings' master: the section list — Account, Appearance, Credentials (the
+ * sites the user is signed in to), Agent Email, Passwords, Claude (the plugin
+ * link for this account's API) and App settings, then API Keys.
  *
- * API Keys is a screen of its own in either layout (its drag-ordered list
- * needs the whole screen), so it is a link, not a drilled-in section.
+ * It is the master screen of Settings' master/detail
+ * (`src/navigation/SettingsStack.tsx`, `MasterDetailLayout`'s navigator
+ * form): choosing an entry calls `showDetail`, which, wide, resets the detail
+ * stack beside the list to that section (marked here) and, on a phone, pushes
+ * it over the list. Wide, a section is always shown: with nothing chosen
+ * (first open, or a phone rotated wide after backing out) it is Account.
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useMasterDetail } from '@sudobility/components-rn';
 import Screen from '@/components/layout/Screen';
-import SplitView, { SplitMenuList } from '@/components/layout/SplitView';
+import { SplitMenuList } from '@/components/layout/SplitMenuList';
 import { useSettingsStore } from '@/stores/settingsStore';
-import type { SettingsScreenProps } from '@/navigation/types';
 import { trackButtonClick, trackScreenView } from '@/analytics';
 import {
   SECTION_LABEL,
+  SECTION_ROUTE,
   SETTINGS_SECTIONS,
-  isSettingsSection,
-  type SettingsSectionId,
 } from './settings/sections';
-import SettingsSectionView from './settings/SettingsSectionView';
-import { useAccountScrollsItself } from './settings/AccountSection';
 
 const API_KEYS = 'apiKeys';
 
-export default function SettingsScreen({ navigation }: SettingsScreenProps) {
+/** Each entry's detail screen. */
+const ENTRY_ROUTE: Record<string, string> = {
+  ...SECTION_ROUTE,
+  [API_KEYS]: 'ApiKeys',
+};
+
+/** What a wide Settings shows with nothing chosen. */
+export const DEFAULT_SECTION = { name: SECTION_ROUTE.account };
+
+export default function SettingsScreen() {
   const { t } = useTranslation();
   const aiEngine = useSettingsStore(s => s.aiEngine);
-  const [chosen, setChosen] = useState<SettingsSectionId>('account');
-  // Whether the reader has drilled into a section, so a collapse after a
-  // rotation reopens on it rather than on the list.
-  const [detailFocused, setDetailFocused] = useState(false);
-  const accountScrolls = useAccountScrollsItself();
+  const { isWide, selected, showDetail } = useMasterDetail();
 
   useEffect(() => {
     trackScreenView('Settings');
   }, []);
+
+  // Wide, the detail is never empty.
+  useEffect(() => {
+    if (isWide && !selected) showDetail(DEFAULT_SECTION);
+  }, [isWide, selected, showDetail]);
 
   /** The chosen AI engine, shown beside the AI row. */
   const engineLabel = t(`apiKeys.engine.${aiEngine}`);
@@ -49,37 +57,22 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
     { id: API_KEYS, label: t('settings.apiKeys'), value: engineLabel },
   ];
 
-  const choose = (id: string, split: boolean, showDetail: () => void) => {
-    trackButtonClick(`settings_${id}`);
-    if (id === API_KEYS) {
-      // API Keys is its own full screen in either layout (its drag-ordered list
-      // needs the whole window), so it is always a push, never a drilled-in pane.
-      navigation.navigate('ApiKeys');
-    } else if (isSettingsSection(id)) {
-      setChosen(id);
-      // Beside the list this is inert; on a narrow screen it drills in.
-      if (!split) showDetail();
-    }
-  };
+  const chosen = isWide
+    ? (Object.keys(ENTRY_ROUTE).find(
+        id => ENTRY_ROUTE[id] === selected?.name
+      ) ?? null)
+    : null;
 
   return (
-    <Screen title={t('settings.title')} hideBack layout='fill'>
-      <SplitView
-        detailFocused={detailFocused}
-        onDetailFocusedChange={setDetailFocused}
-        renderMaster={(split, showDetail) => (
-          <SplitMenuList
-            entries={entries}
-            selected={split ? chosen : null}
-            onSelect={id => choose(id, split, showDetail)}
-          />
-        )}
-        detailTitle={t(SECTION_LABEL[chosen])}
-        detail={<SettingsSectionView section={chosen} />}
-        // The sign-in page and the Claude section scroll themselves.
-        detailScrolls={
-          (chosen === 'account' && accountScrolls) || chosen === 'claude'
-        }
+    <Screen title={t('settings.title')} hideBack>
+      <SplitMenuList
+        entries={entries}
+        selected={chosen}
+        onSelect={id => {
+          trackButtonClick(`settings_${id}`);
+          const name = ENTRY_ROUTE[id];
+          if (name) showDetail({ name });
+        }}
       />
     </Screen>
   );

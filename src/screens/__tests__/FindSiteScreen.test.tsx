@@ -1,13 +1,13 @@
 /**
  * Add credential, step one: what was typed is searched, and choosing a site
  * pushes the shared Login screen to store a credential (not to pick a site
- * for a run).
+ * for a run); once a sign-in is recorded, it goes back to Credentials.
  */
 import React from 'react';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import FindSiteScreen from '../FindSiteScreen';
-import { AddCredentialContext } from '../settings/addCredentialContext';
 import { useSiteSearch } from '@/hooks/useSiteSearch';
+import { useCredentialsStore } from '@/stores/credentialsStore';
 import type { FindSiteScreenProps } from '@/navigation/types';
 
 jest.mock('@react-native-async-storage/async-storage', () =>
@@ -20,7 +20,9 @@ jest.mock('@/analytics', () => ({ trackButtonClick: jest.fn() }));
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
+let mockFocused = true;
 jest.mock('@react-navigation/native', () => ({
+  useIsFocused: () => mockFocused,
   useTheme: () => ({ dark: false }),
   useNavigation: () => ({ canGoBack: () => false, goBack: jest.fn() }),
 }));
@@ -33,17 +35,17 @@ const hit = {
   authStyle: 'bearer' as const,
 };
 const navigate = jest.fn();
-const close = jest.fn();
+const goBack = jest.fn();
 
 function render(): ReactTestRenderer {
   let tree: ReactTestRenderer | undefined;
   act(() => {
     tree = create(
-      <AddCredentialContext.Provider value={{ close }}>
-        <FindSiteScreen
-          {...({ navigation: { navigate } } as unknown as FindSiteScreenProps)}
-        />
-      </AddCredentialContext.Provider>
+      <FindSiteScreen
+        {...({
+          navigation: { navigate, goBack },
+        } as unknown as FindSiteScreenProps)}
+      />
     );
   });
   return tree!;
@@ -57,7 +59,11 @@ const pressable = (tree: ReactTestRenderer, id: string) =>
 describe('FindSiteScreen', () => {
   beforeEach(() => {
     navigate.mockClear();
-    close.mockClear();
+    goBack.mockClear();
+    mockFocused = true;
+    act(() => {
+      useCredentialsStore.setState({ sites: [] });
+    });
     (useSiteSearch as jest.Mock).mockImplementation((text: string) => ({
       query: text,
       enabled: text.length >= 2,
@@ -104,11 +110,47 @@ describe('FindSiteScreen', () => {
     });
   });
 
-  it('closes the modal on Cancel', () => {
+  it('goes back to Credentials once Login has recorded a sign-in', () => {
     const tree = render();
+    // Login is on top while the sign-in is recorded...
+    mockFocused = false;
     act(() => {
-      pressable(tree, 'add-credential-cancel').props.onPress();
+      tree.update(
+        <FindSiteScreen
+          {...({
+            navigation: { navigate, goBack },
+          } as unknown as FindSiteScreenProps)}
+        />
+      );
     });
-    expect(close).toHaveBeenCalled();
+    act(() => {
+      useCredentialsStore.setState({
+        sites: [
+          {
+            apiHost: hit.apiHost,
+            loginUrl: 'https://suno.com/login',
+            signedInAt: Date.now() + 1,
+          },
+        ],
+      });
+    });
+    expect(goBack).not.toHaveBeenCalled();
+    // ...then goes back here, and this page goes back too.
+    mockFocused = true;
+    act(() => {
+      tree.update(
+        <FindSiteScreen
+          {...({
+            navigation: { navigate, goBack },
+          } as unknown as FindSiteScreenProps)}
+        />
+      );
+    });
+    expect(goBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('stays open when nothing was signed in', () => {
+    render();
+    expect(goBack).not.toHaveBeenCalled();
   });
 });

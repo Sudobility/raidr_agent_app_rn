@@ -28,6 +28,7 @@ import { useAgentScheduler } from '@/lib/scheduler';
 import { ThemeProvider } from '@sudobility/building_blocks_rn';
 import { PortalHost } from '@sudobility/components-rn';
 import { ThemeVarsProvider } from '@/components/ThemeVarsProvider';
+import { RaidrAgentUiHost } from '@/config/raidrAgentUi';
 import { AppNavigator } from '@/navigation';
 import SplashScreen from '@/screens/SplashScreen';
 import { initializeAllServices } from '@/di/initializeServices';
@@ -107,7 +108,9 @@ export default function App() {
                     native Modal and render here. Without it they are invisible.
                   */}
                   <PortalHost>
-                    <AppContent />
+                    <RaidrAgentUiHost>
+                      <AppContent />
+                    </RaidrAgentUiHost>
                   </PortalHost>
                 </QueryClientProvider>
               </ApiProvider>

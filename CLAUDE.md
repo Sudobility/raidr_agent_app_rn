@@ -89,18 +89,37 @@ The JS component registers as `RaidrAgent` (`app.json` `name`); each native host
 - **Navigation/layout:** iOS-style everywhere; each step is its own native-stack
   screen. Native headers off (`headerShown: false` — they don't render on
   macOS/Windows); every screen renders `Screen`
-  (`src/components/layout/Screen.tsx`) with its own `NavBar`. `SplitView` gives
-  master/detail at ≥ 700pt. `TileGrid` lays out list content (1 col < 700pt,
-  else 2–4). A tile's root uses `grow`, never `flex-1` (basis 0 collapses it).
+  (`src/components/layout/Screen.tsx`) with its own `NavBar`. `TileGrid` lays
+  out list content (1 col < 700pt, else 2–4). A tile's root uses `grow`, never
+  `flex-1` (basis 0 collapses it).
+- **Settings is master/detail** (`src/navigation/SettingsStack.tsx`):
+  components-rn's `MasterDetailLayout` in its *navigator form*
+  (`masterScreens`/`detailScreens`), so master and detail are each their own
+  stack. Master `Settings` (`SettingsScreen`, a `SplitMenuList`); detail one
+  screen per section (`src/screens/settings/SettingsSectionScreens.tsx`, plus
+  `ApiKeys`) and every page a section opens (Credentials → `FindSite` →
+  `Login`, pushed in the detail stack — no modal). Wide (≥ 700pt measured on
+  the layout, always on desktop): list 300pt beside the detail; choosing calls
+  `useMasterDetail().showDetail({ name })`, which resets the detail stack; wide
+  is never empty (Account by default). Narrow: one stack nested in the tab;
+  choosing pushes. The selection is kept across the breakpoint; wide, a page
+  (`FindSite`/`Login`) is never the detail's root — its section is. Screen
+  arrays are module constants. `navigate('SettingsTab', { screen })` reaches a
+  detail on a phone through the nested stack and, wide, through the tab
+  route's params → `detailRoute`. The layout reports `onDetailRouteChange`
+  from inside a render, so the echo back into `detailRoute` is deferred a
+  microtask (a synchronous setState there loops). Agents, History and Ask stay
+  plain stacks (their wide layout is `TileGrid` tiles / a wizard).
 - **App sign-in** uses the shared `LoginView`/`LoginModal`/`LoginPage` from
   `@sudobility/components-rn` / `building_blocks_rn` via `useSignInForm()`,
   never a hand-built form. A screen whose job is signing in → `SignInPage`;
   sign-in mid-flow → `SignInModal`. `src/screens/LoginScreen.tsx` is **not**
   this — it is the agent's third-party *site* sign-in web view.
 - **Settings → Claude** (`src/screens/settings/ClaudeSection.tsx`) renders
-  `McpConnectPage` (`@sudobility/mcp_pages_rn`): the share/download link for
+  `McpConnectPage` (`@sudobility/mcp_pages`): the share/download link for
   the Claude plugin served by raidr_agent_api (`GET <VITE_API_URL>/mcp/info`,
-  `/mcp/plugin.zip`). It needs no login and scrolls itself (`detailScrolls`).
+  `/mcp/plugin.zip`). It needs no login and scrolls itself (its detail
+  screen uses `Screen layout='fill'`, as Account's sign-in page does).
   Approving Claude's connection happens in a browser, on the page the API
   serves at `/oauth/consent`, which offers the same sign-in methods as this
   app (email/password and Google): keep the API's `consentPage.providers` in

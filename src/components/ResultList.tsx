@@ -14,10 +14,11 @@ import type {
   ResultGroup,
   ResultItem,
 } from '@sudobility/raidr_agent_types';
-import ResultCard from './ResultCard';
+import { ResultCard } from '@sudobility/raidr_agent_ui';
 import TileGrid from './layout/TileGrid';
 import { useSiteBadges } from '@/hooks/useSiteBadges';
 import { copySites, displayItems, type DisplayItem } from '@/lib/results';
+import { resultLocationText } from '@/lib/resultLocation';
 import { trackButtonClick } from '@/analytics';
 import type {
   ResultDetailParams,
@@ -64,9 +65,11 @@ export default function ResultList({ results, groups, best, locationRequest = fa
         <ResultCard
           key={row.key}
           item={row.item}
-          locationRequest={locationRequest}
+          {...(locationRequest
+            ? { locationText: resultLocationText(row.item) }
+            : {})}
           sites={copySites(row.copies).map(host => badges[host]!)}
-          onPress={() => open(row)}
+          onClick={() => open(row)}
         />
       ))}
     </TileGrid>

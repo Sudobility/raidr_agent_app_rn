@@ -10,11 +10,6 @@ jest.mock('@/lib/clipboard', () => ({
   copyText: jest.fn(async () => true),
   copySensitive: jest.fn(async () => true),
 }));
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({
-    t: (key: string) => key,
-  }),
-}));
 
 function render(node: React.ReactElement): ReactTestRenderer {
   let tree: ReactTestRenderer | undefined;
@@ -44,11 +39,11 @@ describe('CopyButton', () => {
       await button(tree).props.onPress();
     });
     expect(copyText).toHaveBeenCalledWith('hello');
-    expect(JSON.stringify(tree.toJSON())).toContain('common.copied');
+    expect(JSON.stringify(tree.toJSON())).toContain('"Copied"');
     act(() => {
       jest.advanceTimersByTime(1500);
     });
-    expect(JSON.stringify(tree.toJSON())).toContain('common.copy');
+    expect(JSON.stringify(tree.toJSON())).toContain('"Copy"');
   });
 
   it('fetches the value on demand with onCopy', async () => {

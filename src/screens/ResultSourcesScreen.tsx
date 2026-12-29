@@ -11,12 +11,11 @@
  */
 
 import React, { useEffect, useMemo } from 'react';
-import { Pressable, View } from 'react-native';
 import { useNavigation, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Text } from '@sudobility/components-rn';
+import { SiteLinkRow } from '@sudobility/raidr_agent_ui';
 import { useTranslation } from 'react-i18next';
-import SiteIcon from '@/components/SiteIcon';
 import Screen from '@/components/layout/Screen';
 import TileGrid from '@/components/layout/TileGrid';
 import { useSiteBadges } from '@/hooks/useSiteBadges';
@@ -66,45 +65,23 @@ export default function ResultSourcesScreen({
         {copies.map(copy => {
           const badge = badges[copy.item.apiHost];
           const detail = copyDetail(copy);
+          const domain = badge?.domain ?? copy.item.apiHost;
           return (
-            <Pressable
+            <SiteLinkRow
               key={copy.item.id}
-              onPress={() => {
+              domain={domain}
+              {...(badge?.iconUrl ? { iconUrl: badge.iconUrl } : {})}
+              {...(detail ? { detail } : {})}
+              {...(copy.item.title !== first?.title
+                ? { note: copy.item.title }
+                : {})}
+              onClick={() => {
                 trackButtonClick('result_source', {
                   site: copy.item.apiHost,
                 });
                 navigation.navigate('ResultDetail', { item: copy.item, locationRequest });
               }}
-              accessibilityRole='button'
-              accessibilityLabel={
-                detail ? `${badge?.domain}, ${detail}` : badge?.domain
-              }
-              className='grow flex-row items-center p-4 rounded-lg bg-card border border-foreground/10'
-            >
-              <SiteIcon
-                {...(badge?.iconUrl ? { iconUrl: badge.iconUrl } : {})}
-                domain={badge?.domain ?? copy.item.apiHost}
-                size={32}
-              />
-              <View className='flex-1 mx-3'>
-                <Text size='base' weight='semibold'>
-                  {badge?.domain ?? copy.item.apiHost}
-                </Text>
-                {detail ? (
-                  <Text size='sm' className='mt-0.5'>
-                    {detail}
-                  </Text>
-                ) : null}
-                {copy.item.title !== first?.title ? (
-                  <Text size='xs' color='muted' numberOfLines={1}>
-                    {copy.item.title}
-                  </Text>
-                ) : null}
-              </View>
-              <Text size='lg' color='muted'>
-                ›
-              </Text>
-            </Pressable>
+            />
           );
         })}
       </TileGrid>

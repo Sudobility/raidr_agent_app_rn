@@ -2,7 +2,8 @@
  * The sites the user is signed in to (`credentialsStore`), each with its
  * icon, domain and when, and a Sign out; "Sign out of all sites" under the
  * list. Both ask first. What a sign-out removes is `siteSessions.ts`'s.
- * "Add Credential" opens {@link AddCredentialModal}: find a site, sign in.
+ * "Add Credential" calls `onAdd`, which pushes Find site (then the site's
+ * Login) in Settings' detail stack.
  */
 
 import React, { useCallback, useMemo, useState } from 'react';
@@ -16,23 +17,20 @@ import { signOutOfAllSites, signOutOfSite } from '@/lib/siteSessions';
 import type { SiteCredential } from '@/lib/siteCredentials';
 import { trackButtonClick, trackEvent } from '@/analytics';
 import { SettingsGroup, SettingsRow } from './SettingsRows';
-import AddCredentialModal from './AddCredentialModal';
 
-export default function CredentialsSection() {
+export default function CredentialsSection({ onAdd }: { onAdd: () => void }) {
   const { t, i18n } = useTranslation();
   const sites = useCredentialsStore(s => s.sites);
   const apiHosts = useMemo(() => sites.map(s => s.apiHost), [sites]);
   const badges = useSiteBadges(apiHosts);
   const [busy, setBusy] = useState(false);
-  const [adding, setAdding] = useState(false);
-  const closeAdd = useCallback(() => setAdding(false), []);
 
   const addButton = (
     <Button
       variant='primary'
       onPress={() => {
         trackButtonClick('add_credential');
-        setAdding(true);
+        onAdd();
       }}
       accessibilityLabel={t('settings.addCredential.cta')}
       testID='credentials-add'
@@ -40,7 +38,6 @@ export default function CredentialsSection() {
       {t('settings.addCredential.cta')}
     </Button>
   );
-  const modal = <AddCredentialModal visible={adding} onClose={closeAdd} />;
 
   const run = useCallback(async (work: () => Promise<void>) => {
     setBusy(true);
@@ -101,7 +98,6 @@ export default function CredentialsSection() {
           {t('settings.credentials.empty')}
         </Text>
         {addButton}
-        {modal}
       </>
     );
   }
@@ -161,7 +157,6 @@ export default function CredentialsSection() {
           {t('settings.credentials.signOutAll')}
         </Button>
       </View>
-      {modal}
     </>
   );
 }
