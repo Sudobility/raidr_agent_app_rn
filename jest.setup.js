@@ -1,3 +1,7 @@
+// @sudobility/components-rn loads react-native-gesture-handler (SwipeActions,
+// ReorderList) with its index; its native module is absent under Jest.
+require('react-native-gesture-handler/jestSetup');
+
 jest.mock(
   '@react-native-firebase/crashlytics',
   () => ({
